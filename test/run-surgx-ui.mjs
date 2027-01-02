@@ -213,12 +213,19 @@ try {
   ok((await ev("(function () { var t = document.querySelector('#surgxRoot .sgx-step .t'); var l = document.querySelector('#surgxRoot .sgx-step ol.how li b.lead'); return !!t && /SGX Serif|Newsreader/.test(getComputedStyle(t).fontFamily) && !!l && +getComputedStyle(l).fontWeight >= 700; })()")) === true,
     "ATLAS: step titles are set in the serif and the lead action of a how-line is bold");
   console.log("   bold coverage:", await ev("(function () { var st = document.querySelectorAll('#surgxRoot .sgx-step'); return [].filter.call(st, function (x) { return x.querySelector('.w [class^=\"md-\"], li [class^=\"md-\"]'); }).length + ' of ' + st.length + ' appendicectomy steps have a bold point'; })()"));
-  ok((await ev("[].slice.call(document.querySelectorAll('#surgxRoot .sgx-embed iframe')).map(function (f) { return (f.closest('.sgx-step') ? 'step' + f.closest('.sgx-step').querySelector('.n').textContent + ':' : '') + f.src.split('v=')[1]; }).join(',')")) ===
+  ok((await ev("[].slice.call(document.querySelectorAll('#surgxRoot .sgx-embed[data-v]')).map(function (f) { var d = f.dataset; return (f.closest('.sgx-step') ? 'step' + f.closest('.sgx-step').querySelector('.n').textContent + ':' : '') + d.v + (+d.s ? '&start=' + d.s : '') + (+d.e ? '&end=' + d.e : ''); }).join(',')")) ===
     "step1:IX0DNOBEItE&start=22&end=119,step2:_jE5NgLkTo4&start=92&end=166,step3:pqCD1bVDXvI&start=375&end=463,step4:H7LyCwzaZEo&start=62&end=77,step5:uny6rK8Mbs0&start=238&end=342,step6:Bhm7cCcr1Qc&start=14&end=83,step7:H7LyCwzaZEo&start=94&end=111,step8:fpTqrJVSxpI&start=67&end=72,step9:H7LyCwzaZEo&start=134&end=153,step10:H7LyCwzaZEo&start=154&end=171,step11:zIcHlU-L1-E&end=36,step12:hxnSwIdtagA&start=224&end=293,step13:H7LyCwzaZEo&start=211&end=230,step14:BVeIjWho8kI&start=98&end=111,step15:eUr-Mj2qCgI&end=63,step16:LzfLvDLCD7Y&start=585&end=670,step17:h5D8sU8btyI&start=29&end=51,step18:6OERElPC3EI&start=85&end=185,step19:3HhXz5QhDzw&start=78&end=153,fpTqrJVSxpI,H7LyCwzaZEo",
     "VIDEO: every step carries a timed clip, the two whole videos follow the steps, all through the stewardmd.in YouTube shim");
   ok(await waitFor("#surgxRoot .sgx-step .sgx-media img"), "IMAGES: step pictures render");
   ok((await ev("(function () { var st = [].slice.call(document.querySelectorAll('#surgxRoot .sgx-step')); var src = st.map(function (x) { var i = x.querySelector('.sgx-media img'); return i ? i.src : ''; }); if (st.length !== 19 || src.indexOf('') >= 0 || new Set(src).size !== 19) return false; return Promise.all(src.map(function (u) { return fetch(u).then(function (r) { return r.ok; }); })).then(function (a) { return a.every(Boolean); }); })()")) === true,
     "IMAGES: each of the 19 appendicectomy steps shows its own picture, and every file loads");
+  // Owner 2027-01-02: "Youtube not playing here", "Send to footer".
+  ok((await ev("(function () { var b = document.querySelectorAll('#surgxRoot .sgx-embed .sgx-play'); b[0].click(); b[1].click(); var f = document.querySelectorAll('#surgxRoot .sgx-embed iframe'); return f.length === 1 && f[0].src === 'https://stewardmd.in/_site/yt?v=_jE5NgLkTo4&start=92&end=166&autoplay=1' && /autoplay/.test(f[0].allow); })()")) === true,
+    "VIDEO: a tap plays that step's clip through the shim, and only one player is alive");
+  ok((await ev("(function () { var f = document.querySelector('#surgxRoot .sgx-embed iframe'); window.dispatchEvent(new MessageEvent('message', { data: { smdYt: true, v: '_jE5NgLkTo4', error: 150 }, source: f.contentWindow })); var x = document.querySelector('#surgxRoot .sgx-vfail'); return !document.querySelector('#surgxRoot .sgx-embed iframe') && !!x && /only in YouTube/.test(x.textContent) && !!x.querySelector('[data-sgx=ytopen]'); })()")) === true,
+    "VIDEO: a clip its owner keeps on YouTube says so and offers YouTube");
+  ok((await ev("(function () { var c = [].slice.call(document.querySelectorAll('#surgxRoot .sgx-wrap > *')); var ix = function (f) { return c.findIndex(f); }; var s = ix(function (e) { return e.querySelector('.sgx-step'); }), r = ix(function (e) { return e.querySelector('h4') && e.querySelector('h4').textContent === 'Reference'; }); return s === 0 && r > s && /to be verified/.test(c[r].textContent) && /local operative policy/.test(c[r].textContent); })()")) === true,
+    "REFERENCE: the steps come first and the Reference card, whole, is at the foot");
   // Android's WebView cancels YouTube's own fullscreen, so the app owns it (owner 2026-11-22).
   ok((await ev("document.querySelectorAll('#surgxRoot .sgx-embed .sgx-fs').length === document.querySelectorAll('#surgxRoot .sgx-embed').length && document.querySelectorAll('#surgxRoot .sgx-pic .sgx-fs').length === document.querySelectorAll('#surgxRoot .sgx-pic').length")) === true,
     "FULL SCREEN: every clip and every picture carries a full screen button");
@@ -240,7 +247,7 @@ try {
   await waitFor("#surgxRoot .sgx-secbtn");
   await clickText("#surgxRoot .sgx-secbtn", "Steps");
   await sleep(300);
-  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed iframe[src*=\"_site/yt?v=\"]').length")) === 19,
+  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed[data-v]').length")) === 19,
     "VIDEO batch 2: lap cholecystectomy shows its 19 step clips through the shim");
   ok((await ev("(function () { var src = [].slice.call(document.querySelectorAll('#surgxRoot .sgx-step .sgx-media img:not([src$=\".gif\"])')).map(function (i) { return i.src; }); if (src.length !== 19 || new Set(src).size !== 19) return false; return Promise.all(src.map(function (u) { return fetch(u).then(function (r) { return r.ok; }); })).then(function (a) { return a.every(Boolean); }); })()")) === true,
     "IMAGES batch 2: lap cholecystectomy shows 19 distinct step pictures and every file loads");
@@ -252,7 +259,7 @@ try {
   await waitFor("#surgxRoot .sgx-secbtn");
   await clickText("#surgxRoot .sgx-secbtn", "Steps");
   await sleep(300);
-  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed iframe[src*=\"_site/yt?v=\"]').length")) === 23,
+  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed[data-v]').length")) === 23,
     "VIDEO batch 3: right hemicolectomy shows its 23 step clips through the shim");
   ok((await ev("(function () { var src = [].slice.call(document.querySelectorAll('#surgxRoot .sgx-step .sgx-media img')).map(function (i) { return i.src; }); if (src.length !== 23 || new Set(src).size !== 23) return false; return Promise.all(src.map(function (u) { return fetch(u).then(function (r) { return r.ok; }); })).then(function (a) { return a.every(Boolean); }); })()")) === true,
     "IMAGES batch 3: right hemicolectomy shows 23 distinct step pictures and every file loads");
@@ -262,7 +269,7 @@ try {
   await waitFor("#surgxRoot .sgx-secbtn");
   await clickText("#surgxRoot .sgx-secbtn", "Steps");
   await sleep(300);
-  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed iframe[src*=\"_site/yt?v=\"]').length")) === 22,
+  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed[data-v]').length")) === 22,
     "VIDEO batch 4: total hip replacement shows its 22 step clips through the shim");
   ok((await ev("(function () { var src = [].slice.call(document.querySelectorAll('#surgxRoot .sgx-step .sgx-media img')).map(function (i) { return i.src; }); if (src.length !== 22 || new Set(src).size !== 22) return false; return Promise.all(src.map(function (u) { return fetch(u).then(function (r) { return r.ok; }); })).then(function (a) { return a.every(Boolean); }); })()")) === true,
     "IMAGES batch 4: total hip replacement shows all 22 distinct step pictures and every file loads");
@@ -272,7 +279,7 @@ try {
   await waitFor("#surgxRoot .sgx-secbtn");
   await clickText("#surgxRoot .sgx-secbtn", "Steps");
   await sleep(300);
-  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed iframe[src*=\"_site/yt?v=\"]').length")) === 22,
+  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed[data-v]').length")) === 22,
     "VIDEO batch 5: VP shunt shows its 22 step clips through the shim");
   ok((await ev("(function () { var src = [].slice.call(document.querySelectorAll('#surgxRoot .sgx-step .sgx-media img')).map(function (i) { return i.src; }); if (src.length !== 22 || new Set(src).size !== 22) return false; return Promise.all(src.map(function (u) { return fetch(u).then(function (r) { return r.ok; }); })).then(function (a) { return a.every(Boolean); }); })()")) === true,
     "IMAGES batch 5: VP shunt shows all 22 distinct step pictures and every file loads");
@@ -282,7 +289,7 @@ try {
   await waitFor("#surgxRoot .sgx-secbtn");
   await clickText("#surgxRoot .sgx-secbtn", "Steps");
   await sleep(300);
-  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed iframe[src*=\\\"_site/yt?v=\\\"]').length")) === 11,
+  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed[data-v]').length")) === 11,
     "VIDEO batch 7: intravitreal injection shows its 11 step clips through the shim");
   ok((await ev("(function () { var src = [].slice.call(document.querySelectorAll('#surgxRoot .sgx-step .sgx-media img')).map(function (i) { return i.src; }); if (src.length !== 11 || new Set(src).size !== 11) return false; return Promise.all(src.map(function (u) { return fetch(u).then(function (r) { return r.ok; }); })).then(function (a) { return a.every(Boolean); }); })()")) === true,
     "IMAGES batch 7: intravitreal injection shows all 11 distinct step pictures and every file loads");
@@ -292,7 +299,7 @@ try {
   await waitFor("#surgxRoot .sgx-secbtn");
   await clickText("#surgxRoot .sgx-secbtn", "Steps");
   await sleep(300);
-  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed iframe[src*=\\\"_site/yt?v=\\\"]').length")) === 21,
+  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed[data-v]').length")) === 21,
     "VIDEO batch 8: kidney transplant shows its 21 step clips through the shim");
   ok((await ev("(function () { var src = [].slice.call(document.querySelectorAll('#surgxRoot .sgx-step .sgx-media img')).map(function (i) { return i.src; }); if (src.length !== 21 || new Set(src).size !== 21) return false; return Promise.all(src.map(function (u) { return fetch(u).then(function (r) { return r.ok; }); })).then(function (a) { return a.every(Boolean); }); })()")) === true,
     "IMAGES batch 8: kidney transplant shows its 21 distinct step pictures and every file loads");
@@ -302,7 +309,7 @@ try {
   await waitFor("#surgxRoot .sgx-secbtn");
   await clickText("#surgxRoot .sgx-secbtn", "Steps");
   await sleep(300);
-  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed iframe[src*=\\\"_site/yt?v=\\\"]').length")) === 25,
+  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed[data-v]').length")) === 25,
     "VIDEO batch 9b: radical prostatectomy shows its 25 step clips through the shim");
   ok((await ev("(function () { var src = [].slice.call(document.querySelectorAll('#surgxRoot .sgx-step .sgx-media img')).map(function (i) { return i.src; }); if (src.length !== 25 || new Set(src).size !== 25) return false; return Promise.all(src.map(function (u) { return fetch(u).then(function (r) { return r.ok; }); })).then(function (a) { return a.every(Boolean); }); })()")) === true,
     "IMAGES batch 9b: radical prostatectomy shows its 25 distinct step pictures and every file loads");
@@ -312,7 +319,7 @@ try {
   await waitFor("#surgxRoot .sgx-secbtn");
   await clickText("#surgxRoot .sgx-secbtn", "Steps");
   await sleep(300);
-  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed iframe[src*=\\\"_site/yt?v=\\\"]').length")) === 18,
+  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed[data-v]').length")) === 18,
     "VIDEO batch 9a: HoLEP shows its 18 step clips through the shim");
   ok((await ev("(function () { var src = [].slice.call(document.querySelectorAll('#surgxRoot .sgx-step .sgx-media img')).map(function (i) { return i.src; }); if (src.length !== 18 || new Set(src).size !== 18) return false; return Promise.all(src.map(function (u) { return fetch(u).then(function (r) { return r.ok; }); })).then(function (a) { return a.every(Boolean); }); })()")) === true,
     "IMAGES batch 9a: HoLEP shows all 18 distinct step pictures and every file loads");
@@ -338,7 +345,7 @@ try {
   await waitFor("#surgxRoot .sgx-secbtn");
   await clickText("#surgxRoot .sgx-secbtn", "Steps");
   await sleep(300);
-  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed iframe[src*=\\\"_site/yt?v=\\\"]').length")) === 22,
+  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed[data-v]').length")) === 22,
     "VIDEO batch 10: small bowel resection shows its 22 step clips through the shim");
   await ev("window.SMD_SURGX_SCREENS.go('procedures')");
   await waitFor("#surgxRoot .sgx-row");
@@ -346,7 +353,7 @@ try {
   await waitFor("#surgxRoot .sgx-secbtn");
   await clickText("#surgxRoot .sgx-secbtn", "Steps");
   await sleep(300);
-  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed iframe[src*=\\\"_site/yt?v=\\\"]').length")) === 22,
+  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed[data-v]').length")) === 22,
     "VIDEO batch 11: Laparoscopic inguinal hernia repair shows its 22 step clips through the shim");
   await ev("window.SMD_SURGX_SCREENS.go('procedures')");
   await waitFor("#surgxRoot .sgx-row");
@@ -354,7 +361,7 @@ try {
   await waitFor("#surgxRoot .sgx-secbtn");
   await clickText("#surgxRoot .sgx-secbtn", "Steps");
   await sleep(300);
-  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed iframe[src*=\\\"_site/yt?v=\\\"]').length")) === 19,
+  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed[data-v]').length")) === 19,
     "VIDEO batch 20: Above-knee amputation shows its 19 step clips through the shim");
   await ev("window.SMD_SURGX_SCREENS.go('procedures')");
   await waitFor("#surgxRoot .sgx-row");
@@ -362,7 +369,7 @@ try {
   await waitFor("#surgxRoot .sgx-secbtn");
   await clickText("#surgxRoot .sgx-secbtn", "Steps");
   await sleep(300);
-  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed iframe[src*=\\\"_site/yt?v=\\\"]').length")) === 21,
+  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed[data-v]').length")) === 21,
     "VIDEO batch 21: Superficial parotidectomy with facial nerve identification shows its 21 step clips through the shim");
   await ev("window.SMD_SURGX_SCREENS.go('procedures')");
   await waitFor("#surgxRoot .sgx-row");
@@ -370,7 +377,7 @@ try {
   await waitFor("#surgxRoot .sgx-secbtn");
   await clickText("#surgxRoot .sgx-secbtn", "Steps");
   await sleep(300);
-  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed iframe[src*=\\\"_site/yt?v=\\\"]').length")) === 22,
+  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed[data-v]').length")) === 22,
     "VIDEO batch 13: Modified radical neck dissection shows its 22 step clips through the shim");
   await ev("window.SMD_SURGX_SCREENS.go('procedures')");
   await waitFor("#surgxRoot .sgx-row");
@@ -378,7 +385,7 @@ try {
   await waitFor("#surgxRoot .sgx-secbtn");
   await clickText("#surgxRoot .sgx-secbtn", "Steps");
   await sleep(300);
-  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed iframe[src*=\\\"_site/yt?v=\\\"]').length")) === 21,
+  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed[data-v]').length")) === 21,
     "VIDEO batch 15: Percutaneous nephrolithotomy (PCNL) shows its 21 step clips through the shim");
   await ev("window.SMD_SURGX_SCREENS.go('procedures')");
   await waitFor("#surgxRoot .sgx-row");
@@ -394,7 +401,7 @@ try {
   await waitFor("#surgxRoot .sgx-secbtn");
   await clickText("#surgxRoot .sgx-secbtn", "Steps");
   await sleep(300);
-  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed iframe[src*=\\\"_site/yt?v=\\\"]').length")) === 15,
+  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed[data-v]').length")) === 15,
     "VIDEO batch 18: McDonald cerclage shows its 15 step clips through the shim");
   await ev("window.SMD_SURGX_SCREENS.go('procedures')");
   await waitFor("#surgxRoot .sgx-row");
@@ -402,7 +409,7 @@ try {
   await waitFor("#surgxRoot .sgx-secbtn");
   await clickText("#surgxRoot .sgx-secbtn", "Steps");
   await sleep(300);
-  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed iframe[src*=\\\"_site/yt?v=\\\"]').length")) === 22,
+  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed[data-v]').length")) === 22,
     "VIDEO batch 14: Ivor Lewis oesophagectomy shows its 22 step clips through the shim");
   await ev("window.SMD_SURGX_SCREENS.go('procedures')");
   await waitFor("#surgxRoot .sgx-row");
@@ -410,7 +417,7 @@ try {
   await waitFor("#surgxRoot .sgx-secbtn");
   await clickText("#surgxRoot .sgx-secbtn", "Steps");
   await sleep(300);
-  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed iframe[src*=\\\"_site/yt?v=\\\"]').length")) === 19,
+  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed[data-v]').length")) === 19,
     "VIDEO batch 24: carpal tunnel release shows its 19 step clips through the shim");
   await ev("window.SMD_SURGX_SCREENS.go('procedures')");
   await waitFor("#surgxRoot .sgx-row");
@@ -418,7 +425,7 @@ try {
   await waitFor("#surgxRoot .sgx-secbtn");
   await clickText("#surgxRoot .sgx-secbtn", "Steps");
   await sleep(300);
-  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed iframe[src*=\\\"_site/yt?v=\\\"]').length")) === 22,
+  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed[data-v]').length")) === 22,
     "VIDEO batch 25: ACDF shows its 22 step clips through the shim");
   await ev("window.SMD_SURGX_SCREENS.go('procedures')");
   await waitFor("#surgxRoot .sgx-row");
@@ -426,7 +433,7 @@ try {
   await waitFor("#surgxRoot .sgx-secbtn");
   await clickText("#surgxRoot .sgx-secbtn", "Steps");
   await sleep(300);
-  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed iframe[src*=\\\"_site/yt?v=\\\"]').length")) === 21,
+  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed[data-v]').length")) === 21,
     "VIDEO VID1 gap-fill: Nissen fundoplication shows 21 step clips through the shim");
   await ev("window.SMD_SURGX_SCREENS.go('procedures')");
   await waitFor("#surgxRoot .sgx-row");
@@ -490,7 +497,7 @@ try {
   await waitFor("#surgxRoot .sgx-secbtn");
   await clickText("#surgxRoot .sgx-secbtn", "Steps");
   await sleep(300);
-  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed iframe[src*=\\\"_site/yt?v=\\\"]').length")) === 20,
+  ok((await ev("document.querySelectorAll('#surgxRoot .sgx-step .sgx-embed[data-v]').length")) === 20,
     "VIDEO batch 6: phaco shows its 20 step clips through the shim");
   ok((await ev("(function () { var src = [].slice.call(document.querySelectorAll('#surgxRoot .sgx-step .sgx-media img')).map(function (i) { return i.src; }); if (src.length !== 20 || new Set(src).size !== 20) return false; return Promise.all(src.map(function (u) { return fetch(u).then(function (r) { return r.ok; }); })).then(function (a) { return a.every(Boolean); }); })()")) === true,
     "IMAGES batch 6: phaco shows all 20 distinct step pictures and every file loads");

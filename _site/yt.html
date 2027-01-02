@@ -993,7 +993,7 @@
   var v = param("v");
   // Structural check first, so a malformed id never reaches the allow-list lookup or the DOM.
   if (!/^[A-Za-z0-9_-]{11}$/.test(v)) { fail("No video requested."); return; }
-  if (ALLOW[v] !== 1) { fail("That video is not part of CliniX."); return; }
+  if (ALLOW[v] !== 1) { fail("That video is not part of CliniX."); try { parent.postMessage({ smdYt: true, v: v, error: -1 }, "*"); } catch (x) {} return; }
 
   var start = parseInt(param("start") || param("t") || "0", 10);
   var end = parseInt(param("end") || "0", 10);   // SURGX step clips stop where the step ends
@@ -1009,6 +1009,7 @@
           "&origin=" + encodeURIComponent(location.origin);
   f.setAttribute("allow", "autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen");
   f.setAttribute("allowfullscreen", "");
+  f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");   // no referrer = YouTube "Error 153"
   f.id = "ytp";
   f.setAttribute("title", "CliniX teaching video");
   document.body.appendChild(f);
@@ -1039,6 +1040,8 @@
       });
       var p = new YT.Player("ytp", { events: {
         onStateChange: report,
+        // 101/150: the owner allows it only on YouTube. 100: gone. The app then offers YouTube itself.
+        onError: function (e) { try { parent.postMessage({ smdYt: true, v: v, error: e.data }, "*"); } catch (x) {} },
         onReady: function () {
           try { p.playVideo(); } catch (x) {}
           // Older players do not send onAutoplayBlocked: still unstarted or cued after 3 s means it was blocked.
