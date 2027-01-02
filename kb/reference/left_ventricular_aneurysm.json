@@ -1,0 +1,200 @@
+{
+  "id": "left_ventricular_aneurysm",
+  "name": "Left ventricular aneurysm and pseudoaneurysm",
+  "hyTerms": [
+    "Echocardiogram",
+    "Cardiac MRI with late enhancement",
+    "ECG",
+    "CT or angiography",
+    "New heart attack",
+    "Pericarditis",
+    "Ventricular diverticulum",
+    "Urgent surgical review",
+    "ACE inhibitor and standard care after a heart attack",
+    "Anticoagulation",
+    "Surgery for a true aneurysm"
+  ],
+  "aliases": [
+    "LV aneurysm",
+    "ventricular pseudoaneurysm",
+    "post-infarction aneurysm"
+  ],
+  "class": "non_infective",
+  "system": "Cardiology",
+  "specialty": "Cardiology / Cardiac Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Holtackers RJ, et al. A Boolean dilemma: true or false aneurysm? JACC: Case Reports, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Late bulge of the heart wall after a heart attack",
+      "True aneurysm: thin scar that still has heart muscle layers and rarely ruptures",
+      "Pseudoaneurysm: a contained rupture held only by pericardium, which can burst at any time",
+      "A narrow neck and a position on the lower wall point to a pseudoaneurysm",
+      "Telling the two apart changes treatment from tablets to urgent surgery"
+    ],
+    "pathophysiology": "Dead muscle turns to scar and bulges outward, or tears and is sealed by pericardium.",
+    "additionalDifferentials": [
+      "New heart attack: Changing ECG and troponin",
+      "Pericarditis",
+      "Ventricular diverticulum"
+    ],
+    "additionalInvestigations": [
+      "Echocardiogram: First test; neck less than 0.4 of the sac width favours pseudoaneurysm",
+      "Cardiac MRI with late enhancement: Best at telling the two apart and showing clot",
+      "ECG: Q waves and ST elevation from the old heart attack",
+      "CT or angiography: Before surgery"
+    ],
+    "redFlags": [
+      "New chest pain, collapse or tamponade",
+      "Stroke or limb embolus",
+      "Ventricular tachycardia"
+    ],
+    "prognosis": "In the cited figures about 7 in 10 people with a true aneurysm treated with medicines live five years. An untreated pseudoaneurysm carries a 30 to 45 percent risk of a sudden event.",
+    "pitfalls": [
+      "Calling a broad-necked pseudoaneurysm a true aneurysm on echocardiogram alone"
+    ],
+    "management": [
+      "Urgent surgical review: Pseudoaneurysm",
+      "ACE inhibitor and standard care after a heart attack: True aneurysm",
+      "Anticoagulation: Selected patients, such as those with clot",
+      "Surgery for a true aneurysm: Failing pump, resistant arrhythmia, or at bypass surgery"
+    ],
+    "references": [
+      "Holtackers RJ, et al. A Boolean dilemma: true or false aneurysm? JACC: Case Reports, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8305069/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Holtackers RJ, et al. A Boolean dilemma: true or false aneurysm? JACC: Case Reports, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8305069/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "left_ventricular_aneurysm-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "First test; neck less than 0.4 of the sac width favours pseudoaneurysm"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cardiac MRI with late enhancement",
+          "cells": [
+            {
+              "text": "Best at telling the two apart and showing clot"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ECG",
+          "cells": [
+            {
+              "text": "Q waves and ST elevation from the old heart attack"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT or angiography",
+          "cells": [
+            {
+              "text": "Before surgery"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "left_ventricular_aneurysm-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "New heart attack",
+          "cells": [
+            {
+              "text": "Changing ECG and troponin"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "left_ventricular_aneurysm-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Urgent surgical review",
+          "cells": [
+            {
+              "text": "Pseudoaneurysm"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ACE inhibitor and standard care after a heart attack",
+          "cells": [
+            {
+              "text": "True aneurysm"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Anticoagulation",
+          "cells": [
+            {
+              "text": "Selected patients, such as those with clot"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery for a true aneurysm",
+          "cells": [
+            {
+              "text": "Failing pump, resistant arrhythmia, or at bypass surgery"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

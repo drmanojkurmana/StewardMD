@@ -1,0 +1,186 @@
+{
+  "id": "neonatal_air_leak_syndromes",
+  "name": "Neonatal air leak syndromes",
+  "hyTerms": [
+    "Chest X-ray",
+    "Light through the chest wall",
+    "Needle that returns air",
+    "Blocked or displaced breathing tube",
+    "Respiratory distress syndrome",
+    "Congenital lobar emphysema",
+    "Diaphragmatic hernia",
+    "Lower ventilator pressures as far as tolerated",
+    "Needle, then chest tube",
+    "High-frequency ventilation",
+    "Lie on the worse side",
+    "Drain the pericardium"
+  ],
+  "aliases": [
+    "pulmonary interstitial emphysema",
+    "PIE",
+    "neonatal pneumothorax",
+    "neonatal pneumomediastinum",
+    "pneumopericardium of the newborn"
+  ],
+  "class": "non_infective",
+  "system": "Neonatology",
+  "specialty": "Neonatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MSD Manual Professional. Pulmonary air-leak syndromes, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Air escapes from the alveoli into the lung tissue, chest, mediastinum or around the heart",
+      "Most serious in very preterm babies on a ventilator and in meconium aspiration",
+      "Suspect it when a ventilated baby suddenly gets worse",
+      "Interstitial emphysema shows as small cysts and lines on X-ray, and can worsen breathing suddenly",
+      "Air around the heart can cause sudden collapse"
+    ],
+    "pathophysiology": "Stiff or overfilled lungs and high ventilator pressure break the alveolar wall.",
+    "additionalDifferentials": [
+      "Blocked or displaced breathing tube",
+      "Respiratory distress syndrome",
+      "Congenital lobar emphysema",
+      "Diaphragmatic hernia"
+    ],
+    "additionalInvestigations": [
+      "Chest X-ray: Confirms the site of air; a lifted thymus (sail sign) means air in the mediastinum",
+      "Light through the chest wall: Quick clue to pneumothorax",
+      "Needle that returns air: Tension; do not wait for an X-ray in a collapsing baby"
+    ],
+    "redFlags": [
+      "Sudden low heart rate or blood pressure",
+      "No breath sounds on one side"
+    ],
+    "prognosis": "Small pneumothoraces and mediastinal air usually clear without treatment. Interstitial emphysema may last days to weeks and can lead to bronchopulmonary dysplasia.",
+    "pitfalls": [
+      "Waiting for an X-ray in tension pneumothorax"
+    ],
+    "management": [
+      "Lower ventilator pressures as far as tolerated: Every ventilated baby with an air leak",
+      "Needle, then chest tube: Tension or large pneumothorax",
+      "High-frequency ventilation: Interstitial emphysema",
+      "Lie on the worse side: One-sided interstitial emphysema",
+      "Drain the pericardium: Tamponade"
+    ],
+    "references": [
+      "MSD Manual Professional. Pulmonary air-leak syndromes, 2025. https://www.msdmanuals.com/professional/pediatrics/respiratory-problems-in-neonates/pulmonary-air-leak-syndromes"
+    ],
+    "crossLinks": [
+      "neonatal_rds",
+      "bronchopulmonary_dysplasia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MSD Manual Professional. Pulmonary air-leak syndromes, 2025",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/pediatrics/respiratory-problems-in-neonates/pulmonary-air-leak-syndromes"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "neonatal_air_leak_syndromes-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Chest X-ray",
+          "cells": [
+            {
+              "text": "Confirms the site of air; a lifted thymus (sail sign) means air in the mediastinum"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Light through the chest wall",
+          "cells": [
+            {
+              "text": "Quick clue to pneumothorax"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Needle that returns air",
+          "cells": [
+            {
+              "text": "Tension; do not wait for an X-ray in a collapsing baby"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "neonatal_air_leak_syndromes-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Lower ventilator pressures as far as tolerated",
+          "cells": [
+            {
+              "text": "Every ventilated baby with an air leak"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Needle, then chest tube",
+          "cells": [
+            {
+              "text": "Tension or large pneumothorax"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "High-frequency ventilation",
+          "cells": [
+            {
+              "text": "Interstitial emphysema"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lie on the worse side",
+          "cells": [
+            {
+              "text": "One-sided interstitial emphysema"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Drain the pericardium",
+          "cells": [
+            {
+              "text": "Tamponade"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

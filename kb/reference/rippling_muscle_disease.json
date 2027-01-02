@@ -1,0 +1,180 @@
+{
+  "id": "rippling_muscle_disease",
+  "name": "Rippling muscle disease",
+  "hyTerms": [
+    "Tap and stretch the muscle",
+    "EMG",
+    "CAV3 and CAVIN1 gene tests",
+    "Cavin-4 antibody and acetylcholine receptor antibody",
+    "Muscle biopsy",
+    "Myotonia",
+    "Neuromyotonia",
+    "Cramp-fasciculation syndrome",
+    "Hypothyroid myopathy",
+    "Immune treatment",
+    "Treat myasthenia gravis",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "RMD",
+    "caveolin-3 myopathy",
+    "immune-mediated rippling muscle disease"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Nath SR, et al. Unraveling calcium dysregulation and autoimmunity in immune mediated rippling muscle disease. Acta Neuropathologica Communications, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Visible waves roll across a muscle when it is stretched or tapped",
+      "A tap makes the muscle tighten quickly or form a lump",
+      "Aching and stiffness are usual, and some people are weak",
+      "The EMG is silent during the ripple",
+      "There are inherited and immune forms; the immune one can occur with myasthenia gravis"
+    ],
+    "pathophysiology": "Caveolae in the muscle membrane are faulty. The cause is a CAV3 or CAVIN1 gene change, or antibodies to cavin-4.",
+    "additionalDifferentials": [
+      "Myotonia",
+      "Neuromyotonia",
+      "Cramp-fasciculation syndrome",
+      "Hypothyroid myopathy"
+    ],
+    "additionalInvestigations": [
+      "Tap and stretch the muscle: Ripple, quick contraction or mounding",
+      "EMG: No electrical activity during the ripple",
+      "CAV3 and CAVIN1 gene tests: Inherited form",
+      "Cavin-4 antibody and acetylcholine receptor antibody: Immune form",
+      "Muscle biopsy: Patchy loss of caveolin-3 and cavin-4"
+    ],
+    "redFlags": [
+      "Drooping eyelids, double vision or trouble swallowing: myasthenia"
+    ],
+    "prognosis": "The immune form can respond to immune treatment.",
+    "pitfalls": [
+      "Calling it anxiety because the EMG is quiet"
+    ],
+    "management": [
+      "Immune treatment: Immune form",
+      "Treat myasthenia gravis: If present",
+      "Genetic counselling: Inherited form"
+    ],
+    "references": [
+      "Nath SR, et al. Unraveling calcium dysregulation and autoimmunity in immune mediated rippling muscle disease. Acta Neuropathologica Communications, 2025. https://pmc.ncbi.nlm.nih.gov/articles/PMC11736958/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Nath SR, et al. Unraveling calcium dysregulation and autoimmunity in immune mediated rippling muscle disease. Acta Neuropathologica Communications, 2025",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11736958/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "rippling_muscle_disease-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Tap and stretch the muscle",
+          "cells": [
+            {
+              "text": "Ripple, quick contraction or mounding"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EMG",
+          "cells": [
+            {
+              "text": "No electrical activity during the ripple"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CAV3 and CAVIN1 gene tests",
+          "cells": [
+            {
+              "text": "Inherited form"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cavin-4 antibody and acetylcholine receptor antibody",
+          "cells": [
+            {
+              "text": "Immune form"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Muscle biopsy",
+          "cells": [
+            {
+              "text": "Patchy loss of caveolin-3 and cavin-4"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "rippling_muscle_disease-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Immune treatment",
+          "cells": [
+            {
+              "text": "Immune form"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat myasthenia gravis",
+          "cells": [
+            {
+              "text": "If present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Inherited form"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

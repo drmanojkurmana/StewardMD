@@ -1,0 +1,213 @@
+{
+  "id": "hallucinogen_persisting_perception_disorder",
+  "name": "Hallucinogen persisting perception disorder",
+  "hyTerms": [
+    "Drug history",
+    "Eye and neurological examination",
+    "EEG or MRI",
+    "Mental state",
+    "Migraine aura",
+    "Visual snow syndrome",
+    "Occipital seizures",
+    "Psychosis",
+    "Depersonalisation disorder",
+    "Stop hallucinogens and cannabis",
+    "Explanation and support",
+    "Clonazepam or another benzodiazepine",
+    "Lamotrigine"
+  ],
+  "aliases": [
+    "HPPD",
+    "LSD flashbacks"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry / Toxicology",
+  "specialty": "Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Orsolini L, et al. Psychopathology and psychopharmacology in the hallucinogen-persisting perception disorder: a systematic review. Frontiers in Psychiatry, 2017",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Visual disturbance that returns or stays after the drug has gone",
+      "Trails behind moving things, after-images, halos, flashes, visual snow or things looking too large or small",
+      "LSD is the best known cause; cannabis, MDMA, psilocybin and ketamine are also reported",
+      "The person knows that it is not real",
+      "Brief flashbacks are common after hallucinogens, but the lasting, distressing form is rare"
+    ],
+    "pathophysiology": "The cause is not known. Dose and number of uses do not clearly predict it.",
+    "additionalDifferentials": [
+      "Migraine aura",
+      "Visual snow syndrome: No drug use",
+      "Occipital seizures",
+      "Psychosis: The person believes the images",
+      "Depersonalisation disorder"
+    ],
+    "additionalInvestigations": [
+      "Drug history: May be days to months earlier",
+      "Eye and neurological examination: Should be normal",
+      "EEG or MRI: If seizures, migraine or a brain lesion are possible",
+      "Mental state: Anxiety, low mood and depersonalisation are common"
+    ],
+    "redFlags": [
+      "Thoughts of suicide",
+      "New field loss, headache or fits"
+    ],
+    "prognosis": "Varies. Some clear in about a year without treatment, and others last many years.",
+    "pitfalls": [
+      "Treating it as psychosis, since risperidone and phenothiazines have made some people worse"
+    ],
+    "management": [
+      "Stop hallucinogens and cannabis: First step",
+      "Explanation and support: Reduces fear",
+      "Clonazepam or another benzodiazepine: Best reported benefit; weigh the risk of dependence",
+      "Lamotrigine: Helped in case reports"
+    ],
+    "references": [
+      "Orsolini L, et al. Psychopathology and psychopharmacology in the hallucinogen-persisting perception disorder: a systematic review. Frontiers in Psychiatry, 2017. https://pmc.ncbi.nlm.nih.gov/articles/PMC5701998/"
+    ],
+    "crossLinks": [
+      "depersonalisation_derealisation_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Orsolini L, et al. Psychopathology and psychopharmacology in the hallucinogen-persisting perception disorder: a systematic review. Frontiers in Psychiatry, 2017",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5701998/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hallucinogen_persisting_perception_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Drug history",
+          "cells": [
+            {
+              "text": "May be days to months earlier"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye and neurological examination",
+          "cells": [
+            {
+              "text": "Should be normal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG or MRI",
+          "cells": [
+            {
+              "text": "If seizures, migraine or a brain lesion are possible"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mental state",
+          "cells": [
+            {
+              "text": "Anxiety, low mood and depersonalisation are common"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hallucinogen_persisting_perception_disorder-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Visual snow syndrome",
+          "cells": [
+            {
+              "text": "No drug use"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Psychosis",
+          "cells": [
+            {
+              "text": "The person believes the images"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hallucinogen_persisting_perception_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop hallucinogens and cannabis",
+          "cells": [
+            {
+              "text": "First step"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Explanation and support",
+          "cells": [
+            {
+              "text": "Reduces fear"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Clonazepam or another benzodiazepine",
+          "cells": [
+            {
+              "text": "Best reported benefit; weigh the risk of dependence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lamotrigine",
+          "cells": [
+            {
+              "text": "Helped in case reports"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

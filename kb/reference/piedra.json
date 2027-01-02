@@ -1,0 +1,189 @@
+{
+  "id": "piedra",
+  "name": "Piedra",
+  "hyTerms": [
+    "Look at a cut hair under the microscope",
+    "Fungal culture",
+    "Head lice",
+    "Trichorrhexis nodosa or monilethrix",
+    "Trichomycosis axillaris",
+    "Tinea capitis",
+    "Shave or cut the affected hair",
+    "Antifungal shampoo or lotion",
+    "Terbinafine or itraconazole by mouth",
+    "Dry hair before covering it"
+  ],
+  "aliases": [
+    "white piedra",
+    "black piedra",
+    "trichomycosis nodularis"
+  ],
+  "class": "infective",
+  "system": "Dermatology / Infection",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "DermNet. Piedra, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Fungal infection of the hair shaft with tiny stuck-on lumps",
+      "Black piedra: hard, gritty dark lumps, mostly on scalp hair in the tropics",
+      "White piedra: soft pale lumps that slide off more easily, also on beard, armpit or pubic hair",
+      "Painless and not itchy",
+      "Easily mistaken for nits"
+    ],
+    "pathophysiology": "Piedraia hortae causes the black form, and Trichosporon species the white form. Long or damp covered hair and heavy hair oil are linked.",
+    "additionalDifferentials": [
+      "Head lice",
+      "Trichorrhexis nodosa or monilethrix: Hair shaft defects",
+      "Trichomycosis axillaris: Bacteria on armpit hair",
+      "Tinea capitis"
+    ],
+    "additionalInvestigations": [
+      "Look at a cut hair under the microscope: Fungus around the shaft",
+      "Fungal culture: Confirms the type"
+    ],
+    "redFlags": [
+      "Spreading skin lumps in someone with weak immunity"
+    ],
+    "prognosis": "Clears with treatment in most, but can last years without it. Pubic white piedra often comes back.",
+    "pitfalls": [
+      "Repeated lice treatment for lumps that are not nits"
+    ],
+    "management": [
+      "Shave or cut the affected hair: Quickest cure",
+      "Antifungal shampoo or lotion: For several weeks",
+      "Terbinafine or itraconazole by mouth: If topical treatment fails",
+      "Dry hair before covering it: Prevention"
+    ],
+    "references": [
+      "DermNet. Piedra, 2023. https://dermnetnz.org/topics/piedra"
+    ],
+    "crossLinks": [
+      "head_lice"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "DermNet. Piedra, 2023",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/piedra"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "piedra-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Look at a cut hair under the microscope",
+          "cells": [
+            {
+              "text": "Fungus around the shaft"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fungal culture",
+          "cells": [
+            {
+              "text": "Confirms the type"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "piedra-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Trichorrhexis nodosa or monilethrix",
+          "cells": [
+            {
+              "text": "Hair shaft defects"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Trichomycosis axillaris",
+          "cells": [
+            {
+              "text": "Bacteria on armpit hair"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "piedra-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Shave or cut the affected hair",
+          "cells": [
+            {
+              "text": "Quickest cure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antifungal shampoo or lotion",
+          "cells": [
+            {
+              "text": "For several weeks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Terbinafine or itraconazole by mouth",
+          "cells": [
+            {
+              "text": "If topical treatment fails"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dry hair before covering it",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

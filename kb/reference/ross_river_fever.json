@@ -1,0 +1,161 @@
+{
+  "id": "ross_river_fever",
+  "name": "Ross River fever",
+  "hyTerms": [
+    "Travel history and dates",
+    "Antibody tests, usually repeated",
+    "Dengue test",
+    "Chikungunya",
+    "Barmah Forest virus disease",
+    "Dengue",
+    "Rubella or parvovirus arthritis",
+    "Early rheumatoid arthritis",
+    "Rest, fluids, pain relief and physiotherapy",
+    "Avoid mosquito bites",
+    "No blood donation for four months"
+  ],
+  "aliases": [
+    "Ross River virus disease",
+    "epidemic polyarthritis"
+  ],
+  "class": "infective",
+  "system": "Infection / Rheumatology",
+  "specialty": "Infection / Rheumatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "CDC. Clinical diagnosis, treatment, and prevention of Ross River virus disease, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Mosquito-borne joint illness of Australia, Papua New Guinea and the South Pacific",
+      "Pain and swelling on both sides of fingers, wrists, knees and ankles, with tiredness",
+      "Fever and a flat or bumpy rash on limbs and trunk may come with it",
+      "Australia has about 4,000 cases a year, mostly from January to April",
+      "Nobody is known to have died of it"
+    ],
+    "pathophysiology": "An alphavirus related to chikungunya. Spread by blood transfusion is rare.",
+    "additionalDifferentials": [
+      "Chikungunya",
+      "Barmah Forest virus disease",
+      "Dengue",
+      "Rubella or parvovirus arthritis",
+      "Early rheumatoid arthritis"
+    ],
+    "additionalInvestigations": [
+      "Travel history and dates: Return from an affected area",
+      "Antibody tests, usually repeated: Through a public health laboratory",
+      "Dengue test: Before giving NSAIDs"
+    ],
+    "redFlags": [
+      "Signs of dengue bleeding or shock"
+    ],
+    "prognosis": "Most get better in a few weeks. Joint pain and tiredness can last six months or more.",
+    "pitfalls": [
+      "Giving aspirin or NSAIDs before dengue is excluded"
+    ],
+    "management": [
+      "Rest, fluids, pain relief and physiotherapy: No specific treatment",
+      "Avoid mosquito bites: Prevention; no vaccine",
+      "No blood donation for four months: After the illness"
+    ],
+    "references": [
+      "CDC. Clinical diagnosis, treatment, and prevention of Ross River virus disease, 2026. https://www.cdc.gov/ross-river-virus/hcp/clinical-diagnosis-treatment/index.html"
+    ],
+    "crossLinks": [
+      "CHIKUNGUNYA"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "CDC. Clinical diagnosis, treatment, and prevention of Ross River virus disease, 2026",
+      "kind": "web",
+      "url": "https://www.cdc.gov/ross-river-virus/hcp/clinical-diagnosis-treatment/index.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ross_river_fever-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Travel history and dates",
+          "cells": [
+            {
+              "text": "Return from an affected area"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibody tests, usually repeated",
+          "cells": [
+            {
+              "text": "Through a public health laboratory"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dengue test",
+          "cells": [
+            {
+              "text": "Before giving NSAIDs"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ross_river_fever-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Rest, fluids, pain relief and physiotherapy",
+          "cells": [
+            {
+              "text": "No specific treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Avoid mosquito bites",
+          "cells": [
+            {
+              "text": "Prevention; no vaccine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "No blood donation for four months",
+          "cells": [
+            {
+              "text": "After the illness"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

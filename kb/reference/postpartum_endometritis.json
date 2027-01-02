@@ -1,0 +1,227 @@
+{
+  "id": "postpartum_endometritis",
+  "name": "Postpartum endometritis",
+  "hyTerms": [
+    "Examination",
+    "Urine test and culture",
+    "Blood cultures",
+    "CT or ultrasound",
+    "Urine infection",
+    "Wound infection",
+    "Mastitis or breast engorgement",
+    "Septic pelvic vein clot",
+    "Leg vein thrombosis",
+    "Clindamycin with gentamicin into a vein",
+    "Add ampicillin",
+    "Remove retained tissue",
+    "Sepsis care",
+    "Preventive antibiotic within 60 minutes before the cut"
+  ],
+  "aliases": [
+    "puerperal endometritis",
+    "childbed fever",
+    "uterine infection after birth"
+  ],
+  "class": "infective",
+  "system": "Obstetrics",
+  "specialty": "Obstetrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MSD Manual Professional. Postpartum endometritis, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Infection of the womb after birth, usually in the first 1 to 3 days",
+      "Lower belly pain, tender womb and fever, sometimes with foul discharge",
+      "After about 1 percent of vaginal births, and 5 to 10 percent of caesareans done after labour has started",
+      "Long labour, long ruptured membranes, many internal examinations and retained placenta add risk",
+      "Antibiotics before the skin is cut for a caesarean prevent up to three quarters of cases"
+    ],
+    "pathophysiology": "Mixed bacteria climb from the vagina or bowel into the womb.",
+    "additionalDifferentials": [
+      "Urine infection",
+      "Wound infection: Pain at the cut",
+      "Mastitis or breast engorgement",
+      "Septic pelvic vein clot: Fever that goes on despite antibiotics",
+      "Leg vein thrombosis"
+    ],
+    "additionalInvestigations": [
+      "Examination: Large, soft, tender womb; temperature 38 C or more",
+      "Urine test and culture: Excludes urine infection",
+      "Blood cultures: Sepsis, weak immunity or no response",
+      "CT or ultrasound: Fever after 48 hours of treatment: abscess, clot or retained tissue"
+    ],
+    "redFlags": [
+      "Fast pulse, low blood pressure or confusion",
+      "Severe pain with few signs: think of group A streptococcus",
+      "Heavy bleeding"
+    ],
+    "prognosis": "Most settle in 48 to 72 hours with antibiotics. Abscess, pelvic vein clot and septic shock are uncommon.",
+    "pitfalls": [
+      "Blaming fever on milk coming in",
+      "Missing retained placenta"
+    ],
+    "management": [
+      "Clindamycin with gentamicin into a vein: First choice, until 48 hours without fever",
+      "Add ampicillin: No better at 48 hours, or Enterococcus suspected",
+      "Remove retained tissue: If present",
+      "Sepsis care: Any sign of shock",
+      "Preventive antibiotic within 60 minutes before the cut: Every caesarean"
+    ],
+    "references": [
+      "MSD Manual Professional. Postpartum endometritis, 2024. https://www.msdmanuals.com/professional/gynecology-and-obstetrics/postpartum-care-and-associated-disorders/postpartum-endometritis"
+    ],
+    "crossLinks": [
+      "pelvic_inflammatory_disease"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MSD Manual Professional. Postpartum endometritis, 2024",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/gynecology-and-obstetrics/postpartum-care-and-associated-disorders/postpartum-endometritis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "postpartum_endometritis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Examination",
+          "cells": [
+            {
+              "text": "Large, soft, tender womb; temperature 38 C or more"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urine test and culture",
+          "cells": [
+            {
+              "text": "Excludes urine infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood cultures",
+          "cells": [
+            {
+              "text": "Sepsis, weak immunity or no response"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT or ultrasound",
+          "cells": [
+            {
+              "text": "Fever after 48 hours of treatment: abscess, clot or retained tissue"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "postpartum_endometritis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Wound infection",
+          "cells": [
+            {
+              "text": "Pain at the cut"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Septic pelvic vein clot",
+          "cells": [
+            {
+              "text": "Fever that goes on despite antibiotics"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "postpartum_endometritis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Clindamycin with gentamicin into a vein",
+          "cells": [
+            {
+              "text": "First choice, until 48 hours without fever"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Add ampicillin",
+          "cells": [
+            {
+              "text": "No better at 48 hours, or Enterococcus suspected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Remove retained tissue",
+          "cells": [
+            {
+              "text": "If present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sepsis care",
+          "cells": [
+            {
+              "text": "Any sign of shock"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Preventive antibiotic within 60 minutes before the cut",
+          "cells": [
+            {
+              "text": "Every caesarean"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

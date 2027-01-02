@@ -1,0 +1,209 @@
+{
+  "id": "coronary_artery_aneurysm",
+  "name": "Coronary artery aneurysm",
+  "hyTerms": [
+    "Coronary angiography",
+    "CT coronary angiography",
+    "Echocardiogram",
+    "Ask about a childhood illness with fever and rash",
+    "Coronary ectasia",
+    "Coronary artery fistula",
+    "Control risk factors, with a statin",
+    "Antiplatelet or anticoagulant",
+    "Covered stent or coil",
+    "Surgery",
+    "Immunoglobulin"
+  ],
+  "aliases": [
+    "aneurysmal coronary disease",
+    "giant coronary aneurysm"
+  ],
+  "class": "non_infective",
+  "system": "Cardiology",
+  "specialty": "Cardiology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Matta AG, et al. Coronary artery aneurysm: a review. World Journal of Cardiology, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Part of a coronary artery more than 1.5 times as wide as the normal part beside it",
+      "Atherosclerosis is the main cause in adults, and Kawasaki disease in children",
+      "Usually silent and found by chance on angiography, in under 1 to 5 percent",
+      "Trouble comes from clot, emboli, spasm or, rarely, rupture",
+      "The right coronary artery is affected most often"
+    ],
+    "pathophysiology": "The vessel wall is weakened by atheroma, vasculitis, infection, gene defects or injury from a stent. Slow flow in the sac then forms clot.",
+    "additionalDifferentials": [
+      "Coronary ectasia: Widening over at least half the length of the vessel",
+      "Coronary artery fistula"
+    ],
+    "additionalInvestigations": [
+      "Coronary angiography: Reference test",
+      "CT coronary angiography: Best non-invasive follow-up",
+      "Echocardiogram: Follow-up in children with Kawasaki disease",
+      "Ask about a childhood illness with fever and rash: Young adults"
+    ],
+    "redFlags": [
+      "Chest pain or heart attack in a young person",
+      "Giant aneurysm, 8 mm or wider"
+    ],
+    "prognosis": "Linked to more heart attacks and deaths over time. Much depends on the other coronary disease present.",
+    "pitfalls": [
+      "Forgetting old Kawasaki disease as a cause in young adults"
+    ],
+    "management": [
+      "Control risk factors, with a statin: All with atheroma",
+      "Antiplatelet or anticoagulant: Case by case; no agreed rule",
+      "Covered stent or coil: Smaller, suitable aneurysms",
+      "Surgery: Giant, left main, complicated or symptomatic",
+      "Immunoglobulin: Acute Kawasaki disease"
+    ],
+    "references": [
+      "Matta AG, et al. Coronary artery aneurysm: a review. World Journal of Cardiology, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8462041/"
+    ],
+    "crossLinks": [
+      "kawasaki_shock"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Matta AG, et al. Coronary artery aneurysm: a review. World Journal of Cardiology, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8462041/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "coronary_artery_aneurysm-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Coronary angiography",
+          "cells": [
+            {
+              "text": "Reference test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT coronary angiography",
+          "cells": [
+            {
+              "text": "Best non-invasive follow-up"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Follow-up in children with Kawasaki disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ask about a childhood illness with fever and rash",
+          "cells": [
+            {
+              "text": "Young adults"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "coronary_artery_aneurysm-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Coronary ectasia",
+          "cells": [
+            {
+              "text": "Widening over at least half the length of the vessel"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "coronary_artery_aneurysm-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Control risk factors, with a statin",
+          "cells": [
+            {
+              "text": "All with atheroma"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antiplatelet or anticoagulant",
+          "cells": [
+            {
+              "text": "Case by case; no agreed rule"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Covered stent or coil",
+          "cells": [
+            {
+              "text": "Smaller, suitable aneurysms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Giant, left main, complicated or symptomatic"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Immunoglobulin",
+          "cells": [
+            {
+              "text": "Acute Kawasaki disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

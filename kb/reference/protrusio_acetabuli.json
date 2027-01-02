@@ -1,0 +1,155 @@
+{
+  "id": "protrusio_acetabuli",
+  "name": "Protrusio acetabuli",
+  "hyTerms": [
+    "X-ray of the pelvis",
+    "Inflammation tests, calcium, phosphate and ALP",
+    "CT",
+    "Hip osteoarthritis without protrusion",
+    "Avascular necrosis of the hip",
+    "Acetabular fracture",
+    "Treat the cause",
+    "Pain relief and physiotherapy",
+    "Hip replacement with bone graft behind the cup"
+  ],
+  "aliases": [
+    "acetabular protrusion",
+    "Otto pelvis"
+  ],
+  "class": "non_infective",
+  "system": "Orthopaedics",
+  "specialty": "Orthopaedics / Rheumatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Total hip arthroplasty in protrusio acetabuli: a systematic review. PubMed Central",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "The hip socket bulges inward into the pelvis",
+      "On X-ray it crosses the ilioischial line by 3 mm or more in men or 6 mm or more in women",
+      "Rheumatoid arthritis is a leading cause; no cause is found in the primary type",
+      "Also seen in ankylosing spondylitis, Paget disease, infection, injury and radiation",
+      "Causes hip pain and loss of movement"
+    ],
+    "pathophysiology": "Soft or inflamed bone lets the femoral head push the inner wall of the socket.",
+    "additionalDifferentials": [
+      "Hip osteoarthritis without protrusion",
+      "Avascular necrosis of the hip",
+      "Acetabular fracture"
+    ],
+    "additionalInvestigations": [
+      "X-ray of the pelvis: Socket past the ilioischial line",
+      "Inflammation tests, calcium, phosphate and ALP: Cause",
+      "CT: Bone loss before surgery"
+    ],
+    "redFlags": [
+      "Fever or night pain: infection or tumour"
+    ],
+    "prognosis": "Hip replacement works well: in one report 89 percent of uncemented cups lasted 15 years.",
+    "pitfalls": [
+      "Treating the hip and missing the bone or joint disease behind it"
+    ],
+    "management": [
+      "Treat the cause: Such as rheumatoid arthritis or Paget disease",
+      "Pain relief and physiotherapy: Early disease",
+      "Hip replacement with bone graft behind the cup: Pain that persists or protrusion that progresses"
+    ],
+    "references": [
+      "Total hip arthroplasty in protrusio acetabuli: a systematic review. PubMed Central. https://pmc.ncbi.nlm.nih.gov/articles/PMC10929539/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Total hip arthroplasty in protrusio acetabuli: a systematic review. PubMed Central",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10929539/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "protrusio_acetabuli-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "X-ray of the pelvis",
+          "cells": [
+            {
+              "text": "Socket past the ilioischial line"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Inflammation tests, calcium, phosphate and ALP",
+          "cells": [
+            {
+              "text": "Cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT",
+          "cells": [
+            {
+              "text": "Bone loss before surgery"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "protrusio_acetabuli-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "Such as rheumatoid arthritis or Paget disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pain relief and physiotherapy",
+          "cells": [
+            {
+              "text": "Early disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hip replacement with bone graft behind the cup",
+          "cells": [
+            {
+              "text": "Pain that persists or protrusion that progresses"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

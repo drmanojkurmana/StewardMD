@@ -1,0 +1,226 @@
+{
+  "id": "secondary_hypertension",
+  "name": "Secondary hypertension",
+  "hyTerms": [
+    "Creatinine, urinalysis and kidney ultrasound",
+    "Potassium and aldosterone to renin ratio",
+    "Sleep study",
+    "Plasma metanephrines",
+    "Cortisol tests",
+    "TSH",
+    "CT or MR angiography or Doppler of renal arteries",
+    "Arm and leg blood pressure, then echocardiogram or MRI",
+    "Essential hypertension",
+    "White coat effect",
+    "Poor adherence to tablets",
+    "Stop or change the medicine or substance",
+    "Treat the cause",
+    "Blood pressure medicines"
+  ],
+  "aliases": [
+    "high blood pressure with an underlying cause",
+    "renal hypertension",
+    "endocrine hypertension"
+  ],
+  "class": "non_infective",
+  "system": "Cardiology / General Medicine",
+  "specialty": "General Medicine / Nephrology / Endocrinology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Viera AJ, Neutze DM. Diagnosis of secondary hypertension: an age-based approach. American Family Physician, 2010",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "High blood pressure with a cause that may be treatable",
+      "Found in about 5 to 10 percent of adults with hypertension, but in 70 to 85 percent of children under 12 with it",
+      "Suspect it when three medicines including a diuretic fail, or when onset is early, late, fast or severe",
+      "Kidney disease and coarctation lead in children; primary aldosteronism and sleep apnoea in middle age; narrowed renal arteries in older people",
+      "Ask about painkillers, the pill, steroids, decongestants, liquorice and alcohol first"
+    ],
+    "pathophysiology": "The cause may lie in the kidneys, adrenal glands, thyroid, aorta, sleep or medicines.",
+    "additionalDifferentials": [
+      "Essential hypertension",
+      "White coat effect",
+      "Poor adherence to tablets"
+    ],
+    "additionalInvestigations": [
+      "Creatinine, urinalysis and kidney ultrasound: Kidney disease",
+      "Potassium and aldosterone to renin ratio: Primary aldosteronism; potassium is low in only about 30 percent",
+      "Sleep study: Snoring, pauses in breathing and daytime sleepiness",
+      "Plasma metanephrines: Headache, sweating and palpitations",
+      "Cortisol tests: Features of Cushing syndrome",
+      "TSH: Thyroid symptoms",
+      "CT or MR angiography or Doppler of renal arteries: Renal bruit, or creatinine rise after an ACE inhibitor",
+      "Arm and leg blood pressure, then echocardiogram or MRI: Coarctation: more than 20 mmHg higher in the arm"
+    ],
+    "redFlags": [
+      "Blood pressure rising fast with headache, vision change or kidney injury",
+      "Delayed or absent femoral pulses"
+    ],
+    "prognosis": "These causes are potentially correctable, so finding one can change treatment.",
+    "pitfalls": [
+      "Testing everyone for rare causes before checking adherence and medicines",
+      "Ruling out aldosteronism because potassium is normal"
+    ],
+    "management": [
+      "Stop or change the medicine or substance: Where possible",
+      "Treat the cause: By diagnosis",
+      "Blood pressure medicines: While tests are under way and if it persists",
+      "Refer: Adrenal, renal artery or aortic cause, or any child"
+    ],
+    "references": [
+      "Viera AJ, Neutze DM. Diagnosis of secondary hypertension: an age-based approach. American Family Physician, 2010. https://www.aafp.org/afp/2010/1215/p1471"
+    ],
+    "crossLinks": [
+      "PRIMARY_ALDOSTERONISM",
+      "fibromuscular_dysplasia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Viera AJ, Neutze DM. Diagnosis of secondary hypertension: an age-based approach. American Family Physician, 2010",
+      "kind": "web",
+      "url": "https://www.aafp.org/afp/2010/1215/p1471"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "secondary_hypertension-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Creatinine, urinalysis and kidney ultrasound",
+          "cells": [
+            {
+              "text": "Kidney disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Potassium and aldosterone to renin ratio",
+          "cells": [
+            {
+              "text": "Primary aldosteronism; potassium is low in only about 30 percent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sleep study",
+          "cells": [
+            {
+              "text": "Snoring, pauses in breathing and daytime sleepiness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Plasma metanephrines",
+          "cells": [
+            {
+              "text": "Headache, sweating and palpitations"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cortisol tests",
+          "cells": [
+            {
+              "text": "Features of Cushing syndrome"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "TSH",
+          "cells": [
+            {
+              "text": "Thyroid symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT or MR angiography or Doppler of renal arteries",
+          "cells": [
+            {
+              "text": "Renal bruit, or creatinine rise after an ACE inhibitor"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Arm and leg blood pressure, then echocardiogram or MRI",
+          "cells": [
+            {
+              "text": "Coarctation: more than 20 mmHg higher in the arm"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "secondary_hypertension-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop or change the medicine or substance",
+          "cells": [
+            {
+              "text": "Where possible"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "By diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood pressure medicines",
+          "cells": [
+            {
+              "text": "While tests are under way and if it persists"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Refer",
+          "cells": [
+            {
+              "text": "Adrenal, renal artery or aortic cause, or any child"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

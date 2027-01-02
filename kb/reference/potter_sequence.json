@@ -1,0 +1,181 @@
+{
+  "id": "potter_sequence",
+  "name": "Potter sequence",
+  "hyTerms": [
+    "Antenatal ultrasound",
+    "Chest X-ray after birth",
+    "Kidney ultrasound of the baby and both parents",
+    "Genetic tests or autopsy",
+    "Early rupture of membranes without kidney disease",
+    "Autosomal recessive polycystic kidney disease",
+    "Posterior urethral valves",
+    "Trisomy 18",
+    "Counselling with fetal medicine and neonatology",
+    "Comfort care",
+    "Breathing support and kidney assessment",
+    "Early detailed scan"
+  ],
+  "aliases": [
+    "oligohydramnios sequence",
+    "Potter syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Neonatology / Obstetrics",
+  "specialty": "Neonatology / Fetal Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Shastry SM, et al. Potter's sequence. Journal of Clinical Neonatology, 2012",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Very little amniotic fluid leads to small lungs, a squashed face and bent limbs",
+      "Absent kidneys, blocked urine flow, cystic kidneys or long-standing loss of fluid cause it",
+      "About 1 in 4,000 births, more often boys",
+      "Flat nose, small chin, folds by the eyes and low large ears",
+      "Small lungs, and not the kidneys, cause most early deaths"
+    ],
+    "pathophysiology": "The fetus makes most amniotic fluid as urine. Without it the lungs cannot grow and the body is pressed by the womb.",
+    "additionalDifferentials": [
+      "Early rupture of membranes without kidney disease",
+      "Autosomal recessive polycystic kidney disease",
+      "Posterior urethral valves",
+      "Trisomy 18"
+    ],
+    "additionalInvestigations": [
+      "Antenatal ultrasound: Little fluid, no bladder or kidneys seen",
+      "Chest X-ray after birth: Small lungs",
+      "Kidney ultrasound of the baby and both parents: Inherited kidney anomalies",
+      "Genetic tests or autopsy: Guides advice for later pregnancies"
+    ],
+    "redFlags": [
+      "Severe breathing failure at birth"
+    ],
+    "prognosis": "Most babies are stillborn or die soon after birth. Not every pregnancy with low fluid ends this way.",
+    "pitfalls": [
+      "Assuming that all low fluid leads to this, without looking at the kidneys"
+    ],
+    "management": [
+      "Counselling with fetal medicine and neonatology: As soon as it is found",
+      "Comfort care: When lungs are too small to survive",
+      "Breathing support and kidney assessment: Milder cases",
+      "Early detailed scan: Next pregnancy"
+    ],
+    "references": [
+      "Shastry SM, et al. Potter's sequence. Journal of Clinical Neonatology, 2012. https://pmc.ncbi.nlm.nih.gov/articles/PMC3762025/"
+    ],
+    "crossLinks": [
+      "oligohydramnios"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Shastry SM, et al. Potter's sequence. Journal of Clinical Neonatology, 2012",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3762025/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "potter_sequence-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Antenatal ultrasound",
+          "cells": [
+            {
+              "text": "Little fluid, no bladder or kidneys seen"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chest X-ray after birth",
+          "cells": [
+            {
+              "text": "Small lungs"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Kidney ultrasound of the baby and both parents",
+          "cells": [
+            {
+              "text": "Inherited kidney anomalies"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic tests or autopsy",
+          "cells": [
+            {
+              "text": "Guides advice for later pregnancies"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "potter_sequence-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Counselling with fetal medicine and neonatology",
+          "cells": [
+            {
+              "text": "As soon as it is found"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Comfort care",
+          "cells": [
+            {
+              "text": "When lungs are too small to survive"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Breathing support and kidney assessment",
+          "cells": [
+            {
+              "text": "Milder cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Early detailed scan",
+          "cells": [
+            {
+              "text": "Next pregnancy"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "id": "phrynoderma",
+  "name": "Phrynoderma (toad skin)",
+  "hyTerms": [
+    "Examination",
+    "Diet history and growth",
+    "Eye examination",
+    "Keratosis pilaris",
+    "Lichen spinulosus",
+    "Pityriasis rubra pilaris",
+    "Follicular eczema",
+    "Vitamin B complex",
+    "Vitamin A",
+    "Salicylic acid cream",
+    "Better diet"
+  ],
+  "aliases": [
+    "toad skin",
+    "follicular hyperkeratosis of malnutrition"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology / Nutrition",
+  "specialty": "Dermatology / Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Ragunatha S, et al. Therapeutic response of vitamin A, vitamin B complex, essential fatty acids and vitamin E in the treatment of phrynoderma. Journal of Clinical and Diagnostic Research, 2014",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Rough dry pointed bumps, each with a hard plug, on elbows, knees and buttocks",
+      "Mostly in children of about 5 to 15",
+      "Linked to poor nutrition, but many affected children look well",
+      "Lack of B vitamins, vitamin A or essential fats has been blamed; the exact cause is unsettled"
+    ],
+    "pathophysiology": "The hair follicle openings fill with keratin. Several deficiencies probably act together.",
+    "additionalDifferentials": [
+      "Keratosis pilaris",
+      "Lichen spinulosus",
+      "Pityriasis rubra pilaris",
+      "Follicular eczema"
+    ],
+    "additionalInvestigations": [
+      "Examination: Plugged spiny bumps over elbows and knees",
+      "Diet history and growth: Other deficiency",
+      "Eye examination: Night blindness or dry eyes of vitamin A lack"
+    ],
+    "redFlags": [
+      "Night blindness or dry eyes",
+      "Weight loss or swelling from malnutrition"
+    ],
+    "prognosis": "In one trial more than 8 in 10 improved with vitamin B complex or vitamin A over several weeks.",
+    "pitfalls": [
+      "Treating the skin and not the diet"
+    ],
+    "management": [
+      "Vitamin B complex: Good response in a trial",
+      "Vitamin A: Good response too; too much is harmful",
+      "Salicylic acid cream: Softens plugs; not enough alone",
+      "Better diet: Everyone"
+    ],
+    "references": [
+      "Ragunatha S, et al. Therapeutic response of vitamin A, vitamin B complex, essential fatty acids and vitamin E in the treatment of phrynoderma. Journal of Clinical and Diagnostic Research, 2014. https://pmc.ncbi.nlm.nih.gov/articles/PMC3939519/"
+    ],
+    "crossLinks": [
+      "keratosis_pilaris"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Ragunatha S, et al. Therapeutic response of vitamin A, vitamin B complex, essential fatty acids and vitamin E in the treatment of phrynoderma. Journal of Clinical and Diagnostic Research, 2014",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3939519/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "phrynoderma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Examination",
+          "cells": [
+            {
+              "text": "Plugged spiny bumps over elbows and knees"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Diet history and growth",
+          "cells": [
+            {
+              "text": "Other deficiency"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye examination",
+          "cells": [
+            {
+              "text": "Night blindness or dry eyes of vitamin A lack"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "phrynoderma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Vitamin B complex",
+          "cells": [
+            {
+              "text": "Good response in a trial"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vitamin A",
+          "cells": [
+            {
+              "text": "Good response too; too much is harmful"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Salicylic acid cream",
+          "cells": [
+            {
+              "text": "Softens plugs; not enough alone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Better diet",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

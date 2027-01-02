@@ -1,0 +1,182 @@
+{
+  "id": "riboflavin_deficiency",
+  "name": "Riboflavin (vitamin B2) deficiency",
+  "hyTerms": [
+    "Diet and examination",
+    "Trial of riboflavin",
+    "Urine riboflavin",
+    "Blood count",
+    "Iron deficiency",
+    "Pellagra",
+    "Candida at the corners of the mouth",
+    "Seborrhoeic dermatitis",
+    "Riboflavin by mouth",
+    "Other B vitamins as well",
+    "Diet with milk, eggs, liver, meat or fortified cereals",
+    "Injection"
+  ],
+  "aliases": [
+    "ariboflavinosis",
+    "vitamin B2 deficiency"
+  ],
+  "class": "non_infective",
+  "system": "Nutrition",
+  "specialty": "General Medicine / Nutrition",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MSD Manual Professional. Riboflavin deficiency, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sore cracked corners of the mouth, cracked lips and a magenta tongue",
+      "Greasy scaly rash beside the nose, on the ears, eyelids and scrotum or vulva",
+      "Usually comes with lack of other B vitamins",
+      "Poor intake of milk and animal foods, alcohol, chronic diarrhoea, liver disease and dialysis are the usual settings"
+    ],
+    "pathophysiology": "Riboflavin comes mainly from milk, cheese, eggs, meat, liver and enriched cereals. Lack of it harms skin, mouth lining and eyes.",
+    "additionalDifferentials": [
+      "Iron deficiency",
+      "Pellagra",
+      "Candida at the corners of the mouth",
+      "Seborrhoeic dermatitis"
+    ],
+    "additionalInvestigations": [
+      "Diet and examination: Usually enough for the diagnosis",
+      "Trial of riboflavin: Improvement supports it",
+      "Urine riboflavin: Low",
+      "Blood count: Normal-sized cell anaemia"
+    ],
+    "redFlags": [
+      "Painful red eyes or light sensitivity: corneal involvement"
+    ],
+    "prognosis": "Gets better with treatment.",
+    "pitfalls": [
+      "Treating only the thrush in cracked mouth corners",
+      "Replacing one B vitamin alone"
+    ],
+    "management": [
+      "Riboflavin by mouth: Until recovery",
+      "Other B vitamins as well: Deficiencies come together",
+      "Diet with milk, eggs, liver, meat or fortified cereals: Prevention",
+      "Injection: If it cannot be absorbed"
+    ],
+    "references": [
+      "MSD Manual Professional. Riboflavin deficiency, 2026. https://www.msdmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/riboflavin-deficiency"
+    ],
+    "crossLinks": [
+      "pellagra",
+      "beriberi"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MSD Manual Professional. Riboflavin deficiency, 2026",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/riboflavin-deficiency"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "riboflavin_deficiency-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Diet and examination",
+          "cells": [
+            {
+              "text": "Usually enough for the diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Trial of riboflavin",
+          "cells": [
+            {
+              "text": "Improvement supports it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urine riboflavin",
+          "cells": [
+            {
+              "text": "Low"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood count",
+          "cells": [
+            {
+              "text": "Normal-sized cell anaemia"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "riboflavin_deficiency-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Riboflavin by mouth",
+          "cells": [
+            {
+              "text": "Until recovery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Other B vitamins as well",
+          "cells": [
+            {
+              "text": "Deficiencies come together"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Diet with milk, eggs, liver, meat or fortified cereals",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Injection",
+          "cells": [
+            {
+              "text": "If it cannot be absorbed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

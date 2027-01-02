@@ -1,0 +1,126 @@
+{
+  "id": "fibrous_hamartoma_of_infancy",
+  "name": "Fibrous hamartoma of infancy",
+  "hyTerms": [
+    "Ultrasound or MRI",
+    "Biopsy or removal",
+    "Rhabdomyosarcoma",
+    "Infantile fibrosarcoma",
+    "Infantile fibromatosis",
+    "Neurofibroma",
+    "Vascular tumour",
+    "Complete local removal"
+  ],
+  "aliases": [
+    "FHI",
+    "benign fibrous lump in a baby"
+  ],
+  "class": "non_infective",
+  "system": "Oncology / Paediatrics",
+  "specialty": "Paediatric Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Vilela VM, et al. Clinical and radiological characterization of fibrous hamartoma of infancy. Radiologia Brasileira, 2017",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Painless firm lump under the skin in a baby",
+      "9 in 10 appear in the first year, and a quarter are there at birth",
+      "It can grow fast, which looks worrying, but it does not turn to cancer",
+      "Needs a biopsy or removal to exclude sarcoma"
+    ],
+    "pathophysiology": "A benign mix of fat, fibrous bands and nests of young cells.",
+    "additionalDifferentials": [
+      "Rhabdomyosarcoma",
+      "Infantile fibrosarcoma",
+      "Infantile fibromatosis",
+      "Neurofibroma",
+      "Vascular tumour"
+    ],
+    "additionalInvestigations": [
+      "Ultrasound or MRI: Ill-defined lump with fat and fibrous streaks",
+      "Biopsy or removal: The three tissue types together"
+    ],
+    "redFlags": [
+      "Very fast growth",
+      "Lump fixed to nerves, vessels or bone"
+    ],
+    "prognosis": "Excellent. About 1 in 10 come back after removal.",
+    "pitfalls": [
+      "Radical surgery for a benign lump"
+    ],
+    "management": [
+      "Complete local removal: Usual treatment; nothing more is needed"
+    ],
+    "references": [
+      "Vilela VM, et al. Clinical and radiological characterization of fibrous hamartoma of infancy. Radiologia Brasileira, 2017. https://pmc.ncbi.nlm.nih.gov/articles/PMC5487240"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Vilela VM, et al. Clinical and radiological characterization of fibrous hamartoma of infancy. Radiologia Brasileira, 2017",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5487240"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "fibrous_hamartoma_of_infancy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ultrasound or MRI",
+          "cells": [
+            {
+              "text": "Ill-defined lump with fat and fibrous streaks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy or removal",
+          "cells": [
+            {
+              "text": "The three tissue types together"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "fibrous_hamartoma_of_infancy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Complete local removal",
+          "cells": [
+            {
+              "text": "Usual treatment; nothing more is needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

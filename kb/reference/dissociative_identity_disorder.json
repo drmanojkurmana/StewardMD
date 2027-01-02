@@ -1,0 +1,224 @@
+{
+  "id": "dissociative_identity_disorder",
+  "name": "Dissociative identity disorder",
+  "hyTerms": [
+    "Long, careful interviews",
+    "Structured dissociation questionnaire",
+    "Risk assessment",
+    "EEG",
+    "Schizophrenia",
+    "Bipolar disorder",
+    "Post-traumatic stress disorder",
+    "Focal epilepsy",
+    "Cultural or religious possession states",
+    "Malingering",
+    "Long-term psychotherapy",
+    "Treat depression, anxiety and substance use",
+    "Hospital admission"
+  ],
+  "aliases": [
+    "multiple personality disorder",
+    "DID"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry",
+  "specialty": "Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "MSD Manual Professional. Dissociative identity disorder, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Two or more distinct identity states, with memory gaps beyond ordinary forgetting",
+      "Affects about 1 to 1.5 percent of adults in the United States, men and women alike",
+      "Most patients report severe childhood trauma",
+      "Voices are felt to come from the other identities, and mood is intense and not flat as in schizophrenia",
+      "Depression, self-harm, substance use and functional seizures are common with it"
+    ],
+    "pathophysiology": "Overwhelming stress in childhood, often with an unreliable carer, is thought to stop a single sense of self from forming.",
+    "additionalDifferentials": [
+      "Schizophrenia: Blunted mood; voices not linked to identities",
+      "Bipolar disorder",
+      "Post-traumatic stress disorder: Everyday events are not forgotten",
+      "Focal epilepsy",
+      "Cultural or religious possession states: Not distressing or disabling",
+      "Malingering: Outside gain"
+    ],
+    "additionalInvestigations": [
+      "Long, careful interviews: Ask about lost time, unexplained belongings and feeling outside the body",
+      "Structured dissociation questionnaire: Supports the diagnosis",
+      "Risk assessment: Suicide and self-harm",
+      "EEG: If seizures are possible"
+    ],
+    "redFlags": [
+      "Thoughts of suicide",
+      "Current abuse"
+    ],
+    "prognosis": "It does not clear without treatment, but psychotherapy helps. Ongoing abuse, addiction or severe mood disorder slows recovery.",
+    "pitfalls": [
+      "Treating it as schizophrenia",
+      "Going into trauma memories before the person is safe and stable"
+    ],
+    "management": [
+      "Long-term psychotherapy: Safety first, then trauma work, then joining the identities where possible",
+      "Treat depression, anxiety and substance use: Medicines do not treat the dissociation itself",
+      "Hospital admission: Danger to self or unsafe home"
+    ],
+    "references": [
+      "MSD Manual Professional. Dissociative identity disorder, 2025. https://www.msdmanuals.com/professional/psychiatric-disorders/dissociative-disorders/dissociative-identity-disorder"
+    ],
+    "crossLinks": [
+      "depersonalisation_derealisation_disorder",
+      "functional_seizures"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "MSD Manual Professional. Dissociative identity disorder, 2025",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/psychiatric-disorders/dissociative-disorders/dissociative-identity-disorder"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "dissociative_identity_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Long, careful interviews",
+          "cells": [
+            {
+              "text": "Ask about lost time, unexplained belongings and feeling outside the body"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Structured dissociation questionnaire",
+          "cells": [
+            {
+              "text": "Supports the diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Risk assessment",
+          "cells": [
+            {
+              "text": "Suicide and self-harm"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "If seizures are possible"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "dissociative_identity_disorder-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Schizophrenia",
+          "cells": [
+            {
+              "text": "Blunted mood; voices not linked to identities"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Post-traumatic stress disorder",
+          "cells": [
+            {
+              "text": "Everyday events are not forgotten"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cultural or religious possession states",
+          "cells": [
+            {
+              "text": "Not distressing or disabling"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Malingering",
+          "cells": [
+            {
+              "text": "Outside gain"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "dissociative_identity_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Long-term psychotherapy",
+          "cells": [
+            {
+              "text": "Safety first, then trauma work, then joining the identities where possible"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat depression, anxiety and substance use",
+          "cells": [
+            {
+              "text": "Medicines do not treat the dissociation itself"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hospital admission",
+          "cells": [
+            {
+              "text": "Danger to self or unsafe home"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

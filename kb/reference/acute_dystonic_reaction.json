@@ -1,0 +1,239 @@
+{
+  "id": "acute_dystonic_reaction",
+  "name": "Acute dystonic reaction",
+  "hyTerms": [
+    "Medicine history",
+    "Response to an anticholinergic",
+    "Calcium",
+    "Tetanus",
+    "Seizure",
+    "Hypocalcaemia",
+    "Functional movement disorder",
+    "Allergy",
+    "Stop the medicine",
+    "Anticholinergic or sedating antihistamine by injection",
+    "Airway care and oxygen",
+    "Tablets for two to three days",
+    "Record it as an adverse reaction"
+  ],
+  "aliases": [
+    "drug-induced dystonia",
+    "metoclopramide reaction",
+    "acute dystonia",
+    "acute laryngeal dystonia"
+  ],
+  "class": "non_infective",
+  "system": "Emergency Medicine / Neurology",
+  "specialty": "Emergency Medicine / Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Elendu C, et al. Metoclopramide-induced acute dystonic reaction: a pediatric case report. Medicine, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden painful muscle spasm soon after an antipsychotic or an anti-sickness medicine",
+      "Twisted neck, grimacing, tongue pushing out or eyes stuck upward, while fully awake",
+      "Metoclopramide, prochlorperazine and haloperidol are typical causes",
+      "Young people are most at risk, above all with high-dose or injected strong antipsychotics",
+      "Throat tightness or a lost voice can be laryngeal dystonia, which can block the airway"
+    ],
+    "pathophysiology": "The medicine blocks dopamine in the basal ganglia. It can begin within half an hour of a dose.",
+    "additionalDifferentials": [
+      "Tetanus: Recent wound and locked jaw",
+      "Seizure: Loss of awareness",
+      "Hypocalcaemia",
+      "Functional movement disorder: Distractible",
+      "Allergy"
+    ],
+    "additionalInvestigations": [
+      "Medicine history: All medicines from recent days, including injections for vomiting",
+      "Response to an anticholinergic: Fast relief supports it",
+      "Calcium: If the cause is unclear"
+    ],
+    "redFlags": [
+      "Noisy breathing, hoarse voice or choking feeling"
+    ],
+    "prognosis": "Usually clears within hours of treatment, often within minutes. It can return as the antidote wears off.",
+    "pitfalls": [
+      "Calling it hysteria or a fit",
+      "Giving more antipsychotic for the agitation",
+      "Sending the patient home with no follow-on tablets"
+    ],
+    "management": [
+      "Stop the medicine: Always",
+      "Anticholinergic or sedating antihistamine by injection: Benztropine, procyclidine, promethazine or diphenhydramine",
+      "Airway care and oxygen: Laryngeal dystonia",
+      "Tablets for two to three days: Prevents return",
+      "Record it as an adverse reaction: Avoid the medicine later"
+    ],
+    "references": [
+      "Elendu C, et al. Metoclopramide-induced acute dystonic reaction: a pediatric case report. Medicine, 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC10695606/",
+      "Freudenreich O. Atypical laryngeal dystonia caused by an antiemetic. American Family Physician, 2004. https://www.aafp.org/afp/2004/0401/p1623",
+      "Mahal P, et al. Spotlight on oculogyric crisis: a review. Indian Journal of Psychological Medicine, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8295578/"
+    ],
+    "crossLinks": [
+      "oculogyric_crisis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Elendu C, et al. Metoclopramide-induced acute dystonic reaction: a pediatric case report. Medicine, 2023",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10695606/"
+    },
+    {
+      "id": "c2",
+      "label": "Freudenreich O. Atypical laryngeal dystonia caused by an antiemetic. American Family Physician, 2004",
+      "kind": "web",
+      "url": "https://www.aafp.org/afp/2004/0401/p1623"
+    },
+    {
+      "id": "c3",
+      "label": "Mahal P, et al. Spotlight on oculogyric crisis: a review. Indian Journal of Psychological Medicine, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8295578/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "acute_dystonic_reaction-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Medicine history",
+          "cells": [
+            {
+              "text": "All medicines from recent days, including injections for vomiting"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Response to an anticholinergic",
+          "cells": [
+            {
+              "text": "Fast relief supports it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcium",
+          "cells": [
+            {
+              "text": "If the cause is unclear"
+            }
+          ],
+          "cite": "c3"
+        }
+      ]
+    },
+    {
+      "id": "acute_dystonic_reaction-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Tetanus",
+          "cells": [
+            {
+              "text": "Recent wound and locked jaw"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Seizure",
+          "cells": [
+            {
+              "text": "Loss of awareness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Functional movement disorder",
+          "cells": [
+            {
+              "text": "Distractible"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "acute_dystonic_reaction-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop the medicine",
+          "cells": [
+            {
+              "text": "Always"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Anticholinergic or sedating antihistamine by injection",
+          "cells": [
+            {
+              "text": "Benztropine, procyclidine, promethazine or diphenhydramine"
+            }
+          ],
+          "cite": "c3"
+        },
+        {
+          "parameter": "Airway care and oxygen",
+          "cells": [
+            {
+              "text": "Laryngeal dystonia"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Tablets for two to three days",
+          "cells": [
+            {
+              "text": "Prevents return"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Record it as an adverse reaction",
+          "cells": [
+            {
+              "text": "Avoid the medicine later"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

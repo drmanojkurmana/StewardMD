@@ -1,0 +1,242 @@
+{
+  "id": "oculogyric_crisis",
+  "name": "Oculogyric crisis",
+  "hyTerms": [
+    "Clinical examination",
+    "Medicine review",
+    "Video EEG",
+    "Spinal fluid neurotransmitters or gene tests",
+    "MRI of the brain",
+    "Seizure",
+    "Eye tics",
+    "Paroxysmal tonic upgaze of childhood",
+    "Functional eye movement",
+    "Anticholinergic or sedating antihistamine by injection",
+    "Lower, stop or change the causative medicine",
+    "Continue the antidote for at least a week",
+    "Preventive anticholinergic for 1 to 2 weeks",
+    "Levodopa"
+  ],
+  "aliases": [
+    "eyes stuck looking up",
+    "OGC"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Psychiatry",
+  "specialty": "Neurology / Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Mahal P, et al. Spotlight on oculogyric crisis: a review. Indian Journal of Psychological Medicine, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Both eyes are pulled upward and held for minutes to hours while the person stays awake",
+      "Anxiety, neck spasm, tongue pushing out and sweating often come with it",
+      "Antipsychotics are the usual cause; anti-sickness medicines, some antidepressants and epilepsy medicines can do it too",
+      "Repeated attacks in a child with low tone suggest a neurotransmitter disorder",
+      "Attacks may come weeks or months after starting the medicine"
+    ],
+    "pathophysiology": "Low dopamine action upsets the balance with acetylcholine. Medicines, parkinsonism, brainstem lesions and inherited dopamine disorders can all cause it.",
+    "additionalDifferentials": [
+      "Seizure: Awareness is lost and EEG is abnormal",
+      "Eye tics: Brief and can be held back",
+      "Paroxysmal tonic upgaze of childhood",
+      "Functional eye movement: Distractible"
+    ],
+    "additionalInvestigations": [
+      "Clinical examination: Awake, with eyes fixed upward",
+      "Medicine review: Dose changes, or an anticholinergic stopped suddenly",
+      "Video EEG: If a seizure is possible",
+      "Spinal fluid neurotransmitters or gene tests: Child with no medicine cause",
+      "MRI of the brain: Nerve signs"
+    ],
+    "redFlags": [
+      "Trouble breathing or swallowing",
+      "First attack with other nerve signs"
+    ],
+    "prognosis": "Relief often comes within about 10 minutes of an injection. Repeated attacks harm daily life and make people stop their treatment.",
+    "pitfalls": [
+      "Taking distress and odd thoughts in an attack for worsening psychosis"
+    ],
+    "management": [
+      "Anticholinergic or sedating antihistamine by injection: Acute attack",
+      "Lower, stop or change the causative medicine: As soon as safe",
+      "Continue the antidote for at least a week: Prevents return",
+      "Preventive anticholinergic for 1 to 2 weeks: High-risk patient starting a strong antipsychotic",
+      "Levodopa: Parkinson disease"
+    ],
+    "references": [
+      "Mahal P, et al. Spotlight on oculogyric crisis: a review. Indian Journal of Psychological Medicine, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8295578/"
+    ],
+    "crossLinks": [
+      "acute_dystonic_reaction"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Mahal P, et al. Spotlight on oculogyric crisis: a review. Indian Journal of Psychological Medicine, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8295578/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "oculogyric_crisis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Awake, with eyes fixed upward"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicine review",
+          "cells": [
+            {
+              "text": "Dose changes, or an anticholinergic stopped suddenly"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Video EEG",
+          "cells": [
+            {
+              "text": "If a seizure is possible"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Spinal fluid neurotransmitters or gene tests",
+          "cells": [
+            {
+              "text": "Child with no medicine cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI of the brain",
+          "cells": [
+            {
+              "text": "Nerve signs"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "oculogyric_crisis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Seizure",
+          "cells": [
+            {
+              "text": "Awareness is lost and EEG is abnormal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye tics",
+          "cells": [
+            {
+              "text": "Brief and can be held back"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Functional eye movement",
+          "cells": [
+            {
+              "text": "Distractible"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "oculogyric_crisis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Anticholinergic or sedating antihistamine by injection",
+          "cells": [
+            {
+              "text": "Acute attack"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lower, stop or change the causative medicine",
+          "cells": [
+            {
+              "text": "As soon as safe"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Continue the antidote for at least a week",
+          "cells": [
+            {
+              "text": "Prevents return"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Preventive anticholinergic for 1 to 2 weeks",
+          "cells": [
+            {
+              "text": "High-risk patient starting a strong antipsychotic"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Levodopa",
+          "cells": [
+            {
+              "text": "Parkinson disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
