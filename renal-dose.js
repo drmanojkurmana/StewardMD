@@ -190,7 +190,7 @@
       ".rd-body{display:flex;flex-direction:column;gap:10px}",
       // Two filters side by side above the picker; they wrap on a narrow phone rather than squash.
       ".rd-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}",
-      ".rd-filters select{flex:1 1 45%;min-width:0;border:1px solid var(--line,#d7dee3);border-radius:9px;padding:9px 10px;font:600 13px var(--sans,system-ui);background:var(--card,#fff);color:var(--slate,#2d4356)}",
+      ".rd-filters select{flex:1 1 45%;min-width:0;border:1px solid var(--line,#d7dee3);border-radius:9px;padding:9px 10px;font:600 13px var(--sans,system-ui);background:var(--card,var(--panel,#fff));color:var(--slate,#2d4356)}",
       ".rd-field{display:flex;flex-direction:column;gap:4px}",
       ".rd-field label{font:600 12px var(--sans,system-ui);color:var(--slate,#2d4356)}",
       ".rd-field input,.rd-field select{border:1px solid var(--line,#d7dee3);border-radius:9px;padding:10px 11px;font:600 14px var(--sans,system-ui);background:var(--paper,#fff);color:var(--ink,#14202b);width:100%;box-sizing:border-box}",
