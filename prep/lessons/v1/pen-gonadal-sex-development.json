@@ -1,0 +1,251 @@
+{
+ "v": 1,
+ "module": "pen-gonadal-sex-development",
+ "subject": "ss-paediatric-endocrinology",
+ "title": "Gonadal Disorders and Sex Development",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Sex development** integrates chromosomes, gonads, hormone production, hormone action, internal ducts and external genitalia. Discordance at any level produces DSD phenotypes ranging from ambiguous genitalia to primary amenorrhoea or infertility. Karyotype, gonadal markers such as AMH and inhibin B, steroid profiles, imaging and genetics localise the level before assignment or surgery decisions.",
+   "say": "Sex development integrates chromosomes, gonads, hormone production, hormone action, internal ducts and external genitalia. Discordance at any level produces DSD phenotypes ranging from ambiguous genitalia to primary amenorrhoea or infertility. Karyotype, gonadal markers such as AMH and inhibin B, steroid profiles, imaging and genetics localise the level before assignment or surgery decisions.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Levels",
+      "Chromosomes, gonads, hormones, anatomy"
+     ],
+     [
+      "Markers",
+      "AMH and inhibin B for Sertoli function"
+     ],
+     [
+      "Principle",
+      "Localise before irreversible decisions"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Turner syndrome** causes short stature, ovarian insufficiency and cardiac, renal, thyroid, hearing, metabolic and autoimmune risks, with phenotype softened by mosaicism. Karyotype is indicated in unexplained short stature in girls. Growth hormone, gradual oestrogen induction, cardiac imaging and lifelong surveillance improve height, puberty, bone and cardiovascular outcomes.",
+   "say": "Turner syndrome causes short stature, ovarian insufficiency and cardiac, renal, thyroid, hearing, metabolic and autoimmune risks, with phenotype softened by mosaicism. Karyotype is indicated in unexplained short stature in girls. Growth hormone, gradual oestrogen induction, cardiac imaging and lifelong surveillance improve height, puberty, bone and cardiovascular outcomes.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Clues"
+     },
+     {
+      "id": "b",
+      "label": "Test"
+     },
+     {
+      "id": "c",
+      "label": "Care"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Klinefelter syndrome** is 47,XXY hypergonadotropic hypogonadism with small firm testes, tall stature, gynaecomastia, learning difficulties and infertility risk. Early diagnosis supports testosterone timing, educational help, metabolic and bone prevention, breast awareness and fertility counselling. Testicular sperm extraction with ICSI can succeed in some men in specialist centres.",
+   "say": "Klinefelter syndrome is 47,XXY hypergonadotropic hypogonadism with small firm testes, tall stature, gynaecomastia, learning difficulties and infertility risk. Early diagnosis supports testosterone timing, educational help, metabolic and bone prevention, breast awareness and fertility counselling. Testicular sperm extraction with ICSI can succeed in some men in specialist centres.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Pattern",
+     "points": [
+      "Small testes, high gonadotropins",
+      "Metabolic, bone, breast, learning"
+     ]
+    },
+    "right": {
+     "title": "Fertility",
+     "points": [
+      "TESE-ICSI possible in some"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Primary ovarian insufficiency** in adolescence causes delayed or arrested puberty or secondary amenorrhoea with low oestradiol and raised FSH. Causes include Turner mosaicism, FMR1 premutation, autoimmune disease, chemotherapy and radiotherapy. Oestrogen replacement until typical menopause age protects bone, cardiovascular and cognitive health, with fertility and psychological counselling.",
+   "say": "Primary ovarian insufficiency in adolescence causes delayed or arrested puberty or secondary amenorrhoea with low oestradiol and raised FSH. Causes include Turner mosaicism, FMR1 premutation, autoimmune disease, chemotherapy and radiotherapy. Oestrogen replacement until typical menopause age protects bone, cardiovascular and cognitive health, with fertility and psychological counselling.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Pattern",
+      "Low oestradiol, high FSH"
+     ],
+     [
+      "Causes",
+      "Turner, FMR1, autoimmune, gonadotoxic"
+     ],
+     [
+      "Replace",
+      "Oestrogen for bone and heart health"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Androgen insensitivity** separates hormone production from action. Complete insensitivity gives female phenotype, breast development, sparse pubic hair, blind vagina, absent uterus and inguinal testes in a 46,XY adolescent. Partial insensitivity gives undervirilisation at birth. Disclosure, bone health, gonadal tumour-risk timing and vaginal care need sensitive multidisciplinary support.",
+   "say": "Androgen insensitivity separates hormone production from action. Complete insensitivity gives female phenotype, breast development, sparse pubic hair, blind vagina, absent uterus and inguinal testes in a 46,XY adolescent. Partial insensitivity gives undervirilisation at birth. Disclosure, bone health, gonadal tumour-risk timing and vaginal care need sensitive multidisciplinary support.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Complete"
+     },
+     {
+      "id": "b",
+      "label": "Partial"
+     },
+     {
+      "id": "c",
+      "label": "Care"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Gonadal dysgenesis** ranges from Swyer syndrome, 46,XY streak gonads with uterus and absent puberty, to mixed gonadal dysgenesis with asymmetric gonads and Turner mosaicism. Dysgenetic Y-containing gonads carry gonadoblastoma risk, prompting gonadectomy discussion. Oestrogen induction supports puberty, bone and uterine growth; donor-oocyte pregnancy may be possible where safe.",
+   "say": "Gonadal dysgenesis ranges from Swyer syndrome, 46,XY streak gonads with uterus and absent puberty, to mixed gonadal dysgenesis with asymmetric gonads and Turner mosaicism. Dysgenetic Y-containing gonads carry gonadoblastoma risk, prompting gonadectomy discussion. Oestrogen induction supports puberty, bone and uterine growth; donor-oocyte pregnancy may be possible where safe.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Swyer",
+     "points": [
+      "46,XY streak gonads, uterus present",
+      "Asymmetric gonads, mosaicism"
+     ]
+    },
+    "right": {
+     "title": "Risk",
+     "points": [
+      "Gonadoblastoma in dysgenetic Y tissue"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Cryptorchidism and acute scrotum** need timing discipline. Bilateral undescended testes with micropenis or hypoglycaemia suggests hypopituitarism or DSD and needs prompt endocrine evaluation; isolated undescended testis needs orchidopexy referral in infancy. Sudden testicular pain is torsion until proven otherwise and needs urgent surgical exploration without endocrine delay.",
+   "say": "Cryptorchidism and acute scrotum need timing discipline. Bilateral undescended testes with micropenis or hypoglycaemia suggests hypopituitarism or DSD and needs prompt endocrine evaluation; isolated undescended testis needs orchidopexy referral in infancy. Sudden testicular pain is torsion until proven otherwise and needs urgent surgical exploration without endocrine delay.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Bilateral plus micropenis",
+      "Endocrine evaluation urgent"
+     ],
+     [
+      "Undescended",
+      "Orchidopexy referral in infancy"
+     ],
+     [
+      "Acute pain",
+      "Torsion, urgent exploration"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Fertility preservation and autonomy** frame long-term care. Postpubertal adolescents facing gonadotoxic therapy should be offered sperm or oocyte pathways where feasible; prepubertal tissue cryopreservation remains experimental in many settings. DSD care defers irreversible non-urgent surgery where safe, supports honest disclosure and peer contact, and respects the young person's developing autonomy.",
+   "say": "Fertility preservation and autonomy frame long-term care. Postpubertal adolescents facing gonadotoxic therapy should be offered sperm or oocyte pathways where feasible; prepubertal tissue cryopreservation remains experimental in many settings. DSD care defers irreversible non-urgent surgery where safe, supports honest disclosure and peer contact, and respects the young person's developing autonomy.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Before gonadotoxic therapy"
+     },
+     {
+      "id": "b",
+      "label": "DSD surgery"
+     },
+     {
+      "id": "c",
+      "label": "Support"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** localise the level of sex-development discordance before naming a syndrome: chromosomes, gonads, hormone production, hormone action and anatomy. Raised gonadotropins mean gonadal failure, AMH signals Sertoli tissue, and dysgenetic Y-containing gonads raise tumour risk. Fertility, disclosure and autonomy counselling are part of endocrine care, not optional extras after hormone replacement. Use growth charts, pubertal staging, targeted investigations and guideline-based referral thresholds together, and revisit the diagnosis if tempo, treatment response or family history does not fit the initial formulation.",
+   "say": "Exam synthesis: localise the level of sex-development discordance before naming a syndrome: chromosomes, gonads, hormone production, hormone action and anatomy. Raised gonadotropins mean gonadal failure, AMH signals Sertoli tissue, and dysgenetic Y-containing gonads raise tumour risk. Fertility, disclosure and autonomy counselling are part of endocrine care, not optional extras after hormone replacement. Use growth charts, pubertal staging, targeted investigations and guideline-based referral thresholds together, and revisit the diagnosis if tempo, treatment response or family history does not fit the initial formulation.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Localise",
+     "points": [
+      "Chromosome, gonad, hormone, action, anatomy",
+      "Sertoli tissue present"
+     ]
+    },
+    "right": {
+     "title": "Dysgenetic Y gonad",
+     "points": [
+      "Tumour-risk discussion"
+     ]
+    }
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Global DSD consensus update (Lee et al.)",
+  "International Turner syndrome guideline",
+  "ESHRE primary ovarian insufficiency guideline"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "v": 1,
+ "module": "cph-anticancer-targeted",
+ "subject": "ss-clinical-pharmacology",
+ "title": "Anticancer and targeted therapy pharmacology",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Trastuzumab cardiotoxicity.** HER2 blockade impairs cardiomyocyte stress responses and can cause reversible left ventricular dysfunction, risk increased by anthracyclines, hypertension and prior cardiac disease. Baseline and serial ejection fraction monitoring, holding trastuzumab for significant decline, heart failure therapy and cardiology-oncology input are standard. Rechallenge depends on recovery and cancer benefit. Cisplatin is among the most emetogenic cytotoxics and causes dose-related nephrotoxicity with magnesium and potassium wasting, ototoxicity and peripheral neuropathy.",
+   "say": "Trastuzumab cardiotoxicity. HER2 blockade impairs cardiomyocyte stress responses and can cause reversible left ventricular dysfunction, risk increased by anthracyclines, hypertension and prior cardiac disease. Baseline and serial ejection fraction monitoring, holding trastuzumab for significant decline, heart failure therapy and cardiology-oncology input are standard. Rechallenge depends on recovery and cancer benefit. Cisplatin is among the most emetogenic cytotoxics and causes dose-related nephrotoxicity with magnesium and potassium wasting, ototoxicity and peripheral neuropathy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Trastuzumab cardiotoxicity",
+      "Trastuzumab cardiotoxicity; hold therapy, cardiology assessment and heart failure treatment"
+     ],
+     [
+      "Cisplatin toxicities",
+      "Highly emetogenic, nephrotoxic, electrolyte-wasting and ototoxic effects"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Anthracycline cardiotoxicity.** Anthracyclines cause dose-cumulative, often irreversible cardiotoxicity through topoisomerase II beta inhibition, oxidative stress and cardiomyocyte loss. Prevention includes cumulative dose tracking, baseline cardiac assessment, liposomal formulations or dexrazoxane in selected settings, and early heart failure therapy. Extravasation also causes severe tissue necrosis requiring immediate protocol action. Cyclophosphamide and ifosfamide generate acrolein, excreted in urine, causing haemorrhagic cystitis and long-term bladder cancer risk.",
+   "say": "Anthracycline cardiotoxicity. Anthracyclines cause dose-cumulative, often irreversible cardiotoxicity through topoisomerase II beta inhibition, oxidative stress and cardiomyocyte loss. Prevention includes cumulative dose tracking, baseline cardiac assessment, liposomal formulations or dexrazoxane in selected settings, and early heart failure therapy. Extravasation also causes severe tissue necrosis requiring immediate protocol action. Cyclophosphamide and ifosfamide generate acrolein, excreted in urine, causing haemorrhagic cystitis and long-term bladder cancer risk.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Anthracycline cardiotoxicity",
+      "Topoisomerase II beta and oxidative injury; cumulative dose limits and cardiac monitoring"
+     ],
+     [
+      "Cyclophosphamide cystitis",
+      "Acrolein injures bladder urothelium; hydration and mesna protect the bladder"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Imatinib BCR-ABL.** Imatinib inhibits the BCR-ABL fusion tyrosine kinase driving chronic myeloid leukaemia, transforming prognosis. Response is monitored by blood counts, cytogenetics and quantitative PCR milestones, with mutation testing for resistance. Adverse effects include oedema, cytopenias, muscle cramps and hepatic toxicity; interactions via CYP3A4 require medication review. EGFR is expressed in skin and gut, so inhibitors cause acneiform rash, dry skin, paronychia and diarrhoea, managed with emollients, topical or oral antibiotics and dose modification.",
+   "say": "Imatinib BCR-ABL. Imatinib inhibits the BCR-ABL fusion tyrosine kinase driving chronic myeloid leukaemia, transforming prognosis. Response is monitored by blood counts, cytogenetics and quantitative PCR milestones, with mutation testing for resistance. Adverse effects include oedema, cytopenias, muscle cramps and hepatic toxicity; interactions via CYP3A4 require medication review. EGFR is expressed in skin and gut, so inhibitors cause acneiform rash, dry skin, paronychia and diarrhoea, managed with emollients, topical or oral antibiotics and dose modification.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Imatinib BCR-ABL",
+      "BCR-ABL tyrosine kinase; quantitative PCR for BCR-ABL transcripts"
+     ],
+     [
+      "EGFR inhibitor toxicity",
+      "Skin and gut EGFR toxicity; interstitial lung disease needs urgent exclusion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Bevacizumab VEGF effects.** Bevacizumab blocks vascular endothelial growth factor, reducing tumour angiogenesis but causing hypertension, proteinuria, bleeding, thrombosis, gastrointestinal perforation and impaired wound healing. Blood pressure and urine protein are monitored, and therapy is withheld around elective surgery for a protocol-defined interval. Emergency surgery needs multidisciplinary risk assessment. PD-1 inhibitors unleash T-cell autoimmunity causing colitis, hepatitis, pneumonitis, endocrinopathies, nephritis and skin toxicity, sometimes months after starting.",
+   "say": "Bevacizumab VEGF effects. Bevacizumab blocks vascular endothelial growth factor, reducing tumour angiogenesis but causing hypertension, proteinuria, bleeding, thrombosis, gastrointestinal perforation and impaired wound healing. Blood pressure and urine protein are monitored, and therapy is withheld around elective surgery for a protocol-defined interval. Emergency surgery needs multidisciplinary risk assessment. PD-1 inhibitors unleash T-cell autoimmunity causing colitis, hepatitis, pneumonitis, endocrinopathies, nephritis and skin toxicity, sometimes months after starting.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Bevacizumab VEGF effects",
+      "VEGF inhibition impairing angiogenesis; withhold before surgery per protocol"
+     ],
+     [
+      "Checkpoint inhibitor colitis",
+      "Immune checkpoint colitis; hold drug, exclude infection, corticosteroids and gastroenterology input"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Tumour lysis syndrome.** Rapid malignant cell breakdown releases potassium, phosphate and nucleic acids metabolised to uric acid, causing AKI, arrhythmia and seizures. Risk stratification, hydration, allopurinol for lower risk and rasburicase for high risk or established hyperuricaemia, plus frequent electrolytes and renal support, prevent or treat tumour lysis. Rasburicase is contraindicated in G6PD deficiency. Vinca alkaloids disrupt microtubules, causing peripheral neuropathy, autonomic constipation or ileus and jaw pain, with dose caps and hepatic dose adjustment.",
+   "say": "Tumour lysis syndrome. Rapid malignant cell breakdown releases potassium, phosphate and nucleic acids metabolised to uric acid, causing AKI, arrhythmia and seizures. Risk stratification, hydration, allopurinol for lower risk and rasburicase for high risk or established hyperuricaemia, plus frequent electrolytes and renal support, prevent or treat tumour lysis. Rasburicase is contraindicated in G6PD deficiency. Vinca alkaloids disrupt microtubules, causing peripheral neuropathy, autonomic constipation or ileus and jaw pain, with dose caps and hepatic dose adjustment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Tumour lysis syndrome",
+      "Tumour lysis syndrome; hydration, allopurinol or rasburicase, electrolyte correction, critical care input"
+     ],
+     [
+      "Vincristine safety",
+      "Vincristine causes peripheral and autonomic neuropathy and is fatal if given intrathecally"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Methotrexate third space.** Methotrexate distributes into pleural effusions and ascites and returns slowly to plasma, prolonging exposure and toxicity after high-dose therapy. Drainage before treatment when feasible, level-guided leucovorin rescue, hydration, urine alkalinisation and interacting drug review are required. Similar reservoir effects occur with other drugs in oedema or effusions. Dihydropyrimidine dehydrogenase catabolises most fluorouracil; deficiency causes life-threatening fluoropyrimidine toxicity.",
+   "say": "Methotrexate third space. Methotrexate distributes into pleural effusions and ascites and returns slowly to plasma, prolonging exposure and toxicity after high-dose therapy. Drainage before treatment when feasible, level-guided leucovorin rescue, hydration, urine alkalinisation and interacting drug review are required. Similar reservoir effects occur with other drugs in oedema or effusions. Dihydropyrimidine dehydrogenase catabolises most fluorouracil; deficiency causes life-threatening fluoropyrimidine toxicity.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Methotrexate third space",
+      "Effusions act as a reservoir slowly releasing methotrexate, prolonging exposure"
+     ],
+     [
+      "DPD fluoropyrimidine toxicity",
+      "DPYD genotyping or phenotyping to identify dihydropyrimidine dehydrogenase deficiency"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Irinotecan diarrhoea.** Irinotecan inhibits topoisomerase I; early diarrhoea is cholinergic and atropine-responsive, while late diarrhoea from intestinal injury and SN-38 exposure can cause dehydration, electrolyte loss and sepsis, especially with neutropenia. Patients need written action plans, early loperamide, oral or intravenous rehydration and urgent assessment for fever, dizziness or reduced urine output. VEGF-pathway tyrosine kinase inhibitors cause hypertension, hand-foot skin reaction, diarrhoea, fatigue, proteinuria, bleeding and hypothyroidism, requiring blood pressure, thyroid, urine protein and skin monitoring with dose interruptions or reductions.",
+   "say": "Irinotecan diarrhoea. Irinotecan inhibits topoisomerase I; early diarrhoea is cholinergic and atropine-responsive, while late diarrhoea from intestinal injury and SN-38 exposure can cause dehydration, electrolyte loss and sepsis, especially with neutropenia. Patients need written action plans, early loperamide, oral or intravenous rehydration and urgent assessment for fever, dizziness or reduced urine output. VEGF-pathway tyrosine kinase inhibitors cause hypertension, hand-foot skin reaction, diarrhoea, fatigue, proteinuria, bleeding and hypothyroidism, requiring blood pressure, thyroid, urine protein and skin monitoring with dose interruptions or reductions.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Irinotecan diarrhoea",
+      "Early diarrhoea responds to atropine; late diarrhoea needs high-dose loperamide, fluids and antibiotics if neu"
+     ],
+     [
+      "VEGF TKI toxicity",
+      "Multikinase VEGF-pathway inhibitor effects: hand-foot skin reaction, hypertension, thyroid dysfunction"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**CAR T CRS and ICANS.** CAR T-cell activation releases cytokines causing fever, hypotension, hypoxia and organ dysfunction, graded and treated with tocilizumab, corticosteroids and critical care support. Immune effector cell-associated neurotoxicity causes confusion, aphasia, seizures or cerebral oedema and needs neurology, EEG, imaging and steroids per protocol. Infection must be excluded in parallel. Tamoxifen antagonises oestrogen receptors in breast tissue but has partial agonist effects in endometrium, increasing endometrial cancer risk, and increases venous thromboembolism.",
+   "say": "CAR T CRS and ICANS. CAR T-cell activation releases cytokines causing fever, hypotension, hypoxia and organ dysfunction, graded and treated with tocilizumab, corticosteroids and critical care support. Immune effector cell-associated neurotoxicity causes confusion, aphasia, seizures or cerebral oedema and needs neurology, EEG, imaging and steroids per protocol. Infection must be excluded in parallel. Tamoxifen antagonises oestrogen receptors in breast tissue but has partial agonist effects in endometrium, increasing endometrial cancer risk, and increases venous thromboembolism.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "CAR T CRS and ICANS",
+      "Cytokine release syndrome treated with tocilizumab and steroids; ICANS neurotoxicity needs specialist care"
+     ],
+     [
+      "Tamoxifen SERM effects",
+      "Selective oestrogen receptor modulation: antagonist in breast, agonist in endometrium and prothrombotic"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESMO clinical practice guidelines",
+  "Goodman and Gilman's The Pharmacological Basis of Therapeutics"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

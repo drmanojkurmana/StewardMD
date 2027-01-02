@@ -1,0 +1,256 @@
+{
+ "v": 1,
+ "module": "wh-pid",
+ "subject": "womens-health",
+ "title": "PID and Sexually Transmitted Infections",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Pelvic inflammatory disease** is ascending infection of uterus, tubes and ovaries, usually from chlamydia or gonorrhoea, sometimes with anaerobes and Mycoplasma genitalium. Lower abdominal pain, deep dyspareunia, abnormal discharge or bleeding and cervical motion tenderness suggest it. PID is a clinical diagnosis; delay while awaiting swabs costs tubal fertility, so empirical treatment starts immediately.",
+   "say": "Pelvic inflammatory disease is ascending infection of uterus, tubes and ovaries, usually from chlamydia or gonorrhoea, sometimes with anaerobes and Mycoplasma genitalium. Lower abdominal pain, deep dyspareunia, abnormal discharge or bleeding and cervical motion tenderness suggest it. PID is a clinical diagnosis; delay while awaiting swabs costs tubal fertility, so empirical treatment starts immediately.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Feature",
+     "Clue"
+    ],
+    "rows": [
+     [
+      "Pain",
+      "Lower abdomen, deep dyspareunia"
+     ],
+     [
+      "Examination",
+      "Cervical motion tenderness"
+     ],
+     [
+      "Action",
+      "Treat empirically, do not wait"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Assessment** always includes pregnancy testing, because ectopic pregnancy mimics PID and changes management completely. STI nucleic acid tests, HIV and syphilis screening, speculum and bimanual examination, and assessment for tubo-ovarian abscess or Fitz-Hugh-Curtis perihepatitis guide severity. Right upper quadrant pain with PID suggests perihepatic inflammation from ascending chlamydia or gonorrhoea.",
+   "say": "Assessment always includes pregnancy testing, because ectopic pregnancy mimics PID and changes management completely. STI nucleic acid tests, HIV and syphilis screening, speculum and bimanual examination, and assessment for tubo-ovarian abscess or Fitz-Hugh-Curtis perihepatitis guide severity. Right upper quadrant pain with PID suggests perihepatic inflammation from ascending chlamydia or gonorrhoea.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Pregnancy test first"
+     },
+     {
+      "id": "b",
+      "label": "STI tests and HIV, syphilis"
+     },
+     {
+      "id": "c",
+      "label": "Examine pelvis"
+     },
+     {
+      "id": "d",
+      "label": "Assess abscess or perihepatitis"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Antibiotic therapy** covers chlamydia, gonorrhoea and anaerobes per current local guidance, adjusted for allergy, pregnancy and resistance patterns. Analgesia, abstinence until treatment completes, and partner notification with treatment prevent reinfection. An intrauterine device may remain if she improves, with removal considered if no improvement within forty-eight to seventy-two hours and contraception planned.",
+   "say": "Antibiotic therapy covers chlamydia, gonorrhoea and anaerobes per current local guidance, adjusted for allergy, pregnancy and resistance patterns. Analgesia, abstinence until treatment completes, and partner notification with treatment prevent reinfection. An intrauterine device may remain if she improves, with removal considered if no improvement within forty-eight to seventy-two hours and contraception planned.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Improving",
+     "points": [
+      "Complete antibiotics",
+      "Partners treated, abstain"
+     ]
+    },
+    "right": {
+     "title": "Not improving",
+     "points": [
+      "Reassess for abscess",
+      "Consider IUD removal, admission"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Complications** include tubo-ovarian abscess, infertility from tubal scarring, ectopic pregnancy, chronic pelvic pain and recurrent PID. Failure to improve within seventy-two hours, fever with adnexal mass, or peritonism needs admission, intravenous antibiotics, imaging and gynaecology assessment for drainage. Early pregnancy scanning in future pregnancies locates gestation and excludes ectopic implantation in damaged tubes.",
+   "say": "Complications include tubo-ovarian abscess, infertility from tubal scarring, ectopic pregnancy, chronic pelvic pain and recurrent PID. Failure to improve within seventy-two hours, fever with adnexal mass, or peritonism needs admission, intravenous antibiotics, imaging and gynaecology assessment for drainage. Early pregnancy scanning in future pregnancies locates gestation and excludes ectopic implantation in damaged tubes.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Complication",
+     "Warning sign"
+    ],
+    "rows": [
+     [
+      "Tubo-ovarian abscess",
+      "Fever, mass, non-improvement"
+     ],
+     [
+      "Ectopic pregnancy",
+      "Pain, bleeding, positive test"
+     ],
+     [
+      "Infertility",
+      "Tubal scarring after delay"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Chlamydia** is commonly asymptomatic yet transmissible, causing PID, epididymitis and infertility. Nucleic acid testing of urine or swabs diagnoses it, doxycycline is usual first-line treatment outside pregnancy, and partners need treatment with abstinence until therapy completes. Test of cure and retesting for reinfection follow guideline indications, especially in pregnancy and rectal infection.",
+   "say": "Chlamydia is commonly asymptomatic yet transmissible, causing PID, epididymitis and infertility. Nucleic acid testing of urine or swabs diagnoses it, doxycycline is usual first-line treatment outside pregnancy, and partners need treatment with abstinence until therapy completes. Test of cure and retesting for reinfection follow guideline indications, especially in pregnancy and rectal infection.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Test by NAAT"
+     },
+     {
+      "id": "b",
+      "label": "Treat patient"
+     },
+     {
+      "id": "c",
+      "label": "Treat partners, abstain"
+     },
+     {
+      "id": "d",
+      "label": "Retest for reinfection"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Gonorrhoea** causes purulent discharge, dysuria and PID, with rising antimicrobial resistance shaping ceftriaxone-based therapy and test-of-cure requirements. Culture for susceptibility, partner treatment, HIV and syphilis screening, and pharyngeal or rectal sampling by exposure site complete care. In pregnancy, tetracyclines and fluoroquinolones are avoided, and neonatal ophthalmia prevention depends on treating maternal infection.",
+   "say": "Gonorrhoea causes purulent discharge, dysuria and PID, with rising antimicrobial resistance shaping ceftriaxone-based therapy and test-of-cure requirements. Culture for susceptibility, partner treatment, HIV and syphilis screening, and pharyngeal or rectal sampling by exposure site complete care. In pregnancy, tetracyclines and fluoroquinolones are avoided, and neonatal ophthalmia prevention depends on treating maternal infection.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Gonorrhoea step",
+     "Why"
+    ],
+    "rows": [
+     [
+      "Culture",
+      "Resistance surveillance"
+     ],
+     [
+      "Ceftriaxone therapy",
+      "Reliable eradication"
+     ],
+     [
+      "Test of cure",
+      "Confirm clearance"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Genital herpes and syphilis** present differently. Painful vesicles that ulcerate with prodromal tingling suggest herpes simplex, managed with aciclovir, suppressive therapy for frequent recurrences, and transmission counselling including asymptomatic shedding. Painless chancre with rubbery nodes suggests primary syphilis, needing serology, lesion testing, HIV screening, partner notification and penicillin-based treatment per stage.",
+   "say": "Genital herpes and syphilis present differently. Painful vesicles that ulcerate with prodromal tingling suggest herpes simplex, managed with aciclovir, suppressive therapy for frequent recurrences, and transmission counselling including asymptomatic shedding. Painless chancre with rubbery nodes suggests primary syphilis, needing serology, lesion testing, HIV screening, partner notification and penicillin-based treatment per stage.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Herpes",
+     "points": [
+      "Painful vesicles",
+      "Aciclovir, suppression if frequent"
+     ]
+    },
+    "right": {
+     "title": "Syphilis",
+     "points": [
+      "Painless chancre",
+      "Serology, penicillin, notify partners"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Prevention and counselling** close the consultation. Condoms reduce STI transmission, vaccination prevents HPV and hepatitis B, HIV pre-exposure prophylaxis protects those at substantial risk, and regular screening catches asymptomatic infection. Non-judgemental discussion, confidentiality, safeguarding assessment where coercion is possible, and clear partner-notification support protect the patient, partners and future fertility together.",
+   "say": "Prevention and counselling close the consultation. Condoms reduce STI transmission, vaccination prevents HPV and hepatitis B, HIV pre-exposure prophylaxis protects those at substantial risk, and regular screening catches asymptomatic infection. Non-judgemental discussion, confidentiality, safeguarding assessment where coercion is possible, and clear partner-notification support protect the patient, partners and future fertility together.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Condoms and vaccination"
+     },
+     {
+      "id": "b",
+      "label": "Screen regularly"
+     },
+     {
+      "id": "c",
+      "label": "Consider HIV PrEP"
+     },
+     {
+      "id": "d",
+      "label": "Notify and treat partners"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "BASHH guideline on pelvic inflammatory disease",
+  "BASHH guidelines on sexually transmitted infections"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

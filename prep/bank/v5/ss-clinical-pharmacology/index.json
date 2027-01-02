@@ -4,7 +4,7 @@
  "source": "stewardmd",
  "licence": "StewardMD",
  "citation": "StewardMD PrepNucleus",
- "modifications": "AI-generated, auto-checked (Layer B)",
+ "modifications": "AI-generated, auto-checked (Layer B); expanded topics in overlay set maikgold4",
  "subject": null,
  "branch": "ss-pharmacology",
  "title": {
@@ -51,6 +51,12 @@
    "title": {
     "en": "Clinical Pharmacology"
    }
+  },
+  {
+   "id": "ss-clinical-pharmacology-gold5",
+   "title": {
+    "en": "Clinical Pharmacology \u2014 expanded topics"
+   }
   }
  ],
  "topics": [
@@ -81,6 +87,156 @@
    "file": "mcq/cph-therapeutics.json",
    "size": "l",
    "target": 80,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "cph-adr-pharmacovigilance",
+   "title": {
+    "en": "Adverse drug reactions and pharmacovigilance"
+   },
+   "group": "ss-clinical-pharmacology-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/cph-adr-pharmacovigilance.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "cph-anticancer-targeted",
+   "title": {
+    "en": "Anticancer and targeted therapy pharmacology"
+   },
+   "group": "ss-clinical-pharmacology-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/cph-anticancer-targeted.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "cph-antimicrobial-pkpd",
+   "title": {
+    "en": "Antimicrobial pharmacokinetics, stewardship and resistance"
+   },
+   "group": "ss-clinical-pharmacology-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/cph-antimicrobial-pkpd.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "cph-drug-interactions",
+   "title": {
+    "en": "Drug interactions: mechanisms and management"
+   },
+   "group": "ss-clinical-pharmacology-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/cph-drug-interactions.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "cph-immunopharmacology-biologics",
+   "title": {
+    "en": "Immunopharmacology, biologics and immunosuppression"
+   },
+   "group": "ss-clinical-pharmacology-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/cph-immunopharmacology-biologics.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "cph-organ-dysfunction-dosing",
+   "title": {
+    "en": "Dosing in renal and hepatic dysfunction"
+   },
+   "group": "ss-clinical-pharmacology-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/cph-organ-dysfunction-dosing.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "cph-pharmacogenomics",
+   "title": {
+    "en": "Pharmacogenomics and personalised prescribing"
+   },
+   "group": "ss-clinical-pharmacology-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/cph-pharmacogenomics.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "cph-poisoning-antidotes",
+   "title": {
+    "en": "Poisoning, antidotes and toxicology principles"
+   },
+   "group": "ss-clinical-pharmacology-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/cph-poisoning-antidotes.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "cph-special-populations",
+   "title": {
+    "en": "Prescribing in pregnancy, children and older adults"
+   },
+   "group": "ss-clinical-pharmacology-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/cph-special-populations.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "cph-tdm",
+   "title": {
+    "en": "Therapeutic drug monitoring and narrow-index drugs"
+   },
+   "group": "ss-clinical-pharmacology-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/cph-tdm.json",
+   "size": "m",
+   "target": 20,
    "lic": null,
    "cite": null
   }

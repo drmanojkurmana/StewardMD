@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "onc-cytopathology-frozen",
+ "subject": "ss-onco-pathology",
+ "title": "Cytopathology, frozen section and specimen handling",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Bethesda III management**. Bethesda III atypia of undetermined significance carries intermediate malignancy risk, roughly 13-30%, managed by repeat FNA, molecular testing or diagnostic lobectomy depending ultrasound pattern, nodule size, patient preference and repeat cytology. It is neither benign category II nor malignant category VI. Total thyroidectomy with neck dissection is overtreatment without proven cancer, discharge ignores risk, radioiodine requires differentiated cancer diagnosis and surgical planning.",
+   "say": "Bethesda III management. Bethesda III atypia of undetermined significance carries intermediate malignancy risk, roughly 13-30%, managed by repeat FNA, molecular testing or diagnostic lobectomy depending ultrasound pattern, nodule size, patient preference and repeat cytology. It is neither benign category II nor malignant category VI. Total thyroidectomy with neck dissection is overtreatment without proven cancer, discharge ignores risk, radioiodine requires differentiated cancer diagnosis and surgical planning.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Bethesda III management"
+     ],
+     [
+      "Key discriminator",
+      "Repeat FNA or molecular testing"
+     ],
+     [
+      "Common confusion",
+      "Immediate total thyroidectomy with neck dissection surgery"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Frozen parathyroid limitations**. Frozen section confirms tissue is parathyroid versus lymph node/thyroid/fat and gland weight, while intraoperative PTH drop predicts cure in single adenoma surgery. Histology alone cannot reliably separate adenoma from hyperplasia because both show hypercellular parathyroid with reduced fat; clinical gland number/size and PTH dynamics decide. Carcinoma diagnosis needs invasion on permanent sections, not frozen. Germline MEN1 testing is blood-based postoperative.",
+   "say": "Frozen parathyroid limitations. Frozen section confirms tissue is parathyroid versus lymph node/thyroid/fat and gland weight, while intraoperative PTH drop predicts cure in single adenoma surgery. Histology alone cannot reliably separate adenoma from hyperplasia because both show hypercellular parathyroid with reduced fat; clinical gland number/size and PTH dynamics decide. Carcinoma diagnosis needs invasion on permanent sections, not frozen. Germline MEN1 testing is blood-based postoperative.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Frozen parathyroid limitations"
+     ],
+     [
+      "Key discriminator",
+      "Confirms parathyroid tissue"
+     ],
+     [
+      "Common confusion",
+      "Distinguishes adenoma from carcinoma by capsular invasion on frozen"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Urine cytology Paris System**. Urine cytology using Paris System detects high-grade urothelial carcinoma and carcinoma in situ with good sensitivity because cells show marked atypia, hyperchromasia and high nuclear-cytoplasmic ratio, but low-grade papillary tumours shed bland cells indistinguishable reactive urothelium, sensitivity poor. It complements cystoscopy in haematuria and surveillance, especially CIS invisible cystoscopically. Renal cell carcinoma rarely sheds diagnostic cells in urine.",
+   "say": "Urine cytology Paris System. Urine cytology using Paris System detects high-grade urothelial carcinoma and carcinoma in situ with good sensitivity because cells show marked atypia, hyperchromasia and high nuclear-cytoplasmic ratio, but low-grade papillary tumours shed bland cells indistinguishable reactive urothelium, sensitivity poor. It complements cystoscopy in haematuria and surveillance, especially CIS invisible cystoscopically. Renal cell carcinoma rarely sheds diagnostic cells in urine.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Urine cytology Paris System"
+     ],
+     [
+      "Key discriminator",
+      "High sensitivity for high-grade carcinoma/CIS"
+     ],
+     [
+      "Common confusion",
+      "Equal sensitivity for low-grade and high-grade tumours alike"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Frozen mucinous ovary limitation**. Frozen section of large mucinous ovarian tumours has significant sampling limitation because borderline and invasive foci may be focal, final paraffin sampling can upgrade diagnosis, and metastatic gastrointestinal primary must be excluded by appendix/GI assessment and immunophenotype. Intraoperative decisions balance staging completeness against overtreatment, especially fertility preservation.",
+   "say": "Frozen mucinous ovary limitation. Frozen section of large mucinous ovarian tumours has significant sampling limitation because borderline and invasive foci may be focal, final paraffin sampling can upgrade diagnosis, and metastatic gastrointestinal primary must be excluded by appendix/GI assessment and immunophenotype. Intraoperative decisions balance staging completeness against overtreatment, especially fertility preservation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Frozen mucinous ovary limitation"
+     ],
+     [
+      "Key discriminator",
+      "Sampling error in large heterogeneous mucinous tumours"
+     ],
+     [
+      "Common confusion",
+      "Frozen section always definitive for borderline versus carcinoma"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Medullary phaeochromocytoma exclusion**. Medullary thyroid carcinoma may be hereditary MEN2 with phaeochromocytoma, which must be excluded by plasma/urine metanephrines before anaesthesia/surgery to prevent hypertensive crisis, plus calcium/PTH for hyperparathyroidism and germline RET testing. Radioiodine has no role C-cell tumour lacking iodine uptake, sentinel node not standard thyroid cancer staging, HPV irrelevant thyroid carcinoma. Calcitonin/CEA are tumour markers for residual/recurrent disease monitoring.",
+   "say": "Medullary phaeochromocytoma exclusion. Medullary thyroid carcinoma may be hereditary MEN2 with phaeochromocytoma, which must be excluded by plasma/urine metanephrines before anaesthesia/surgery to prevent hypertensive crisis, plus calcium/PTH for hyperparathyroidism and germline RET testing. Radioiodine has no role C-cell tumour lacking iodine uptake, sentinel node not standard thyroid cancer staging, HPV irrelevant thyroid carcinoma. Calcitonin/CEA are tumour markers for residual/recurrent disease monitoring.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Medullary phaeochromocytoma exclusion"
+     ],
+     [
+      "Key discriminator",
+      "Phaeochromocytoma screening before surgery in MEN2 context"
+     ],
+     [
+      "Common confusion",
+      "Radioactive iodine uptake scan before thyroidectomy surgery"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**CSF leptomeningeal metastasis**. Malignant cells in cerebrospinal fluid establish leptomeningeal metastasis, stage IV disease with poor prognosis, prompting MRI neuraxis, systemic restaging, intrathecal chemotherapy or targeted therapy depending primary molecular profile, radiation to symptomatic sites and palliative planning. Sensitivity of single lumbar puncture limited, repeat sampling and adequate volume improve yield; negative cytology does not exclude leptomeningeal disease.",
+   "say": "CSF leptomeningeal metastasis. Malignant cells in cerebrospinal fluid establish leptomeningeal metastasis, stage IV disease with poor prognosis, prompting MRI neuraxis, systemic restaging, intrathecal chemotherapy or targeted therapy depending primary molecular profile, radiation to symptomatic sites and palliative planning. Sensitivity of single lumbar puncture limited, repeat sampling and adequate volume improve yield; negative cytology does not exclude leptomeningeal disease.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "CSF leptomeningeal metastasis"
+     ],
+     [
+      "Key discriminator",
+      "Leptomeningeal metastatic disease"
+     ],
+     [
+      "Common confusion",
+      "Benign reactive mesothelial proliferation in CSF space"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Peritoneal cytology FIGO IC3**. In ovarian cancer FIGO staging, malignant cells in ascites or peritoneal washings upstage otherwise stage I tumour to IC3, affecting adjuvant chemotherapy decisions, while capsule rupture IC1 and surface tumour IC2 are separate substages. Omental involvement beyond pelvis is stage III, distant parenchymal metastasis stage IV, so context matters. Reactive mesothelial cells can mimic carcinoma, immunostains PAX8/WT1 and claudin-4/BerEP4 help.",
+   "say": "Peritoneal cytology FIGO IC3. In ovarian cancer FIGO staging, malignant cells in ascites or peritoneal washings upstage otherwise stage I tumour to IC3, affecting adjuvant chemotherapy decisions, while capsule rupture IC1 and surface tumour IC2 are separate substages. Omental involvement beyond pelvis is stage III, distant parenchymal metastasis stage IV, so context matters. Reactive mesothelial cells can mimic carcinoma, immunostains PAX8/WT1 and claudin-4/BerEP4 help.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Peritoneal cytology FIGO IC3"
+     ],
+     [
+      "Key discriminator",
+      "Upstages to FIGO IC3 if malignant cells in ascites/washings"
+     ],
+     [
+      "Common confusion",
+      "No effect on staging if ovary capsule intact"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Axillary nodal FNA value**. Ultrasound-guided FNA/core of suspicious axillary node confirms metastasis, upstages breast cancer, prompts neoadjuvant systemic therapy consideration and axillary management planning including targeted axillary dissection after response, avoiding sentinel biopsy false reassurance in clinically node-positive disease. It does not replace sentinel biopsy in clinically node-negative early cancer where micrometastasis detection matters, nor exclude distant metastases requiring imaging by stage/symptoms. Germline BRCA testing blood-based.",
+   "say": "Axillary nodal FNA value. Ultrasound-guided FNA/core of suspicious axillary node confirms metastasis, upstages breast cancer, prompts neoadjuvant systemic therapy consideration and axillary management planning including targeted axillary dissection after response, avoiding sentinel biopsy false reassurance in clinically node-positive disease. It does not replace sentinel biopsy in clinically node-negative early cancer where micrometastasis detection matters, nor exclude distant metastases requiring imaging by stage/symptoms. Germline BRCA testing blood-based.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Axillary nodal FNA value"
+     ],
+     [
+      "Key discriminator",
+      "Confirms nodal metastasis minimally invasively"
+     ],
+     [
+      "Common confusion",
+      "Replaces sentinel node biopsy in all early breast cancers"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Bethesda System for Reporting Cytopathology and CAP cancer protocol / specimen handling guidance",
+  "WHO Classification of Tumours, IARC",
+  "NCCN Clinical Practice Guidelines in Oncology"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

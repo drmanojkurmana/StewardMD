@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "neo-gi-surgical",
+ "subject": "ss-neonatology",
+ "title": "Neonatal gastrointestinal and surgical conditions",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Neonatal surgical abdomen** presents with bilious vomiting, distension, failure to pass meconium, bloody stools, abdominal wall defects or respiratory distress from diaphragmatic hernia. Bilious vomiting in a newborn is obstruction until proven otherwise, especially malrotation volvulus, atresias and Hirschsprung disease. Nil by mouth, nasogastric decompression, fluids, electrolytes, imaging and surgical referral are first steps. Remember bilious vomiting: Obstruction, volvulus.",
+   "say": "Neonatal surgical abdomen presents with bilious vomiting, distension, failure to pass meconium, bloody stools, abdominal wall defects or respiratory distress from diaphragmatic hernia. Bilious vomiting in a newborn is obstruction until proven otherwise, especially malrotation volvulus, atresias and Hirschsprung disease. Nil by mouth, nasogastric decompression, fluids, electrolytes, imaging and surgical referral are first steps. Remember bilious vomiting: Obstruction, volvulus.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Sign",
+     "Consider"
+    ],
+    "rows": [
+     [
+      "Bilious vomiting",
+      "Obstruction, volvulus"
+     ],
+     [
+      "No meconium, distension",
+      "Hirschsprung, atresia, meconium ileus"
+     ],
+     [
+      "Bloody stools, pneumatosis",
+      "Necrotising enterocolitis"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Oesophageal and duodenal atresia** cause drooling, choking, tube coiling, double bubble sign and associated VACTERL, cardiac and Down syndrome anomalies. Protect airway, suction pouch, decompress stomach, screen associated anomalies and plan surgical repair after stabilisation. Feeding attempts cause aspiration and worsen obstruction. Remember duodenal atresia: Double bubble, bilious vomiting.",
+   "say": "Oesophageal and duodenal atresia cause drooling, choking, tube coiling, double bubble sign and associated VACTERL, cardiac and Down syndrome anomalies. Protect airway, suction pouch, decompress stomach, screen associated anomalies and plan surgical repair after stabilisation. Feeding attempts cause aspiration and worsen obstruction. Remember duodenal atresia: Double bubble, bilious vomiting.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Lesion",
+     "Clue"
+    ],
+    "rows": [
+     [
+      "Oesophageal atresia",
+      "Drooling, tube cannot pass"
+     ],
+     [
+      "Duodenal atresia",
+      "Double bubble, bilious vomiting"
+     ],
+     [
+      "Pyloric stenosis",
+      "Projectile non-bilious vomiting, alkalosis"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Abdominal wall defects** distinguish gastroschisis, uncovered paraumbilical bowel with fluid and heat loss, from omphalocele, sac-covered midline viscera with cardiac and chromosomal associations. Moist sterile protection, decompression, fluids, temperature, anomaly screening and staged closure planning prevent infection, bowel injury and abdominal compartment syndrome. Remember diaphragmatic hernia: Scaphoid abdomen, bowel in chest.",
+   "say": "Abdominal wall defects distinguish gastroschisis, uncovered paraumbilical bowel with fluid and heat loss, from omphalocele, sac-covered midline viscera with cardiac and chromosomal associations. Moist sterile protection, decompression, fluids, temperature, anomaly screening and staged closure planning prevent infection, bowel injury and abdominal compartment syndrome. Remember diaphragmatic hernia: Scaphoid abdomen, bowel in chest.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Defect",
+     "Features"
+    ],
+    "rows": [
+     [
+      "Gastroschisis",
+      "No sac, inflamed bowel"
+     ],
+     [
+      "Omphalocele",
+      "Sac, cord in sac, associated anomalies"
+     ],
+     [
+      "Diaphragmatic hernia",
+      "Scaphoid abdomen, bowel in chest"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hirschsprung, meconium ileus and anorectal malformation** cause delayed meconium and obstruction through aganglionosis, inspissated cystic fibrosis meconium or imperforate anus with fistula. Contrast enema, rectal biopsy, cystic fibrosis testing, VACTERL screening and surgical pull-through, enema or colostomy planning depend on anatomy and enterocolitis or perforation signs. Remember hirschsprung: Rectal biopsy, transition zone.",
+   "say": "Hirschsprung, meconium ileus and anorectal malformation cause delayed meconium and obstruction through aganglionosis, inspissated cystic fibrosis meconium or imperforate anus with fistula. Contrast enema, rectal biopsy, cystic fibrosis testing, VACTERL screening and surgical pull-through, enema or colostomy planning depend on anatomy and enterocolitis or perforation signs. Remember hirschsprung: Rectal biopsy, transition zone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Condition",
+     "Test"
+    ],
+    "rows": [
+     [
+      "Hirschsprung",
+      "Rectal biopsy, transition zone"
+     ],
+     [
+      "Meconium ileus",
+      "Microcolon, CF testing"
+     ],
+     [
+      "Anorectal malformation",
+      "VACTERL screening, fistula imaging"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Necrotising enterocolitis and spontaneous perforation** threaten preterm bowel with distension, bloody stools, pneumatosis, portal venous gas, thrombocytopenia, shock or free air. Stop feeds, decompress, antibiotics, fluids, blood products assessment and surgical exploration or drain decisions balance bowel viability, weight and stability. Breast milk and careful feeding advancement reduce NEC risk. Remember free air, shock: Resuscitation, operative assessment.",
+   "say": "Necrotising enterocolitis and spontaneous perforation threaten preterm bowel with distension, bloody stools, pneumatosis, portal venous gas, thrombocytopenia, shock or free air. Stop feeds, decompress, antibiotics, fluids, blood products assessment and surgical exploration or drain decisions balance bowel viability, weight and stability. Breast milk and careful feeding advancement reduce NEC risk. Remember free air, shock: Resuscitation, operative assessment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Finding",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Pneumatosis, bloody stools",
+      "Stop feeds, antibiotics, surgery referral"
+     ],
+     [
+      "Free air, shock",
+      "Resuscitation, operative assessment"
+     ],
+     [
+      "Focal perforation, no pneumatosis",
+      "Spontaneous perforation pathway"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Malrotation volvulus and intussusception** are time-critical obstructions: bilious vomiting with corkscrew duodenum risks midgut necrosis needing Ladd procedure; colicky pain, currant jelly stools, sausage mass and target sign need enema reduction with surgical backup. Resuscitation and nil by mouth precede imaging or theatre decisions by stability and peritonitis signs. Remember incarcerated hernia: Surgical reduction assessment.",
+   "say": "Malrotation volvulus and intussusception are time-critical obstructions: bilious vomiting with corkscrew duodenum risks midgut necrosis needing Ladd procedure; colicky pain, currant jelly stools, sausage mass and target sign need enema reduction with surgical backup. Resuscitation and nil by mouth precede imaging or theatre decisions by stability and peritonitis signs. Remember incarcerated hernia: Surgical reduction assessment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Emergency",
+     "Treatment"
+    ],
+    "rows": [
+     [
+      "Volvulus",
+      "Urgent theatre or contrast, Ladd procedure"
+     ],
+     [
+      "Intussusception",
+      "Air enema reduction, surgical backup"
+     ],
+     [
+      "Incarcerated hernia",
+      "Surgical reduction assessment"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cholestasis and liver surgical disease** with pale stools, dark urine and conjugated jaundice need biliary atresia exclusion before Kasai window closes, plus choledochal cyst excision planning to prevent cholangitis, fibrosis and malignancy. Breast milk and physiological jaundice are unconjugated with pigmented stools and do not explain acholic stools. Remember pale stools, conjugated jaundice: Biliary atresia.",
+   "say": "Cholestasis and liver surgical disease with pale stools, dark urine and conjugated jaundice need biliary atresia exclusion before Kasai window closes, plus choledochal cyst excision planning to prevent cholangitis, fibrosis and malignancy. Breast milk and physiological jaundice are unconjugated with pigmented stools and do not explain acholic stools. Remember pale stools, conjugated jaundice: Biliary atresia.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Clue",
+     "Diagnosis"
+    ],
+    "rows": [
+     [
+      "Pale stools, conjugated jaundice",
+      "Biliary atresia"
+     ],
+     [
+      "Abdominal mass, cholangitis",
+      "Choledochal cyst"
+     ],
+     [
+      "Prolonged unconjugated jaundice",
+      "Breast milk, hypothyroidism, haemolysis"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Multidisciplinary surgical care** integrates neonatology, surgery, anaesthesia, cardiology, genetics, dietitian, stoma, therapy and family counselling on prognosis, feeding, growth, short bowel, continence and neurodevelopment. Stabilisation before surgery, anomaly screening, nutrition, infection prevention and honest discussion of staged operations and long-term follow-up determine outcomes beyond operative repair alone. Surgical newborn care requires nil-by-mouth decisions, nasogastric losses replacement, fluid electrolytes, temperature, glucose, antibiotics, pain, stoma output, wound and line care reviewed jointly by neonatology, surgery, anaesthesia, dietitian and parents. Remember after surgery: Nutrition, stoma, growth, development.",
+   "say": "Multidisciplinary surgical care integrates neonatology, surgery, anaesthesia, cardiology, genetics, dietitian, stoma, therapy and family counselling on prognosis, feeding, growth, short bowel, continence and neurodevelopment. Stabilisation before surgery, anomaly screening, nutrition, infection prevention and honest discussion of staged operations and long-term follow-up determine outcomes beyond operative repair alone. Surgical newborn care requires nil-by-mouth decisions, nasogastric losses replacement, fluid electrolytes, temperature, glucose, antibiotics, pain, stoma output, wound and line care reviewed jointly by neonatology, surgery, anaesthesia, dietitian and parents. Remember after surgery: Nutrition, stoma, growth, development.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Phase",
+     "Priorities"
+    ],
+    "rows": [
+     [
+      "Before surgery",
+      "Resuscitation, decompression, anomaly screen"
+     ],
+     [
+      "After surgery",
+      "Nutrition, stoma, growth, development"
+     ],
+     [
+      "Family",
+      "Prognosis, feeding plan, follow-up"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "British Association of Paediatric Surgeons neonatal guidance",
+  "American Academy of Pediatrics neonatal surgical care guidance",
+  "European Paediatric Surgeons Association guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

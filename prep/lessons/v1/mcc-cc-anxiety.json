@@ -1,0 +1,204 @@
+{
+ "v": 1,
+ "module": "mcc-cc-anxiety",
+ "subject": "mcc-chronic-care",
+ "title": "Chronic Anxiety: Recognition and Long-Term Care",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Generalised anxiety disorder** is persistent, excessive, hard-to-control worry across work, health, family and finances for at least six months, with muscle tension, restlessness, poor concentration, irritability and broken sleep. Function, not worry alone, defines disorder. Screen mood, suicide risk, trauma, substances, caffeine, thyroid disease and medicines before labelling primary anxiety.",
+   "say": "Generalised anxiety disorder is persistent, excessive, hard-to-control worry across work, health, family and finances for at least six months, with muscle tension, restlessness, poor concentration, irritability and broken sleep. Function, not worry alone, defines disorder. Screen mood, suicide risk, trauma, substances, caffeine, thyroid disease and medicines before labelling primary anxiety.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core",
+      "Pervasive worry over six months"
+     ],
+     [
+      "Body",
+      "Tension, insomnia, poor concentration"
+     ],
+     [
+      "Exclude",
+      "Thyroid, substances, medicines"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Panic disorder** differs: sudden surges of palpitations, breathlessness, chest tightness and fear of dying peak within minutes, followed by anticipatory anxiety and avoidance of places where escape feels hard. Social anxiety centres on scrutiny and humiliation, specific phobia on one trigger, and obsessive-compulsive disorder on intrusive thoughts with neutralising rituals.",
+   "say": "Panic disorder differs: sudden surges of palpitations, breathlessness, chest tightness and fear of dying peak within minutes, followed by anticipatory anxiety and avoidance of places where escape feels hard. Social anxiety centres on scrutiny and humiliation, specific phobia on one trigger, and obsessive-compulsive disorder on intrusive thoughts with neutralising rituals.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Panic",
+     "points": [
+      "Sudden surge",
+      "Avoidance follows"
+     ]
+    },
+    "right": {
+     "title": "Generalised anxiety",
+     "points": [
+      "Pervasive worry",
+      "Tension and insomnia"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Formulation** links predisposing temperament and early adversity, precipitating stressors, perpetuating avoidance, reassurance seeking, poor sleep, alcohol and caffeine, and protective supports. Ask what the patient fears will happen, what they have stopped doing, and what recovery would let them resume. Functional goals anchor treatment better than symptom scores alone.",
+   "say": "Formulation links predisposing temperament and early adversity, precipitating stressors, perpetuating avoidance, reassurance seeking, poor sleep, alcohol and caffeine, and protective supports. Ask what the patient fears will happen, what they have stopped doing, and what recovery would let them resume. Functional goals anchor treatment better than symptom scores alone.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Predisposing factors",
+     "Precipitant",
+     "Avoidance cycle",
+     "Functional goals"
+    ]
+   }
+  },
+  {
+   "tx": "**Psychological therapy** is first-line for most anxiety disorders. Cognitive behavioural therapy targets catastrophic interpretation, safety behaviours and avoidance through behavioural experiments and graded exposure. Panic treatment adds interoceptive exposure, social anxiety adds social exposure and attention training, and obsessive-compulsive disorder requires exposure with response prevention rather than reassurance.",
+   "say": "Psychological therapy is first-line for most anxiety disorders. Cognitive behavioural therapy targets catastrophic interpretation, safety behaviours and avoidance through behavioural experiments and graded exposure. Panic treatment adds interoceptive exposure, social anxiety adds social exposure and attention training, and obsessive-compulsive disorder requires exposure with response prevention rather than reassurance.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "GAD",
+      "CBT, worry and avoidance work"
+     ],
+     [
+      "Panic",
+      "Interoceptive exposure"
+     ],
+     [
+      "OCD",
+      "Exposure, response prevention"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Medication** with an SSRI or SNRI helps generalised anxiety, panic, social anxiety and obsessive-compulsive disorder when symptoms are moderate to severe, therapy is unavailable, or response is incomplete. Warn about early nausea, jitteriness and sleep disturbance, sexual effects, hyponatraemia in older adults, bleeding with NSAIDs or anticoagulants, and discontinuation symptoms if stopped abruptly.",
+   "say": "Medication with an SSRI or SNRI helps generalised anxiety, panic, social anxiety and obsessive-compulsive disorder when symptoms are moderate to severe, therapy is unavailable, or response is incomplete. Warn about early nausea, jitteriness and sleep disturbance, sexual effects, hyponatraemia in older adults, bleeding with NSAIDs or anticoagulants, and discontinuation symptoms if stopped abruptly.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Start low",
+     "Warn early activation",
+     "Review four to six weeks",
+     "Continue, switch or augment"
+    ]
+   }
+  },
+  {
+   "tx": "**Benzodiazepines** relieve acute distress briefly but cause tolerance, dependence, memory impairment, falls and rebound anxiety, and they blunt exposure learning. Reserve them for short crises at lowest dose with a stop plan. Long-term users need gradual supervised taper, sleep and anxiety skills, and treatment of underlying disorder rather than abrupt cessation risking seizures.",
+   "say": "Benzodiazepines relieve acute distress briefly but cause tolerance, dependence, memory impairment, falls and rebound anxiety, and they blunt exposure learning. Reserve them for short crises at lowest dose with a stop plan. Long-term users need gradual supervised taper, sleep and anxiety skills, and treatment of underlying disorder rather than abrupt cessation risking seizures.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Short crisis use",
+     "points": [
+      "Lowest dose",
+      "Clear stop plan"
+     ]
+    },
+    "right": {
+     "title": "Avoid",
+     "points": [
+      "Daily long-term use",
+      "Abrupt stopping after dependence"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Lifestyle and comorbidity** care includes regular exercise, sleep regularity, caffeine and alcohol reduction, treating depression, pain, sleep apnoea and thyroid disease, and reviewing stimulants, decongestants and steroids. Alcohol initially sedates then fragments sleep and causes morning rebound anxiety, so assess dependence before advising sudden reduction in heavy drinkers.",
+   "say": "Lifestyle and comorbidity care includes regular exercise, sleep regularity, caffeine and alcohol reduction, treating depression, pain, sleep apnoea and thyroid disease, and reviewing stimulants, decongestants and steroids. Alcohol initially sedates then fragments sleep and causes morning rebound anxiety, so assess dependence before advising sudden reduction in heavy drinkers.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Sleep",
+      "Regular hours, CBT-I principles"
+     ],
+     [
+      "Substances",
+      "Reduce caffeine and alcohol"
+     ],
+     [
+      "Comorbidity",
+      "Depression, pain, apnoea"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Review and safety** at agreed intervals: symptom scale, function, avoidance, side effects, adherence, suicide risk and life stressors. Partial response prompts therapy intensification, dose optimisation, switching class or specialist referral. Recovery means resuming valued activities with anxiety manageable, not never feeling anxious. Relapse plans identify early signs, skills to restart and when to seek help.",
+   "say": "Review and safety at agreed intervals: symptom scale, function, avoidance, side effects, adherence, suicide risk and life stressors. Partial response prompts therapy intensification, dose optimisation, switching class or specialist referral. Recovery means resuming valued activities with anxiety manageable, not never feeling anxious. Relapse plans identify early signs, skills to restart and when to seek help.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Measure function",
+     "Review harms",
+     "Adjust treatment",
+     "Relapse plan"
+    ]
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** pervasive worry with tension is generalised anxiety, sudden surges with avoidance panic, scrutiny fear social anxiety, intrusive thoughts with rituals obsessive-compulsive disorder, and trauma re-experiencing with hypervigilance post-traumatic stress. First-line care pairs psychological therapy with SSRI or SNRI where severity warrants, treats sleep, substances and comorbidity, and avoids long-term benzodiazepines. Early SSRI activation usually settles within two weeks, benefit builds over four to six, and abrupt stopping causes discontinuation symptoms. Measure function and avoidance resumed, not merely symptom score, and agree relapse plan before discharge from active follow-up.",
+   "say": "Exam synthesis: pervasive worry with tension is generalised anxiety, sudden surges with avoidance panic, scrutiny fear social anxiety, intrusive thoughts with rituals obsessive-compulsive disorder, and trauma re-experiencing with hypervigilance post-traumatic stress. First-line care pairs psychological therapy with SSRI or SNRI where severity warrants, treats sleep, substances and comorbidity, and avoids long-term benzodiazepines. Early SSRI activation usually settles within two weeks, benefit builds over four to six, and abrupt stopping causes discontinuation symptoms. Measure function and avoidance resumed, not merely symptom score, and agree relapse plan before discharge from active follow-up.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Distinguish",
+      "Worry vs panic vs rituals"
+     ],
+     [
+      "Treat",
+      "Therapy plus SSRI where indicated"
+     ],
+     [
+      "Avoid",
+      "Long-term benzodiazepine dependence"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE Guideline NG222: Depression in adults",
+  "NICE guidance on generalised anxiety disorder and panic disorder",
+  "Australian Therapeutic Guidelines: Psychotropic"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

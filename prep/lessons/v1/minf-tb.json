@@ -1,0 +1,271 @@
+{
+ "v": 1,
+ "module": "minf-tb",
+ "subject": "mrcp-infectious-diseases",
+ "title": "Tuberculosis: Pulmonary and Extrapulmonary",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Pulmonary tuberculosis** presents with chronic cough, night sweats, weight loss, haemoptysis and upper lobe cavitation, and is infectious when sputum contains acid-fast bacilli. Airborne isolation, molecular testing for Mycobacterium tuberculosis and rifampicin resistance, culture, HIV and diabetes screening, baseline vision and liver tests, standard therapy, notification and contact tracing follow.",
+   "say": "Pulmonary tuberculosis presents with chronic cough, night sweats, weight loss, haemoptysis and upper lobe cavitation, and is infectious when sputum contains acid-fast bacilli. Airborne isolation, molecular testing for Mycobacterium tuberculosis and rifampicin resistance, culture, HIV and diabetes screening, baseline vision and liver tests, standard therapy, notification and contact tracing follow.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Chronic cough, cavitation"
+     },
+     {
+      "id": "b",
+      "label": "Isolate, molecular test"
+     },
+     {
+      "id": "c",
+      "label": "Treat, notify, trace contacts"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Standard treatment** for drug-susceptible tuberculosis is two months of rifampicin, isoniazid, pyrazinamide and ethambutol, then four months of rifampicin and isoniazid, with pyridoxine to prevent isoniazid neuropathy. Adherence support, directly observed therapy where needed, drug interaction review, especially rifampicin enzyme induction, and monitoring for hepatitis, rash, visual change and neuropathy are essential.",
+   "say": "Standard treatment for drug-susceptible tuberculosis is two months of rifampicin, isoniazid, pyrazinamide and ethambutol, then four months of rifampicin and isoniazid, with pyridoxine to prevent isoniazid neuropathy. Adherence support, directly observed therapy where needed, drug interaction review, especially rifampicin enzyme induction, and monitoring for hepatitis, rash, visual change and neuropathy are essential.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Intensive phase",
+      "RIPE for two months"
+     ],
+     [
+      "Continuation",
+      "Rifampicin, isoniazid four months"
+     ],
+     [
+      "Monitor",
+      "Liver, vision, neuropathy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Drug-induced hepatitis** from isoniazid, rifampicin or pyrazinamide can be fatal. Nausea, jaundice and ALT many times above normal require stopping hepatotoxic drugs, specialist review, exclusion of alcohol, paracetamol and viral hepatitis, and sequential reintroduction or alternative regimen when safe. Pyridoxine prevents neuropathy, not liver injury.",
+   "say": "Drug-induced hepatitis from isoniazid, rifampicin or pyrazinamide can be fatal. Nausea, jaundice and ALT many times above normal require stopping hepatotoxic drugs, specialist review, exclusion of alcohol, paracetamol and viral hepatitis, and sequential reintroduction or alternative regimen when safe. Pyridoxine prevents neuropathy, not liver injury.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Hepatitis on TB drugs",
+     "points": [
+      "Stop hepatotoxic drugs",
+      "Specialist reintroduction"
+     ]
+    },
+    "right": {
+     "title": "Mild ALT rise, well",
+     "points": [
+      "Monitor closely",
+      "Continue with advice"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Disseminated tuberculosis** in advanced HIV often has negative sputum, miliary radiology, lymphadenopathy and extrapulmonary sites. Urine lipoarabinomannan, mycobacterial blood cultures, lymph node sampling and site-specific molecular tests improve diagnosis. Early anti-tuberculosis therapy and antiretroviral timing balance mortality against immune reconstitution inflammatory syndrome under specialist care.",
+   "say": "Disseminated tuberculosis in advanced HIV often has negative sputum, miliary radiology, lymphadenopathy and extrapulmonary sites. Urine lipoarabinomannan, mycobacterial blood cultures, lymph node sampling and site-specific molecular tests improve diagnosis. Early anti-tuberculosis therapy and antiretroviral timing balance mortality against immune reconstitution inflammatory syndrome under specialist care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "HIV, miliary pattern"
+     },
+     {
+      "id": "b",
+      "label": "Urine LAM, node sampling"
+     },
+     {
+      "id": "c",
+      "label": "Treat TB, time ART"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Latent tuberculosis** treatment prevents progression in high-risk contacts, especially children under five, recent converters and immunosuppressed people, after excluding active disease clinically and radiographically. Isoniazid-based or rifampicin-based regimens are chosen by age, source drug susceptibility, liver risk and adherence support. BCG prevents severe childhood disease but does not treat latent infection.",
+   "say": "Latent tuberculosis treatment prevents progression in high-risk contacts, especially children under five, recent converters and immunosuppressed people, after excluding active disease clinically and radiographically. Isoniazid-based or rifampicin-based regimens are chosen by age, source drug susceptibility, liver risk and adherence support. BCG prevents severe childhood disease but does not treat latent infection.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Exclude active TB",
+      "Symptoms, chest X-ray"
+     ],
+     [
+      "Treat latent",
+      "Isoniazid or rifampicin regimen"
+     ],
+     [
+      "BCG",
+      "Prevention, not latent treatment"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Extrapulmonary tuberculosis** affects lymph nodes, pleura, meninges, bone, abdomen and genitourinary tract, often with negative sputum and paucibacillary samples. Diagnosis needs site sampling for molecular test, culture and histology showing caseating granulomas, plus imaging. Tuberculous meningitis needs prolonged therapy and adjunctive steroids; spinal disease needs orthopaedic and neurosurgical assessment for cord compression.",
+   "say": "Extrapulmonary tuberculosis affects lymph nodes, pleura, meninges, bone, abdomen and genitourinary tract, often with negative sputum and paucibacillary samples. Diagnosis needs site sampling for molecular test, culture and histology showing caseating granulomas, plus imaging. Tuberculous meningitis needs prolonged therapy and adjunctive steroids; spinal disease needs orthopaedic and neurosurgical assessment for cord compression.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "TB meningitis",
+     "points": [
+      "Prolonged therapy, steroids",
+      "Urgent diagnosis"
+     ]
+    },
+    "right": {
+     "title": "TB lymphadenitis",
+     "points": [
+      "Node sampling, standard therapy",
+      "Paradoxical enlargement possible"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Drug-resistant tuberculosis** is suspected with prior treatment, contact with resistant case, treatment failure or origin from high-resistance setting. Rapid molecular tests detect rifampicin resistance, prompting specialist regimens with bedaquiline, pretomanid, linezolid and moxifloxacin combinations where eligible, ECG, blood count, neuropathy and liver monitoring, isolation and adherence support.",
+   "say": "Drug-resistant tuberculosis is suspected with prior treatment, contact with resistant case, treatment failure or origin from high-resistance setting. Rapid molecular tests detect rifampicin resistance, prompting specialist regimens with bedaquiline, pretomanid, linezolid and moxifloxacin combinations where eligible, ECG, blood count, neuropathy and liver monitoring, isolation and adherence support.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Rifampicin resistance detected"
+     },
+     {
+      "id": "b",
+      "label": "Specialist regimen"
+     },
+     {
+      "id": "c",
+      "label": "Monitor ECG, counts, nerves"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Infection control and public health** require airborne precautions for infectious pulmonary disease until effective therapy, clinical improvement and smear criteria reduce risk, plus notification, contact investigation, screening of household and close contacts, and treatment support addressing housing, nutrition, substance use and stigma. Completion of therapy prevents relapse and acquired resistance.",
+   "say": "Infection control and public health require airborne precautions for infectious pulmonary disease until effective therapy, clinical improvement and smear criteria reduce risk, plus notification, contact investigation, screening of household and close contacts, and treatment support addressing housing, nutrition, substance use and stigma. Completion of therapy prevents relapse and acquired resistance.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Isolation",
+      "Airborne until non-infectious criteria"
+     ],
+     [
+      "Contacts",
+      "Screen, treat latent TB"
+     ],
+     [
+      "Support",
+      "Housing, nutrition, adherence"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Key pearls** are cavitary pulmonary tuberculosis is infectious and needs isolation, molecular testing, standard four-drug therapy, notification and contact tracing; drug hepatitis requires stopping hepatotoxic agents; disseminated disease in HIV needs extrapulmonary sampling; latent treatment protects young contacts; and drug resistance needs specialist regimens and monitoring. Patients and families should receive clear written advice, follow-up arrangements and escalation routes, with documentation shared across the treating team.",
+   "say": "Key pearls are cavitary pulmonary tuberculosis is infectious and needs isolation, molecular testing, standard four-drug therapy, notification and contact tracing; drug hepatitis requires stopping hepatotoxic agents; disseminated disease in HIV needs extrapulmonary sampling; latent treatment protects young contacts; and drug resistance needs specialist regimens and monitoring. Patients and families should receive clear written advice, follow-up arrangements and escalation routes, with documentation shared across the treating team.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Isolate and test"
+     },
+     {
+      "id": "b",
+      "label": "Standard therapy"
+     },
+     {
+      "id": "c",
+      "label": "Monitor toxicity"
+     },
+     {
+      "id": "d",
+      "label": "Contacts and completion"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE guideline NG33 Tuberculosis",
+  "WHO tuberculosis treatment guidelines"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

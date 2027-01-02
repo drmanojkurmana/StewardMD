@@ -1,0 +1,229 @@
+{
+ "v": 1,
+ "module": "ahm-epilepsy",
+ "subject": "adult-health-medicine",
+ "title": "Seizures and Epilepsy",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**First seizure** needs witness history, triggers, tongue biting, incontinence, postictal confusion, examination, glucose, electrolytes and ECG excluding syncope or long QT. MRI brain and EEG through first-seizure clinic classify cause and recurrence risk. Driving notification, bathing/swimming/heights safety and first-aid advice start immediately, even before epilepsy diagnosis is certain. In examinations, link first seizure to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "First seizure needs witness history, triggers, tongue biting, incontinence, postictal confusion, examination, glucose, electrolytes and ECG excluding syncope or long QT. MRI brain and EEG through first-seizure clinic classify cause and recurrence risk. Driving notification, bathing/swimming/heights safety and first-aid advice start immediately, even before epilepsy diagnosis is certain. In examinations, link first seizure to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "History",
+      "Witness, postictal features"
+     ],
+     [
+      "Tests",
+      "ECG, MRI, EEG"
+     ],
+     [
+      "Safety",
+      "Driving, bathing, heights"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Epilepsy diagnosis** is recurrent unprovoked seizures or one seizure with high recurrence risk from lesion/EEG/syndrome. Classification focal, generalised, unknown onset and syndrome guides drug choice, prognosis, genetics and surgery referral. Absence, myoclonic and tonic-clonic generalised seizures worsen with carbamazepine/phenytoin in some syndromes, so classification matters before prescribing. Clinically, epilepsy diagnosis should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Epilepsy diagnosis is recurrent unprovoked seizures or one seizure with high recurrence risk from lesion/EEG/syndrome. Classification focal, generalised, unknown onset and syndrome guides drug choice, prognosis, genetics and surgery referral. Absence, myoclonic and tonic-clonic generalised seizures worsen with carbamazepine/phenytoin in some syndromes, so classification matters before prescribing. Clinically, epilepsy diagnosis should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Classify"
+     },
+     {
+      "id": "b",
+      "label": "Risk"
+     },
+     {
+      "id": "c",
+      "label": "Drugs"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Antiseizure medicines** chosen by seizure type, sex/pregnancy potential, comorbidity, interactions and preference: lamotrigine, levetiracetam, carbamazepine, valproate selected restrictions. Valproate teratogenicity/neurodevelopmental harm requires pregnancy prevention programme and specialist review women/girls. Counsel adherence, sleep deprivation, alcohol, missed doses, folate pregnancy planning and adverse effects mood, rash, hyponatraemia or bradycardia. Remember that antiseizure medicines decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Antiseizure medicines chosen by seizure type, sex/pregnancy potential, comorbidity, interactions and preference: lamotrigine, levetiracetam, carbamazepine, valproate selected restrictions. Valproate teratogenicity/neurodevelopmental harm requires pregnancy prevention programme and specialist review women/girls. Counsel adherence, sleep deprivation, alcohol, missed doses, folate pregnancy planning and adverse effects mood, rash, hyponatraemia or bradycardia. Remember that antiseizure medicines decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Choose",
+     "points": [
+      "Type, pregnancy, comorbidity",
+      "Teratogenic, restricted"
+     ]
+    },
+    "right": {
+     "title": "Counsel",
+     "points": [
+      "Adherence, triggers, folate"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Status epilepticus** is convulsive seizure at least five minutes or repeated without regaining consciousness. Protect airway, oxygen, glucose check, IV lorazepam repeat once, then second-line levetiracetam, phenytoin or valproate infusion, treat cause. Refractory status needs anaesthesia, ICU, EEG monitoring and search infection, metabolic, drug withdrawal or structural causes. The practical pearl is recognising status epilepticus early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Status epilepticus is convulsive seizure at least five minutes or repeated without regaining consciousness. Protect airway, oxygen, glucose check, IV lorazepam repeat once, then second-line levetiracetam, phenytoin or valproate infusion, treat cause. Refractory status needs anaesthesia, ICU, EEG monitoring and search infection, metabolic, drug withdrawal or structural causes. The practical pearl is recognising status epilepticus early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Define",
+      "5 minutes convulsive"
+     ],
+     [
+      "First",
+      "Lorazepam repeat once"
+     ],
+     [
+      "Second",
+      "Levetiracetam/phenytoin infusion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Drug-resistant epilepsy** is failure two tolerated appropriate regimens; refer specialist centre rather than endless polypharmacy. Focal lesion such as hippocampal sclerosis may be cured by resective surgery after video-EEG, imaging, neuropsychology concordance. Neuromodulation vagus nerve, responsive or deep brain stimulation palliates non-resectable cases; ketogenic diet selected children/adults specialist. In examinations, link drug-resistant epilepsy to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Drug-resistant epilepsy is failure two tolerated appropriate regimens; refer specialist centre rather than endless polypharmacy. Focal lesion such as hippocampal sclerosis may be cured by resective surgery after video-EEG, imaging, neuropsychology concordance. Neuromodulation vagus nerve, responsive or deep brain stimulation palliates non-resectable cases; ketogenic diet selected children/adults specialist. In examinations, link drug-resistant epilepsy to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Define"
+     },
+     {
+      "id": "b",
+      "label": "Surgery"
+     },
+     {
+      "id": "c",
+      "label": "Palliate"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Women and pregnancy** need preconception seizure optimisation, folate, drug level monitoring lamotrigine/levetiracetam, vitamin K considerations enzyme inducers newborn, delivery and breastfeeding plans. Most women have healthy babies; uncontrolled tonic-clonic seizures harm mother/fetus more than most medicines. Contraception interactions enzyme-inducing drugs reduce hormonal efficacy, requiring non-enzyme or barrier/intrauterine choices. Clinically, women and pregnancy should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Women and pregnancy need preconception seizure optimisation, folate, drug level monitoring lamotrigine/levetiracetam, vitamin K considerations enzyme inducers newborn, delivery and breastfeeding plans. Most women have healthy babies; uncontrolled tonic-clonic seizures harm mother/fetus more than most medicines. Contraception interactions enzyme-inducing drugs reduce hormonal efficacy, requiring non-enzyme or barrier/intrauterine choices. Clinically, women and pregnancy should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Preconception",
+     "points": [
+      "Optimise, folate",
+      "Levels, seizures"
+     ]
+    },
+    "right": {
+     "title": "Contraception",
+     "points": [
+      "Enzyme inducer interactions"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Safety and driving** rules vary jurisdiction/licence, notification duties, seizure-free periods and withdrawal restrictions, stricter commercial driving. Sudden unexpected death in epilepsy risk rises uncontrolled tonic-clonic seizures, nocturnal seizures, non-adherence and alcohol; discuss alarms, supervision, medication adherence and rescue plans. Stopping medicines is gradual specialist-supervised after remission, balancing recurrence and occupation. Remember that safety and driving decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Safety and driving rules vary jurisdiction/licence, notification duties, seizure-free periods and withdrawal restrictions, stricter commercial driving. Sudden unexpected death in epilepsy risk rises uncontrolled tonic-clonic seizures, nocturnal seizures, non-adherence and alcohol; discuss alarms, supervision, medication adherence and rescue plans. Stopping medicines is gradual specialist-supervised after remission, balancing recurrence and occupation. Remember that safety and driving decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Driving",
+      "Notify, seizure-free rules"
+     ],
+     [
+      "SUDEP",
+      "Uncontrolled tonic-clonic risk"
+     ],
+     [
+      "Withdrawal",
+      "Gradual, specialist plan"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Mimics** include syncope, psychogenic non-epileptic attacks, migraine, transient ischaemic attack, parasomnias and movement disorders. Video-EEG captures habitual events when diagnosis uncertain; normal interictal EEG does not exclude epilepsy. Misdiagnosis exposes antiseizure drug harm and driving loss, while missed epilepsy risks injury, so specialist assessment protects both directions. The practical pearl is recognising mimics early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Mimics include syncope, psychogenic non-epileptic attacks, migraine, transient ischaemic attack, parasomnias and movement disorders. Video-EEG captures habitual events when diagnosis uncertain; normal interictal EEG does not exclude epilepsy. Misdiagnosis exposes antiseizure drug harm and driving loss, while missed epilepsy risks injury, so specialist assessment protects both directions. The practical pearl is recognising mimics early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Mimics"
+     },
+     {
+      "id": "b",
+      "label": "Test"
+     },
+     {
+      "id": "c",
+      "label": "Principle"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG217 epilepsies in children young people and adults"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

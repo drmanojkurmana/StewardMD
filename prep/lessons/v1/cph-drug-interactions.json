@@ -1,0 +1,190 @@
+{
+ "v": 1,
+ "module": "cph-drug-interactions",
+ "subject": "ss-clinical-pharmacology",
+ "title": "Drug interactions: mechanisms and management",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**St John's wort induction.** St John's wort induces CYP3A4 and P-glycoprotein via pregnane X receptor activation, lowering concentrations of ciclosporin, tacrolimus, antiretrovirals, contraceptives and many other substrates. Transplant rejection can follow. Herbal and over-the-counter products must be asked about explicitly, the inducer stopped, levels monitored and immunosuppression adjusted by specialists. Rifampicin is a potent inducer of hepatic enzymes and transporters, reducing oestrogen and progestogen exposure and contraceptive efficacy.",
+   "say": "St John's wort induction. St John's wort induces CYP3A4 and P-glycoprotein via pregnane X receptor activation, lowering concentrations of ciclosporin, tacrolimus, antiretrovirals, contraceptives and many other substrates. Transplant rejection can follow. Herbal and over-the-counter products must be asked about explicitly, the inducer stopped, levels monitored and immunosuppression adjusted by specialists. Rifampicin is a potent inducer of hepatic enzymes and transporters, reducing oestrogen and progestogen exposure and contraceptive efficacy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "St John's wort induction",
+      "Pregnane X receptor activation inducing CYP3A4 and P-glycoprotein"
+     ],
+     [
+      "Rifampicin contraceptive interaction",
+      "Use a non-hormonal or intrauterine method; enzyme induction persists after stopping"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Grapefruit CYP3A4 inhibition.** Grapefruit furanocoumarins irreversibly inhibit intestinal CYP3A4, increasing bioavailability of simvastatin and other CYP3A4 substrates, raising myopathy risk. The effect lasts beyond the juice itself until new enzyme is synthesised. Patients on susceptible statins and calcium-channel blockers should avoid grapefruit or switch therapy after counselling. Warfarin impairs clotting factor synthesis, aspirin irreversibly inhibits platelet COX-1, and ibuprofen injures gastroduodenal mucosa and reversibly inhibits platelets.",
+   "say": "Grapefruit CYP3A4 inhibition. Grapefruit furanocoumarins irreversibly inhibit intestinal CYP3A4, increasing bioavailability of simvastatin and other CYP3A4 substrates, raising myopathy risk. The effect lasts beyond the juice itself until new enzyme is synthesised. Patients on susceptible statins and calcium-channel blockers should avoid grapefruit or switch therapy after counselling. Warfarin impairs clotting factor synthesis, aspirin irreversibly inhibits platelet COX-1, and ibuprofen injures gastroduodenal mucosa and reversibly inhibits platelets.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Grapefruit CYP3A4 inhibition",
+      "Intestinal CYP3A4 inhibition increasing simvastatin bioavailability"
+     ],
+     [
+      "Pharmacodynamic bleeding synergism",
+      "Pharmacodynamic synergism: anticoagulation plus platelet and mucosal injury"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Levothyroxine absorption interaction.** Iron, calcium, bile-acid sequestrants and some antacids bind levothyroxine in the gut and reduce absorption, causing rising TSH despite adherence. Levothyroxine should be taken on an empty stomach, separated from iron and calcium by at least four hours, with TSH rechecked after changes in formulation, weight or interacting medicines. Both methotrexate and trimethoprim inhibit folate pathways, and trimethoprim also reduces methotrexate clearance, producing additive marrow suppression and mucositis.",
+   "say": "Levothyroxine absorption interaction. Iron, calcium, bile-acid sequestrants and some antacids bind levothyroxine in the gut and reduce absorption, causing rising TSH despite adherence. Levothyroxine should be taken on an empty stomach, separated from iron and calcium by at least four hours, with TSH rechecked after changes in formulation, weight or interacting medicines. Both methotrexate and trimethoprim inhibit folate pathways, and trimethoprim also reduces methotrexate clearance, producing additive marrow suppression and mucositis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Levothyroxine absorption interaction",
+      "Separate levothyroxine and iron by at least four hours"
+     ],
+     [
+      "Methotrexate trimethoprim interaction",
+      "Additive antifolate effects impairing DNA synthesis in marrow"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Isoniazid phenytoin interaction.** Isoniazid inhibits hepatic metabolism of phenytoin, and because phenytoin has saturable kinetics small metabolic changes cause disproportionate accumulation and cerebellar toxicity. Levels, albumin and clinical signs should be monitored when interacting drugs start or stop, with dose adjustment by specialists and pyridoxine co-prescribed for isoniazid neuropathy prevention. Azole antifungals inhibit CYP3A4 and raise concentrations of susceptible substrates, historically causing torsades with terfenadine and cisapride, which were withdrawn.",
+   "say": "Isoniazid phenytoin interaction. Isoniazid inhibits hepatic metabolism of phenytoin, and because phenytoin has saturable kinetics small metabolic changes cause disproportionate accumulation and cerebellar toxicity. Levels, albumin and clinical signs should be monitored when interacting drugs start or stop, with dose adjustment by specialists and pyridoxine co-prescribed for isoniazid neuropathy prevention. Azole antifungals inhibit CYP3A4 and raise concentrations of susceptible substrates, historically causing torsades with terfenadine and cisapride, which were withdrawn.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Isoniazid phenytoin interaction",
+      "Isoniazid inhibits phenytoin metabolism, causing accumulation"
+     ],
+     [
+      "Inhibitor substrate pairing",
+      "Ketoconazole with terfenadine-like QT-prolonging CYP3A4 substrates"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Clopidogrel PPI interaction.** Clopidogrel is a prodrug requiring CYP2C19 activation; omeprazole and esomeprazole inhibit this pathway and reduce active metabolite formation in pharmacodynamic studies. Gastroprotection remains important after stenting with bleeding risk, so guidelines often prefer pantoprazole or another less interacting PPI and cardiology-guided decisions rather than stopping antiplatelet therapy. Amiodarone inhibits P-glycoprotein and reduces digoxin clearance, roughly doubling digoxin concentrations, so the digoxin dose is usually halved when amiodarone starts.",
+   "say": "Clopidogrel PPI interaction. Clopidogrel is a prodrug requiring CYP2C19 activation; omeprazole and esomeprazole inhibit this pathway and reduce active metabolite formation in pharmacodynamic studies. Gastroprotection remains important after stenting with bleeding risk, so guidelines often prefer pantoprazole or another less interacting PPI and cardiology-guided decisions rather than stopping antiplatelet therapy. Amiodarone inhibits P-glycoprotein and reduces digoxin clearance, roughly doubling digoxin concentrations, so the digoxin dose is usually halved when amiodarone starts.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Clopidogrel PPI interaction",
+      "CYP2C19 inhibition reduces clopidogrel activation; consider pantoprazole if PPI needed"
+     ],
+     [
+      "Amiodarone digoxin interaction",
+      "Reduce digoxin dose by about half and monitor level and ECG"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Smoking cessation theophylline.** Tobacco smoke, not nicotine, induces CYP1A2 and increases theophylline clearance; stopping smoking removes induction over days to weeks, so levels rise on the same dose. Theophylline has a narrow therapeutic index, so dose review and level monitoring are needed after smoking cessation, and interacting inhibitors such as ciprofloxacin or cimetidine add risk. ACE inhibitors and spironolactone reduce aldosterone-mediated potassium excretion, while trimethoprim blocks the epithelial sodium channel like amiloride, further impairing potassium secretion, especially with renal impairment.",
+   "say": "Smoking cessation theophylline. Tobacco smoke, not nicotine, induces CYP1A2 and increases theophylline clearance; stopping smoking removes induction over days to weeks, so levels rise on the same dose. Theophylline has a narrow therapeutic index, so dose review and level monitoring are needed after smoking cessation, and interacting inhibitors such as ciprofloxacin or cimetidine add risk. ACE inhibitors and spironolactone reduce aldosterone-mediated potassium excretion, while trimethoprim blocks the epithelial sodium channel like amiloride, further impairing potassium secretion, especially with renal impairment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Smoking cessation theophylline",
+      "Loss of polycyclic aromatic hydrocarbon CYP1A2 induction from smoke"
+     ],
+     [
+      "Hyperkalaemia interaction",
+      "RAAS blockade plus trimethoprim blocking epithelial sodium channels"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Absorption chelation interaction.** Calcium, magnesium, iron and aluminium chelate tetracyclines and fluoroquinolones in the gut, forming poorly absorbed complexes and reducing bioavailability. Separation of administration times prevents it. Naloxone, flumazenil and atropine are pharmacodynamic antagonists acting at receptors or physiological systems, not absorption interactions. Fluoxetine inhibits serotonin reuptake and tramadol inhibits serotonin reuptake while also being metabolised by CYP2D6, which fluoxetine inhibits.",
+   "say": "Absorption chelation interaction. Calcium, magnesium, iron and aluminium chelate tetracyclines and fluoroquinolones in the gut, forming poorly absorbed complexes and reducing bioavailability. Separation of administration times prevents it. Naloxone, flumazenil and atropine are pharmacodynamic antagonists acting at receptors or physiological systems, not absorption interactions. Fluoxetine inhibits serotonin reuptake and tramadol inhibits serotonin reuptake while also being metabolised by CYP2D6, which fluoxetine inhibits.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Absorption chelation interaction",
+      "Tetracycline chelation by calcium in milk reducing antibiotic absorption"
+     ],
+     [
+      "Serotonin syndrome interaction",
+      "Serotonin syndrome from combined serotonergic activity of both drugs"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Antiemetic in Parkinson disease.** Metoclopramide, prochlorperazine and haloperidol block central dopamine receptors and can worsen Parkinson disease or precipitate neuroleptic malignant syndrome. Domperidone acts mainly peripherally and crosses the blood-brain barrier poorly, though QT and cardiac cautions apply. Ondansetron is another option depending on cause, electrolytes and QT risk. Carbamazepine induces CYP enzymes metabolising warfarin, lowering INR and thrombotic protection.",
+   "say": "Antiemetic in Parkinson disease. Metoclopramide, prochlorperazine and haloperidol block central dopamine receptors and can worsen Parkinson disease or precipitate neuroleptic malignant syndrome. Domperidone acts mainly peripherally and crosses the blood-brain barrier poorly, though QT and cardiac cautions apply. Ondansetron is another option depending on cause, electrolytes and QT risk. Carbamazepine induces CYP enzymes metabolising warfarin, lowering INR and thrombotic protection.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Antiemetic in Parkinson disease",
+      "Dopamine receptor blockade worsening parkinsonism; domperidone preferred peripherally"
+     ],
+     [
+      "Inducer warfarin monitoring",
+      "Monitor INR closely; warfarin needs increase with inducer, decrease after withdrawal"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "British National Formulary",
+  "Goodman and Gilman's The Pharmacological Basis of Therapeutics"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "v": 1,
+ "module": "vir-antiviral-resistance",
+ "subject": "ss-virology",
+ "title": "Antiviral resistance and treatment failure",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**HIV resistance mutations.** HIV resistance mutations are drug-class specific: M184V in reverse transcriptase reduces lamivudine and emtricitabine susceptibility while increasing tenofovir susceptibility and reducing fitness, and K103N causes high-level NNRTI resistance. Genotyping during viraemia, adherence support and regimen switching to fully active agents, often dolutegravir-based, prevent accumulation of further mutations. HIV produces billions of virions daily with error-prone reverse transcription, so resistant variants pre-exist or emerge rapidly under single-drug pressure.",
+   "say": "HIV resistance mutations. HIV resistance mutations are drug-class specific: M184V in reverse transcriptase reduces lamivudine and emtricitabine susceptibility while increasing tenofovir susceptibility and reducing fitness, and K103N causes high-level NNRTI resistance. Genotyping during viraemia, adherence support and regimen switching to fully active agents, often dolutegravir-based, prevent accumulation of further mutations. HIV produces billions of virions daily with error-prone reverse transcription, so resistant variants pre-exist or emerge rapidly under single-drug pressure.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "HIV resistance mutations",
+      "M184V confers lamivudine resistance; K103N confers high-level efavirenz and nevirapine resistance"
+     ],
+     [
+      "HIV combination barrier",
+      "High replication and mutation rate rapidly select resistance to monotherapy; combinations suppress replication"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**CMV ganciclovir resistance.** Ganciclovir requires phosphorylation by CMV UL97 kinase; UL97 mutations are the commonest resistance pathway, while UL54 DNA polymerase mutations can confer cross-resistance to ganciclovir, foscarnet and cidofovir. Management reduces immunosuppression, confirms dosing and absorption, genotypes resistance and chooses foscarnet, maribavir or other agents by mutation, organ disease and toxicity with transplant virology input. Aciclovir, valaciclovir and famciclovir all depend on viral thymidine kinase for initial activation in HSV and VZV, so kinase-deficient mutants resist them.",
+   "say": "CMV ganciclovir resistance. Ganciclovir requires phosphorylation by CMV UL97 kinase; UL97 mutations are the commonest resistance pathway, while UL54 DNA polymerase mutations can confer cross-resistance to ganciclovir, foscarnet and cidofovir. Management reduces immunosuppression, confirms dosing and absorption, genotypes resistance and chooses foscarnet, maribavir or other agents by mutation, organ disease and toxicity with transplant virology input. Aciclovir, valaciclovir and famciclovir all depend on viral thymidine kinase for initial activation in HSV and VZV, so kinase-deficient mutants resist them.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "CMV ganciclovir resistance",
+      "UL97 kinase mutation impairs ganciclovir phosphorylation; foscarnet or maribavir considerations with specialis"
+     ],
+     [
+      "HSV aciclovir resistance",
+      "Foscarnet, directly inhibiting viral DNA polymerase"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Influenza oseltamivir resistance.** H275Y in N1 neuraminidase reduces oseltamivir binding and confers resistance, historically spreading in seasonal H1N1, while zanamivir often remains active. Baloxavir targets cap-dependent endonuclease and has its own resistance pathway via PA I38 substitutions. Resistance surveillance informs seasonal guidance, especially for immunocompromised patients with prolonged shedding on therapy. Amantadine and rimantadine block influenza A M2 ion channel, but resistance became near-universal in circulating A viruses and influenza B lacks the target, so guidelines do not recommend them.",
+   "say": "Influenza oseltamivir resistance. H275Y in N1 neuraminidase reduces oseltamivir binding and confers resistance, historically spreading in seasonal H1N1, while zanamivir often remains active. Baloxavir targets cap-dependent endonuclease and has its own resistance pathway via PA I38 substitutions. Resistance surveillance informs seasonal guidance, especially for immunocompromised patients with prolonged shedding on therapy. Amantadine and rimantadine block influenza A M2 ion channel, but resistance became near-universal in circulating A viruses and influenza B lacks the target, so guidelines do not recommend them.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Influenza oseltamivir resistance",
+      "Oseltamivir resistance with retained susceptibility to zanamivir in many cases"
+     ],
+     [
+      "Adamantane resistance",
+      "Widespread M2 resistance in circulating influenza A and no activity against influenza B"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**HBV lamivudine resistance.** Lamivudine monotherapy for hepatitis B frequently selects rtM204V/I YMDD polymerase resistance with virological breakthrough and hepatitis flares. Entecavir in nucleoside-naive patients and tenofovir formulations have high genetic barriers and are preferred first-line oral agents, with renal and bone monitoring for tenofovir disoproxil. Resistance testing guides salvage after prior nucleoside exposure. HCV direct-acting antivirals targeting NS3 protease, NS5A and NS5B polymerase cure over 95 percent with pangenotypic regimens, so baseline resistance testing is not routinely needed except in selected genotype, cirrhosis or prior failure scenarios.",
+   "say": "HBV lamivudine resistance. Lamivudine monotherapy for hepatitis B frequently selects rtM204V/I YMDD polymerase resistance with virological breakthrough and hepatitis flares. Entecavir in nucleoside-naive patients and tenofovir formulations have high genetic barriers and are preferred first-line oral agents, with renal and bone monitoring for tenofovir disoproxil. Resistance testing guides salvage after prior nucleoside exposure. HCV direct-acting antivirals targeting NS3 protease, NS5A and NS5B polymerase cure over 95 percent with pangenotypic regimens, so baseline resistance testing is not routinely needed except in selected genotype, cirrhosis or prior failure scenarios.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "HBV lamivudine resistance",
+      "Low genetic barrier lamivudine selects YMDD resistance; entecavir or tenofovir have higher barriers"
+     ],
+     [
+      "HCV DAA resistance testing",
+      "Modern pangenotypic regimens have high cure rates; resistance testing is selective, mainly after failure or sp"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Genetic barrier.** Genetic barrier reflects how many mutations are needed for clinically significant resistance and their fitness cost. Lamivudine for HIV or HBV and NNRTIs have low barriers, while boosted protease inhibitors and dolutegravir have higher barriers. Drug exposure, adherence, viral load and replication space determine whether resistant variants are selected during incomplete suppression. Persistent low-level viraemia can reflect adherence gaps, interactions, absorption problems or emerging resistance and predicts virological failure, especially above 200 copies/mL.",
+   "say": "Genetic barrier. Genetic barrier reflects how many mutations are needed for clinically significant resistance and their fitness cost. Lamivudine for HIV or HBV and NNRTIs have low barriers, while boosted protease inhibitors and dolutegravir have higher barriers. Drug exposure, adherence, viral load and replication space determine whether resistant variants are selected during incomplete suppression. Persistent low-level viraemia can reflect adherence gaps, interactions, absorption problems or emerging resistance and predicts virological failure, especially above 200 copies/mL.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Genetic barrier",
+      "Genetic barrier to resistance"
+     ],
+     [
+      "HIV low-level viraemia",
+      "Adherence support, interaction review, repeat viral load and consider proviral DNA genotype or regimen optimis"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Transmitted HIV resistance.** Transmitted drug resistance, especially NNRTI resistance, rose where efavirenz-based therapy and incomplete suppression were common, prompting WHO to recommend dolutegravir-based first-line regimens with higher barrier. Baseline genotype where available, rapid treatment initiation, adherence support and viral load monitoring preserve options. Archived resistance can re-emerge when drug pressure resumes. Approved two-drug regimens such as dolutegravir plus lamivudine or cabotegravir plus rilpivirine are used in carefully selected patients without resistance or hepatitis B co-infection, with viral load monitoring.",
+   "say": "Transmitted HIV resistance. Transmitted drug resistance, especially NNRTI resistance, rose where efavirenz-based therapy and incomplete suppression were common, prompting WHO to recommend dolutegravir-based first-line regimens with higher barrier. Baseline genotype where available, rapid treatment initiation, adherence support and viral load monitoring preserve options. Archived resistance can re-emerge when drug pressure resumes. Approved two-drug regimens such as dolutegravir plus lamivudine or cabotegravir plus rilpivirine are used in carefully selected patients without resistance or hepatitis B co-infection, with viral load monitoring.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Transmitted HIV resistance",
+      "Resistant variants can be transmitted and persist in proviral archive, so baseline genotype or high-barrier re"
+     ],
+     [
+      "HIV dual therapy selection",
+      "Only proven two-drug regimens in selected suppressed patients are used; lamivudine alone risks resistance and "
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**SARS-CoV-2 chronic resistance.** Immunocompromised patients can shed SARS-CoV-2 for months, allowing intra-host evolution and selection of spike mutations escaping monoclonal antibodies or, less commonly, nirmatrelvir protease resistance. Infection control, sequencing, combination or alternative antivirals and immune optimisation are specialist considerations. This differs from typical acute infection where resistance emergence during short therapy is uncommon. Aciclovir-resistant HSV and VZV emerge mainly in advanced HIV, transplant or haematology patients with chronic lesions, prolonged replication and repeated antiviral courses selecting thymidine kinase mutants.",
+   "say": "SARS-CoV-2 chronic resistance. Immunocompromised patients can shed SARS-CoV-2 for months, allowing intra-host evolution and selection of spike mutations escaping monoclonal antibodies or, less commonly, nirmatrelvir protease resistance. Infection control, sequencing, combination or alternative antivirals and immune optimisation are specialist considerations. This differs from typical acute infection where resistance emergence during short therapy is uncommon. Aciclovir-resistant HSV and VZV emerge mainly in advanced HIV, transplant or haematology patients with chronic lesions, prolonged replication and repeated antiviral courses selecting thymidine kinase mutants.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "SARS-CoV-2 chronic resistance",
+      "Intra-host evolution selects spike or protease escape mutations during persistent replication"
+     ],
+     [
+      "VZV resistance risk group",
+      "Severely immunocompromised patients with prolonged viral replication and drug exposure"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Baloxavir resistance.** Baloxavir inhibits influenza cap-dependent endonuclease; PA I38T/M substitutions reduce susceptibility and can emerge during treatment, more often in children with high viral loads, prolonging shedding. Clinical significance and transmission of resistant variants are monitored. Neuraminidase inhibitors remain options, and combination therapy is studied for severe or immunocompromised influenza. Rifampicin potently induces UGT1A1 and CYP3A, lowering dolutegravir exposure, so guidelines use dolutegravir twice daily with rifampicin and for a period after stopping, or alternative tuberculosis or antiretroviral regimens with specialist input.",
+   "say": "Baloxavir resistance. Baloxavir inhibits influenza cap-dependent endonuclease; PA I38T/M substitutions reduce susceptibility and can emerge during treatment, more often in children with high viral loads, prolonging shedding. Clinical significance and transmission of resistant variants are monitored. Neuraminidase inhibitors remain options, and combination therapy is studied for severe or immunocompromised influenza. Rifampicin potently induces UGT1A1 and CYP3A, lowering dolutegravir exposure, so guidelines use dolutegravir twice daily with rifampicin and for a period after stopping, or alternative tuberculosis or antiretroviral regimens with specialist input.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Baloxavir resistance",
+      "PA I38 substitutions reduce susceptibility and are selected during viral replication under drug pressure"
+     ],
+     [
+      "Rifampicin dolutegravir interaction",
+      "Rifampicin induces dolutegravir metabolism; twice-daily dolutegravir is used during and shortly after rifampic"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "WHO HIV drug resistance guidance",
+  "Fields Virology"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

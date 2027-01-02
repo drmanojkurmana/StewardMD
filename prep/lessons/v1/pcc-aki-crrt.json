@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "pcc-aki-crrt",
+ "subject": "ss-paediatric-critical-care",
+ "title": "AKI, electrolytes and renal replacement in PICU",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**KDIGO AKI staging.** Creatinine doubling and sustained oliguria meet KDIGO AKI criteria at least stage 2, with staging by worst criterion. Priorities include perfusion optimisation without fluid overload, nephrotoxin review, dose adjustment, potassium and acid-base monitoring, bladder catheter accuracy and early nephrology involvement. Fluid responsiveness must be reassessed, not assumed. Key discriminator: creatinine and urine output criteria stage AKI and trigger protective measures. Contrast: KDIGO uses both creatinine rise and oliguria duration for staging.",
+   "say": "KDIGO AKI staging. Creatinine doubling and sustained oliguria meet KDIGO AKI criteria at least stage 2, with staging by worst criterion. Priorities include perfusion optimisation without fluid overload, nephrotoxin review, dose adjustment, potassium and acid-base monitoring, bladder catheter accuracy and early nephrology involvement. Fluid responsiveness must be reassessed, not assumed. Key discriminator: creatinine and urine output criteria stage AKI and trigger protective measures. Contrast: KDIGO uses both creatinine rise and oliguria duration for staging.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "KDIGO AKI staging",
+      "KDIGO stage 2-3 AKI; stop nephrotoxins, optimise perfusion, review drug doses, monitor electrolytes"
+     ],
+     [
+      "Why it fits",
+      "creatinine and urine output criteria stage AKI and trigger protective measures."
+     ],
+     [
+      "Common confusion",
+      "No AKI because creatinine lags injury and urine output criteria should be ignored in septic children \u2014 KDIGO uses both creatinine rise and oliguria duration for staging."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**CKRT indications.** Kidney replacement indications include refractory fluid overload, hyperkalaemia, acidosis, uraemic complications and toxin removal. Fluid overload above roughly 10-20% with respiratory compromise is a strong CKRT trigger in PICU. Modality choice depends on haemodynamics, access, size, abdominal status and centre expertise; peritoneal dialysis remains an option in small children. Key discriminator: refractory overload and acidosis are classic CKRT indications in PICU. Contrast: creatinine alone without complications does not mandate dialysis.",
+   "say": "CKRT indications. Kidney replacement indications include refractory fluid overload, hyperkalaemia, acidosis, uraemic complications and toxin removal. Fluid overload above roughly 10-20% with respiratory compromise is a strong CKRT trigger in PICU. Modality choice depends on haemodynamics, access, size, abdominal status and centre expertise; peritoneal dialysis remains an option in small children. Key discriminator: refractory overload and acidosis are classic CKRT indications in PICU. Contrast: creatinine alone without complications does not mandate dialysis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "CKRT indications",
+      "Fluid overload with respiratory compromise plus refractory acidosis and oliguria"
+     ],
+     [
+      "Why it fits",
+      "refractory overload and acidosis are classic CKRT indications in PICU."
+     ],
+     [
+      "Common confusion",
+      "Creatinine value alone above an arbitrary threshold mandates CKRT even if child is euvolaemic and stable \u2014 creatinine alone without complications does not mandate dialysis."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Nephrotic syndrome complications.** Nephrotic syndrome causes intravascular depletion despite total body oedema, plus infection risk from immunoglobulin and complement loss, hypercoagulability and AKI. Fever with abdominal pain suggests peritonitis needing cultures and antibiotics. Albumin with diuretic may help selected hypovolaemic or refractory oedema cases under specialist guidance, with thrombosis vigilance. Key discriminator: oedema can coexist with intravascular depletion, infection and thrombosis risk. Contrast: effective circulating volume is often low despite peripheral oedema.",
+   "say": "Nephrotic syndrome complications. Nephrotic syndrome causes intravascular depletion despite total body oedema, plus infection risk from immunoglobulin and complement loss, hypercoagulability and AKI. Fever with abdominal pain suggests peritonitis needing cultures and antibiotics. Albumin with diuretic may help selected hypovolaemic or refractory oedema cases under specialist guidance, with thrombosis vigilance. Key discriminator: oedema can coexist with intravascular depletion, infection and thrombosis risk. Contrast: effective circulating volume is often low despite peripheral oedema.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Nephrotic syndrome complications",
+      "Hypovolaemia, spontaneous bacterial peritonitis, thrombosis, AKI"
+     ],
+     [
+      "Why it fits",
+      "oedema can coexist with intravascular depletion, infection and thrombosis risk."
+     ],
+     [
+      "Common confusion",
+      "Hypervolaemia only because oedema in nephrotic syndrome typically indicates intravascular fluid overload \u2014 effective circulating volume is often low despite peripheral oedema."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Nephrotoxin stewardship.** Aminoglycosides and vancomycin accumulate in AKI and worsen kidney injury. Levels, indication, alternatives, dosing interval and combination nephrotoxins such as NSAIDs, ACE inhibitors or contrast need daily review with pharmacy. Infection still needs treatment, but exposure is individualised to balance cure and toxicity. Key discriminator: level-guided dose adjustment limits nephrotoxic accumulation while treating infection. Contrast: unchanged dosing in oliguria causes toxic levels and further AKI.",
+   "say": "Nephrotoxin stewardship. Aminoglycosides and vancomycin accumulate in AKI and worsen kidney injury. Levels, indication, alternatives, dosing interval and combination nephrotoxins such as NSAIDs, ACE inhibitors or contrast need daily review with pharmacy. Infection still needs treatment, but exposure is individualised to balance cure and toxicity. Key discriminator: level-guided dose adjustment limits nephrotoxic accumulation while treating infection. Contrast: unchanged dosing in oliguria causes toxic levels and further AKI.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Nephrotoxin stewardship",
+      "Review nephrotoxin necessity, dose adjust by levels and kidney function, extend intervals or switch agents with microbiology and pharmacy input"
+     ],
+     [
+      "Why it fits",
+      "level-guided dose adjustment limits nephrotoxic accumulation while treating infection."
+     ],
+     [
+      "Common confusion",
+      "Continue same doses because subtherapeutic antibiotics are more dangerous than drug accumulation in AKI \u2014 unchanged dosing in oliguria causes toxic levels and further AKI."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Tumour lysis AKI.** Tumour lysis releases potassium, phosphate and uric acid, causing AKI and hypocalcaemia from calcium-phosphate deposition. Hydration, uric acid control with rasburicase in high-risk or established disease, hyperkalaemia therapy and KRT readiness are core. Calcium is reserved for symptomatic hypocalcaemia or ECG changes because it can worsen deposition. Key discriminator: uric acid, potassium and phosphate control plus KRT readiness treat tumour lysis AKI. Contrast: calcium with high phosphate precipitates in tissues and kidneys.",
+   "say": "Tumour lysis AKI. Tumour lysis releases potassium, phosphate and uric acid, causing AKI and hypocalcaemia from calcium-phosphate deposition. Hydration, uric acid control with rasburicase in high-risk or established disease, hyperkalaemia therapy and KRT readiness are core. Calcium is reserved for symptomatic hypocalcaemia or ECG changes because it can worsen deposition. Key discriminator: uric acid, potassium and phosphate control plus KRT readiness treat tumour lysis AKI. Contrast: calcium with high phosphate precipitates in tissues and kidneys.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Tumour lysis AKI",
+      "Hydration if tolerated, rasburicase or allopurinol per risk, treat hyperkalaemia, avoid calcium unless symptomatic"
+     ],
+     [
+      "Why it fits",
+      "uric acid, potassium and phosphate control plus KRT readiness treat tumour lysis AKI."
+     ],
+     [
+      "Common confusion",
+      "Calcium infusion routinely to normalise calcium despite high phosphate and asymptomatic status in tumour lysis \u2014 calcium with high phosphate precipitates in tissues and kidneys."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Refractory acidosis KRT.** Refractory metabolic acidosis with hyperkalaemia and overload in oliguric AKI is a KRT indication. Bicarbonate may temporise severe acidaemia but adds sodium and volume and generates CO2. Ventilation compensation has limits, and diuretics fail without urine output. Early nephrology and access planning avoid emergency deterioration. Key discriminator: KRT removes acid, potassium and fluid when kidneys cannot. Contrast: bicarbonate temporises but worsens sodium and volume overload.",
+   "say": "Refractory acidosis KRT. Refractory metabolic acidosis with hyperkalaemia and overload in oliguric AKI is a KRT indication. Bicarbonate may temporise severe acidaemia but adds sodium and volume and generates CO2. Ventilation compensation has limits, and diuretics fail without urine output. Early nephrology and access planning avoid emergency deterioration. Key discriminator: KRT removes acid, potassium and fluid when kidneys cannot. Contrast: bicarbonate temporises but worsens sodium and volume overload.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Refractory acidosis KRT",
+      "Kidney replacement therapy to control acidosis, potassium and fluid overload when medical measures fail"
+     ],
+     [
+      "Why it fits",
+      "KRT removes acid, potassium and fluid when kidneys cannot."
+     ],
+     [
+      "Common confusion",
+      "Repeated bicarbonate boluses indefinitely without addressing fluid overload, potassium or uraemic solute accumulation \u2014 bicarbonate temporises but worsens sodium and volume overload."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Prerenal AKI indices.** Low fractional excretion of sodium, concentrated urine and fluid-responsive creatinine suggest prerenal physiology with intact tubules avidly retaining sodium and water. Diuretics, CKD, contrast or pigment injury can confound indices. Persistent hypoperfusion can progress to acute tubular necrosis, so reassessment and nephrotoxin avoidance remain important. Key discriminator: sodium-avid concentrated urine indicates intact tubules responding to hypovolaemia. Contrast: ATN usually has FeNa above 2% and muddy brown casts.",
+   "say": "Prerenal AKI indices. Low fractional excretion of sodium, concentrated urine and fluid-responsive creatinine suggest prerenal physiology with intact tubules avidly retaining sodium and water. Diuretics, CKD, contrast or pigment injury can confound indices. Persistent hypoperfusion can progress to acute tubular necrosis, so reassessment and nephrotoxin avoidance remain important. Key discriminator: sodium-avid concentrated urine indicates intact tubules responding to hypovolaemia. Contrast: ATN usually has FeNa above 2% and muddy brown casts.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Prerenal AKI indices",
+      "Prerenal AKI from volume depletion with intact tubular sodium avidity, responsive to perfusion restoration"
+     ],
+     [
+      "Why it fits",
+      "sodium-avid concentrated urine indicates intact tubules responding to hypovolaemia."
+     ],
+     [
+      "Common confusion",
+      "Acute tubular necrosis established because FeNa below 1% proves tubular death in hypovolaemic children \u2014 ATN usually has FeNa above 2% and muddy brown casts."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**AKI mineral disturbance.** AKI reduces phosphate excretion and calcitriol production, causing hyperphosphataemia, hypocalcaemia and secondary hyperparathyroidism, compounded by acidosis and critical illness. Management addresses phosphate intake or binders when enteral, calcium only if symptomatic, vitamin D status and KRT indications, with nephrology guidance. Key discriminator: phosphate retention and calcitriol loss lower calcium and raise PTH. Contrast: oliguric kidneys retain phosphate rather than excreting it excessively.",
+   "say": "AKI mineral disturbance. AKI reduces phosphate excretion and calcitriol production, causing hyperphosphataemia, hypocalcaemia and secondary hyperparathyroidism, compounded by acidosis and critical illness. Management addresses phosphate intake or binders when enteral, calcium only if symptomatic, vitamin D status and KRT indications, with nephrology guidance. Key discriminator: phosphate retention and calcitriol loss lower calcium and raise PTH. Contrast: oliguric kidneys retain phosphate rather than excreting it excessively.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "AKI mineral disturbance",
+      "Hyperphosphataemia with hypocalcaemia from reduced phosphate excretion, calcitriol deficiency"
+     ],
+     [
+      "Why it fits",
+      "phosphate retention and calcitriol loss lower calcium and raise PTH."
+     ],
+     [
+      "Common confusion",
+      "Hypophosphataemia with hypercalcaemia because failing kidneys excrete phosphate excessively and retain calcium \u2014 oliguric kidneys retain phosphate rather than excreting it excessively."
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "KDIGO Clinical Practice Guideline for Acute Kidney Injury",
+  "Pediatric Continuous Renal Replacement Therapy guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

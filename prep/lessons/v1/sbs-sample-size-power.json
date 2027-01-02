@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "sbs-sample-size-power",
+ "subject": "ss-biostatistics",
+ "title": "Sample size, power, effect sizes and precision",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Sample size** starts primary estimand, clinically important effect, outcome variance/event rate, alpha, power, allocation, analysis, clustering, attrition, noncompliance and interim/adaptive features. Precision/CI width may be target estimation studies. Pilot data feasibility/variance uncertainty, not observed efficacy p value, inform definitive design. Key contrasts are inputs (effect, variance/events, alpha, power), inflate (attrition, clustering, noncompliance) and pilot (feasibility, variance, progression criteria). Related points include sample size determinants and pilot trial interpretation, which follow from the mechanism described above.",
+   "say": "Sample size starts primary estimand, clinically important effect, outcome variance/event rate, alpha, power, allocation, analysis, clustering, attrition, noncompliance and interim/adaptive features. Precision/CI width may be target estimation studies. Pilot data feasibility/variance uncertainty, not observed efficacy p value, inform definitive design. Key contrasts are inputs (effect, variance/events, alpha, power), inflate (attrition, clustering, noncompliance) and pilot (feasibility, variance, progression criteria). Related points include sample size determinants and pilot trial interpretation, which follow from the mechanism described above.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Inputs",
+      "Effect, variance/events, alpha, power"
+     ],
+     [
+      "Inflate",
+      "Attrition, clustering, noncompliance"
+     ],
+     [
+      "Pilot",
+      "Feasibility, variance, progression criteria"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Power** is probability detect specified effect if true, not probability treatment works or post hoc observed power. Confidence interval shows compatible effects; non-significant underpowered trial inconclusive, significant huge trial may trivial effect. Assurance/Bayesian predictive probability integrates parameter uncertainty design success. For revision, compare interpret (pre-study detection probability) with report (effect estimate, CI, absolute impact) and avoid (post hoc power observed effect). This also underpins cluster design effect ICC and non-inferiority margin CI in clinical and examination practice.",
+   "say": "Power is probability detect specified effect if true, not probability treatment works or post hoc observed power. Confidence interval shows compatible effects; non-significant underpowered trial inconclusive, significant huge trial may trivial effect. Assurance/Bayesian predictive probability integrates parameter uncertainty design success. For revision, compare interpret (pre-study detection probability) with report (effect estimate, CI, absolute impact) and avoid (post hoc power observed effect). This also underpins cluster design effect ICC and non-inferiority margin CI in clinical and examination practice.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Interpret",
+      "Pre-study detection probability"
+     ],
+     [
+      "Report",
+      "Effect estimate, CI, absolute impact"
+     ],
+     [
+      "Avoid",
+      "Post hoc power observed effect"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cluster/stepped wedge** power depends clusters, size variation, ICC, cluster autocorrelation, calendar trends, implementation lag. Design effect inflates individual sample; more clusters usually efficiency. Mixed/GEE analysis, small-sample corrections, randomisation constraints baseline balance and CONSORT cluster reporting are essential. The table summarises design effect (1+(m-1)ICC), stepped wedge (time effects, steps, autocorrelation) and analysis (mixed/GEE, cluster robust, small correction) side by side. The same principles explain equivalence TOST bioequivalence and interim alpha spending, so link them when revising this topic.",
+   "say": "Cluster/stepped wedge power depends clusters, size variation, ICC, cluster autocorrelation, calendar trends, implementation lag. Design effect inflates individual sample; more clusters usually efficiency. Mixed/GEE analysis, small-sample corrections, randomisation constraints baseline balance and CONSORT cluster reporting are essential. The table summarises design effect (1+(m-1)ICC), stepped wedge (time effects, steps, autocorrelation) and analysis (mixed/GEE, cluster robust, small correction) side by side. The same principles explain equivalence TOST bioequivalence and interim alpha spending, so link them when revising this topic.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Design effect",
+      "1+(m-1)ICC"
+     ],
+     [
+      "Stepped wedge",
+      "Time effects, steps, autocorrelation"
+     ],
+     [
+      "Analysis",
+      "Mixed/GEE, cluster robust, small correction"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Non-inferiority/equivalence** margins pre-specified clinical preservation standard effect, assay sensitivity, adherence and both ITT/per-protocol analyses. CI position margin decides, not superiority p non-significance. Equivalence two margins TOST; bioequivalence 90% CI 80-125%. Sample size margin, variance, true difference assumptions sensitive. Remember the distinctions between non-inferiority (upper CI below margin), equivalence (CI within both margins) and validity (assay sensitivity, adherence, margin justification). Candidates should also connect this with blinded sample size re-estimation and bayesian borrowing priors when working through scenarios.",
+   "say": "Non-inferiority/equivalence margins pre-specified clinical preservation standard effect, assay sensitivity, adherence and both ITT/per-protocol analyses. CI position margin decides, not superiority p non-significance. Equivalence two margins TOST; bioequivalence 90% CI 80-125%. Sample size margin, variance, true difference assumptions sensitive. Remember the distinctions between non-inferiority (upper CI below margin), equivalence (CI within both margins) and validity (assay sensitivity, adherence, margin justification). Candidates should also connect this with blinded sample size re-estimation and bayesian borrowing priors when working through scenarios.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Non-inferiority",
+      "Upper CI below margin"
+     ],
+     [
+      "Equivalence",
+      "CI within both margins"
+     ],
+     [
+      "Validity",
+      "Assay sensitivity, adherence, margin justification"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Adaptive/group sequential** interim efficacy/futility, sample re-estimation, dose finding, platform arms, enrichment can improve efficiency/ethics if pre-specified simulations, alpha spending, DSMB firewall and decision rules. Unblinded optional stopping, post hoc eligibility/subgroup rescue and non-concurrent controls bias inference. Useful anchors here are group sequential (alpha spending, DSMB, stopping rules), adaptation (simulations, error control, governance) and platform (concurrent controls, time trends, multiplicity). Further applications include effect size clinical importance and diagnostic accuracy sample size, both dependent on the distinctions made here.",
+   "say": "Adaptive/group sequential interim efficacy/futility, sample re-estimation, dose finding, platform arms, enrichment can improve efficiency/ethics if pre-specified simulations, alpha spending, DSMB firewall and decision rules. Unblinded optional stopping, post hoc eligibility/subgroup rescue and non-concurrent controls bias inference. Useful anchors here are group sequential (alpha spending, DSMB, stopping rules), adaptation (simulations, error control, governance) and platform (concurrent controls, time trends, multiplicity). Further applications include effect size clinical importance and diagnostic accuracy sample size, both dependent on the distinctions made here.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Group sequential",
+      "Alpha spending, DSMB, stopping rules"
+     ],
+     [
+      "Adaptation",
+      "Simulations, error control, governance"
+     ],
+     [
+      "Platform",
+      "Concurrent controls, time trends, multiplicity"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Factorial/crossover** factorial main effects efficient no interaction, interaction power low; crossover within-person stable reversible conditions adequate washout, period/carryover modelled. Estimands, adherence, contamination, dropout and cell/sequence reporting determine validity beyond sample arithmetic. In short: factorial means main effects pool, interaction costly, crossover means washout, stable disease, period effects, and report means cells/sequences, adherence, estimand. This framework also helps interpret survival events power and factorial trial interaction power without memorising isolated facts.",
+   "say": "Factorial/crossover factorial main effects efficient no interaction, interaction power low; crossover within-person stable reversible conditions adequate washout, period/carryover modelled. Estimands, adherence, contamination, dropout and cell/sequence reporting determine validity beyond sample arithmetic. In short: factorial means main effects pool, interaction costly, crossover means washout, stable disease, period effects, and report means cells/sequences, adherence, estimand. This framework also helps interpret survival events power and factorial trial interaction power without memorising isolated facts.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Factorial",
+      "Main effects pool, interaction costly"
+     ],
+     [
+      "Crossover",
+      "Washout, stable disease, period effects"
+     ],
+     [
+      "Report",
+      "Cells/sequences, adherence, estimand"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Missing/multiplicity** prevention follow-up, estimand intercurrent events, multiple imputation MAR and MNAR sensitivity; sample inflation power not bias cure. Multiple outcomes/subgroups/interim looks hierarchy, alpha allocation, gatekeeping/FDR by confirmatory/exploratory purpose, all protocol outcomes reported. The pattern to retain is missing (prevent, impute, tipping-point sensitivity), multiplicity (hierarchy, Holm/Bonferroni, FDR exploratory) and subgroups (interaction, pre-specify, shrinkage). When applying this at the bedside, keep crossover carryover washout and stepped wedge secular trends in mind alongside the main pattern.",
+   "say": "Missing/multiplicity prevention follow-up, estimand intercurrent events, multiple imputation MAR and MNAR sensitivity; sample inflation power not bias cure. Multiple outcomes/subgroups/interim looks hierarchy, alpha allocation, gatekeeping/FDR by confirmatory/exploratory purpose, all protocol outcomes reported. The pattern to retain is missing (prevent, impute, tipping-point sensitivity), multiplicity (hierarchy, Holm/Bonferroni, FDR exploratory) and subgroups (interaction, pre-specify, shrinkage). When applying this at the bedside, keep crossover carryover washout and stepped wedge secular trends in mind alongside the main pattern.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Missing",
+      "Prevent, impute, tipping-point sensitivity"
+     ],
+     [
+      "Multiplicity",
+      "Hierarchy, Holm/Bonferroni, FDR exploratory"
+     ],
+     [
+      "Subgroups",
+      "Interaction, pre-specify, shrinkage"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Special designs** diagnostic accuracy diseased/non-diseased denominators prevalence, survival events/follow-up, rare disease Bayesian borrowing priors/sensitivity, dose-finding toxicity simulations. Protocol, statistical analysis plan, simulations/code, assumptions sensitivity and CONSORT extensions make sample size reproducible rather than ritual number. Examination answers should separate diagnostic (sensitivity/specificity denominators, spectrum), survival (events, accrual, follow-up, censoring) and rare/Bayesian (priors, borrowing, operating characteristics). The reasoning extends to CRM dose finding simulations and eligibility change estimand, which are common variations on this theme.",
+   "say": "Special designs diagnostic accuracy diseased/non-diseased denominators prevalence, survival events/follow-up, rare disease Bayesian borrowing priors/sensitivity, dose-finding toxicity simulations. Protocol, statistical analysis plan, simulations/code, assumptions sensitivity and CONSORT extensions make sample size reproducible rather than ritual number. Examination answers should separate diagnostic (sensitivity/specificity denominators, spectrum), survival (events, accrual, follow-up, censoring) and rare/Bayesian (priors, borrowing, operating characteristics). The reasoning extends to CRM dose finding simulations and eligibility change estimand, which are common variations on this theme.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Diagnostic",
+      "Sensitivity/specificity denominators, spectrum"
+     ],
+     [
+      "Survival",
+      "Events, accrual, follow-up, censoring"
+     ],
+     [
+      "Rare/Bayesian",
+      "Priors, borrowing, operating characteristics"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "CONSORT 2010 statement",
+  "Altman DG. Practical Statistics for Medical Research"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,271 @@
+{
+ "v": 1,
+ "module": "mh-suicide",
+ "subject": "mental-health",
+ "title": "Suicide Risk Assessment and Safety Planning",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Asking directly** about suicidal thoughts does not implant the idea or increase risk; it enables assessment of intent, plan, means and protective factors and collaborative safety planning. Enquiry should be empathic, non-judgemental and culturally sensitive, followed by appropriate response rather than tick-box documentation. Avoidance from clinician discomfort misses prevention opportunities.",
+   "say": "Asking directly about suicidal thoughts does not implant the idea or increase risk; it enables assessment of intent, plan, means and protective factors and collaborative safety planning. Enquiry should be empathic, non-judgemental and culturally sensitive, followed by appropriate response rather than tick-box documentation. Avoidance from clinician discomfort misses prevention opportunities.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Ask directly"
+     },
+     {
+      "id": "b",
+      "label": "Assess intent, plan, means"
+     },
+     {
+      "id": "c",
+      "label": "Safety plan together"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Psychosocial assessment** after self-harm explores circumstances, intent and planning, current ideation, hopelessness, depression, substance use, previous attempts, access to means, social support and reasons for living. Regret after an overdose is relevant but does not erase risk, and risk scores do not predict individual suicide reliably or replace clinical formulation.",
+   "say": "Psychosocial assessment after self-harm explores circumstances, intent and planning, current ideation, hopelessness, depression, substance use, previous attempts, access to means, social support and reasons for living. Regret after an overdose is relevant but does not erase risk, and risk scores do not predict individual suicide reliably or replace clinical formulation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Intent",
+      "Plan, precautions, note"
+     ],
+     [
+      "Context",
+      "Depression, alcohol, loss"
+     ],
+     [
+      "Protection",
+      "Support, reasons for living"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Imminent risk** combines plan, means, timeframe and intent, especially with older age, male sex, bereavement, depression, pain, alcohol and isolation. Immediate actions are staying with the person, removing means, urgent psychiatric assessment, treating underlying disorder and Mental Health Act assessment if admission is refused and criteria are met. No-suicide contracts do not prevent suicide.",
+   "say": "Imminent risk combines plan, means, timeframe and intent, especially with older age, male sex, bereavement, depression, pain, alcohol and isolation. Immediate actions are staying with the person, removing means, urgent psychiatric assessment, treating underlying disorder and Mental Health Act assessment if admission is refused and criteria are met. No-suicide contracts do not prevent suicide.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Imminent plan + means",
+     "points": [
+      "Urgent containment",
+      "Remove means, specialist review"
+     ]
+    },
+    "right": {
+     "title": "Passive thoughts, protective",
+     "points": [
+      "Safety plan",
+      "Close follow-up"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Means restriction** saves lives because suicidal crises are often brief and method substitution is incomplete. Pesticide locked storage, medication stockpile removal, firearm safety, barriers at heights and reduced pack sizes of analgesics lower fatal acts. Farmers with debt, alcohol use and pesticide access need practical social support, depression treatment and family involvement alongside means control.",
+   "say": "Means restriction saves lives because suicidal crises are often brief and method substitution is incomplete. Pesticide locked storage, medication stockpile removal, firearm safety, barriers at heights and reduced pack sizes of analgesics lower fatal acts. Farmers with debt, alcohol use and pesticide access need practical social support, depression treatment and family involvement alongside means control.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Identify lethal means"
+     },
+     {
+      "id": "b",
+      "label": "Restrict access"
+     },
+     {
+      "id": "c",
+      "label": "Treat drivers, follow up"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Psychosis and suicide** risk rises with command hallucinations, persecutory delusions, agitation, insomnia, substance use, recent discharge and hopeless insight into illness. Urgent admission, observation, antipsychotic treatment and family involvement are needed; detention may be required if treatment is refused and criteria met. Dismissing voices as unreal ignores their behavioural influence.",
+   "say": "Psychosis and suicide risk rises with command hallucinations, persecutory delusions, agitation, insomnia, substance use, recent discharge and hopeless insight into illness. Urgent admission, observation, antipsychotic treatment and family involvement are needed; detention may be required if treatment is refused and criteria met. Dismissing voices as unreal ignores their behavioural influence.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Command hallucinations",
+      "Acting on voices risk"
+     ],
+     [
+      "Agitation, insomnia",
+      "Acute danger signs"
+     ],
+     [
+      "Action",
+      "Admission, treat psychosis"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Post-discharge period** carries elevated suicide risk in days to weeks after psychiatric inpatient care, when symptoms persist, support drops and stressors return. Follow-up within days, assertive contact after missed appointments, family involvement, medication supply, safety plan review and crisis routes are prevention priorities. Withdrawal and giving away possessions are warning signs.",
+   "say": "Post-discharge period carries elevated suicide risk in days to weeks after psychiatric inpatient care, when symptoms persist, support drops and stressors return. Follow-up within days, assertive contact after missed appointments, family involvement, medication supply, safety plan review and crisis routes are prevention priorities. Withdrawal and giving away possessions are warning signs.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Discharge from inpatient care"
+     },
+     {
+      "id": "b",
+      "label": "Follow-up within days"
+     },
+     {
+      "id": "c",
+      "label": "Assertive outreach if missed"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Adolescent confidentiality** is respected according to competence, but suicidal plan with access to means justifies sharing information with parents or carers and safeguarding or mental health services, explaining to the young person what will be shared and why. Means removal, urgent assessment and school safety planning follow; secrecy in imminent risk can be fatal.",
+   "say": "Adolescent confidentiality is respected according to competence, but suicidal plan with access to means justifies sharing information with parents or carers and safeguarding or mental health services, explaining to the young person what will be shared and why. Means removal, urgent assessment and school safety planning follow; secrecy in imminent risk can be fatal.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Serious harm risk",
+     "points": [
+      "Share proportionately",
+      "Explain to young person"
+     ]
+    },
+    "right": {
+     "title": "Low risk, competent",
+     "points": [
+      "Respect confidentiality",
+      "Agree review plan"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Chronic suicidal thoughts** in borderline personality disorder need consistent crisis planning, dialectical behaviour therapy skills, treatment of comorbidity and means restriction, reserving admission for acute escalating intent, psychosis or medical severity. Repeated long admissions may not reduce long-term risk, while dismissing low-lethality overdoses misses escalation to a fatal act.",
+   "say": "Chronic suicidal thoughts in borderline personality disorder need consistent crisis planning, dialectical behaviour therapy skills, treatment of comorbidity and means restriction, reserving admission for acute escalating intent, psychosis or medical severity. Repeated long admissions may not reduce long-term risk, while dismissing low-lethality overdoses misses escalation to a fatal act.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Chronic risk",
+      "Crisis plan, DBT skills"
+     ],
+     [
+      "Acute escalation",
+      "Admission assessment"
+     ],
+     [
+      "Always",
+      "Treat comorbidity, restrict means"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Key pearls** are ask directly about suicide, formulate intent, plan, means, context and protection rather than relying on scores, restrict lethal means, follow up assertively after discharge, and share information proportionately when serious harm threatens adolescents. Chronic risk needs crisis planning and skills, while imminent plan with means needs urgent containment.",
+   "say": "Key pearls are ask directly about suicide, formulate intent, plan, means, context and protection rather than relying on scores, restrict lethal means, follow up assertively after discharge, and share information proportionately when serious harm threatens adolescents. Chronic risk needs crisis planning and skills, while imminent plan with means needs urgent containment.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Ask directly"
+     },
+     {
+      "id": "b",
+      "label": "Formulate risk"
+     },
+     {
+      "id": "c",
+      "label": "Restrict means"
+     },
+     {
+      "id": "d",
+      "label": "Safety plan and follow-up"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE guideline NG225 Self-harm assessment and management",
+  "WHO suicide prevention guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

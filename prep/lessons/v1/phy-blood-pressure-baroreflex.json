@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "phy-blood-pressure-baroreflex",
+ "subject": "plab-physiology",
+ "title": "Blood pressure regulation, RAAS and shock physiology",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Mean arterial pressure calculation.** Mean arterial pressure approximates diastolic plus one-third pulse pressure at resting heart rates, 80 plus 13 equals 93 mmHg, because diastole lasts about twice systole. At high heart rates formula changes as diastolic time shortens. MAP drives organ perfusion pressure. Key discriminator: diastolic plus third pulse pressure gives mean arterial pressure resting. Contrast: simple average overweights systole shorter duration cardiac cycle.",
+   "say": "Mean arterial pressure calculation. Mean arterial pressure approximates diastolic plus one-third pulse pressure at resting heart rates, 80 plus 13 equals 93 mmHg, because diastole lasts about twice systole. At high heart rates formula changes as diastolic time shortens. MAP drives organ perfusion pressure. Key discriminator: diastolic plus third pulse pressure gives mean arterial pressure resting. Contrast: simple average overweights systole shorter duration cardiac cycle.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Mean arterial pressure calculation",
+      "About 93 mmHg, diastolic plus one-third pulse pressure because diastole occupies longer portion cardiac"
+     ],
+     [
+      "Why it fits",
+      "diastolic plus third pulse pressure gives mean arterial pressure resting."
+     ],
+     [
+      "Common confusion",
+      "About 100 mmHg, simple average systolic diastolic because systole diastole equal duration resting heart rate \u2014 simple average overweights systole shorter duration cardiac cycle."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Primary aldosteronism renin suppression.** Conn syndrome autonomous aldosterone causes sodium retention volume expansion hypertension, potassium hydrogen excretion, suppressing renin release. Secondary hyperaldosteronism from renal artery stenosis, heart failure or diuretics has high renin driving aldosterone. Aldosterone renin ratio screens primary disease. Volume status and vascular resistance together determine the appropriate shock treatment. Key discriminator: autonomous aldosterone suppresses renin distinguishing primary from secondary hyperaldosteronism. Contrast: adenoma secretes aldosterone, renin feedback suppressed not stimulated.",
+   "say": "Primary aldosteronism renin suppression. Conn syndrome autonomous aldosterone causes sodium retention volume expansion hypertension, potassium hydrogen excretion, suppressing renin release. Secondary hyperaldosteronism from renal artery stenosis, heart failure or diuretics has high renin driving aldosterone. Aldosterone renin ratio screens primary disease. Volume status and vascular resistance together determine the appropriate shock treatment. Key discriminator: autonomous aldosterone suppresses renin distinguishing primary from secondary hyperaldosteronism. Contrast: adenoma secretes aldosterone, renin feedback suppressed not stimulated.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Primary aldosteronism renin suppression",
+      "Autonomous aldosterone secretion suppresses renin through volume expansion"
+     ],
+     [
+      "Why it fits",
+      "autonomous aldosterone suppresses renin distinguishing primary from secondary hyperaldosteronism."
+     ],
+     [
+      "Common confusion",
+      "Primary aldosteronism renin high because adrenal adenoma secretes renin stimulating aldosterone production secondarily \u2014 adenoma secretes aldosterone, renin feedback suppressed not stimulated."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cardiogenic shock haemodynamics.** Cardiogenic shock pump failure reduces stroke volume output, sympathetic vasoconstriction raises resistance cool skin, blood backs pulmonary systemic veins raising wedge JVP oedema. Treatment reperfusion, inotropes vasopressors careful fluids mechanical support specialist, avoid pure vasodilation hypotension. Volume status and vascular resistance together determine the appropriate shock treatment. Key discriminator: low output high resistance raised filling pressures define cardiogenic shock. Contrast: pump failure cannot sustain high output low wedge pulmonary emptying pattern.",
+   "say": "Cardiogenic shock haemodynamics. Cardiogenic shock pump failure reduces stroke volume output, sympathetic vasoconstriction raises resistance cool skin, blood backs pulmonary systemic veins raising wedge JVP oedema. Treatment reperfusion, inotropes vasopressors careful fluids mechanical support specialist, avoid pure vasodilation hypotension. Volume status and vascular resistance together determine the appropriate shock treatment. Key discriminator: low output high resistance raised filling pressures define cardiogenic shock. Contrast: pump failure cannot sustain high output low wedge pulmonary emptying pattern.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Cardiogenic shock haemodynamics",
+      "Low cardiac output, high systemic vascular resistance compensatory, raised filling pressures pulmonary capillary wedge"
+     ],
+     [
+      "Why it fits",
+      "low output high resistance raised filling pressures define cardiogenic shock."
+     ],
+     [
+      "Common confusion",
+      "High cardiac output, low resistance, low wedge pressure because pump failure vasodilates and empties pulmonary circulation \u2014 pump failure cannot sustain high output low wedge pulmonary emptying pattern."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Neurogenic orthostatic hypotension.** Orthostatic hypotension drop systolic at least 20 or diastolic 10 within three minutes standing. Neurogenic causes baroreflex arc failure, heart rate rise blunted under 15 bpm, supine hypertension from denervation sensitivity. Non-neurogenic hypovolaemia usually compensatory tachycardia. Perfusion signs and lactate reveal tissue consequences beyond the measured arterial pressure. Key discriminator: baroreflex sympathetic failure blunts tachycardia vasoconstriction standing. Contrast: autonomic failure impairs sympathetic response, not exaggerates tachycardia.",
+   "say": "Neurogenic orthostatic hypotension. Orthostatic hypotension drop systolic at least 20 or diastolic 10 within three minutes standing. Neurogenic causes baroreflex arc failure, heart rate rise blunted under 15 bpm, supine hypertension from denervation sensitivity. Non-neurogenic hypovolaemia usually compensatory tachycardia. Perfusion signs and lactate reveal tissue consequences beyond the measured arterial pressure. Key discriminator: baroreflex sympathetic failure blunts tachycardia vasoconstriction standing. Contrast: autonomic failure impairs sympathetic response, not exaggerates tachycardia.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Neurogenic orthostatic hypotension",
+      "Baroreceptor afferent or sympathetic efferent failure prevents compensatory tachycardia vasoconstriction on standing, causing orthostatic hypotension"
+     ],
+     [
+      "Why it fits",
+      "baroreflex sympathetic failure blunts tachycardia vasoconstriction standing."
+     ],
+     [
+      "Common confusion",
+      "Excess vagal withdrawal tachycardia because autonomic failure exaggerates baroreceptor sympathetic response standing \u2014 autonomic failure impairs sympathetic response, not exaggerates tachycardia."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**ANP physiology role.** ANP from atrial myocytes stretch causes afferent arteriolar dilation, inhibits sodium reabsorption collecting duct, suppresses renin aldosterone ADH, vasodilates, promoting natriuresis diuresis lowering volume pressure. BNP ventricular stretch heart failure biomarker similar actions. Perfusion signs and lactate reveal tissue consequences beyond the measured arterial pressure. Key discriminator: ANP natriuretic vasodilator counteracts volume overload atrial stretch. Contrast: ANP lowers pressure volume, not pressor sodium retention hormone.",
+   "say": "ANP physiology role. ANP from atrial myocytes stretch causes afferent arteriolar dilation, inhibits sodium reabsorption collecting duct, suppresses renin aldosterone ADH, vasodilates, promoting natriuresis diuresis lowering volume pressure. BNP ventricular stretch heart failure biomarker similar actions. Perfusion signs and lactate reveal tissue consequences beyond the measured arterial pressure. Key discriminator: ANP natriuretic vasodilator counteracts volume overload atrial stretch. Contrast: ANP lowers pressure volume, not pressor sodium retention hormone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "ANP physiology role",
+      "Counter-regulatory volume pressure hormone promoting natriuresis vasodilation reducing preload afterload when atrial"
+     ],
+     [
+      "Why it fits",
+      "ANP natriuretic vasodilator counteracts volume overload atrial stretch."
+     ],
+     [
+      "Common confusion",
+      "Pressor hormone vasoconstriction sodium retention raising blood pressure during atrial stretch volume overload states \u2014 ANP lowers pressure volume, not pressor sodium retention hormone."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Shock index interpretation.** Shock index HR/SBP normal about 0.5-0.7, above 0.9 associated occult hypoperfusion, transfusion, mortality trauma obstetric haemorrhage. Tachycardia hypotension ratio 1.4 severe shock. Beta-blockers, age, pregnancy, athletic bradycardia affect interpretation. Baroreceptor, renal and hormonal mechanisms operate over seconds, hours and days respectively. Key discriminator: shock index above point nine signals significant shock transfusion risk. Contrast: threshold around point nine, ratio one point four markedly abnormal.",
+   "say": "Shock index interpretation. Shock index HR/SBP normal about 0.5-0.7, above 0.9 associated occult hypoperfusion, transfusion, mortality trauma obstetric haemorrhage. Tachycardia hypotension ratio 1.4 severe shock. Beta-blockers, age, pregnancy, athletic bradycardia affect interpretation. Baroreceptor, renal and hormonal mechanisms operate over seconds, hours and days respectively. Key discriminator: shock index above point nine signals significant shock transfusion risk. Contrast: threshold around point nine, ratio one point four markedly abnormal.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Shock index interpretation",
+      "Elevated shock index above 0.9 suggests significant hypovolaemia shock severity transfusion need"
+     ],
+     [
+      "Why it fits",
+      "shock index above point nine signals significant shock transfusion risk."
+     ],
+     [
+      "Common confusion",
+      "Normal shock index because heart rate systolic ratio below two typically excludes haemorrhagic shock trauma \u2014 threshold around point nine, ratio one point four markedly abnormal."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hypertension target organ damage.** Chronic hypertension causes vascular remodelling, arteriolosclerosis, endothelial dysfunction, LVH diastolic dysfunction, nephrosclerosis proteinuria, retinopathy, stroke coronary disease. Baroreceptors reset higher pressure. Blood pressure control reduces cardiovascular renal events, target organ assessment guides risk. Baroreceptor, renal and hormonal mechanisms operate over seconds, hours and days respectively. Key discriminator: chronic pressure remodelling arterioles organs causes hypertensive target damage. Contrast: damage from sustained high pressure transmission, not acute vasodilation leak.",
+   "say": "Hypertension target organ damage. Chronic hypertension causes vascular remodelling, arteriolosclerosis, endothelial dysfunction, LVH diastolic dysfunction, nephrosclerosis proteinuria, retinopathy, stroke coronary disease. Baroreceptors reset higher pressure. Blood pressure control reduces cardiovascular renal events, target organ assessment guides risk. Baroreceptor, renal and hormonal mechanisms operate over seconds, hours and days respectively. Key discriminator: chronic pressure remodelling arterioles organs causes hypertensive target damage. Contrast: damage from sustained high pressure transmission, not acute vasodilation leak.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Hypertension target organ damage",
+      "Arteriolar medial hypertrophy remodelling increased resistance, endothelial dysfunction, pressure transmission glomeruli retina heart causing hypertensive organ injury"
+     ],
+     [
+      "Why it fits",
+      "chronic pressure remodelling arterioles organs causes hypertensive target damage."
+     ],
+     [
+      "Common confusion",
+      "Acute vasodilation capillary leak because chronic hypertension target damage results low perfusion pressure organs \u2014 damage from sustained high pressure transmission, not acute vasodilation leak."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Addison electrolyte mechanism.** Primary adrenal insufficiency cortisol aldosterone deficiency causes salt wasting volume depletion hypotension, hyponatraemia, hyperkalaemia metabolic acidosis, hypoglycaemia, ACTH melanocyte stimulation hyperpigmentation. Secondary pituitary failure aldosterone largely preserved RAAS, less hyperkalaemia pigmentation. Volume status and vascular resistance together determine the appropriate shock treatment. Key discriminator: aldosterone cortisol deficiency salt loss potassium retention hypotension Addison pattern. Contrast: aldosterone excess opposite hypokalaemia hypertension sodium retention Conn syndrome.",
+   "say": "Addison electrolyte mechanism. Primary adrenal insufficiency cortisol aldosterone deficiency causes salt wasting volume depletion hypotension, hyponatraemia, hyperkalaemia metabolic acidosis, hypoglycaemia, ACTH melanocyte stimulation hyperpigmentation. Secondary pituitary failure aldosterone largely preserved RAAS, less hyperkalaemia pigmentation. Volume status and vascular resistance together determine the appropriate shock treatment. Key discriminator: aldosterone cortisol deficiency salt loss potassium retention hypotension Addison pattern. Contrast: aldosterone excess opposite hypokalaemia hypertension sodium retention Conn syndrome.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Addison electrolyte mechanism",
+      "Aldosterone deficiency renal sodium loss potassium hydrogen retention, cortisol deficiency impaired vascular tone"
+     ],
+     [
+      "Why it fits",
+      "aldosterone cortisol deficiency salt loss potassium retention hypotension Addison pattern."
+     ],
+     [
+      "Common confusion",
+      "Aldosterone excess sodium retention potassium loss because Addison adrenal failure secretes mineralocorticoid autonomously \u2014 aldosterone excess opposite hypokalaemia hypertension sodium retention Conn syndrome."
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Guyton and Hall Textbook of Medical Physiology",
+  "Ganong's Review of Medical Physiology"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

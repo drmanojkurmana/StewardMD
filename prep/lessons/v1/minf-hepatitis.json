@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "minf-hepatitis",
+ "subject": "mrcp-infectious-diseases",
+ "title": "Viral hepatitis and liver infections",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Viral hepatitis** A and E are usually acute self-limited with fulminant risk in pregnancy, older age or chronic liver disease; B and C cause chronic fibrosis, cirrhosis and hepatocellular carcinoma. Serology patterns HBsAg, anti-HBc IgM or total, anti-HBs, HBeAg, HBV DNA, HCV RNA, HAV and HEV IgM distinguish acute, chronic, resolved, vaccine immunity and reactivation risk before immunosuppression. Remember hbsag positive, igm anti-hbc positive: Acute hepatitis B.",
+   "say": "Viral hepatitis A and E are usually acute self-limited with fulminant risk in pregnancy, older age or chronic liver disease; B and C cause chronic fibrosis, cirrhosis and hepatocellular carcinoma. Serology patterns HBsAg, anti-HBc IgM or total, anti-HBs, HBeAg, HBV DNA, HCV RNA, HAV and HEV IgM distinguish acute, chronic, resolved, vaccine immunity and reactivation risk before immunosuppression. Remember hbsag positive, igm anti-hbc positive: Acute hepatitis B.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Pattern",
+     "Interpretation"
+    ],
+    "rows": [
+     [
+      "HBsAg positive, IgM anti-HBc positive",
+      "Acute hepatitis B"
+     ],
+     [
+      "HBsAg positive, DNA high, fibrosis",
+      "Chronic HBV treatment assessment"
+     ],
+     [
+      "Anti-HBc positive, HBsAg negative, rituximab planned",
+      "Reactivation prophylaxis assessment"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hepatitis B treatment** tenofovir or entecavir suppresses replication in active chronic disease, cirrhosis, high DNA with ALT or fibrosis, family HCC, pregnancy high viral load and immunosuppression prophylaxis, with renal, bone, adherence and resistance monitoring. Newborn vaccine plus immunoglobulin and maternal tenofovir where viral load high prevent perinatal chronic infection; household and sexual contacts need testing and vaccination. Remember pregnancy dna very high: Maternal tenofovir assessment, newborn prophylaxis.",
+   "say": "Hepatitis B treatment tenofovir or entecavir suppresses replication in active chronic disease, cirrhosis, high DNA with ALT or fibrosis, family HCC, pregnancy high viral load and immunosuppression prophylaxis, with renal, bone, adherence and resistance monitoring. Newborn vaccine plus immunoglobulin and maternal tenofovir where viral load high prevent perinatal chronic infection; household and sexual contacts need testing and vaccination. Remember pregnancy dna very high: Maternal tenofovir assessment, newborn prophylaxis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Indication",
+     "Action"
+    ],
+    "rows": [
+     [
+      "F3 fibrosis, DNA high",
+      "Antiviral, HCC surveillance"
+     ],
+     [
+      "Pregnancy DNA very high",
+      "Maternal tenofovir assessment, newborn prophylaxis"
+     ],
+     [
+      "Anti-HBc positive, rituximab",
+      "Screen, prophylaxis, DNA monitoring"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hepatitis C cure** direct-acting antivirals 8-12 weeks achieve sustained virological response over 95%, reducing cirrhosis, HCC, mortality and transmission, with drug interaction, HBV reactivation, pregnancy and reinfection counselling. Cirrhosis HCC and varices surveillance continue after cure; harm reduction, needle exchange, opioid substitution and repeat testing prevent reinfection in ongoing exposure risk.",
+   "say": "Hepatitis C cure direct-acting antivirals 8-12 weeks achieve sustained virological response over 95%, reducing cirrhosis, HCC, mortality and transmission, with drug interaction, HBV reactivation, pregnancy and reinfection counselling. Cirrhosis HCC and varices surveillance continue after cure; harm reduction, needle exchange, opioid substitution and repeat testing prevent reinfection in ongoing exposure risk.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Step",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "DAA regimen",
+      "Genotype, fibrosis, interactions, adherence"
+     ],
+     [
+      "After cure cirrhosis",
+      "Six-monthly HCC ultrasound, varices assessment"
+     ],
+     [
+      "Ongoing injecting risk",
+      "Harm reduction, reinfection testing"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Acute liver failure and decompensation** encephalopathy, coagulopathy, jaundice, hypoglycaemia, renal failure, acidosis, ascites infection, variceal bleeding and acute-on-chronic failure need resuscitation, cause treatment such as N-acetylcysteine, antibiotics, albumin, endoscopy, lactulose, electrolyte correction, critical care and urgent transplant centre referral. Correcting INR number without bleeding masks prognosis and delays assessment.",
+   "say": "Acute liver failure and decompensation encephalopathy, coagulopathy, jaundice, hypoglycaemia, renal failure, acidosis, ascites infection, variceal bleeding and acute-on-chronic failure need resuscitation, cause treatment such as N-acetylcysteine, antibiotics, albumin, endoscopy, lactulose, electrolyte correction, critical care and urgent transplant centre referral. Correcting INR number without bleeding masks prognosis and delays assessment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Syndrome",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Paracetamol ALF",
+      "NAC, critical care, transplant referral"
+     ],
+     [
+      "Spontaneous bacterial peritonitis",
+      "Antibiotics, albumin, secondary prophylaxis"
+     ],
+     [
+      "Variceal bleed",
+      "Vasoactive drugs, antibiotics, endoscopy, banding"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Biliary infection and obstruction** cholangitis Charcot triad hypotension, cholecystitis, choledocholithiasis and biliary atresia pale stools conjugated jaundice need imaging, antibiotics, resuscitation and drainage or surgical timing assessment. Viral hepatitis supportive care does not relieve obstructed infected bile duct or atretic biliary tree where Kasai window determines native liver survival.",
+   "say": "Biliary infection and obstruction cholangitis Charcot triad hypotension, cholecystitis, choledocholithiasis and biliary atresia pale stools conjugated jaundice need imaging, antibiotics, resuscitation and drainage or surgical timing assessment. Viral hepatitis supportive care does not relieve obstructed infected bile duct or atretic biliary tree where Kasai window determines native liver survival.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Condition",
+     "Source control"
+    ],
+    "rows": [
+     [
+      "Acute cholangitis",
+      "ERCP drainage assessment, IV antibiotics"
+     ],
+     [
+      "Biliary atresia",
+      "Kasai portoenterostomy timing, hepatology surgery"
+     ],
+     [
+      "Choledochal cyst",
+      "Excision, hepaticojejunostomy planning"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Liver abscess and parasites** pyogenic Klebsiella or E. coli abscess, amoebic Entamoeba abscess and hydatid cyst differ by exposure, imaging, serology, eosinophilia and daughter vesicles. Antibiotics plus drainage, metronidazole plus luminal agent, or albendazole with surgical PAIR precautions respectively prevent rupture, sepsis, anaphylaxis and dissemination; unprotected hydatid drainage or biopsy is dangerous.",
+   "say": "Liver abscess and parasites pyogenic Klebsiella or E. coli abscess, amoebic Entamoeba abscess and hydatid cyst differ by exposure, imaging, serology, eosinophilia and daughter vesicles. Antibiotics plus drainage, metronidazole plus luminal agent, or albendazole with surgical PAIR precautions respectively prevent rupture, sepsis, anaphylaxis and dissemination; unprotected hydatid drainage or biopsy is dangerous.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Abscess",
+     "Treatment"
+    ],
+    "rows": [
+     [
+      "Pyogenic bacterial",
+      "IV antibiotics, drainage assessment"
+     ],
+     [
+      "Amoebic",
+      "Metronidazole, then paromomycin luminal agent"
+     ],
+     [
+      "Hydatid",
+      "Albendazole, specialist surgery or PAIR precautions"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Metabolic and autoimmune liver disease** autoimmune hepatitis steroids azathioprine, primary biliary cholangitis ursodeoxycholic acid, haemochromatosis venesection, Wilson copper chelation and alpha-1 antitrypsin deficiency lung liver surveillance need biopsy, autoantibodies, iron, copper, genetics and organ complication monitoring. Viral exclusion before immunosuppression and family cascade screening prevent irreversible liver, brain, heart and joint injury.",
+   "say": "Metabolic and autoimmune liver disease autoimmune hepatitis steroids azathioprine, primary biliary cholangitis ursodeoxycholic acid, haemochromatosis venesection, Wilson copper chelation and alpha-1 antitrypsin deficiency lung liver surveillance need biopsy, autoantibodies, iron, copper, genetics and organ complication monitoring. Viral exclusion before immunosuppression and family cascade screening prevent irreversible liver, brain, heart and joint injury.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Disease",
+     "Therapy"
+    ],
+    "rows": [
+     [
+      "Autoimmune hepatitis",
+      "Steroid induction, azathioprine maintenance"
+     ],
+     [
+      "Primary biliary cholangitis",
+      "UDCA, second-line assessment, bone care"
+     ],
+     [
+      "Haemochromatosis, Wilson",
+      "Venesection or copper chelation, family screening"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cirrhosis surveillance and transplant** varices, ascites, encephalopathy, HCC, nutrition, sarcopenia, vaccination, alcohol relapse prevention, medication review and transplant assessment by MELD, frailty, comorbidity, abstinence and psychosocial support run parallel with palliative planning. TIPS, band ligation, beta-blockers, diuretics, lactulose, rifaximin and albumin are selected by complication physiology, not applied universally. Liver follow-up integrates viral load or cure, fibrosis stage, platelet spleen varices, HCC ultrasound, alcohol, metabolic syndrome, vaccination household contacts, partner testing, harm reduction, mental health and transplant referral thresholds.",
+   "say": "Cirrhosis surveillance and transplant varices, ascites, encephalopathy, HCC, nutrition, sarcopenia, vaccination, alcohol relapse prevention, medication review and transplant assessment by MELD, frailty, comorbidity, abstinence and psychosocial support run parallel with palliative planning. TIPS, band ligation, beta-blockers, diuretics, lactulose, rifaximin and albumin are selected by complication physiology, not applied universally. Liver follow-up integrates viral load or cure, fibrosis stage, platelet spleen varices, HCC ultrasound, alcohol, metabolic syndrome, vaccination household contacts, partner testing, harm reduction, mental health and transplant referral thresholds.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Complication",
+     "Prevention or treatment"
+    ],
+    "rows": [
+     [
+      "Varices",
+      "Band ligation, non-selective beta-blocker assessment"
+     ],
+     [
+      "Ascites, SBP risk",
+      "Diuretics, albumin, prophylaxis after SBP"
+     ],
+     [
+      "HCC in cirrhosis",
+      "Six-monthly ultrasound surveillance"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "EASL Clinical Practice Guidelines on hepatitis B and C",
+  "NICE CG165 Hepatitis B (chronic): diagnosis and management",
+  "EASL decompensated cirrhosis and acute-on-chronic liver failure guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

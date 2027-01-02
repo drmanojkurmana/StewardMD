@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "ent-neck-lump-salivary",
+ "subject": "plab-ent",
+ "title": "Neck lumps, salivary gland disease and thyroid swelling",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Adult neck lump red flags** Persistent unexplained neck lump beyond three weeks, hard, fixed, supraclavicular, enlarging, or with hoarseness, dysphagia, otalgia, epistaxis, weight loss or smoking alcohol risk needs urgent ENT suspected cancer referral, nasendoscopy, imaging and fine-needle aspiration or core biopsy. Repeated antibiotics or excision before primary search delays staging and compromises head neck cancer treatment. Anchor points: >3 weeks \u2014 urgent ent, hard/fixed/supraclavicular \u2014 cancer pathway, do not excise \u2014 before assessment.",
+   "say": "Adult neck lump red flags Persistent unexplained neck lump beyond three weeks, hard, fixed, supraclavicular, enlarging, or with hoarseness, dysphagia, otalgia, epistaxis, weight loss or smoking alcohol risk needs urgent ENT suspected cancer referral, nasendoscopy, imaging and fine-needle aspiration or core biopsy. Repeated antibiotics or excision before primary search delays staging and compromises head neck cancer treatment. Anchor points: above 3 weeks \u2014 urgent ent, hard/fixed/supraclavicular \u2014 cancer pathway, do not excise \u2014 before assessment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      ">3 weeks",
+      "urgent ENT"
+     ],
+     [
+      "Hard/fixed/supraclavicular",
+      "cancer pathway"
+     ],
+     [
+      "Do not excise",
+      "before assessment"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Infective and reactive nodes** Tender mobile nodes with sore throat, fever, dental infection or scalp lesion suggest reactive lymphadenitis; EBV mononucleosis adds posterior nodes, splenomegaly, atypical lymphocytes and aminopenicillin rash. Supportive care, splenic rupture precautions, airway and jaundice safety-netting, HIV or toxoplasma testing selected cases, and review persistence distinguish infection from lymphoma or metastatic node requiring biopsy. Anchor points: ebv \u2014 posterior nodes, spleen, tender mobile \u2014 reactive likely, persistence \u2014 biopsy pathway.",
+   "say": "Infective and reactive nodes Tender mobile nodes with sore throat, fever, dental infection or scalp lesion suggest reactive lymphadenitis; EBV mononucleosis adds posterior nodes, splenomegaly, atypical lymphocytes and aminopenicillin rash. Supportive care, splenic rupture precautions, airway and jaundice safety-netting, HIV or toxoplasma testing selected cases, and review persistence distinguish infection from lymphoma or metastatic node requiring biopsy. Anchor points: ebv \u2014 posterior nodes, spleen, tender mobile \u2014 reactive likely, persistence \u2014 biopsy pathway.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "EBV",
+      "posterior nodes, spleen"
+     ],
+     [
+      "Tender mobile",
+      "reactive likely"
+     ],
+     [
+      "Persistence",
+      "biopsy pathway"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Lymphoma and TB** Painless rubbery nodes, B symptoms, pruritus, alcohol pain and Reed-Sternberg cells indicate Hodgkin lymphoma needing excisional biopsy and haematology staging. Chronic matted nodes, caseating granulomas, exposure or travel suggest tuberculous lymphadenitis needing microbiology, HIV test, imaging and anti-tuberculous therapy; fine-needle aspiration alone may miss lymphoma architecture or TB culture requirements. Anchor points: reed-sternberg \u2014 hodgkin, matted caseating \u2014 tb, excisional biopsy \u2014 lymphoma architecture.",
+   "say": "Lymphoma and TB Painless rubbery nodes, B symptoms, pruritus, alcohol pain and Reed-Sternberg cells indicate Hodgkin lymphoma needing excisional biopsy and haematology staging. Chronic matted nodes, caseating granulomas, exposure or travel suggest tuberculous lymphadenitis needing microbiology, HIV test, imaging and anti-tuberculous therapy; fine-needle aspiration alone may miss lymphoma architecture or TB culture requirements. Anchor points: reed-sternberg \u2014 hodgkin, matted caseating \u2014 tb, excisional biopsy \u2014 lymphoma architecture.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Reed-Sternberg",
+      "Hodgkin"
+     ],
+     [
+      "Matted caseating",
+      "TB"
+     ],
+     [
+      "Excisional biopsy",
+      "lymphoma architecture"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Parotid tumours** Slow painless superficial parotid mass is pleomorphic adenoma until proven otherwise, treated superficial parotidectomy facial nerve preservation after MRI and cytology. Bilateral cystic tail masses older male smoker suggest Warthin tumour. Pain, rapid growth, fixation, skin involvement or facial weakness indicates malignancy needing head neck MDT staging, neck assessment and adjuvant therapy planning. Anchor points: pleomorphic \u2014 slow, painless, warthin \u2014 bilateral cystic smoker, facial weakness \u2014 malignancy.",
+   "say": "Parotid tumours Slow painless superficial parotid mass is pleomorphic adenoma until proven otherwise, treated superficial parotidectomy facial nerve preservation after MRI and cytology. Bilateral cystic tail masses older male smoker suggest Warthin tumour. Pain, rapid growth, fixation, skin involvement or facial weakness indicates malignancy needing head neck MDT staging, neck assessment and adjuvant therapy planning. Anchor points: pleomorphic \u2014 slow, painless, warthin \u2014 bilateral cystic smoker, facial weakness \u2014 malignancy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Pleomorphic",
+      "slow, painless"
+     ],
+     [
+      "Warthin",
+      "bilateral cystic smoker"
+     ],
+     [
+      "Facial weakness",
+      "malignancy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Salivary obstruction and Sjogren** Meal-time submandibular pain swelling with duct stone is sialolithiasis causing obstructive sialadenitis, managed hydration, sialogogues, massage, antibiotics infection, imaging, sialendoscopy or gland excision recurrent disease. Dry eyes mouth, bilateral parotid enlargement, dental decay and anti-Ro indicate Sjogren syndrome with lymphoma surveillance, dental eye care and rheumatology follow-up. Anchor points: meal swelling \u2014 stone obstruction, sicca + anti-ro \u2014 sjogren, persistent gland \u2014 exclude lymphoma.",
+   "say": "Salivary obstruction and Sjogren Meal-time submandibular pain swelling with duct stone is sialolithiasis causing obstructive sialadenitis, managed hydration, sialogogues, massage, antibiotics infection, imaging, sialendoscopy or gland excision recurrent disease. Dry eyes mouth, bilateral parotid enlargement, dental decay and anti-Ro indicate Sjogren syndrome with lymphoma surveillance, dental eye care and rheumatology follow-up. Anchor points: meal swelling \u2014 stone obstruction, sicca + anti-ro \u2014 sjogren, persistent gland \u2014 exclude lymphoma.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Meal swelling",
+      "stone obstruction"
+     ],
+     [
+      "Sicca + anti-Ro",
+      "Sjogren"
+     ],
+     [
+      "Persistent gland",
+      "exclude lymphoma"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Congenital neck cysts** Midline lump moving swallowing and tongue protrusion is thyroglossal duct cyst, treated Sistrunk operation after infection settles and normal thyroid confirmed. Lateral anterior sternocleidomastoid cyst after infection suggests branchial cleft cyst in young adult, but adult cystic node must exclude HPV oropharyngeal cancer metastasis with nasendoscopy, imaging and p16 cytology before benign excision assumption. Anchor points: midline tongue movement \u2014 thyroglossal, lateral cyst \u2014 branchial possible, adult cystic node \u2014 hpv cancer exclusion.",
+   "say": "Congenital neck cysts Midline lump moving swallowing and tongue protrusion is thyroglossal duct cyst, treated Sistrunk operation after infection settles and normal thyroid confirmed. Lateral anterior sternocleidomastoid cyst after infection suggests branchial cleft cyst in young adult, but adult cystic node must exclude HPV oropharyngeal cancer metastasis with nasendoscopy, imaging and p16 cytology before benign excision assumption. Anchor points: midline tongue movement \u2014 thyroglossal, lateral cyst \u2014 branchial possible, adult cystic node \u2014 hpv cancer exclusion.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Midline tongue movement",
+      "thyroglossal"
+     ],
+     [
+      "Lateral cyst",
+      "branchial possible"
+     ],
+     [
+      "Adult cystic node",
+      "HPV cancer exclusion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Thyroid swelling** Diffuse goitre tremor eye protrusion suppressed TSH indicates Graves hyperthyroidism; painful post-viral thyroid transient thyrotoxicosis indicates subacute thyroiditis; solitary suspicious nodule needs ultrasound grading and fine-needle aspiration cytology because normal function does not exclude papillary cancer. Rapid hard mass stridor suggests anaplastic carcinoma airway emergency; large goitre Pemberton sign needs thoracic inlet imaging. Anchor points: graves \u2014 diffuse, eyes, trab, suspicious nodule \u2014 fna cytology, rapid stridor mass \u2014 anaplastic emergency.",
+   "say": "Thyroid swelling Diffuse goitre tremor eye protrusion suppressed TSH indicates Graves hyperthyroidism; painful post-viral thyroid transient thyrotoxicosis indicates subacute thyroiditis; solitary suspicious nodule needs ultrasound grading and fine-needle aspiration cytology because normal function does not exclude papillary cancer. Rapid hard mass stridor suggests anaplastic carcinoma airway emergency; large goitre Pemberton sign needs thoracic inlet imaging. Anchor points: graves \u2014 diffuse, eyes, trab, suspicious nodule \u2014 fna cytology, rapid stridor mass \u2014 anaplastic emergency.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Graves",
+      "diffuse, eyes, TRAb"
+     ],
+     [
+      "Suspicious nodule",
+      "FNA cytology"
+     ],
+     [
+      "Rapid stridor mass",
+      "anaplastic emergency"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Supraclavicular and HPV nodes** Left supraclavicular Virchow node signals abdominal or thoracic malignancy draining thoracic duct, needing imaging, endoscopy or testicular assessment and core biopsy. HPV-positive cystic cervical node with tonsil asymmetry indicates oropharyngeal squamous carcinoma, staged PET-CT and treated chemoradiotherapy or transoral surgery in MDT, not assumed branchial cyst or reactive node in adult neck lump pathway. Anchor points: virchow node \u2014 gi thoracic primary, hpv cystic node \u2014 tonsil tongue base, core biopsy \u2014 primary search.",
+   "say": "Supraclavicular and HPV nodes Left supraclavicular Virchow node signals abdominal or thoracic malignancy draining thoracic duct, needing imaging, endoscopy or testicular assessment and core biopsy. HPV-positive cystic cervical node with tonsil asymmetry indicates oropharyngeal squamous carcinoma, staged PET-CT and treated chemoradiotherapy or transoral surgery in MDT, not assumed branchial cyst or reactive node in adult neck lump pathway. Anchor points: virchow node \u2014 gi thoracic primary, hpv cystic node \u2014 tonsil tongue base, core biopsy \u2014 primary search.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Virchow node",
+      "GI thoracic primary"
+     ],
+     [
+      "HPV cystic node",
+      "tonsil tongue base"
+     ],
+     [
+      "Core biopsy",
+      "primary search"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG12 Suspected Cancer Recognition and Referral",
+  "ENT UK Neck Lump and Salivary Gland Guidance",
+  "British Thyroid Association Thyroid Nodule Guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

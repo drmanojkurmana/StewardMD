@@ -1,0 +1,282 @@
+{
+ "v": 1,
+ "module": "mneur-cns-infection",
+ "subject": "mrcp-neurology",
+ "title": "Meningitis, Encephalitis and CNS Infections",
+ "minutes": 9,
+ "steps": [
+  {
+   "tx": "**Separate meningitis from encephalitis.** Meningitis inflames meninges: fever, headache, neck stiffness, photophobia and vomiting, with consciousness often preserved early. Encephalitis inflames brain parenchyma: confusion, personality change, seizures, focal deficits and reduced consciousness. Overlap is common, so treat both pathways when presentation is mixed or uncertain. Document Glasgow Coma Scale, pupils, rash, seizures and focal signs serially, because early deterioration changes imaging, airway and critical-care decisions.",
+   "say": "Separate meningitis from encephalitis. Meningitis inflames meninges: fever, headache, neck stiffness, photophobia and vomiting, with consciousness often preserved early. Encephalitis inflames brain parenchyma: confusion, personality change, seizures, focal deficits and reduced consciousness. Overlap is common, so treat both pathways when presentation is mixed or uncertain. Document Glasgow Coma Scale, pupils, rash, seizures and focal signs serially, because early deterioration changes imaging, airway and critical-care decisions.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Meningitis",
+     "points": [
+      "Headache, neck stiffness",
+      "Photophobia"
+     ]
+    },
+    "right": {
+     "title": "Encephalitis",
+     "points": [
+      "Confusion, seizures",
+      "Focal neurology"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Bacterial meningitis is time-critical.** Streptococcus pneumoniae, Neisseria meningitidis and Haemophilus influenzae are classic causes; Listeria matters in older, pregnant or immunocompromised patients. Purpuric rash, shock or rapid deterioration suggests meningococcal sepsis. Blood cultures, lactate and immediate intravenous antibiotics must not wait for lumbar puncture or imaging.",
+   "say": "Bacterial meningitis is time-critical. Streptococcus pneumoniae, Neisseria meningitidis and Haemophilus influenzae are classic causes; Listeria matters in older, pregnant or immunocompromised patients. Purpuric rash, shock or rapid deterioration suggests meningococcal sepsis. Blood cultures, lactate and immediate intravenous antibiotics must not wait for lumbar puncture or imaging.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Recognise"
+     },
+     {
+      "id": "b",
+      "label": "Blood cultures"
+     },
+     {
+      "id": "c",
+      "label": "Antibiotics"
+     },
+     {
+      "id": "d",
+      "label": "Resuscitation"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Lumbar puncture timing:** perform promptly when safe, because cerebrospinal fluid cell count, protein, glucose, Gram stain, culture and PCR guide therapy. Delay puncture for shock, coagulopathy, focal neurology, seizures, papilloedema or reduced consciousness needing imaging first, but give antibiotics and aciclovir before delay when indicated.",
+   "say": "Lumbar puncture timing: perform promptly when safe, because cerebrospinal fluid cell count, protein, glucose, Gram stain, culture and PCR guide therapy. Delay puncture for shock, coagulopathy, focal neurology, seizures, papilloedema or reduced consciousness needing imaging first, but give antibiotics and aciclovir before delay when indicated.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "CSF pattern",
+     "Suggests"
+    ],
+    "rows": [
+     [
+      "Neutrophils, low glucose",
+      "Bacterial"
+     ],
+     [
+      "Lymphocytes, normal glucose",
+      "Viral"
+     ],
+     [
+      "Lymphocytes, low glucose",
+      "TB or fungal"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Empirical therapy covers likely organisms.** Third-generation cephalosporin is backbone; add amoxicillin for Listeria risk, vancomycin where resistant pneumococcus is a concern, and dexamethasone in suspected bacterial meningitis by guideline timing. Adjust rapidly with Gram stain, PCR, culture, allergies, age, immune state and local resistance patterns.",
+   "say": "Empirical therapy covers likely organisms. Third-generation cephalosporin is backbone; add amoxicillin for Listeria risk, vancomycin where resistant pneumococcus is a concern, and dexamethasone in suspected bacterial meningitis by guideline timing. Adjust rapidly with Gram stain, PCR, culture, allergies, age, immune state and local resistance patterns.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Risk",
+     "Add cover"
+    ],
+    "rows": [
+     [
+      "Age or immune suppression",
+      "Listeria cover"
+     ],
+     [
+      "Resistant pneumococcus risk",
+      "Vancomycin"
+     ],
+     [
+      "HSV possible",
+      "Aciclovir"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Herpes simplex encephalitis** targets medial temporal, orbitofrontal and insular cortex, causing fever, behavioural change, olfactory hallucinations, dysphasia and seizures. MRI temporal hyperintensity, EEG periodic discharges and lymphocytic CSF support diagnosis. Start intravenous aciclovir empirically; waiting for PCR confirmation worsens death and disability. Continue aciclovir until herpes PCR, imaging and clinical course make encephalitis unlikely, in discussion with neurology and microbiology specialists.",
+   "say": "Herpes simplex encephalitis targets medial temporal, orbitofrontal and insular cortex, causing fever, behavioural change, olfactory hallucinations, dysphasia and seizures. MRI temporal hyperintensity, EEG periodic discharges and lymphocytic CSF support diagnosis. Start intravenous aciclovir empirically; waiting for PCR confirmation worsens death and disability. Continue aciclovir until herpes PCR, imaging and clinical course make encephalitis unlikely, in discussion with neurology and microbiology specialists.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Temporal symptoms"
+     },
+     {
+      "id": "b",
+      "label": "MRI and CSF"
+     },
+     {
+      "id": "c",
+      "label": "Aciclovir now"
+     },
+     {
+      "id": "d",
+      "label": "PCR confirmation"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Viral meningitis** from enteroviruses, herpes simplex type 2 or mumps is usually lymphocytic with normal glucose and self-limited course, but early bacterial disease can mimic it. Herpes, varicella, HIV seroconversion, arboviruses and autoimmune encephalitis enter differential when seizures, movement disorder, dysautonomia or psychiatric features dominate.",
+   "say": "Viral meningitis from enteroviruses, herpes simplex type 2 or mumps is usually lymphocytic with normal glucose and self-limited course, but early bacterial disease can mimic it. Herpes, varicella, HIV seroconversion, arboviruses and autoimmune encephalitis enter differential when seizures, movement disorder, dysautonomia or psychiatric features dominate.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Viral meningitis",
+     "points": [
+      "Lymphocytic CSF",
+      "Usually supportive care"
+     ]
+    },
+    "right": {
+     "title": "Autoimmune encephalitis",
+     "points": [
+      "Subacute psychiatric change",
+      "Movement or autonomic features"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Tuberculous and fungal meningitis** evolve subacutely with headache, fever, cranial neuropathies, hyponatraemia, basal meningeal enhancement, hydrocephalus and infarcts. CSF often lymphocytic with very low glucose and high protein. HIV, travel, contacts and immune suppression raise risk; prolonged multidrug therapy and steroids need specialist supervision.",
+   "say": "Tuberculous and fungal meningitis evolve subacutely with headache, fever, cranial neuropathies, hyponatraemia, basal meningeal enhancement, hydrocephalus and infarcts. CSF often lymphocytic with very low glucose and high protein. HIV, travel, contacts and immune suppression raise risk; prolonged multidrug therapy and steroids need specialist supervision.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Clue",
+     "Think"
+    ],
+    "rows": [
+     [
+      "Subacute, basal exudates",
+      "Tuberculous meningitis"
+     ],
+     [
+      "Immunocompromised, raised pressure",
+      "Cryptococcal meningitis"
+     ],
+     [
+      "Cranial neuropathies",
+      "Basal meningeal disease"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Complications decide outcome.** Watch airway, seizures, raised intracranial pressure, hydrocephalus, stroke, hearing loss, disseminated intravascular coagulation and septic shock. Repeat imaging for deterioration, involve critical care, neurology, neurosurgery, microbiology and audiology, and notify public health for meningococcal or Haemophilus disease so contacts receive prophylaxis or vaccination advice.",
+   "say": "Complications decide outcome. Watch airway, seizures, raised intracranial pressure, hydrocephalus, stroke, hearing loss, disseminated intravascular coagulation and septic shock. Repeat imaging for deterioration, involve critical care, neurology, neurosurgery, microbiology and audiology, and notify public health for meningococcal or Haemophilus disease so contacts receive prophylaxis or vaccination advice.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Monitor neurology"
+     },
+     {
+      "id": "b",
+      "label": "Treat complications"
+     },
+     {
+      "id": "c",
+      "label": "Notify public health"
+     },
+     {
+      "id": "d",
+      "label": "Contact prophylaxis"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** fever plus headache needs meningism, rash, neurology, immune state and exposure history; fever plus confusion or seizures needs encephalitis treatment. Antibiotics and aciclovir early, lumbar puncture when safe, imaging for focal signs or reduced consciousness, and escalation for shock or raised pressure save brain and life. Arrange hearing, neuropsychology, rehabilitation and vaccination review after recovery, because cognitive, auditory and psychological sequelae are common and treatable.",
+   "say": "Exam synthesis: fever plus headache needs meningism, rash, neurology, immune state and exposure history; fever plus confusion or seizures needs encephalitis treatment. Antibiotics and aciclovir early, lumbar puncture when safe, imaging for focal signs or reduced consciousness, and escalation for shock or raised pressure save brain and life. Arrange hearing, neuropsychology, rehabilitation and vaccination review after recovery, because cognitive, auditory and psychological sequelae are common and treatable.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Presentation",
+     "First move"
+    ],
+    "rows": [
+     [
+      "Purpura and shock",
+      "Antibiotics, resuscitation"
+     ],
+     [
+      "Confusion and seizures",
+      "Aciclovir, MRI, CSF"
+     ],
+     [
+      "Focal signs",
+      "Imaging before LP"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "UK joint specialist societies guideline for management of suspected bacterial meningitis",
+  "Association of British Neurologists encephalitis guidelines",
+  "Harrison Principles of Internal Medicine"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

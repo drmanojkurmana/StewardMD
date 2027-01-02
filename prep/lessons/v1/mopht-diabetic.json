@@ -1,0 +1,256 @@
+{
+ "v": 1,
+ "module": "mopht-diabetic",
+ "subject": "mrcp-ophthalmology",
+ "title": "Diabetic Retinopathy and Maculopathy",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Diabetic retinopathy** is retinal microvascular damage from chronic hyperglycaemia, hypertension and dyslipidaemia. Pericyte loss and basement membrane thickening weaken capillaries, causing microaneurysms, haemorrhages and leakage. It is a leading cause of blindness in working-age adults, yet early disease is asymptomatic, which is why systematic retinal screening exists for every person with diabetes. Understanding staging, macular oedema and proliferative change as separate threats is the key skill that protects sight in diabetes.",
+   "say": "Diabetic retinopathy is retinal microvascular damage from chronic hyperglycaemia, hypertension and dyslipidaemia. Pericyte loss and basement membrane thickening weaken capillaries, causing microaneurysms, haemorrhages and leakage. It is a leading cause of blindness in working-age adults, yet early disease is asymptomatic, which is why systematic retinal screening exists for every person with diabetes. Understanding staging, macular oedema and proliferative change as separate threats is the key skill that protects sight in diabetes.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Driver",
+     "Effect"
+    ],
+    "rows": [
+     [
+      "Hyperglycaemia",
+      "Capillary damage"
+     ],
+     [
+      "Hypertension",
+      "Faster progression"
+     ],
+     [
+      "Screening",
+      "Finds silent disease early"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Non-proliferative retinopathy** shows microaneurysms, dot-blot haemorrhages, hard exudates and cotton-wool spots without new vessels. Severity grading guides surveillance interval and referral. Management is systemic: glucose, blood pressure and lipid control slow progression powerfully. Rapid glucose tightening can transiently worsen retinopathy, so changes are coordinated with diabetes and eye teams rather than made in isolation. This lesson works through recognition, investigation, treatment and follow-up in the order they arise in real clinical practice.",
+   "say": "Non-proliferative retinopathy shows microaneurysms, dot-blot haemorrhages, hard exudates and cotton-wool spots without new vessels. Severity grading guides surveillance interval and referral. Management is systemic: glucose, blood pressure and lipid control slow progression powerfully. Rapid glucose tightening can transiently worsen retinopathy, so changes are coordinated with diabetes and eye teams rather than made in isolation. This lesson works through recognition, investigation, treatment and follow-up in the order they arise in real clinical practice.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Microaneurysms"
+     },
+     {
+      "id": "b",
+      "label": "Haemorrhages and exudates"
+     },
+     {
+      "id": "c",
+      "label": "Cotton-wool spots"
+     },
+     {
+      "id": "d",
+      "label": "Grade and surveil"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Proliferative retinopathy** begins when retinal ischaemia drives VEGF-mediated new vessels on disc or retina. These fragile vessels bleed into vitreous and form fibrovascular membranes that contract, causing tractional detachment. New vessels, vitreous haemorrhage or traction mean urgent ophthalmology, because blindness can follow within weeks without laser, injections or surgery.",
+   "say": "Proliferative retinopathy begins when retinal ischaemia drives VEGF-mediated new vessels on disc or retina. These fragile vessels bleed into vitreous and form fibrovascular membranes that contract, causing tractional detachment. New vessels, vitreous haemorrhage or traction mean urgent ophthalmology, because blindness can follow within weeks without laser, injections or surgery.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Non-proliferative",
+     "points": [
+      "No new vessels",
+      "Systemic control and surveillance"
+     ]
+    },
+    "right": {
+     "title": "Proliferative",
+     "points": [
+      "New vessels, bleeding, traction",
+      "Urgent laser or surgery assessment"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Panretinal photocoagulation** laser ablates ischaemic peripheral retina, reducing VEGF drive and regressing new vessels. It sacrifices some peripheral and night vision to preserve central sight. Anti-VEGF injections are adjuncts or alternatives in selected proliferative disease, and vitrectomy clears non-resolving vitreous haemorrhage or repairs tractional detachment threatening the macula.",
+   "say": "Panretinal photocoagulation laser ablates ischaemic peripheral retina, reducing VEGF drive and regressing new vessels. It sacrifices some peripheral and night vision to preserve central sight. Anti-VEGF injections are adjuncts or alternatives in selected proliferative disease, and vitrectomy clears non-resolving vitreous haemorrhage or repairs tractional detachment threatening the macula.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Ischaemic retina"
+     },
+     {
+      "id": "b",
+      "label": "VEGF drives new vessels"
+     },
+     {
+      "id": "c",
+      "label": "Laser ablates periphery"
+     },
+     {
+      "id": "d",
+      "label": "New vessels regress"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Diabetic macular oedema** is leakage at the macula causing central thickening and blurred reading vision, confirmed and measured by OCT. Centre-involving oedema with impaired vision is treated first-line with intravitreal anti-VEGF injections, repeated by response. Focal laser and intravitreal steroids suit selected cases, while systemic control remains essential alongside every eye treatment.",
+   "say": "Diabetic macular oedema is leakage at the macula causing central thickening and blurred reading vision, confirmed and measured by OCT. Centre-involving oedema with impaired vision is treated first-line with intravitreal anti-VEGF injections, repeated by response. Focal laser and intravitreal steroids suit selected cases, while systemic control remains essential alongside every eye treatment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Finding",
+     "Action"
+    ],
+    "rows": [
+     [
+      "OCT centre thickening",
+      "Anti-VEGF injections"
+     ],
+     [
+      "Vision impaired",
+      "Treat, do not watch"
+     ],
+     [
+      "Systemic risks",
+      "Optimise glucose, BP, lipids"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Screening** with retinal photography grades disease before symptoms and triggers referral at defined thresholds. Pregnancy accelerates retinopathy, so women with diabetes need closer retinal surveillance during and after pregnancy. Missed screening, long diabetes duration, poor control, hypertension, nephropathy and anaemia all raise risk and should lower the threshold for ophthalmology referral.",
+   "say": "Screening with retinal photography grades disease before symptoms and triggers referral at defined thresholds. Pregnancy accelerates retinopathy, so women with diabetes need closer retinal surveillance during and after pregnancy. Missed screening, long diabetes duration, poor control, hypertension, nephropathy and anaemia all raise risk and should lower the threshold for ophthalmology referral.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Lower risk",
+     "points": [
+      "Regular screening attended",
+      "Good glucose and BP control"
+     ]
+    },
+    "right": {
+     "title": "Higher risk",
+     "points": [
+      "Missed screening",
+      "Pregnancy, nephropathy, anaemia"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Red flags** needing urgent eye assessment include sudden vision loss, shower of floaters, curtain over vision, or new distortion in a person with diabetes. These suggest vitreous haemorrhage, tractional detachment or macular oedema progression. Reassuring a diabetic patient with new visual symptoms without dilated retinal examination or urgent referral risks irreversible sight loss.",
+   "say": "Red flags needing urgent eye assessment include sudden vision loss, shower of floaters, curtain over vision, or new distortion in a person with diabetes. These suggest vitreous haemorrhage, tractional detachment or macular oedema progression. Reassuring a diabetic patient with new visual symptoms without dilated retinal examination or urgent referral risks irreversible sight loss.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Symptom",
+     "Possible cause"
+    ],
+    "rows": [
+     [
+      "Sudden floaters",
+      "Vitreous haemorrhage"
+     ],
+     [
+      "Curtain over vision",
+      "Tractional detachment"
+     ],
+     [
+      "New distortion",
+      "Macular oedema"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Long-term partnership** between diabetes, primary care and ophthalmology preserves sight. Explain that eye injections and laser protect remaining vision rather than restore what is lost, attendance matters even when vision feels normal, and systemic control is eye treatment too. Early detection plus timely treatment prevents most diabetic blindness; late presentation is the tragedy screening exists to avoid.",
+   "say": "Long-term partnership between diabetes, primary care and ophthalmology preserves sight. Explain that eye injections and laser protect remaining vision rather than restore what is lost, attendance matters even when vision feels normal, and systemic control is eye treatment too. Early detection plus timely treatment prevents most diabetic blindness; late presentation is the tragedy screening exists to avoid.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Screen regularly"
+     },
+     {
+      "id": "b",
+      "label": "Control systemic risks"
+     },
+     {
+      "id": "c",
+      "label": "Treat oedema and proliferation early"
+     },
+     {
+      "id": "d",
+      "label": "Preserve remaining vision"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE guideline on diabetic retinopathy management",
+  "Royal College of Ophthalmologists diabetic retinopathy guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

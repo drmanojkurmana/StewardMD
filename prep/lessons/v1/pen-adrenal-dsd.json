@@ -1,0 +1,251 @@
+{
+ "v": 1,
+ "module": "pen-adrenal-dsd",
+ "subject": "ss-paediatric-endocrinology",
+ "title": "Adrenal Cortex, CAH and Differences of Sex Development",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Adrenal cortex zones** produce aldosterone from zona glomerulosa, cortisol from zona fasciculata and androgens from zona reticularis, under renin-angiotensin, ACTH and developmental control respectively. Failure patterns therefore predict electrolytes, pigmentation, blood pressure and virilisation. Always interpret cortisol with ACTH, renin, electrolytes, glucose and clinical state, especially during illness or steroid exposure.",
+   "say": "Adrenal cortex zones produce aldosterone from zona glomerulosa, cortisol from zona fasciculata and androgens from zona reticularis, under renin-angiotensin, ACTH and developmental control respectively. Failure patterns therefore predict electrolytes, pigmentation, blood pressure and virilisation. Always interpret cortisol with ACTH, renin, electrolytes, glucose and clinical state, especially during illness or steroid exposure.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Glomerulosa",
+      "Aldosterone, salt and potassium"
+     ],
+     [
+      "Fasciculata",
+      "Cortisol, stress and glucose"
+     ],
+     [
+      "Reticularis",
+      "Adrenal androgens, pubarche"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Classic 21-hydroxylase deficiency** blocks cortisol and often aldosterone synthesis, so ACTH drives androgen excess. A 46,XX newborn may be virilised, while any infant can develop salt wasting with hyponatraemia, hyperkalaemia, hypoglycaemia and shock in the first weeks. Raised 17-hydroxyprogesterone supports diagnosis, but crisis treatment never waits for confirmation.",
+   "say": "Classic 21-hydroxylase deficiency blocks cortisol and often aldosterone synthesis, so ACTH drives androgen excess. A 46,XX newborn may be virilised, while any infant can develop salt wasting with hyponatraemia, hyperkalaemia, hypoglycaemia and shock in the first weeks. Raised 17-hydroxyprogesterone supports diagnosis, but crisis treatment never waits for confirmation.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Cortisol low"
+     },
+     {
+      "id": "b",
+      "label": "Aldosterone low"
+     },
+     {
+      "id": "c",
+      "label": "Androgens high"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Adrenal crisis** is treated with isotonic fluids, dextrose as needed, stress hydrocortisone and electrolyte monitoring, alongside sepsis evaluation where indicated. Families need sick-day rules, emergency hydrocortisone training, medical identification and clear escalation advice. Fludrocortisone maintains mineralocorticoid replacement in salt-wasting disease but is not an emergency substitute for glucocorticoid.",
+   "say": "Adrenal crisis is treated with isotonic fluids, dextrose as needed, stress hydrocortisone and electrolyte monitoring, alongside sepsis evaluation where indicated. Families need sick-day rules, emergency hydrocortisone training, medical identification and clear escalation advice. Fludrocortisone maintains mineralocorticoid replacement in salt-wasting disease but is not an emergency substitute for glucocorticoid.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Recognise",
+     "points": [
+      "Vomiting, lethargy, hypotension",
+      "Fluids, dextrose, stress hydrocortisone"
+     ]
+    },
+    "right": {
+     "title": "Prevent",
+     "points": [
+      "Sick-day plan and emergency training"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**CAH monitoring** balances androgen control against glucocorticoid excess using growth velocity, weight, blood pressure, bone age, puberty, 17-hydroxyprogesterone, androstenedione, renin and electrolytes. Fully suppressed precursors with poor growth suggest over-treatment; accelerated growth, advanced bone age and raised androgens suggest under-treatment or non-adherence. Single hormone values never replace auxology.",
+   "say": "CAH monitoring balances androgen control against glucocorticoid excess using growth velocity, weight, blood pressure, bone age, puberty, 17-hydroxyprogesterone, androstenedione, renin and electrolytes. Fully suppressed precursors with poor growth suggest over-treatment; accelerated growth, advanced bone age and raised androgens suggest under-treatment or non-adherence. Single hormone values never replace auxology.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Under-treated",
+      "Fast growth, advanced bone age"
+     ],
+     [
+      "Over-treated",
+      "Slow growth, weight gain"
+     ],
+     [
+      "Balanced",
+      "Normal velocity and pubertal tempo"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Other enzyme defects** have signatures: 11-beta-hydroxylase deficiency causes virilisation with hypertension from deoxycorticosterone, 17-alpha-hydroxylase deficiency causes hypertension with absent sex steroids, and 3-beta-hydroxysteroid dehydrogenase deficiency can cause salt wasting with undervirilisation. Steroid profiling and genetics separate these from 21-hydroxylase deficiency and guide blood-pressure and puberty management.",
+   "say": "Other enzyme defects have signatures: 11-beta-hydroxylase deficiency causes virilisation with hypertension from deoxycorticosterone, 17-alpha-hydroxylase deficiency causes hypertension with absent sex steroids, and 3-beta-hydroxysteroid dehydrogenase deficiency can cause salt wasting with undervirilisation. Steroid profiling and genetics separate these from 21-hydroxylase deficiency and guide blood-pressure and puberty management.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "11-beta defect"
+     },
+     {
+      "id": "b",
+      "label": "17-alpha defect"
+     },
+     {
+      "id": "c",
+      "label": "3-beta defect"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Primary adrenal insufficiency** shows hyperpigmentation, salt craving, weight loss, hyponatraemia, hyperkalaemia, high ACTH and high renin. Causes include autoimmune adrenalitis, CAH, adrenoleukodystrophy in boys, infection and infiltrative disease. Secondary insufficiency from pituitary disease or steroid suppression spares aldosterone and lacks hyperpigmentation, changing electrolyte expectations and investigation.",
+   "say": "Primary adrenal insufficiency shows hyperpigmentation, salt craving, weight loss, hyponatraemia, hyperkalaemia, high ACTH and high renin. Causes include autoimmune adrenalitis, CAH, adrenoleukodystrophy in boys, infection and infiltrative disease. Secondary insufficiency from pituitary disease or steroid suppression spares aldosterone and lacks hyperpigmentation, changing electrolyte expectations and investigation.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Primary",
+     "points": [
+      "High ACTH, pigmentation, salt craving",
+      "Low ACTH, aldosterone preserved"
+     ]
+    },
+    "right": {
+     "title": "Boy with PAI",
+     "points": [
+      "Consider adrenoleukodystrophy testing"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Cushing syndrome in children** is weight gain with growth failure, hypertension, striae, myopathy and bone loss, unlike common obesity where height velocity is preserved. Confirm hypercortisolism with repeated late-night salivary cortisol, urinary free cortisol or dexamethasone testing in specialist pathways, then measure ACTH to separate pituitary, adrenal and exogenous causes.",
+   "say": "Cushing syndrome in children is weight gain with growth failure, hypertension, striae, myopathy and bone loss, unlike common obesity where height velocity is preserved. Confirm hypercortisolism with repeated late-night salivary cortisol, urinary free cortisol or dexamethasone testing in specialist pathways, then measure ACTH to separate pituitary, adrenal and exogenous causes.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Clue",
+      "Weight up, height velocity down"
+     ],
+     [
+      "Confirm",
+      "Repeated cortisol excess tests"
+     ],
+     [
+      "Localise",
+      "ACTH first, then imaging"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Differences of sex development** require urgent exclusion of salt-wasting CAH, karyotype, electrolytes, steroid and gonadotropin profiles, imaging and multidisciplinary support. Palpable gonads suggest testicular tissue; tumour risk, fertility, anatomy and family values shape assignment and surgery decisions. Irreversible non-urgent genital surgery is generally deferred, with honest disclosure and peer support.",
+   "say": "Differences of sex development require urgent exclusion of salt-wasting CAH, karyotype, electrolytes, steroid and gonadotropin profiles, imaging and multidisciplinary support. Palpable gonads suggest testicular tissue; tumour risk, fertility, anatomy and family values shape assignment and surgery decisions. Irreversible non-urgent genital surgery is generally deferred, with honest disclosure and peer support.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Urgent"
+     },
+     {
+      "id": "b",
+      "label": "Assess"
+     },
+     {
+      "id": "c",
+      "label": "Support"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** pair electrolytes, pigmentation, blood pressure and genitalia before naming the adrenal disorder. Salt wasting with virilisation is CAH until proven otherwise; hypertension with virilisation points to 11-beta-hydroxylase deficiency; hyperpigmentation with hyperkalaemia is primary failure, while steroid suppression spares aldosterone. In DSD, urgency is metabolic safety and family support, not immediate irreversible surgery or rushed assignment. Use growth charts, pubertal staging, targeted investigations and guideline-based referral thresholds together, and revisit the diagnosis if tempo, treatment response or family history does not fit the initial formulation.",
+   "say": "Exam synthesis: pair electrolytes, pigmentation, blood pressure and genitalia before naming the adrenal disorder. Salt wasting with virilisation is CAH until proven otherwise; hypertension with virilisation points to 11-beta-hydroxylase deficiency; hyperpigmentation with hyperkalaemia is primary failure, while steroid suppression spares aldosterone. In DSD, urgency is metabolic safety and family support, not immediate irreversible surgery or rushed assignment. Use growth charts, pubertal staging, targeted investigations and guideline-based referral thresholds together, and revisit the diagnosis if tempo, treatment response or family history does not fit the initial formulation.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Salt waste + virilisation",
+     "points": [
+      "CAH first",
+      "11-beta defect"
+     ]
+    },
+    "right": {
+     "title": "DSD urgency",
+     "points": [
+      "Safety and support, not rushed surgery"
+     ]
+    }
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Endocrine Society congenital adrenal hyperplasia guideline",
+  "Global DSD consensus update (Lee et al.)",
+  "Endocrine Society primary adrenal insufficiency guideline"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

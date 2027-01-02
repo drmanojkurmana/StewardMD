@@ -39,6 +39,12 @@
    "title": {
     "en": "Virology"
    }
+  },
+  {
+   "id": "mrcs-microbiology-gold5",
+   "title": {
+    "en": "Microbiology \u2014 expanded topics"
+   }
   }
  ],
  "topics": [
@@ -153,6 +159,66 @@
    "target": 20,
    "lic": "SMD",
    "cite": "PrepNucleus"
+  },
+  {
+   "id": "mic-gram-positive",
+   "title": {
+    "en": "Gram-positive bacteria and surgical infections"
+   },
+   "group": "mrcs-microbiology-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/mic-gram-positive.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "mic-gram-negative",
+   "title": {
+    "en": "Gram-negative bacteria and enteric infections"
+   },
+   "group": "mrcs-microbiology-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/mic-gram-negative.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "mic-mycobacteria-anaerobes",
+   "title": {
+    "en": "Mycobacteria, anaerobes and spirochaetes"
+   },
+   "group": "mrcs-microbiology-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/mic-mycobacteria-anaerobes.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "mic-surgical-infection-control",
+   "title": {
+    "en": "Surgical site infection, sterilisation and antimicrobial resistance"
+   },
+   "group": "mrcs-microbiology-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/mic-surgical-infection-control.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
   }
  ]
 }

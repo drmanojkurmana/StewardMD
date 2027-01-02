@@ -1,0 +1,230 @@
+{
+ "v": 1,
+ "module": "ahm-cirrhosis",
+ "subject": "adult-health-medicine",
+ "title": "Cirrhosis and Complications",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Cirrhosis** is advanced fibrosis with portal hypertension and impaired synthetic function from alcohol, viral hepatitis, metabolic dysfunction, autoimmune or cholestatic disease. Compensated disease may be silent; decompensation means ascites, variceal bleeding, encephalopathy or jaundice. Child-Pugh and MELD estimate prognosis, while elastography, platelets, imaging and endoscopy stage portal hypertension and cancer risk. In examinations, link cirrhosis to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Cirrhosis is advanced fibrosis with portal hypertension and impaired synthetic function from alcohol, viral hepatitis, metabolic dysfunction, autoimmune or cholestatic disease. Compensated disease may be silent; decompensation means ascites, variceal bleeding, encephalopathy or jaundice. Child-Pugh and MELD estimate prognosis, while elastography, platelets, imaging and endoscopy stage portal hypertension and cancer risk. In examinations, link cirrhosis to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Causes",
+      "Alcohol, viral, metabolic"
+     ],
+     [
+      "Decompensation",
+      "Ascites, bleed, encephalopathy"
+     ],
+     [
+      "Stage",
+      "MELD, elastography, endoscopy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Ascites** follows portal hypertension, splanchnic vasodilatation and renal sodium retention. Diagnostic tap excludes spontaneous bacterial peritonitis, especially fever, pain, encephalopathy or kidney injury. Treatment is sodium restriction, spironolactone with furosemide, albumin after large-volume paracentesis, avoiding NSAIDs and nephrotoxins, and TIPS or transplant assessment for refractory ascites in selected patients. Clinically, ascites should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Ascites follows portal hypertension, splanchnic vasodilatation and renal sodium retention. Diagnostic tap excludes spontaneous bacterial peritonitis, especially fever, pain, encephalopathy or kidney injury. Treatment is sodium restriction, spironolactone with furosemide, albumin after large-volume paracentesis, avoiding NSAIDs and nephrotoxins, and TIPS or transplant assessment for refractory ascites in selected patients. Clinically, ascites should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Tap"
+     },
+     {
+      "id": "b",
+      "label": "Diuretics"
+     },
+     {
+      "id": "c",
+      "label": "Refractory"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Spontaneous bacterial peritonitis** is ascitic neutrophils at least 250 cells per cubic millimetre, even before culture. Empiric cefotaxime and albumin reduce renal failure and death, particularly with high bilirubin or creatinine. Secondary peritonitis clues include polymicrobial Gram stain, high protein, failure to improve or surgical abdomen, needing imaging and surgical input promptly. Remember that spontaneous bacterial peritonitis decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Spontaneous bacterial peritonitis is ascitic neutrophils at least 250 cells per cubic millimetre, even before culture. Empiric cefotaxime and albumin reduce renal failure and death, particularly with high bilirubin or creatinine. Secondary peritonitis clues include polymicrobial Gram stain, high protein, failure to improve or surgical abdomen, needing imaging and surgical input promptly. Remember that spontaneous bacterial peritonitis decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Diagnose",
+     "points": [
+      "Neutrophils 250 plus",
+      "Cefotaxime, albumin"
+     ]
+    },
+    "right": {
+     "title": "Secondary",
+     "points": [
+      "Imaging, surgery review"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Variceal bleeding** presents haematemesis, melaena, shock and anaemia in portal hypertension. Resuscitate, restrictive transfusion, vasoactive terlipressin or octreotide, prophylactic antibiotics and urgent endoscopy band ligation improve survival. Non-selective beta-blockers or carvedilol prevent first or recurrent bleeding after stabilisation, but stop or reduce in refractory ascites, hypotension or acute kidney injury. The practical pearl is recognising variceal bleeding early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Variceal bleeding presents haematemesis, melaena, shock and anaemia in portal hypertension. Resuscitate, restrictive transfusion, vasoactive terlipressin or octreotide, prophylactic antibiotics and urgent endoscopy band ligation improve survival. Non-selective beta-blockers or carvedilol prevent first or recurrent bleeding after stabilisation, but stop or reduce in refractory ascites, hypotension or acute kidney injury. The practical pearl is recognising variceal bleeding early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Resuscitate",
+      "Transfusion, vasoactive, antibiotics"
+     ],
+     [
+      "Endoscopy",
+      "Band ligation"
+     ],
+     [
+      "Prevent",
+      "Beta-blocker, carvedilol"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hepatic encephalopathy** is brain dysfunction from liver failure and portosystemic shunting, precipitated by bleeding, constipation, infection, dehydration, sedatives and electrolytes. Lactulose titrated soft stools and rifaximin for recurrence reduce ammonia absorption/production. Treat precipitants, maintain nutrition and protein, avoid sedatives, and assess driving, falls and transplant candidacy after episodes. In examinations, link hepatic encephalopathy to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Hepatic encephalopathy is brain dysfunction from liver failure and portosystemic shunting, precipitated by bleeding, constipation, infection, dehydration, sedatives and electrolytes. Lactulose titrated soft stools and rifaximin for recurrence reduce ammonia absorption/production. Treat precipitants, maintain nutrition and protein, avoid sedatives, and assess driving, falls and transplant candidacy after episodes. In examinations, link hepatic encephalopathy to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Precipitants"
+     },
+     {
+      "id": "b",
+      "label": "Treat"
+     },
+     {
+      "id": "c",
+      "label": "Avoid"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hepatorenal syndrome** is functional kidney failure in advanced cirrhosis from effective arterial underfilling and renal vasoconstriction, after excluding shock, nephrotoxins, obstruction and structural disease. Albumin challenge, stopping diuretics, treating infection, terlipressin where available and transplant assessment are central. Hyponatraemia, refractory ascites and low mean arterial pressure signal circulatory dysfunction severity. Clinically, hepatorenal syndrome should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Hepatorenal syndrome is functional kidney failure in advanced cirrhosis from effective arterial underfilling and renal vasoconstriction, after excluding shock, nephrotoxins, obstruction and structural disease. Albumin challenge, stopping diuretics, treating infection, terlipressin where available and transplant assessment are central. Hyponatraemia, refractory ascites and low mean arterial pressure signal circulatory dysfunction severity. Clinically, hepatorenal syndrome should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Exclude",
+     "points": [
+      "Shock, drugs, obstruction",
+      "Albumin, terlipressin"
+     ]
+    },
+    "right": {
+     "title": "Definitive",
+     "points": [
+      "Transplant assessment"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Hepatocellular carcinoma** surveillance continues six-monthly ultrasound in cirrhosis even after hepatitis C cure or alcohol abstinence, because cancer risk persists. New nodules need multiphasic CT or MRI LI-RADS assessment, multidisciplinary staging and curative options resection, ablation or transplant for early disease. Alpha-fetoprotein alone lacks sensitivity and should not replace imaging surveillance. Remember that hepatocellular carcinoma decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Hepatocellular carcinoma surveillance continues six-monthly ultrasound in cirrhosis even after hepatitis C cure or alcohol abstinence, because cancer risk persists. New nodules need multiphasic CT or MRI LI-RADS assessment, multidisciplinary staging and curative options resection, ablation or transplant for early disease. Alpha-fetoprotein alone lacks sensitivity and should not replace imaging surveillance. Remember that hepatocellular carcinoma decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Survey",
+      "Ultrasound 6-monthly"
+     ],
+     [
+      "Diagnose",
+      "CT/MRI LI-RADS"
+     ],
+     [
+      "Treat",
+      "Resection, ablation, transplant"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Transplant referral** should occur before frailty, malnutrition, infection or multiorgan failure closes the window. Assess abstinence/support, cardiovascular and pulmonary pressures, cancer, infection, vaccination, bone health, sarcopenia and psychosocial readiness. Meanwhile treat cause: antivirals hepatitis, alcohol support, metabolic risk, autoimmune therapy, and vaccinate against hepatitis A/B, influenza, pneumococcus and COVID as indicated. The practical pearl is recognising transplant referral early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Transplant referral should occur before frailty, malnutrition, infection or multiorgan failure closes the window. Assess abstinence/support, cardiovascular and pulmonary pressures, cancer, infection, vaccination, bone health, sarcopenia and psychosocial readiness. Meanwhile treat cause: antivirals hepatitis, alcohol support, metabolic risk, autoimmune therapy, and vaccinate against hepatitis A/B, influenza, pneumococcus and COVID as indicated. The practical pearl is recognising transplant referral early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Refer"
+     },
+     {
+      "id": "b",
+      "label": "Assess"
+     },
+     {
+      "id": "c",
+      "label": "Treat cause"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "EASL decompensated cirrhosis guideline",
+  "Baveno VII portal hypertension consensus"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

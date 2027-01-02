@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "pnp-stones-nephrocalcinosis",
+ "subject": "ss-paediatric-nephrology",
+ "title": "Kidney stones and nephrocalcinosis in children",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Childhood stones** usually signal metabolic or anatomical risk, so first stones deserve full evaluation: stone analysis, serum calcium, phosphate, bicarbonate, PTH and vitamin D, plus urine calcium, oxalate, citrate, uric acid, cystine and volume. Recurrence without prevention is common. Spot urine calcium-creatinine ratios vary with age, diet and time of day, so abnormal screening results should be confirmed with timed collections or repeat samples before labelling hypercalciuria or starting thiazides.",
+   "say": "Childhood stones usually signal metabolic or anatomical risk, so first stones deserve full evaluation: stone analysis, serum calcium, phosphate, bicarbonate, PTH and vitamin D, plus urine calcium, oxalate, citrate, uric acid, cystine and volume. Recurrence without prevention is common. Spot urine calcium-creatinine ratios vary with age, diet and time of day, so abnormal screening results should be confirmed with timed collections or repeat samples before labelling hypercalciuria or starting thiazides.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "First stone",
+      "Full workup"
+     ],
+     [
+      "Stone analysis",
+      "Guides prevention"
+     ],
+     [
+      "Urine chemistry",
+      "Finds cause"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Imaging** starts with ultrasound to find hydronephrosis and many stones without radiation. Low-dose CT is reserved when ultrasound is inconclusive and results change management. DMSA and MAG3 assess function and drainage, not stone position. Ultrasound avoids radiation but is operator dependent for ureteric stones; combining pain pattern, haematuria, hydronephrosis and inflammatory markers decides whether CT changes management enough to justify exposure.",
+   "say": "Imaging starts with ultrasound to find hydronephrosis and many stones without radiation. Low-dose CT is reserved when ultrasound is inconclusive and results change management. DMSA and MAG3 assess function and drainage, not stone position. Ultrasound avoids radiation but is operator dependent for ureteric stones; combining pain pattern, haematuria, hydronephrosis and inflammatory markers decides whether CT changes management enough to justify exposure.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Ultrasound",
+      "First"
+     ],
+     [
+      "Low-dose CT",
+      "Selected"
+     ],
+     [
+      "Function scans",
+      "Not stone locators"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hypercalciuria** is the commonest metabolic abnormality. Prevention is high fluid intake, salt restriction, normal dietary calcium with meals and moderated oxalate; low-calcium diets backfire by increasing oxalate absorption and harming bone. Thiazides help recurrent cases. Thiazide therapy for hypercalciuria needs potassium, sodium, glucose and growth monitoring, and works only alongside sodium restriction because high salt intake overrides the hypocalciuric effect.",
+   "say": "Hypercalciuria is the commonest metabolic abnormality. Prevention is high fluid intake, salt restriction, normal dietary calcium with meals and moderated oxalate; low-calcium diets backfire by increasing oxalate absorption and harming bone. Thiazides help recurrent cases. Thiazide therapy for hypercalciuria needs potassium, sodium, glucose and growth monitoring, and works only alongside sodium restriction because high salt intake overrides the hypocalciuric effect.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Fluids",
+      "Mainstay"
+     ],
+     [
+      "Calcium",
+      "Normal intake"
+     ],
+     [
+      "Salt",
+      "Restrict"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Infected obstruction** is an emergency: resuscitate, give antibiotics and decompress by stent or nephrostomy. Definitive lithotripsy waits until sepsis settles. Struvite staghorn stones need complete clearance because bacteria live inside stone matrix. Infected obstruction can progress to septic shock within hours, so fever with a known stone, solitary kidney, transplant kidney or rising creatinine bypasses routine outpatient stone pathways entirely.",
+   "say": "Infected obstruction is an emergency: resuscitate, give antibiotics and decompress by stent or nephrostomy. Definitive lithotripsy waits until sepsis settles. Struvite staghorn stones need complete clearance because bacteria live inside stone matrix. Infected obstruction can progress to septic shock within hours, so fever with a known stone, solitary kidney, transplant kidney or rising creatinine bypasses routine outpatient stone pathways entirely.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Fever plus obstruction",
+      "Drain urgently"
+     ],
+     [
+      "Staghorn",
+      "Clear completely"
+     ],
+     [
+      "Antibiotics alone",
+      "Insufficient"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cystinuria** precipitates cystine in concentrated acid urine, forming hexagonal crystals. Very high fluids including overnight, alkalinisation above pH 7, sodium restriction and thiol drugs for recurrence form prevention. Acidifying urine worsens cystine stones. Cystine stone prevention fails when night-time urine concentrates, hence waking to drink and void, urine pH logs and cystine capacity testing are discussed honestly rather than prescribing fluids abstractly.",
+   "say": "Cystinuria precipitates cystine in concentrated acid urine, forming hexagonal crystals. Very high fluids including overnight, alkalinisation above pH 7, sodium restriction and thiol drugs for recurrence form prevention. Acidifying urine worsens cystine stones. Cystine stone prevention fails when night-time urine concentrates, hence waking to drink and void, urine pH logs and cystine capacity testing are discussed honestly rather than prescribing fluids abstractly.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Crystals",
+      "Hexagonal"
+     ],
+     [
+      "pH target",
+      "Above 7"
+     ],
+     [
+      "Fluids",
+      "Day and night"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Primary hyperoxaluria** overproduces oxalate in liver, causing recurrent calcium oxalate stones, nephrocalcinosis and CKD with systemic oxalosis. Lumasiran lowers oxalate production in type 1; advanced disease needs combined liver-kidney transplant assessment. Enteric hyperoxaluria follows ileal disease. Oxalate measurement needs dietary and vitamin C history because supplements and sample handling falsely raise results, while plasma oxalate becomes important once GFR falls and urine output declines.",
+   "say": "Primary hyperoxaluria overproduces oxalate in liver, causing recurrent calcium oxalate stones, nephrocalcinosis and CKD with systemic oxalosis. Lumasiran lowers oxalate production in type 1; advanced disease needs combined liver-kidney transplant assessment. Enteric hyperoxaluria follows ileal disease. Oxalate measurement needs dietary and vitamin C history because supplements and sample handling falsely raise results, while plasma oxalate becomes important once GFR falls and urine output declines.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Type 1",
+      "AGXT deficiency"
+     ],
+     [
+      "Lumasiran",
+      "Lowers oxalate"
+     ],
+     [
+      "Enteric",
+      "Ileal disease"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Nephrocalcinosis** is parenchymal calcification from hypercalciuria or hypercalcaemia: distal RTA, Bartter syndrome, prematurity with frusemide, vitamin D excess, Williams syndrome and phosphate-wasting disorders. Treating the cause, alkali in distal RTA and monitoring function and growth matter. Stone-free status after surgery should be confirmed by imaging appropriate to composition, because residual fragments act as nidi for recurrence, infection and obstruction, especially struvite or cystine disease.",
+   "say": "Nephrocalcinosis is parenchymal calcification from hypercalciuria or hypercalcaemia: distal RTA, Bartter syndrome, prematurity with frusemide, vitamin D excess, Williams syndrome and phosphate-wasting disorders. Treating the cause, alkali in distal RTA and monitoring function and growth matter. Stone-free status after surgery should be confirmed by imaging appropriate to composition, because residual fragments act as nidi for recurrence, infection and obstruction, especially struvite or cystine disease.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Causes",
+      "RTA, Bartter, vitamin D"
+     ],
+     [
+      "Distal RTA",
+      "Alkali therapy"
+     ],
+     [
+      "Monitor",
+      "Function and growth"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Definitive stone surgery** chooses shockwave lithotripsy, ureteroscopy with laser or percutaneous nephrolithotomy by size, location, anatomy and expertise, using miniaturised instruments. Surgery without metabolic prevention invites recurrence, so fluids, diet and targeted drugs continue afterwards. Nephrocalcinosis grading on ultrasound should be paired with blood pressure, eGFR, urine calcium and growth, because medullary calcification alone does not predict function without the underlying metabolic diagnosis.",
+   "say": "Definitive stone surgery chooses shockwave lithotripsy, ureteroscopy with laser or percutaneous nephrolithotomy by size, location, anatomy and expertise, using miniaturised instruments. Surgery without metabolic prevention invites recurrence, so fluids, diet and targeted drugs continue afterwards. Nephrocalcinosis grading on ultrasound should be paired with blood pressure, eGFR, urine calcium and growth, because medullary calcification alone does not predict function without the underlying metabolic diagnosis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Small distal",
+      "Often passes"
+     ],
+     [
+      "Large renal",
+      "PCNL or ureteroscopy"
+     ],
+     [
+      "After surgery",
+      "Prevention continues"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "EAU Guidelines on Paediatric Urology",
+  "International Pediatric Nephrology stone guidance",
+  "AUA paediatric stone guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

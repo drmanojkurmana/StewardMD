@@ -1,0 +1,271 @@
+{
+ "v": 1,
+ "module": "ch-resp-lower",
+ "subject": "child-health",
+ "title": "Child Lower Respiratory Disease: Asthma, Pneumonia and Bronchiolitis",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Acute asthma** severity is judged by speech, respiratory rate, oxygen saturation, peak flow and response to treatment. Oxygen, repeated salbutamol, ipratropium in severe attacks and early systemic corticosteroid reduce admission and relapse; magnesium and critical care are for refractory severe cases. Antibiotics are not routine unless bacterial infection is suspected.",
+   "say": "Acute asthma severity is judged by speech, respiratory rate, oxygen saturation, peak flow and response to treatment. Oxygen, repeated salbutamol, ipratropium in severe attacks and early systemic corticosteroid reduce admission and relapse; magnesium and critical care are for refractory severe cases. Antibiotics are not routine unless bacterial infection is suspected.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Wheeze, breathlessness"
+     },
+     {
+      "id": "b",
+      "label": "Salbutamol, steroid, oxygen"
+     },
+     {
+      "id": "c",
+      "label": "Reassess response"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Preschool wheeze** phenotypes overlap: episodic viral wheeze often remits, while multi-trigger wheeze with eczema, food allergy and family asthma predicts persistent asthma. Record triggers, interval symptoms, reliever use, growth and inhaler technique; trial inhaled corticosteroid with review of response and stepping down when symptoms are frequent or severe.",
+   "say": "Preschool wheeze phenotypes overlap: episodic viral wheeze often remits, while multi-trigger wheeze with eczema, food allergy and family asthma predicts persistent asthma. Record triggers, interval symptoms, reliever use, growth and inhaler technique; trial inhaled corticosteroid with review of response and stepping down when symptoms are frequent or severe.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Viral wheeze",
+     "points": [
+      "Only with colds, well between",
+      "May remit"
+     ]
+    },
+    "right": {
+     "title": "Multi-trigger, atopic",
+     "points": [
+      "Interval symptoms, eczema",
+      "Asthma more likely"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Bronchiolitis**, usually RSV in infants, causes coryza, cough, tachypnoea, recession, crackles, wheeze, hypoxia and poor feeding, with apnoea risk in young or preterm babies. Care is supportive: oxygen, hydration by oral, nasogastric or intravenous route, suction and monitoring. Bronchodilators, steroids and antibiotics do not improve routine bronchiolitis outcomes.",
+   "say": "Bronchiolitis, usually RSV in infants, causes coryza, cough, tachypnoea, recession, crackles, wheeze, hypoxia and poor feeding, with apnoea risk in young or preterm babies. Care is supportive: oxygen, hydration by oral, nasogastric or intravenous route, suction and monitoring. Bronchodilators, steroids and antibiotics do not improve routine bronchiolitis outcomes.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Cause",
+      "RSV small airway inflammation"
+     ],
+     [
+      "Care",
+      "Oxygen, feeding support"
+     ],
+     [
+      "Avoid routine",
+      "Bronchodilator, steroid, antibiotic"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pneumonia** with fever, cough, tachypnoea, focal crackles and lobar consolidation suggests bacterial infection, commonly pneumococcus. Stable children who absorb oral medicine receive amoxicillin, oxygen monitoring, fluids and safety netting; intravenous therapy and admission depend on hypoxia, distress, dehydration or effusion. Persistent fever with pleural signs suggests parapneumonic effusion or empyema needing drainage assessment.",
+   "say": "Pneumonia with fever, cough, tachypnoea, focal crackles and lobar consolidation suggests bacterial infection, commonly pneumococcus. Stable children who absorb oral medicine receive amoxicillin, oxygen monitoring, fluids and safety netting; intravenous therapy and admission depend on hypoxia, distress, dehydration or effusion. Persistent fever with pleural signs suggests parapneumonic effusion or empyema needing drainage assessment.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Fever, focal crackles"
+     },
+     {
+      "id": "b",
+      "label": "Consolidation on X-ray"
+     },
+     {
+      "id": "c",
+      "label": "Amoxicillin, monitor oxygen"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Poor asthma control** often reflects non-adherence, incorrect inhaler technique, smoke or allergen exposure, allergic rhinitis or wrong diagnosis before true treatment resistance. Reviewing these, providing spacer, written action plan and adherence support improves control; stepping up adds leukotriene antagonist or long-acting beta agonist by age and guideline, with specialist referral if severe.",
+   "say": "Poor asthma control often reflects non-adherence, incorrect inhaler technique, smoke or allergen exposure, allergic rhinitis or wrong diagnosis before true treatment resistance. Reviewing these, providing spacer, written action plan and adherence support improves control; stepping up adds leukotriene antagonist or long-acting beta agonist by age and guideline, with specialist referral if severe.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Check first",
+      "Adherence, technique, triggers"
+     ],
+     [
+      "Plan",
+      "Written asthma action plan"
+     ],
+     [
+      "Step up",
+      "By age and guideline"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Foreign body aspiration** follows sudden coughing while eating nuts or playing with small objects, then persistent monophonic wheeze and reduced air entry on one side, with air trapping on radiograph. Urgent bronchoscopy removes it before granulation or infection; imaging may be normal early and should not delay referral when history is strong.",
+   "say": "Foreign body aspiration follows sudden coughing while eating nuts or playing with small objects, then persistent monophonic wheeze and reduced air entry on one side, with air trapping on radiograph. Urgent bronchoscopy removes it before granulation or infection; imaging may be normal early and should not delay referral when history is strong.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Foreign body",
+     "points": [
+      "Sudden cough, focal wheeze",
+      "Urgent bronchoscopy"
+     ]
+    },
+    "right": {
+     "title": "Asthma",
+     "points": [
+      "Bilateral polyphonic wheeze",
+      "Bronchodilator responsive"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Croup** is viral laryngotracheitis causing barking cough, inspiratory stridor and hoarse voice in toddlers, worse at night. Dexamethasone reduces airway oedema and admission; nebulised adrenaline treats severe stridor with recession or hypoxia, with observation for rebound. Epiglottitis instead causes high fever, drooling, tripod posture and toxic appearance; throat inspection is avoided.",
+   "say": "Croup is viral laryngotracheitis causing barking cough, inspiratory stridor and hoarse voice in toddlers, worse at night. Dexamethasone reduces airway oedema and admission; nebulised adrenaline treats severe stridor with recession or hypoxia, with observation for rebound. Epiglottitis instead causes high fever, drooling, tripod posture and toxic appearance; throat inspection is avoided.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Barking cough, stridor"
+     },
+     {
+      "id": "b",
+      "label": "Dexamethasone"
+     },
+     {
+      "id": "c",
+      "label": "Adrenaline if severe"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Adolescent asthma** control includes smoking and vaping cessation, adherence and technique review, treating rhinitis and exercise-induced bronchoconstriction with regular preventer, warm-up and pre-exercise reliever or step-up therapy. Encouraging activity with a control plan beats avoidance, which causes deconditioning. Spirometry showing reversible obstruction supports diagnosis and monitoring.",
+   "say": "Adolescent asthma control includes smoking and vaping cessation, adherence and technique review, treating rhinitis and exercise-induced bronchoconstriction with regular preventer, warm-up and pre-exercise reliever or step-up therapy. Encouraging activity with a control plan beats avoidance, which causes deconditioning. Spirometry showing reversible obstruction supports diagnosis and monitoring.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Vaping/smoking",
+      "Cessation support"
+     ],
+     [
+      "Exercise symptoms",
+      "Preventer, warm-up, reliever"
+     ],
+     [
+      "Goal",
+      "Activity with control plan"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Key pearls** are acute asthma needs bronchodilator plus early steroid, bronchiolitis is supportive oxygen and feeding care, lobar pneumonia in a stable child responds to oral amoxicillin, poor control usually means adherence or technique problems, focal monophonic wheeze suggests foreign body, and croup stridor responds to dexamethasone. Patients and families should receive clear written advice, follow-up arrangements and escalation routes, with documentation shared across the treating team.",
+   "say": "Key pearls are acute asthma needs bronchodilator plus early steroid, bronchiolitis is supportive oxygen and feeding care, lobar pneumonia in a stable child responds to oral amoxicillin, poor control usually means adherence or technique problems, focal monophonic wheeze suggests foreign body, and croup stridor responds to dexamethasone. Patients and families should receive clear written advice, follow-up arrangements and escalation routes, with documentation shared across the treating team.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Wheeze, crackles or stridor"
+     },
+     {
+      "id": "b",
+      "label": "Severity and oxygen"
+     },
+     {
+      "id": "c",
+      "label": "Targeted treatment"
+     },
+     {
+      "id": "d",
+      "label": "Action plan"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE guideline NG80 Asthma",
+  "BTS/SIGN asthma guideline"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

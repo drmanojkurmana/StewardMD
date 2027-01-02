@@ -1,0 +1,277 @@
+{
+ "v": 1,
+ "module": "ch-safety",
+ "subject": "child-health",
+ "title": "Child Safety: Poisoning, Burns and Injury Prevention",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Paracetamol ingestion** is initially asymptomatic while toxic metabolite injures liver, so absence of symptoms in the first hour does not reassure. Assessment estimates maximum dose per kilogram, timing and co-ingestants, measures plasma paracetamol at four hours for nomogram plotting, and gives N-acetylcysteine if indicated. Inducing vomiting is harmful and obsolete.",
+   "say": "Paracetamol ingestion is initially asymptomatic while toxic metabolite injures liver, so absence of symptoms in the first hour does not reassure. Assessment estimates maximum dose per kilogram, timing and co-ingestants, measures plasma paracetamol at four hours for nomogram plotting, and gives N-acetylcysteine if indicated. Inducing vomiting is harmful and obsolete.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Possible paracetamol ingestion"
+     },
+     {
+      "id": "b",
+      "label": "Dose, timing, weight"
+     },
+     {
+      "id": "c",
+      "label": "Four-hour level, antidote decision"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Iron poisoning** causes corrosive gut injury with vomiting, abdominal pain and bloody diarrhoea, then systemic toxicity with metabolic acidosis, hepatic necrosis and shock. Urgent resuscitation, abdominal radiograph for retained tablets, whole bowel irrigation for significant retained iron and desferrioxamine chelation for severe toxicity follow poisons centre guidance.",
+   "say": "Iron poisoning causes corrosive gut injury with vomiting, abdominal pain and bloody diarrhoea, then systemic toxicity with metabolic acidosis, hepatic necrosis and shock. Urgent resuscitation, abdominal radiograph for retained tablets, whole bowel irrigation for significant retained iron and desferrioxamine chelation for severe toxicity follow poisons centre guidance.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Early phase",
+     "points": [
+      "Vomiting, gut corrosion",
+      "Resuscitate, assess dose"
+     ]
+    },
+    "right": {
+     "title": "Systemic phase",
+     "points": [
+      "Acidosis, liver injury, shock",
+      "Chelation assessment"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Button battery** lodged in oesophagus generates hydroxide causing liquefactive necrosis within hours, with perforation and tracheo-oesophageal or aortoesophageal fistula risk. Drooling, chest discomfort and double halo sign on radiograph mean emergency endoscopic removal. Honey or sucralfate may be advised while awaiting removal in selected children, but never delays transfer.",
+   "say": "Button battery lodged in oesophagus generates hydroxide causing liquefactive necrosis within hours, with perforation and tracheo-oesophageal or aortoesophageal fistula risk. Drooling, chest discomfort and double halo sign on radiograph mean emergency endoscopic removal. Honey or sucralfate may be advised while awaiting removal in selected children, but never delays transfer.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Battery swallowed, drooling"
+     },
+     {
+      "id": "b",
+      "label": "X-ray double halo"
+     },
+     {
+      "id": "c",
+      "label": "Emergency removal"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Corrosive ingestion** such as bleach burns mouth, oesophagus and stomach, with later stricture risk. Do not induce vomiting, which re-exposes oesophagus, and do not neutralise with acid or alkali, which generates heat. Urgent poisons advice, airway assessment, nil by mouth if drooling and endoscopy timing by symptoms and agent guide care.",
+   "say": "Corrosive ingestion such as bleach burns mouth, oesophagus and stomach, with later stricture risk. Do not induce vomiting, which re-exposes oesophagus, and do not neutralise with acid or alkali, which generates heat. Urgent poisons advice, airway assessment, nil by mouth if drooling and endoscopy timing by symptoms and agent guide care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Do not",
+      "Induce vomiting, neutralise"
+     ],
+     [
+      "Do",
+      "Poisons advice, airway check"
+     ],
+     [
+      "Assess",
+      "Endoscopy for injury"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Scald first aid** is cooling with running water for twenty minutes within three hours, removing wet clothing and jewellery, covering with cling film, keeping the child warm and giving analgesia before burns assessment. Ice deepens tissue injury, butter or toothpaste contaminates wounds, and bursting blisters at home increases infection and pain.",
+   "say": "Scald first aid is cooling with running water for twenty minutes within three hours, removing wet clothing and jewellery, covering with cling film, keeping the child warm and giving analgesia before burns assessment. Ice deepens tissue injury, butter or toothpaste contaminates wounds, and bursting blisters at home increases infection and pain.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Hot drink scald"
+     },
+     {
+      "id": "b",
+      "label": "Cool twenty minutes"
+     },
+     {
+      "id": "c",
+      "label": "Cover, analgesia, assess"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Drowning** causes hypoxia, aspiration, surfactant washout and delayed pulmonary oedema, plus hypothermia. Even alert coughing children need oxygen saturation monitoring, respiratory observation and warming, with escalation for increased work of breathing. Prevention is supervision, pool barriers, swimming lessons, safe storage of water containers and life jackets on boats.",
+   "say": "Drowning causes hypoxia, aspiration, surfactant washout and delayed pulmonary oedema, plus hypothermia. Even alert coughing children need oxygen saturation monitoring, respiratory observation and warming, with escalation for increased work of breathing. Prevention is supervision, pool barriers, swimming lessons, safe storage of water containers and life jackets on boats.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "After submersion",
+     "points": [
+      "Observe for delayed oedema",
+      "Warm, monitor saturation"
+     ]
+    },
+    "right": {
+     "title": "Prevention",
+     "points": [
+      "Supervision, barriers",
+      "Swimming lessons"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Dog bites** to face need thorough irrigation, assessment of eye, lacrimal, nerve and deeper structures, specialist repair, tetanus update and prophylactic antibiotics for high-risk wounds. Rabies post-exposure prophylaxis depends on country, animal status and exposure category with urgent public health advice. Closing a contaminated bite without washing traps bacteria.",
+   "say": "Dog bites to face need thorough irrigation, assessment of eye, lacrimal, nerve and deeper structures, specialist repair, tetanus update and prophylactic antibiotics for high-risk wounds. Rabies post-exposure prophylaxis depends on country, animal status and exposure category with urgent public health advice. Closing a contaminated bite without washing traps bacteria.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Wound",
+      "Irrigate, specialist repair"
+     ],
+     [
+      "Infection",
+      "Tetanus, antibiotic prophylaxis"
+     ],
+     [
+      "Rabies",
+      "Risk assess, public health"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Opioid overdose** in adolescents causes respiratory depression, pinpoint pupils and reduced consciousness. Naloxone with airway support and emergency services reverses toxicity, with observation for renarcotisation because naloxone may wear off before the opioid. Harm reduction, safeguarding, substance service referral and non-judgemental support follow stabilisation; leaving someone to sleep it off risks fatal hypoventilation.",
+   "say": "Opioid overdose in adolescents causes respiratory depression, pinpoint pupils and reduced consciousness. Naloxone with airway support and emergency services reverses toxicity, with observation for renarcotisation because naloxone may wear off before the opioid. Harm reduction, safeguarding, substance service referral and non-judgemental support follow stabilisation; leaving someone to sleep it off risks fatal hypoventilation.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Slow breathing, pinpoint pupils"
+     },
+     {
+      "id": "b",
+      "label": "Naloxone, airway support"
+     },
+     {
+      "id": "c",
+      "label": "Observe, safeguarding, referral"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Key pearls** are paracetamol poisoning is silent before liver injury, iron and corrosives injure gut and organs systemically, oesophageal button battery is a corrosive emergency, scalds need twenty minutes of cooling, drowning needs observation for delayed oedema, and opioid overdose needs naloxone plus safeguarding and substance support. Patients and families should receive clear written advice, follow-up arrangements and escalation routes, with documentation shared across the treating team.",
+   "say": "Key pearls are paracetamol poisoning is silent before liver injury, iron and corrosives injure gut and organs systemically, oesophageal button battery is a corrosive emergency, scalds need twenty minutes of cooling, drowning needs observation for delayed oedema, and opioid overdose needs naloxone plus safeguarding and substance support. Patients and families should receive clear written advice, follow-up arrangements and escalation routes, with documentation shared across the treating team.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Identify hazard"
+     },
+     {
+      "id": "b",
+      "label": "First aid correctly"
+     },
+     {
+      "id": "c",
+      "label": "Poisons advice"
+     },
+     {
+      "id": "d",
+      "label": "Prevention and safeguarding"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Toxbase poisons guidance principles",
+  "Nelson Textbook of Pediatrics"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

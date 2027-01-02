@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "mresp-sleep",
+ "subject": "mrcp-respiratory",
+ "title": "Sleep apnoea, hypoventilation and sleep-disordered breathing",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Obstructive apnoea recognition.** Loud snoring, witnessed apnoea, unrefreshing sleep, morning headache, daytime sleepiness, resistant hypertension, obesity, large neck, retrognathia, nasal obstruction suggest **obstructive sleep apnoea**. Sleep study respiratory polygraphy or polysomnography apnoea-hypopnoea index, desaturation, symptoms comorbidity severity. Epworth subjective sleepiness screening, poor AHI correlation, driving context essential history. Remember symptoms: Snoring, witnessed apnoea, sleepiness.",
+   "say": "Obstructive apnoea recognition. Loud snoring, witnessed apnoea, unrefreshing sleep, morning headache, daytime sleepiness, resistant hypertension, obesity, large neck, retrognathia, nasal obstruction suggest obstructive sleep apnoea. Sleep study respiratory polygraphy or polysomnography apnoea-hypopnoea index, desaturation, symptoms comorbidity severity. Epworth subjective sleepiness screening, poor AHI correlation, driving context essential history. Remember symptoms: Snoring, witnessed apnoea, sleepiness.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Symptoms",
+      "Snoring, witnessed apnoea, sleepiness"
+     ],
+     [
+      "Test",
+      "Polygraphy or polysomnography AHI"
+     ],
+     [
+      "Epworth",
+      "Subjective screening, not diagnosis"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**CPAP and alternatives.** CPAP pneumatic splint abolishes obstruction improves sleepiness, quality life, blood pressure, driving safety; mask fit, humidification, nasal treatment, ramp, telemonitoring coaching adherence. Weight loss, positional therapy, alcohol sedative avoidance, mandibular advancement mild moderate intolerant, ENT orthodontic surgery selected anatomy, bariatric multidisciplinary obesity. Oxygen alone masks desaturation obstruction hypercapnia persists. Remember alternatives: Weight, positional, mandibular splint.",
+   "say": "CPAP and alternatives. CPAP pneumatic splint abolishes obstruction improves sleepiness, quality life, blood pressure, driving safety; mask fit, humidification, nasal treatment, ramp, telemonitoring coaching adherence. Weight loss, positional therapy, alcohol sedative avoidance, mandibular advancement mild moderate intolerant, ENT orthodontic surgery selected anatomy, bariatric multidisciplinary obesity. Oxygen alone masks desaturation obstruction hypercapnia persists. Remember alternatives: Weight, positional, mandibular splint.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "CPAP",
+      "Splint airway, adherence support"
+     ],
+     [
+      "Alternatives",
+      "Weight, positional, mandibular splint"
+     ],
+     [
+      "Avoid",
+      "Sedatives, oxygen alone"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Driving and perioperative safety.** Sleepy OSA drivers stop driving inform DVLA insurer resume symptoms controlled adherence specialist, vocational stricter. Perioperative STOP-Bang, CPAP bring hospital, regional opioid sparing, avoid sedatives, extubate awake head-up, monitored oximetry discharge criteria. Document advice occupational safety critical work, partner witnessed events, near miss crashes, sleepiness situations. Remember document: Sleepiness, crashes, advice.",
+   "say": "Driving and perioperative safety. Sleepy OSA drivers stop driving inform DVLA insurer resume symptoms controlled adherence specialist, vocational stricter. Perioperative STOP-Bang, CPAP bring hospital, regional opioid sparing, avoid sedatives, extubate awake head-up, monitored oximetry discharge criteria. Document advice occupational safety critical work, partner witnessed events, near miss crashes, sleepiness situations. Remember document: Sleepiness, crashes, advice.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Driving",
+      "Stop, notify DVLA, controlled resume"
+     ],
+     [
+      "Perioperative",
+      "CPAP, opioid sparing, monitored"
+     ],
+     [
+      "Document",
+      "Sleepiness, crashes, advice"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hypoventilation syndromes.** Obesity hypoventilation BMI over 30 daytime hypercapnia sleep hypoventilation pulmonary hypertension cor pulmonale exclusion COPD neuromuscular chest wall, CPAP or bilevel NIV weight bariatric. COPD chronic hypercapnia, neuromuscular weak cough supine FVC fall morning headache, sleep capnography home NIV cough assist vaccination advance planning secretion management. Remember ohs: Obesity, daytime CO2 raised.",
+   "say": "Hypoventilation syndromes. Obesity hypoventilation BMI over 30 daytime hypercapnia sleep hypoventilation pulmonary hypertension cor pulmonale exclusion COPD neuromuscular chest wall, CPAP or bilevel NIV weight bariatric. COPD chronic hypercapnia, neuromuscular weak cough supine FVC fall morning headache, sleep capnography home NIV cough assist vaccination advance planning secretion management. Remember ohs: Obesity, daytime CO2 raised.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "OHS",
+      "Obesity, daytime CO2 raised"
+     ],
+     [
+      "COPD hypercapnia",
+      "Home NIV selected"
+     ],
+     [
+      "Neuromuscular",
+      "Weak cough, supine FVC fall, NIV"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Central apnoea and opioids.** Central apnoea absent effort Cheyne-Stokes heart failure stroke altitude opioids, optimise cardiac therapy CPAP oxygen adaptive servo-ventilation caution reduced ejection fraction mortality. Opioid sleep-disordered breathing central apnoea hypoventilation ataxic breathing dose taper rotation naloxone home sleep capnography NIV selected avoid benzodiazepine alcohol driving risk specialist pain sleep MDT. Remember asv caution: Reduced ejection fraction mortality.",
+   "say": "Central apnoea and opioids. Central apnoea absent effort Cheyne-Stokes heart failure stroke altitude opioids, optimise cardiac therapy CPAP oxygen adaptive servo-ventilation caution reduced ejection fraction mortality. Opioid sleep-disordered breathing central apnoea hypoventilation ataxic breathing dose taper rotation naloxone home sleep capnography NIV selected avoid benzodiazepine alcohol driving risk specialist pain sleep MDT. Remember asv caution: Reduced ejection fraction mortality.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Central",
+      "Absent effort, heart failure"
+     ],
+     [
+      "ASV caution",
+      "Reduced ejection fraction mortality"
+     ],
+     [
+      "Opioids",
+      "Taper, capnography, NIV selected"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hypersomnia disorders.** Narcolepsy excessive sleepiness cataplexy emotion weakness sleep paralysis hypnagogic hallucinations hypocretin deficiency polysomnography multiple sleep latency stimulants sodium oxybate antidepressant cataplexy driving education. Idiopathic hypersomnia long sleep inertia no cataplexy. Insomnia CBT-I first line, hypnotic dependence falls avoidance. Delayed phase adolescent morning light schedule evening restriction melatonin timing school plan. Remember delayed phase: Morning light, regular wake.",
+   "say": "Hypersomnia disorders. Narcolepsy excessive sleepiness cataplexy emotion weakness sleep paralysis hypnagogic hallucinations hypocretin deficiency polysomnography multiple sleep latency stimulants sodium oxybate antidepressant cataplexy driving education. Idiopathic hypersomnia long sleep inertia no cataplexy. Insomnia CBT-I first line, hypnotic dependence falls avoidance. Delayed phase adolescent morning light schedule evening restriction melatonin timing school plan. Remember delayed phase: Morning light, regular wake.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Narcolepsy",
+      "Cataplexy, hypocretin, MSLT"
+     ],
+     [
+      "Insomnia",
+      "CBT-I first line"
+     ],
+     [
+      "Delayed phase",
+      "Morning light, regular wake"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Movement and parasomnia.** Restless legs evening urge move relief movement ferritin iron pregnancy renal antidepressant triggers, iron replacement gabapentinoid dopamine augmentation caution. REM behaviour disorder dream enactment loss atonia injury synucleinopathy prodrome Parkinson Lewy, bedroom safety melatonin clonazepam neurology. NREM sleepwalking confusional arousal child safety sleep deprivation trigger management.",
+   "say": "Movement and parasomnia. Restless legs evening urge move relief movement ferritin iron pregnancy renal antidepressant triggers, iron replacement gabapentinoid dopamine augmentation caution. REM behaviour disorder dream enactment loss atonia injury synucleinopathy prodrome Parkinson Lewy, bedroom safety melatonin clonazepam neurology. NREM sleepwalking confusional arousal child safety sleep deprivation trigger management.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Restless legs",
+      "Evening urge, ferritin"
+     ],
+     [
+      "REM behaviour",
+      "Dream enactment, synucleinopathy"
+     ],
+     [
+      "Sleepwalking",
+      "NREM arousal, safety"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Paediatric sleep apnoea.** Child snoring mouth breathing adenotonsillar hypertrophy obesity craniofacial syndromes witnessed apnoea enuresis behaviour learning growth problems, sleep study oximetry polysomnography, adenotonsillectomy first line hypertrophy, CPAP residual syndromic obesity, orthodontic weight follow-up. Adult CPAP pathway, Epworth, driving rules do not transfer children assessment family school impact. Follow-up should measure sleepiness, driving near misses, CPAP adherence and leak, mask comfort, nasal symptoms, blood pressure, glucose, weight, alcohol, mood, partner sleep and occupational safety, not apnoea index alone.",
+   "say": "Paediatric sleep apnoea. Child snoring mouth breathing adenotonsillar hypertrophy obesity craniofacial syndromes witnessed apnoea enuresis behaviour learning growth problems, sleep study oximetry polysomnography, adenotonsillectomy first line hypertrophy, CPAP residual syndromic obesity, orthodontic weight follow-up. Adult CPAP pathway, Epworth, driving rules do not transfer children assessment family school impact. Follow-up should measure sleepiness, driving near misses, CPAP adherence and leak, mask comfort, nasal symptoms, blood pressure, glucose, weight, alcohol, mood, partner sleep and occupational safety, not apnoea index alone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Child cause",
+      "Adenotonsillar hypertrophy, obesity"
+     ],
+     [
+      "Impact",
+      "Behaviour, learning, growth, enuresis"
+     ],
+     [
+      "Treat",
+      "Adenotonsillectomy, CPAP residual"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG202 Obstructive sleep apnoea/hypopnoea syndrome and obesity hypoventilation",
+  "British Thoracic Society sleep apnoea guidance",
+  "DVLA Assessing fitness to drive guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "med-endocrine-thyroid",
+ "subject": "plab-medicine",
+ "title": "Thyroid, adrenal and pituitary disorders",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Thyroid function** interpretation pairs TSH with free T4 and T3: primary hypothyroidism raises TSH, hyperthyroidism suppresses it, pituitary disease breaks feedback patterns. Antibodies, eye signs, goitre character and drugs separate Graves, Hashimoto and thyroiditis. Thyroid function tests during acute illness, pregnancy, biotin use or amiodarone therapy need interpretation caution, with repeat testing after recovery before labelling permanent thyroid disease. Remember high tsh low t4: Primary hypothyroid.",
+   "say": "Thyroid function interpretation pairs TSH with free T4 and T3: primary hypothyroidism raises TSH, hyperthyroidism suppresses it, pituitary disease breaks feedback patterns. Antibodies, eye signs, goitre character and drugs separate Graves, Hashimoto and thyroiditis. Thyroid function tests during acute illness, pregnancy, biotin use or amiodarone therapy need interpretation caution, with repeat testing after recovery before labelling permanent thyroid disease. Remember high tsh low t4: Primary hypothyroid.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "High TSH low T4",
+      "Primary hypothyroid"
+     ],
+     [
+      "Suppressed TSH",
+      "Hyperthyroid"
+     ],
+     [
+      "Eye signs",
+      "Graves disease"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hyperthyroidism** treatment uses beta-blockers for symptoms, carbimazole or propylthiouracil with agranulocytosis warning, radioiodine or surgery definitively. Thyroid storm adds steroids, iodine after thionamide and critical care for fever, AF and heart failure. Antithyroid drug counselling must be documented: fever, sore throat or mouth ulcers mean stop drug and urgent blood count, because agranulocytosis can present between routine monitoring appointments.",
+   "say": "Hyperthyroidism treatment uses beta-blockers for symptoms, carbimazole or propylthiouracil with agranulocytosis warning, radioiodine or surgery definitively. Thyroid storm adds steroids, iodine after thionamide and critical care for fever, AF and heart failure. Antithyroid drug counselling must be documented: fever, sore throat or mouth ulcers mean stop drug and urgent blood count, because agranulocytosis can present between routine monitoring appointments.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Carbimazole",
+      "Sore throat warning"
+     ],
+     [
+      "Storm",
+      "Fever, AF, failure"
+     ],
+     [
+      "Iodine",
+      "After thionamide"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hypothyroidism** replacement is levothyroxine taken consistently before food, separated from iron and calcium, titrated by TSH. Myxoedema coma with hypothermia and confusion needs IV therapy, hydrocortisone cover and critical care. Levothyroxine absorption falls with iron, calcium, proton pump inhibitors, coeliac disease and taking tablets with breakfast, so rising TSH should trigger administration review before dose escalation alone.",
+   "say": "Hypothyroidism replacement is levothyroxine taken consistently before food, separated from iron and calcium, titrated by TSH. Myxoedema coma with hypothermia and confusion needs IV therapy, hydrocortisone cover and critical care. Levothyroxine absorption falls with iron, calcium, proton pump inhibitors, coeliac disease and taking tablets with breakfast, so rising TSH should trigger administration review before dose escalation alone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Levothyroxine",
+      "Empty stomach"
+     ],
+     [
+      "Titrate",
+      "TSH after weeks"
+     ],
+     [
+      "Coma",
+      "IV therapy, steroids"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Adrenal insufficiency** primary disease gives pigmentation, hyponatraemia, hyperkalaemia and hypotension, treated by hydrocortisone and fludrocortisone with sick-day rules. Crisis needs IV hydrocortisone and saline without delaying for tests. Adrenal insufficiency education includes steroid emergency card, injection kit training for household, sick-day doubling, perioperative cover and medical alert identification, reviewed after every crisis or dose change.",
+   "say": "Adrenal insufficiency primary disease gives pigmentation, hyponatraemia, hyperkalaemia and hypotension, treated by hydrocortisone and fludrocortisone with sick-day rules. Crisis needs IV hydrocortisone and saline without delaying for tests. Adrenal insufficiency education includes steroid emergency card, injection kit training for household, sick-day doubling, perioperative cover and medical alert identification, reviewed after every crisis or dose change.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Addison",
+      "Pigmentation, high potassium"
+     ],
+     [
+      "Crisis",
+      "IV hydrocortisone"
+     ],
+     [
+      "Sick day",
+      "Double dose"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cushing and phaeochromocytoma** present with hypertension and metabolic features. Cushing workup confirms cortisol excess then ACTH localisation; phaeochromocytoma needs alpha-blockade and volume expansion before beta-blockade or surgery. Cushing screening tests are affected by obesity, depression, alcohol excess and exogenous steroids, so confirmation and ACTH localisation belong in endocrine pathways before imaging incidentalomas.",
+   "say": "Cushing and phaeochromocytoma present with hypertension and metabolic features. Cushing workup confirms cortisol excess then ACTH localisation; phaeochromocytoma needs alpha-blockade and volume expansion before beta-blockade or surgery. Cushing screening tests are affected by obesity, depression, alcohol excess and exogenous steroids, so confirmation and ACTH localisation belong in endocrine pathways before imaging incidentalomas.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Cushing",
+      "Striae, weakness, diabetes"
+     ],
+     [
+      "Phaeo",
+      "Episodic headache, sweating"
+     ],
+     [
+      "Alpha before beta",
+      "Prevent crisis"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pituitary tumours** cause hormone excess such as prolactinoma and acromegaly, mass effects with bitemporal hemianopia and hypopituitarism. Apoplexy with headache, visual loss and hypotension needs steroids and urgent neurosurgical assessment. Pituitary adenoma assessment always pairs hormone excess or deficiency with visual fields, MRI anatomy and apoplexy warning symptoms, because treatment urgency is driven by vision and cortisol status.",
+   "say": "Pituitary tumours cause hormone excess such as prolactinoma and acromegaly, mass effects with bitemporal hemianopia and hypopituitarism. Apoplexy with headache, visual loss and hypotension needs steroids and urgent neurosurgical assessment. Pituitary adenoma assessment always pairs hormone excess or deficiency with visual fields, MRI anatomy and apoplexy warning symptoms, because treatment urgency is driven by vision and cortisol status.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Prolactinoma",
+      "Cabergoline first"
+     ],
+     [
+      "Acromegaly",
+      "IGF-1 raised"
+     ],
+     [
+      "Apoplexy",
+      "Steroids urgently"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Water balance** disorders separate central DI with dilute polyuria responding to desmopressin, nephrogenic DI resistant to it and SIADH with euvolaemic hyponatraemia and concentrated urine. Volume status and urine osmolality are decisive. Diabetes insipidus fluid charts, daily weights, sodium trends and desmopressin timing prevent both hypernatraemia from under-treatment and hyponatraemia from excess dose plus unrestricted drinking.",
+   "say": "Water balance disorders separate central DI with dilute polyuria responding to desmopressin, nephrogenic DI resistant to it and SIADH with euvolaemic hyponatraemia and concentrated urine. Volume status and urine osmolality are decisive. Diabetes insipidus fluid charts, daily weights, sodium trends and desmopressin timing prevent both hypernatraemia from under-treatment and hyponatraemia from excess dose plus unrestricted drinking.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Central DI",
+      "Desmopressin responsive"
+     ],
+     [
+      "Nephrogenic",
+      "Resistant"
+     ],
+     [
+      "SIADH",
+      "Concentrated urine, low sodium"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Calcium disorders** pair calcium with PTH: primary hyperparathyroidism raises both with stones and bone disease, hypoparathyroidism lowers calcium with high phosphate and tetany, malignancy suppresses PTH. Treatment targets cause and symptoms. Calcium results should be albumin-adjusted or ionised, paired with PTH, phosphate, magnesium, vitamin D and renal function, because treatment differs radically between parathyroid, malignant and vitamin D causes.",
+   "say": "Calcium disorders pair calcium with PTH: primary hyperparathyroidism raises both with stones and bone disease, hypoparathyroidism lowers calcium with high phosphate and tetany, malignancy suppresses PTH. Treatment targets cause and symptoms. Calcium results should be albumin-adjusted or ionised, paired with PTH, phosphate, magnesium, vitamin D and renal function, because treatment differs radically between parathyroid, malignant and vitamin D causes.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "High calcium high PTH",
+      "Parathyroid"
+     ],
+     [
+      "Low calcium low PTH",
+      "Hypoparathyroid"
+     ],
+     [
+      "Malignancy",
+      "PTH suppressed"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG145 Thyroid disease assessment and management",
+  "Society for Endocrinology emergency guidance",
+  "BNF endocrine therapy"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

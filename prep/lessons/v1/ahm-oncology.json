@@ -1,0 +1,230 @@
+{
+ "v": 1,
+ "module": "ahm-oncology",
+ "subject": "adult-health-medicine",
+ "title": "Oncology Emergencies and Complications",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Spinal cord compression** metastatic back pain, weakness, sensory level, saddle anaesthesia, sphincter disturbance needs urgent whole-spine MRI, dexamethasone, analgesia, neurosurgery/oncology referral hours. Neurology at treatment predicts recovery; delay irreversible paraplegia. Bladder care, VTE prophylaxis, pressure care, radiotherapy/surgery/stabilisation by tumour, stability, prognosis and patient goals. In examinations, link spinal cord compression to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Spinal cord compression metastatic back pain, weakness, sensory level, saddle anaesthesia, sphincter disturbance needs urgent whole-spine MRI, dexamethasone, analgesia, neurosurgery/oncology referral hours. Neurology at treatment predicts recovery; delay irreversible paraplegia. Bladder care, VTE prophylaxis, pressure care, radiotherapy/surgery/stabilisation by tumour, stability, prognosis and patient goals. In examinations, link spinal cord compression to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Recognise",
+      "Pain, weakness, sphincter"
+     ],
+     [
+      "Act",
+      "MRI, steroids, referral"
+     ],
+     [
+      "Outcome",
+      "Neurology at treatment"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Neutropenic sepsis** chemotherapy fever/rigors/hypotension neutrophils low needs cultures, lactate, fluids, empiric anti-pseudomonal antibiotics within hour, source/line assessment, critical care escalation. Risk stratification, antifungal persistent fever, growth factors selected, de-escalation cultures. Patient alert cards, thermometer, twenty-four-hour contact and early presentation education save lives. Clinically, neutropenic sepsis should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Neutropenic sepsis chemotherapy fever/rigors/hypotension neutrophils low needs cultures, lactate, fluids, empiric anti-pseudomonal antibiotics within hour, source/line assessment, critical care escalation. Risk stratification, antifungal persistent fever, growth factors selected, de-escalation cultures. Patient alert cards, thermometer, twenty-four-hour contact and early presentation education save lives. Clinically, neutropenic sepsis should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Act"
+     },
+     {
+      "id": "b",
+      "label": "Assess"
+     },
+     {
+      "id": "c",
+      "label": "Educate"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hypercalcaemia malignancy** confusion, dehydration, AKI, constipation, polyuria, PTH suppressed/PTHrP or osteolysis myeloma/bone metastases. Isotonic fluids, stop culprits, bisphosphonate/denosumab renal-adjusted, calcitonin bridge severe, treat cancer. ECG QT shortening/arrhythmia, electrolytes, mobilise, avoid thiazide/lithium/vitamin D excess, goals/palliation advanced disease. Remember that hypercalcaemia malignancy decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Hypercalcaemia malignancy confusion, dehydration, AKI, constipation, polyuria, PTH suppressed/PTHrP or osteolysis myeloma/bone metastases. Isotonic fluids, stop culprits, bisphosphonate/denosumab renal-adjusted, calcitonin bridge severe, treat cancer. ECG QT shortening/arrhythmia, electrolytes, mobilise, avoid thiazide/lithium/vitamin D excess, goals/palliation advanced disease. Remember that hypercalcaemia malignancy decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Features",
+     "points": [
+      "Confusion, dehydration, AKI",
+      "Fluids, antiresorptive"
+     ]
+    },
+    "right": {
+     "title": "Source",
+     "points": [
+      "PTHrP, osteolysis, myeloma"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Tumour lysis** bulky chemosensitive cancer chemotherapy releases potassium, phosphate, urate, calcium falls, AKI/arrhythmia. Prevention hydration, allopurinol or rasburicase risk, electrolytes/renal monitoring, nephrology/dialysis thresholds. Established TLS aggressive correction, stop nephrotoxins, cardiac monitoring, calcium only symptomatic caution phosphate precipitation. The practical pearl is recognising tumour lysis early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Tumour lysis bulky chemosensitive cancer chemotherapy releases potassium, phosphate, urate, calcium falls, AKI/arrhythmia. Prevention hydration, allopurinol or rasburicase risk, electrolytes/renal monitoring, nephrology/dialysis thresholds. Established TLS aggressive correction, stop nephrotoxins, cardiac monitoring, calcium only symptomatic caution phosphate precipitation. The practical pearl is recognising tumour lysis early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Labs",
+      "K, phosphate, urate up"
+     ],
+     [
+      "Prevent",
+      "Hydration, rasburicase risk"
+     ],
+     [
+      "Treat",
+      "Electrolytes, dialysis thresholds"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Superior vena cava obstruction** facial/neck swelling, venous distension, dyspnoea orthopnoea, collateral veins mediastinal tumour/thrombus. Urgent CT venography, airway/cerebral assessment, steroids selected lymphoma/airway, anticoagulation thrombus, stent/radiotherapy/chemotherapy histology/cause. Tissue diagnosis important before steroids obscure lymphoma unless life-threatening compromise. In examinations, link superior vena cava obstruction to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Superior vena cava obstruction facial/neck swelling, venous distension, dyspnoea orthopnoea, collateral veins mediastinal tumour/thrombus. Urgent CT venography, airway/cerebral assessment, steroids selected lymphoma/airway, anticoagulation thrombus, stent/radiotherapy/chemotherapy histology/cause. Tissue diagnosis important before steroids obscure lymphoma unless life-threatening compromise. In examinations, link superior vena cava obstruction to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Features"
+     },
+     {
+      "id": "b",
+      "label": "Image"
+     },
+     {
+      "id": "c",
+      "label": "Treat"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Checkpoint inhibitor toxicity** colitis, pneumonitis, hepatitis, endocrinopathies, myocarditis, nephritis, skin, neurology during/after immunotherapy. Grade severity, hold drug, infection exclusion, steroids immunosuppression escalation organ specialist, hormone replacement endocrine. Myocarditis troponin/conduction/myositis overlap fulminant high-dose steroids ICU. Patient alert card early reporting essential. Clinically, checkpoint inhibitor toxicity should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Checkpoint inhibitor toxicity colitis, pneumonitis, hepatitis, endocrinopathies, myocarditis, nephritis, skin, neurology during/after immunotherapy. Grade severity, hold drug, infection exclusion, steroids immunosuppression escalation organ specialist, hormone replacement endocrine. Myocarditis troponin/conduction/myositis overlap fulminant high-dose steroids ICU. Patient alert card early reporting essential. Clinically, checkpoint inhibitor toxicity should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Organs",
+     "points": [
+      "Colon, lung, liver, endocrine, heart",
+      "Hold, steroids, specialist"
+     ]
+    },
+    "right": {
+     "title": "Alert",
+     "points": [
+      "Card, early reporting"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Cancer VTE** recurrence high, LMWH or DOAC by GI/GU bleeding, renal, interactions, platelets, preference; duration active cancer/treatment review. Bleeding, thrombocytopenia, procedures dynamic dose/hold decisions haematology/oncology. IVC filter only acute proximal clot anticoagulation contraindication selected, retrieve plan, not substitute long-term therapy. Remember that cancer vte decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Cancer VTE recurrence high, LMWH or DOAC by GI/GU bleeding, renal, interactions, platelets, preference; duration active cancer/treatment review. Bleeding, thrombocytopenia, procedures dynamic dose/hold decisions haematology/oncology. IVC filter only acute proximal clot anticoagulation contraindication selected, retrieve plan, not substitute long-term therapy. Remember that cancer vte decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Treat",
+      "LMWH or DOAC selected"
+     ],
+     [
+      "Balance",
+      "Bleeding, platelets, interactions"
+     ],
+     [
+      "Filter",
+      "Selected contraindication only"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Treatment toxicity/supportive** chemotherapy nausea, mucositis, diarrhoea, neuropathy, cardiotoxicity, infertility, fatigue, pain, nutrition, mood and financial toxicity need proactive assessment. Antiemetic prophylaxis emetogenicity, growth factors, antimicrobial prophylaxis risk, dose modification organ function, survivorship late effects. Palliative care parallel symptom/goals, advance planning, hospice/community, not only last days. The practical pearl is recognising treatment toxicity/supportive early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Treatment toxicity/supportive chemotherapy nausea, mucositis, diarrhoea, neuropathy, cardiotoxicity, infertility, fatigue, pain, nutrition, mood and financial toxicity need proactive assessment. Antiemetic prophylaxis emetogenicity, growth factors, antimicrobial prophylaxis risk, dose modification organ function, survivorship late effects. Palliative care parallel symptom/goals, advance planning, hospice/community, not only last days. The practical pearl is recognising treatment toxicity/supportive early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Prevent"
+     },
+     {
+      "id": "b",
+      "label": "Assess"
+     },
+     {
+      "id": "c",
+      "label": "Parallel"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESMO oncological emergencies guidance",
+  "NICE NG12 suspected cancer"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

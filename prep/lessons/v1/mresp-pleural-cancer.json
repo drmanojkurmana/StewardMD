@@ -1,0 +1,242 @@
+{
+ "v": 1,
+ "module": "mresp-pleural-cancer",
+ "subject": "mrcp-respiratory",
+ "title": "Pleural Disease and Lung Cancer",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Pleural effusion** causes breathlessness, dull percussion and reduced breath sounds, with fluid characterised as transudate or exudate by Light criteria using protein and lactate dehydrogenase ratios. Ultrasound guides diagnostic aspiration and safe drainage, identifying loculations and pleural thickening. Cytology, microbiology, pH and glucose narrow causes including heart failure, infection, malignancy and pulmonary embolism. Comparing fluid results with serum values and imaging prevents misclassifying cardiac, infective and malignant effusions that can look similar clinically.",
+   "say": "Pleural effusion causes breathlessness, dull percussion and reduced breath sounds, with fluid characterised as transudate or exudate by Light criteria using protein and lactate dehydrogenase ratios. Ultrasound guides diagnostic aspiration and safe drainage, identifying loculations and pleural thickening. Cytology, microbiology, pH and glucose narrow causes including heart failure, infection, malignancy and pulmonary embolism. Comparing fluid results with serum values and imaging prevents misclassifying cardiac, infective and malignant effusions that can look similar clinically.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Test",
+     "Purpose"
+    ],
+    "rows": [
+     [
+      "Ultrasound",
+      "Safe aspiration site"
+     ],
+     [
+      "Protein, LDH",
+      "Transudate or exudate"
+     ],
+     [
+      "Cytology, culture",
+      "Cancer or infection"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Parapneumonic effusion** complicates pneumonia; low pleural pH below 7.20, low glucose, positive Gram stain or loculations indicate complicated infection needing chest drain drainage plus antibiotics. Intrapleural fibrinolytic and DNase therapy improves drainage in selected loculated empyema, and persistent sepsis requires thoracic surgical assessment for decortication before organised peel traps the lung.",
+   "say": "Parapneumonic effusion complicates pneumonia; low pleural pH below 7.20, low glucose, positive Gram stain or loculations indicate complicated infection needing chest drain drainage plus antibiotics. Intrapleural fibrinolytic and DNase therapy improves drainage in selected loculated empyema, and persistent sepsis requires thoracic surgical assessment for decortication before organised peel traps the lung.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Pneumonia"
+     },
+     {
+      "id": "b",
+      "label": "Sample effusion"
+     },
+     {
+      "id": "c",
+      "label": "Low pH or pus"
+     },
+     {
+      "id": "d",
+      "label": "Drain and antibiotics"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Malignant pleural effusion** commonly causes recurrent breathlessness with exudative, often blood-stained fluid and pleural nodularity on CT. Definitive control uses indwelling pleural catheter for home drainage or talc pleurodesis when lung re-expands, chosen by prognosis, trapped lung and patient preference. Pleural biopsy provides histology and molecular markers guiding systemic cancer therapy.",
+   "say": "Malignant pleural effusion commonly causes recurrent breathlessness with exudative, often blood-stained fluid and pleural nodularity on CT. Definitive control uses indwelling pleural catheter for home drainage or talc pleurodesis when lung re-expands, chosen by prognosis, trapped lung and patient preference. Pleural biopsy provides histology and molecular markers guiding systemic cancer therapy.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Indwelling catheter",
+     "points": [
+      "Home drainage",
+      "Trapped lung suitable"
+     ]
+    },
+    "right": {
+     "title": "Talc pleurodesis",
+     "points": [
+      "Lung must re-expand",
+      "Hospital procedure"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Pneumothorax** presents with sudden pleuritic pain and breathlessness, hyperresonance and absent breath sounds, confirmed on chest imaging. Primary spontaneous pneumothorax in tall young patients may resolve with observation if small and asymptomatic, while breathlessness, large size or secondary lung disease usually needs aspiration or chest drain. Tension pneumothorax is a clinical emergency requiring immediate decompression.",
+   "say": "Pneumothorax presents with sudden pleuritic pain and breathlessness, hyperresonance and absent breath sounds, confirmed on chest imaging. Primary spontaneous pneumothorax in tall young patients may resolve with observation if small and asymptomatic, while breathlessness, large size or secondary lung disease usually needs aspiration or chest drain. Tension pneumothorax is a clinical emergency requiring immediate decompression.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Type",
+     "Approach"
+    ],
+    "rows": [
+     [
+      "Small, asymptomatic",
+      "Observation"
+     ],
+     [
+      "Large or breathless",
+      "Aspirate or drain"
+     ],
+     [
+      "Tension",
+      "Immediate decompression"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Lung cancer** presents with cough, haemoptysis, weight loss, clubbing, recurrent infection or superior vena cava obstruction, and staging uses contrast CT, PET-CT and brain imaging where indicated. Tissue diagnosis by bronchoscopy, endobronchial ultrasound nodal sampling or CT-guided biopsy separates small cell from non-small cell cancer and enables molecular testing that directs modern therapy.",
+   "say": "Lung cancer presents with cough, haemoptysis, weight loss, clubbing, recurrent infection or superior vena cava obstruction, and staging uses contrast CT, PET-CT and brain imaging where indicated. Tissue diagnosis by bronchoscopy, endobronchial ultrasound nodal sampling or CT-guided biopsy separates small cell from non-small cell cancer and enables molecular testing that directs modern therapy.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Imaging and staging"
+     },
+     {
+      "id": "b",
+      "label": "Tissue diagnosis"
+     },
+     {
+      "id": "c",
+      "label": "Molecular testing"
+     },
+     {
+      "id": "d",
+      "label": "Multidisciplinary plan"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Non-small cell lung cancer** treatment depends on stage, histology, molecular drivers and performance status: surgery or stereotactic radiotherapy for early disease, chemoradiation for selected locally advanced disease, and systemic therapy for metastatic cancer. EGFR, ALK and other driver mutations predict targeted therapy benefit, while PD-L1 expression guides immunotherapy combinations in patients without actionable drivers.",
+   "say": "Non-small cell lung cancer treatment depends on stage, histology, molecular drivers and performance status: surgery or stereotactic radiotherapy for early disease, chemoradiation for selected locally advanced disease, and systemic therapy for metastatic cancer. EGFR, ALK and other driver mutations predict targeted therapy benefit, while PD-L1 expression guides immunotherapy combinations in patients without actionable drivers.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Stage",
+     "Main approach"
+    ],
+    "rows": [
+     [
+      "Early",
+      "Surgery or stereotactic RT"
+     ],
+     [
+      "Locally advanced",
+      "Chemoradiation"
+     ],
+     [
+      "Metastatic",
+      "Targeted or immunotherapy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Small cell lung cancer** grows rapidly, metastasises early and associates with paraneoplastic SIADH or ectopic ACTH secretion. Limited-stage disease is treated with platinum-etoposide chemotherapy and thoracic radiotherapy, with prophylactic cranial irradiation considered in responders. Extensive-stage disease uses chemo-immunotherapy, and relapse treatment depends on interval since first therapy and patient fitness.",
+   "say": "Small cell lung cancer grows rapidly, metastasises early and associates with paraneoplastic SIADH or ectopic ACTH secretion. Limited-stage disease is treated with platinum-etoposide chemotherapy and thoracic radiotherapy, with prophylactic cranial irradiation considered in responders. Extensive-stage disease uses chemo-immunotherapy, and relapse treatment depends on interval since first therapy and patient fitness.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Limited stage",
+     "points": [
+      "Chemoradiation",
+      "Consider cranial irradiation"
+     ]
+    },
+    "right": {
+     "title": "Extensive stage",
+     "points": [
+      "Chemo-immunotherapy",
+      "Palliative focus"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Supportive care** in pleural and lung cancer disease addresses breathlessness, cough, pain, anxiety, nutrition and advance care planning alongside anticancer therapy. Superior vena cava obstruction needs urgent oncology and interventional radiology assessment, with stenting for severe symptoms. Early palliative care integration improves quality of life and should not wait until disease-directed options are exhausted. Coordinating respiratory, oncology, radiology, pathology and palliative teams through a multidisciplinary meeting keeps staging, treatment and symptom control aligned.",
+   "say": "Supportive care in pleural and lung cancer disease addresses breathlessness, cough, pain, anxiety, nutrition and advance care planning alongside anticancer therapy. Superior vena cava obstruction needs urgent oncology and interventional radiology assessment, with stenting for severe symptoms. Early palliative care integration improves quality of life and should not wait until disease-directed options are exhausted. Coordinating respiratory, oncology, radiology, pathology and palliative teams through a multidisciplinary meeting keeps staging, treatment and symptom control aligned.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Symptom",
+     "Support"
+    ],
+    "rows": [
+     [
+      "Breathlessness",
+      "Fan, opioids, drainage"
+     ],
+     [
+      "Pain",
+      "Analgesic ladder, radiotherapy"
+     ],
+     [
+      "Distress",
+      "Early palliative care"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "BTS guideline on pleural disease",
+  "NICE guideline on lung cancer diagnosis and management"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

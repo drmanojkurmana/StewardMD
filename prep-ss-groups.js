@@ -64,7 +64,7 @@
      "label": "Paediatric group",
      "feeder": "MD/DNB Paediatrics",
      "kind": "own",
-     "includes": "Neonatology, Paediatric Cardiology and 6 more",
+     "includes": "Neonatology, Paediatric Cardiology and 7 more",
      "subjects": [
       "ss-biostatistics",
       "ss-paediatric-cardiology",
@@ -75,7 +75,8 @@
       "ss-paediatric-nephrology",
       "ss-paediatric-hepatology",
       "ss-paediatric-oncology",
-      "ss-paediatric-critical-care"
+      "ss-paediatric-critical-care",
+      "ss-paediatric-endocrinology"
      ]
     },
     {
@@ -83,10 +84,11 @@
      "label": "Obstetrics and Gynaecology group",
      "feeder": "MD/MS/DNB Obstetrics and Gynaecology",
      "kind": "own",
-     "includes": "Gynaecological Oncology, Reproductive Medicine",
+     "includes": "Gynaecological Oncology, Reproductive Medicine, Obstetrics and Gynaecology",
      "subjects": [
       "ss-biostatistics",
       "ss-gynaecological-oncology",
+      "ss-obg",
       "ss-reproductive-medicine",
       "ss-gynaecological-oncology",
       "ss-reproductive-medicine"

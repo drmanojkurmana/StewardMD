@@ -1,0 +1,230 @@
+{
+ "v": 1,
+ "module": "mgas-hepatitis",
+ "subject": "mrcp-gastroenterology",
+ "title": "Viral and Autoimmune Hepatitis",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Hepatitis presentation** fatigue, jaundice, dark urine, pale stool, RUQ pain, transaminases hepatocellular, bilirubin/INR severity, encephalopathy acute liver failure. Causes viral A-E, alcohol, drugs/herbal, autoimmune, ischaemia, Wilson, pregnancy HELLP/AFLP, biliary obstruction cholestatic pattern. History travel, sex, injecting, transfusion, medicines, alcohol, pregnancy, contacts, vaccination. In examinations, link hepatitis presentation to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Hepatitis presentation fatigue, jaundice, dark urine, pale stool, RUQ pain, transaminases hepatocellular, bilirubin/INR severity, encephalopathy acute liver failure. Causes viral A-E, alcohol, drugs/herbal, autoimmune, ischaemia, Wilson, pregnancy HELLP/AFLP, biliary obstruction cholestatic pattern. History travel, sex, injecting, transfusion, medicines, alcohol, pregnancy, contacts, vaccination. In examinations, link hepatitis presentation to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Features",
+      "Jaundice, dark urine, transaminases"
+     ],
+     [
+      "Severity",
+      "INR, encephalopathy"
+     ],
+     [
+      "History",
+      "Virus, drugs, alcohol, pregnancy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hepatitis B** HBsAg, anti-HBc, HBeAg/anti-HBe, DNA, ALT, fibrosis, HCC family, coinfections HIV/HCV/HDV. Antiviral tenofovir/entecavir immune-active, cirrhosis, high DNA/ALT/fibrosis, pregnancy viral load transmission prevention, immunosuppression prophylaxis reactivation. Vaccinate contacts/non-immune, HCC surveillance cirrhosis/high risk, interferon selected. Clinically, hepatitis b should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Hepatitis B HBsAg, anti-HBc, HBeAg/anti-HBe, DNA, ALT, fibrosis, HCC family, coinfections HIV/HCV/HDV. Antiviral tenofovir/entecavir immune-active, cirrhosis, high DNA/ALT/fibrosis, pregnancy viral load transmission prevention, immunosuppression prophylaxis reactivation. Vaccinate contacts/non-immune, HCC surveillance cirrhosis/high risk, interferon selected. Clinically, hepatitis b should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Markers"
+     },
+     {
+      "id": "b",
+      "label": "Treat"
+     },
+     {
+      "id": "c",
+      "label": "Prevent"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hepatitis C** antibody/RNA, genotype, fibrosis, HIV/HBV, interactions, renal, pregnancy plans; direct-acting antivirals cure most, SVR12, reinfection harm reduction. Cirrhosis HCC/variceal surveillance persists cure, decompensation transplant assessment, extrahepatic cryoglobulinaemia, lymphoma, diabetes, kidney. Needle exchange, opioid substitution, prison/community testing elimination. Remember that hepatitis c decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Hepatitis C antibody/RNA, genotype, fibrosis, HIV/HBV, interactions, renal, pregnancy plans; direct-acting antivirals cure most, SVR12, reinfection harm reduction. Cirrhosis HCC/variceal surveillance persists cure, decompensation transplant assessment, extrahepatic cryoglobulinaemia, lymphoma, diabetes, kidney. Needle exchange, opioid substitution, prison/community testing elimination. Remember that hepatitis c decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Diagnose",
+     "points": [
+      "Antibody, RNA, fibrosis",
+      "DAA, SVR12"
+     ]
+    },
+    "right": {
+     "title": "After",
+     "points": [
+      "HCC surveillance cirrhosis"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Hepatitis A/E** faecal-oral/food/water, travel, shellfish, pork HEV, acute self-limited usually, fulminant pregnancy HEV, chronic HEV immunosuppressed ribavirin/reduce immunosuppression. Vaccinate hepatitis A risk/travel/chronic liver, post-exposure immunoglobulin/vaccine selected, food/water hygiene, notification. Supportive, avoid alcohol/hepatotoxins, transplant acute liver failure criteria. The practical pearl is recognising hepatitis a/e early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Hepatitis A/E faecal-oral/food/water, travel, shellfish, pork HEV, acute self-limited usually, fulminant pregnancy HEV, chronic HEV immunosuppressed ribavirin/reduce immunosuppression. Vaccinate hepatitis A risk/travel/chronic liver, post-exposure immunoglobulin/vaccine selected, food/water hygiene, notification. Supportive, avoid alcohol/hepatotoxins, transplant acute liver failure criteria. The practical pearl is recognising hepatitis a/e early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Transmission",
+      "Food, water, travel, pork"
+     ],
+     [
+      "Risk",
+      "Pregnancy HEV, immunosuppression"
+     ],
+     [
+      "Prevent",
+      "Vaccinate A, hygiene, notification"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Autoimmune hepatitis** women, ALT high, IgG, ANA/SMA/LKM, interface hepatitis plasma cells, exclude viral/drug/Wilson. Steroid induction, azathioprine maintenance, TPMT, bone/metabolic/infection prophylaxis, relapse taper monitoring, overlap PBC/PSC cholestasis imaging/antibodies. Acute severe coagulopathy/encephalopathy transplant centre, pregnancy specialist therapy continuation. In examinations, link autoimmune hepatitis to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Autoimmune hepatitis women, ALT high, IgG, ANA/SMA/LKM, interface hepatitis plasma cells, exclude viral/drug/Wilson. Steroid induction, azathioprine maintenance, TPMT, bone/metabolic/infection prophylaxis, relapse taper monitoring, overlap PBC/PSC cholestasis imaging/antibodies. Acute severe coagulopathy/encephalopathy transplant centre, pregnancy specialist therapy continuation. In examinations, link autoimmune hepatitis to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Pattern"
+     },
+     {
+      "id": "b",
+      "label": "Treat"
+     },
+     {
+      "id": "c",
+      "label": "Overlap"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Drug-induced liver injury** paracetamol dose-dependent NAC, idiosyncratic antibiotics, antituberculous, herbal, bodybuilding, immune checkpoint; latency, pattern hepatocellular/cholestatic/mixed, RUCAM causality, stop culprit, report. Rechallenge avoid severe, steroids autoimmune-like/checkpoint selected, transplant acute failure. Medication reconciliation over-counter/herbal/alcohol, pharmacogenetics selected. Clinically, drug-induced liver injury should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Drug-induced liver injury paracetamol dose-dependent NAC, idiosyncratic antibiotics, antituberculous, herbal, bodybuilding, immune checkpoint; latency, pattern hepatocellular/cholestatic/mixed, RUCAM causality, stop culprit, report. Rechallenge avoid severe, steroids autoimmune-like/checkpoint selected, transplant acute failure. Medication reconciliation over-counter/herbal/alcohol, pharmacogenetics selected. Clinically, drug-induced liver injury should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Causes",
+     "points": [
+      "Paracetamol, antibiotics, herbal, checkpoint",
+      "Stop culprit, causality, report"
+     ]
+    },
+    "right": {
+     "title": "Severe",
+     "points": [
+      "Transplant assessment"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Acute liver failure** encephalopathy/coagulopathy no prior cirrhosis, paracetamol, viral, autoimmune, Wilson, pregnancy, ischaemia; ICU, glucose, cerebral oedema, infection, renal, lactate, transplant centre early King's College criteria. NAC paracetamol/non-paracetamol selected, avoid sedation masking, neuroprotective, coagulopathy correction procedures/bleeding only. Remember that acute liver failure decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Acute liver failure encephalopathy/coagulopathy no prior cirrhosis, paracetamol, viral, autoimmune, Wilson, pregnancy, ischaemia; ICU, glucose, cerebral oedema, infection, renal, lactate, transplant centre early King's College criteria. NAC paracetamol/non-paracetamol selected, avoid sedation masking, neuroprotective, coagulopathy correction procedures/bleeding only. Remember that acute liver failure decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Define",
+      "Encephalopathy, coagulopathy"
+     ],
+     [
+      "Causes",
+      "Paracetamol, viral, autoimmune, Wilson"
+     ],
+     [
+      "Act",
+      "ICU, transplant centre early"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Chronic hepatitis care** fibrosis staging elastography/biopsy, varices/HCC surveillance cirrhosis, vaccination A/B, alcohol/metabolic optimisation, bone, mental health, stigma, partner/contact testing. Antiviral adherence/resistance, autoimmune relapse, transplant referral decompensation/MELD, palliative parallel advanced disease. Cure/suppression does not erase established cirrhosis surveillance. The practical pearl is recognising chronic hepatitis care early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Chronic hepatitis care fibrosis staging elastography/biopsy, varices/HCC surveillance cirrhosis, vaccination A/B, alcohol/metabolic optimisation, bone, mental health, stigma, partner/contact testing. Antiviral adherence/resistance, autoimmune relapse, transplant referral decompensation/MELD, palliative parallel advanced disease. Cure/suppression does not erase established cirrhosis surveillance. The practical pearl is recognising chronic hepatitis care early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Stage"
+     },
+     {
+      "id": "b",
+      "label": "Survey"
+     },
+     {
+      "id": "c",
+      "label": "Support"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "EASL hepatitis B C guidelines",
+  "AASLD autoimmune hepatitis guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

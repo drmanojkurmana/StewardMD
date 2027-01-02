@@ -1,0 +1,251 @@
+{
+ "v": 1,
+ "module": "pen-diabetes-glucose",
+ "subject": "ss-paediatric-endocrinology",
+ "title": "Type 1 Diabetes, DKA and Hypoglycaemia in Children",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Type 1 diabetes** presents with polyuria, polydipsia, nocturia, weight loss, fatigue and sometimes ketoacidosis, from autoimmune beta-cell destruction. Islet autoantibodies support classification, but insulin must not wait when hyperglycaemia and ketosis threaten safety. Atypical features, negative antibodies, obesity or strong family history prompt reconsideration of type 2 or monogenic diabetes.",
+   "say": "Type 1 diabetes presents with polyuria, polydipsia, nocturia, weight loss, fatigue and sometimes ketoacidosis, from autoimmune beta-cell destruction. Islet autoantibodies support classification, but insulin must not wait when hyperglycaemia and ketosis threaten safety. Atypical features, negative antibodies, obesity or strong family history prompt reconsideration of type 2 or monogenic diabetes.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Symptoms",
+      "Polyuria, thirst, weight loss"
+     ],
+     [
+      "Autoimmunity",
+      "Islet antibodies often positive"
+     ],
+     [
+      "Atypical",
+      "Reconsider type 2 or monogenic"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Diabetic ketoacidosis** combines hyperglycaemia, ketonaemia and metabolic acidosis with dehydration and electrolyte shifts. Paediatric care restores perfusion, replaces deficit gradually, adds potassium appropriately, starts insulin after initial fluids and adds glucose as levels fall so ketones clear. Cerebral oedema is the feared complication, requiring neurological observation.",
+   "say": "Diabetic ketoacidosis combines hyperglycaemia, ketonaemia and metabolic acidosis with dehydration and electrolyte shifts. Paediatric care restores perfusion, replaces deficit gradually, adds potassium appropriately, starts insulin after initial fluids and adds glucose as levels fall so ketones clear. Cerebral oedema is the feared complication, requiring neurological observation.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Triad"
+     },
+     {
+      "id": "b",
+      "label": "Fluids"
+     },
+     {
+      "id": "c",
+      "label": "Danger"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Insulin therapy** separates basal background insulin from meal and correction boluses, matching physiology and allowing flexible eating, activity and illness adjustment. Pumps deliver rapid insulin continuously, and automated systems modulate delivery from sensor data, but meal boluses, set changes, ketone plans and backup injections remain essential. Education is treatment, not an optional extra.",
+   "say": "Insulin therapy separates basal background insulin from meal and correction boluses, matching physiology and allowing flexible eating, activity and illness adjustment. Pumps deliver rapid insulin continuously, and automated systems modulate delivery from sensor data, but meal boluses, set changes, ketone plans and backup injections remain essential. Education is treatment, not an optional extra.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Basal",
+     "points": [
+      "Background insulin needs",
+      "Meals and corrections"
+     ]
+    },
+    "right": {
+     "title": "Technology",
+     "points": [
+      "Helps, does not remove self-care"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Hypoglycaemia** causes adrenergic symptoms such as sweating and tremor, then neuroglycopenia with confusion, behaviour change, seizures or coma. A child who can swallow takes fast carbohydrate and rechecks; severe episodes need glucagon, recovery position and emergency help. Causes include insulin excess, missed food, exercise, alcohol and pump or injection errors.",
+   "say": "Hypoglycaemia causes adrenergic symptoms such as sweating and tremor, then neuroglycopenia with confusion, behaviour change, seizures or coma. A child who can swallow takes fast carbohydrate and rechecks; severe episodes need glucagon, recovery position and emergency help. Causes include insulin excess, missed food, exercise, alcohol and pump or injection errors.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Mild",
+      "Fast carbohydrate, recheck, repeat"
+     ],
+     [
+      "Severe",
+      "Glucagon, recovery position, help"
+     ],
+     [
+      "Review",
+      "Food, insulin, exercise, alcohol"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Continuous glucose monitoring** shows trends, alarms and time in range, reducing hypoglycaemia and improving glycaemic control when data are reviewed and acted on. HbA1c remains useful but averages away lows and variability and is distorted by anaemia or haemoglobin variants. Sensor metrics and HbA1c together guide individualised targets.",
+   "say": "Continuous glucose monitoring shows trends, alarms and time in range, reducing hypoglycaemia and improving glycaemic control when data are reviewed and acted on. HbA1c remains useful but averages away lows and variability and is distorted by anaemia or haemoglobin variants. Sensor metrics and HbA1c together guide individualised targets.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "CGM"
+     },
+     {
+      "id": "b",
+      "label": "HbA1c"
+     },
+     {
+      "id": "c",
+      "label": "Together"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Sick-day rules** prevent ketoacidosis during illness: never omit basal insulin, monitor glucose and ketones, give correction insulin and fluids by plan, and seek urgent care for vomiting, abdominal pain, rapid breathing, drowsiness or rising ketones. Ketones matter even when glucose is not very high, especially with pump failure or reduced intake.",
+   "say": "Sick-day rules prevent ketoacidosis during illness: never omit basal insulin, monitor glucose and ketones, give correction insulin and fluids by plan, and seek urgent care for vomiting, abdominal pain, rapid breathing, drowsiness or rising ketones. Ketones matter even when glucose is not very high, especially with pump failure or reduced intake.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Never omit",
+     "points": [
+      "Basal insulin during illness",
+      "Glucose and blood ketones"
+     ]
+    },
+    "right": {
+     "title": "Escalate",
+     "points": [
+      "Vomiting, pain, drowsiness, rising ketones"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Associated autoimmunity and complications** require screening for thyroid disease and coeliac disease, plus blood pressure, lipids, urine albumin, retinal and foot assessment by age and duration. Early microvascular disease is silent and treatable. Growth, puberty, bone health, immunisations and cardiovascular risk are part of routine paediatric diabetes care, not adult add-ons.",
+   "say": "Associated autoimmunity and complications require screening for thyroid disease and coeliac disease, plus blood pressure, lipids, urine albumin, retinal and foot assessment by age and duration. Early microvascular disease is silent and treatable. Growth, puberty, bone health, immunisations and cardiovascular risk are part of routine paediatric diabetes care, not adult add-ons.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Screen",
+      "Thyroid and coeliac disease"
+     ],
+     [
+      "Complications",
+      "Kidney, retina, nerves, feet"
+     ],
+     [
+      "Risk",
+      "Blood pressure, lipids, smoking, activity"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Psychosocial care** determines whether regimens work in real life. Diabetes distress, depression, eating disorders, fear of hypoglycaemia, family conflict and school barriers affect adherence and safety. Non-judgemental problem solving, psychology access, school plans, technology support and planned transition to adult care improve outcomes as much as insulin choice.",
+   "say": "Psychosocial care determines whether regimens work in real life. Diabetes distress, depression, eating disorders, fear of hypoglycaemia, family conflict and school barriers affect adherence and safety. Non-judgemental problem solving, psychology access, school plans, technology support and planned transition to adult care improve outcomes as much as insulin choice.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Distress"
+     },
+     {
+      "id": "b",
+      "label": "School"
+     },
+     {
+      "id": "c",
+      "label": "Transition"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** in DKA, fluids, potassium, insulin timing and cerebral-oedema vigilance matter more than rapid glucose normalisation. In hypoglycaemia, swallowing safety decides oral carbohydrate versus glucagon. Technology improves time in range but never replaces ketone plans, backup insulin, school planning or psychosocial screening, and HbA1c must be read beside sensor lows and variability. Use growth charts, pubertal staging, targeted investigations and guideline-based referral thresholds together, and revisit the diagnosis if tempo, treatment response or family history does not fit the initial formulation.",
+   "say": "Exam synthesis: in DKA, fluids, potassium, insulin timing and cerebral-oedema vigilance matter more than rapid glucose normalisation. In hypoglycaemia, swallowing safety decides oral carbohydrate versus glucagon. Technology improves time in range but never replaces ketone plans, backup insulin, school planning or psychosocial screening, and HbA1c must be read beside sensor lows and variability. Use growth charts, pubertal staging, targeted investigations and guideline-based referral thresholds together, and revisit the diagnosis if tempo, treatment response or family history does not fit the initial formulation.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "DKA",
+     "points": [
+      "Fluids, potassium, insulin, neurology",
+      "Swallowing decides route"
+     ]
+    },
+    "right": {
+     "title": "Technology",
+     "points": [
+      "Still needs ketone and backup plans"
+     ]
+    }
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ISPAD Clinical Practice Consensus Guidelines 2022",
+  "ISPAD diabetic ketoacidosis guideline",
+  "ISPAD hypoglycaemia and technology guidelines"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

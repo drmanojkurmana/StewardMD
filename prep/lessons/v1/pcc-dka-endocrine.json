@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "pcc-dka-endocrine",
+ "subject": "ss-paediatric-critical-care",
+ "title": "DKA and endocrine emergencies in PICU",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**DKA initial management.** Moderate-severe DKA needs careful isotonic fluid replacement, insulin infusion typically after initial volume expansion, hourly glucose, ketones, electrolytes and neurological observation. Rapid osmolality falls and bicarbonate therapy increase cerebral oedema risk. Potassium is monitored closely as insulin and acidosis correction shift it intracellularly. Key discriminator: gradual fluids plus insulin and monitoring treat DKA while limiting cerebral oedema. Contrast: rapid glucose and osmolality fall precipitates cerebral oedema.",
+   "say": "DKA initial management. Moderate-severe DKA needs careful isotonic fluid replacement, insulin infusion typically after initial volume expansion, hourly glucose, ketones, electrolytes and neurological observation. Rapid osmolality falls and bicarbonate therapy increase cerebral oedema risk. Potassium is monitored closely as insulin and acidosis correction shift it intracellularly. Key discriminator: gradual fluids plus insulin and monitoring treat DKA while limiting cerebral oedema. Contrast: rapid glucose and osmolality fall precipitates cerebral oedema.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "DKA initial management",
+      "Fluid resuscitation with isotonic crystalloid, insulin infusion after initial fluids"
+     ],
+     [
+      "Why it fits",
+      "gradual fluids plus insulin and monitoring treat DKA while limiting cerebral oedema."
+     ],
+     [
+      "Common confusion",
+      "Insulin bolus and rapid hypotonic fluids to normalise glucose within one hour regardless of osmolality \u2014 rapid glucose and osmolality fall precipitates cerebral oedema."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Dextrose during DKA insulin.** DKA resolution is defined by pH, bicarbonate and ketone clearance, not glucose normalisation. Adding dextrose-containing fluids when glucose falls permits continued insulin to suppress lipolysis and ketogenesis while avoiding hypoglycaemia. Stopping insulin early causes rebound ketosis and prolonged acidosis. Key discriminator: dextrose permits ongoing insulin until ketones and acidosis clear. Contrast: glucose falls faster than ketones; stopping insulin prolongs DKA.",
+   "say": "Dextrose during DKA insulin. DKA resolution is defined by pH, bicarbonate and ketone clearance, not glucose normalisation. Adding dextrose-containing fluids when glucose falls permits continued insulin to suppress lipolysis and ketogenesis while avoiding hypoglycaemia. Stopping insulin early causes rebound ketosis and prolonged acidosis. Key discriminator: dextrose permits ongoing insulin until ketones and acidosis clear. Contrast: glucose falls faster than ketones; stopping insulin prolongs DKA.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Dextrose during DKA insulin",
+      "Add dextrose to fluids so insulin infusion can continue until acidosis and ketosis resolve"
+     ],
+     [
+      "Why it fits",
+      "dextrose permits ongoing insulin until ketones and acidosis clear."
+     ],
+     [
+      "Common confusion",
+      "Stop insulin because glucose below 250 proves DKA has resolved regardless of ketones or pH \u2014 glucose falls faster than ketones; stopping insulin prolongs DKA."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**CAH salt-wasting crisis.** Classic salt-wasting CAH causes aldosterone and cortisol deficiency; illness or missed steroids precipitates hyponatraemia, hyperkalaemia, hypoglycaemia, dehydration and shock. Stress hydrocortisone, isotonic saline with dextrose and potassium management are urgent. Pyloric stenosis causes hypochloraemic alkalosis with hypokalaemia, opposite pattern. Key discriminator: salt wasting plus hypoglycaemia in CAH is adrenal crisis needing steroids and saline. Contrast: DKA has hyperglycaemia and ketosis, not glucose 45 mg/dL.",
+   "say": "CAH salt-wasting crisis. Classic salt-wasting CAH causes aldosterone and cortisol deficiency; illness or missed steroids precipitates hyponatraemia, hyperkalaemia, hypoglycaemia, dehydration and shock. Stress hydrocortisone, isotonic saline with dextrose and potassium management are urgent. Pyloric stenosis causes hypochloraemic alkalosis with hypokalaemia, opposite pattern. Key discriminator: salt wasting plus hypoglycaemia in CAH is adrenal crisis needing steroids and saline. Contrast: DKA has hyperglycaemia and ketosis, not glucose 45 mg/dL.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "CAH salt-wasting crisis",
+      "Salt-wasting adrenal crisis; IV hydrocortisone, saline dextrose fluids, hyperkalaemia management"
+     ],
+     [
+      "Why it fits",
+      "salt wasting plus hypoglycaemia in CAH is adrenal crisis needing steroids and saline."
+     ],
+     [
+      "Common confusion",
+      "Diabetic ketoacidosis; insulin infusion because hyperkalaemia and dehydration prove insulin deficiency in toddlers \u2014 DKA has hyperglycaemia and ketosis, not glucose 45 mg/dL."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Myxoedema coma.** Myxoedema coma is rare in children but causes hypothermia, bradycardia, hypoventilation, altered consciousness and metabolic derangement. Airway and ventilation, passive rewarming, glucose correction, cautious thyroid hormone replacement and hydrocortisone until adrenal insufficiency is excluded are key, with precipitant search. Rapid replacement can precipitate arrhythmia or adrenal crisis. Key discriminator: supportive care plus cautious hormone replacement and steroid cover treats myxoedema coma. Contrast: oral therapy and discharge ignore coma, hypoventilation and hypothermia.",
+   "say": "Myxoedema coma. Myxoedema coma is rare in children but causes hypothermia, bradycardia, hypoventilation, altered consciousness and metabolic derangement. Airway and ventilation, passive rewarming, glucose correction, cautious thyroid hormone replacement and hydrocortisone until adrenal insufficiency is excluded are key, with precipitant search. Rapid replacement can precipitate arrhythmia or adrenal crisis. Key discriminator: supportive care plus cautious hormone replacement and steroid cover treats myxoedema coma. Contrast: oral therapy and discharge ignore coma, hypoventilation and hypothermia.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Myxoedema coma",
+      "PICU support, cautious IV levothyroxine with endocrinology advice, stress hydrocortisone until adrenal insufficiency excluded, rewarm and correct glucose"
+     ],
+     [
+      "Why it fits",
+      "supportive care plus cautious hormone replacement and steroid cover treats myxoedema coma."
+     ],
+     [
+      "Common confusion",
+      "Rapid high-dose oral levothyroxine and discharge because hypothyroidism is chronic and rarely life-threatening \u2014 oral therapy and discharge ignore coma, hypoventilation and hypothermia."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hypercalcaemia initial therapy.** Hypercalcaemia causes polyuria, dehydration and AKI, reducing calcium excretion. Isotonic saline restores volume and glomerular filtration and promotes calciuresis; loop diuretics are only after euvolaemia if needed. Calcitonin acts quickly but transiently, bisphosphonates more durably, with endocrinology or nephrology input and cause treatment. Key discriminator: hydration restores renal calcium excretion in hypercalcaemic dehydration. Contrast: furosemide before volume repletion worsens AKI and hypercalcaemia.",
+   "say": "Hypercalcaemia initial therapy. Hypercalcaemia causes polyuria, dehydration and AKI, reducing calcium excretion. Isotonic saline restores volume and glomerular filtration and promotes calciuresis; loop diuretics are only after euvolaemia if needed. Calcitonin acts quickly but transiently, bisphosphonates more durably, with endocrinology or nephrology input and cause treatment. Key discriminator: hydration restores renal calcium excretion in hypercalcaemic dehydration. Contrast: furosemide before volume repletion worsens AKI and hypercalcaemia.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Hypercalcaemia initial therapy",
+      "Aggressive isotonic saline hydration if cardiac and renal status allow, stop thiazides or vitamin D"
+     ],
+     [
+      "Why it fits",
+      "hydration restores renal calcium excretion in hypercalcaemic dehydration."
+     ],
+     [
+      "Common confusion",
+      "Furosemide before hydration to force calciuresis in a dehydrated child with acute kidney injury \u2014 furosemide before volume repletion worsens AKI and hypercalcaemia."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hyperosmolar hyperglycaemic state.** Hyperosmolar hyperglycaemic state shows extreme hyperglycaemia, hyperosmolality, dehydration and altered consciousness with little ketosis. Fluid replacement is central, insulin is cautious after volume expansion, electrolytes and osmolality fall gradually, and thrombosis or cerebral oedema are monitored. Rapid shifts risk neurological injury. Key discriminator: hyperosmolality without significant ketosis defines HHS needing gradual correction. Contrast: DKA requires ketosis and acidosis, which are minimal here.",
+   "say": "Hyperosmolar hyperglycaemic state. Hyperosmolar hyperglycaemic state shows extreme hyperglycaemia, hyperosmolality, dehydration and altered consciousness with little ketosis. Fluid replacement is central, insulin is cautious after volume expansion, electrolytes and osmolality fall gradually, and thrombosis or cerebral oedema are monitored. Rapid shifts risk neurological injury. Key discriminator: hyperosmolality without significant ketosis defines HHS needing gradual correction. Contrast: DKA requires ketosis and acidosis, which are minimal here.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Hyperosmolar hyperglycaemic state",
+      "Hyperosmolar hyperglycaemic state; careful isotonic fluids, slower glucose and osmolality fall, insulin after volume"
+     ],
+     [
+      "Why it fits",
+      "hyperosmolality without significant ketosis defines HHS needing gradual correction."
+     ],
+     [
+      "Common confusion",
+      "DKA by definition because glucose above 700 typically causes ketoacidosis regardless of pH or ketones \u2014 DKA requires ketosis and acidosis, which are minimal here."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Corrected sodium in DKA.** Corrected sodium should rise as glucose falls if water balance is appropriate. A fall suggests relative free-water excess, possibly from hypotonic fluids or SIADH, and is associated with cerebral oedema risk. Headache or vomiting recurrence demands neuro checks, fluid and osmolality review and hyperosmolar therapy if oedema signs develop. Key discriminator: falling corrected sodium warns of free-water excess and cerebral oedema. Contrast: rapid fluids can worsen oedema when corrected sodium is falling.",
+   "say": "Corrected sodium in DKA. Corrected sodium should rise as glucose falls if water balance is appropriate. A fall suggests relative free-water excess, possibly from hypotonic fluids or SIADH, and is associated with cerebral oedema risk. Headache or vomiting recurrence demands neuro checks, fluid and osmolality review and hyperosmolar therapy if oedema signs develop. Key discriminator: falling corrected sodium warns of free-water excess and cerebral oedema. Contrast: rapid fluids can worsen oedema when corrected sodium is falling.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Corrected sodium in DKA",
+      "It may signal excess free-water accumulation and cerebral oedema risk, prompting fluid review and neurological escalation"
+     ],
+     [
+      "Why it fits",
+      "falling corrected sodium warns of free-water excess and cerebral oedema."
+     ],
+     [
+      "Common confusion",
+      "It proves dehydration has resolved and fluids should increase rapidly to maintain sodium fall \u2014 rapid fluids can worsen oedema when corrected sodium is falling."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Severe hypoglycaemia glucagon.** Severe hypoglycaemia with seizure and no IV access needs glucagon by IM or intranasal route, airway positioning and emergency help. Once conscious and swallowing, fast carbohydrate followed by longer-acting carbohydrate prevents recurrence. Insulin would be catastrophic, and oral fluids during seizure risk aspiration. Key discriminator: glucagon raises glucose safely when swallowing or IV access is impossible. Contrast: insulin deepens hypoglycaemia and seizure or coma risk.",
+   "say": "Severe hypoglycaemia glucagon. Severe hypoglycaemia with seizure and no IV access needs glucagon by IM or intranasal route, airway positioning and emergency help. Once conscious and swallowing, fast carbohydrate followed by longer-acting carbohydrate prevents recurrence. Insulin would be catastrophic, and oral fluids during seizure risk aspiration. Key discriminator: glucagon raises glucose safely when swallowing or IV access is impossible. Contrast: insulin deepens hypoglycaemia and seizure or coma risk.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Severe hypoglycaemia glucagon",
+      "IM or intranasal glucagon, recovery position, then fast-acting carbohydrate once awake and swallowing safely"
+     ],
+     [
+      "Why it fits",
+      "glucagon raises glucose safely when swallowing or IV access is impossible."
+     ],
+     [
+      "Common confusion",
+      "Insulin injection because seizure in diabetes indicates hyperglycaemia until glucose meter proves otherwise \u2014 insulin deepens hypoglycaemia and seizure or coma risk."
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Neurocritical Care Society Guideline on Status Epilepticus",
+  "ISPAD Clinical Practice Consensus Guidelines: Diabetic Ketoacidosis"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

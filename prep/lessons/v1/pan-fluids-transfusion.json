@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "pan-fluids-transfusion",
+ "subject": "ss-paediatric-anaesthesia",
+ "title": "Fluids, electrolytes and transfusion in children",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Maintenance fluids.** The 4-2-1 rule gives 4 mL/kg/hour for first 10 kg, 2 mL/kg/hour for next 10 kg and 1 mL/kg/hour thereafter, so a 15 kg child needs 50 mL/hour maintenance. Pain, nausea, surgery and stress increase antidiuretic hormone, impairing free water excretion so hypotonic fluids cause dilutional hyponatraemia and cerebral oedema. Adjust for fever, losses, cardiac or renal disease and reassess electrolytes and fluid balance regularly.",
+   "say": "Maintenance fluids. The 4-2-1 rule gives 4 mL/kg/hour for first 10 kg, 2 mL/kg/hour for next 10 kg and 1 mL/kg/hour thereafter, so a 15 kg child needs 50 mL/hour maintenance. Pain, nausea, surgery and stress increase antidiuretic hormone, impairing free water excretion so hypotonic fluids cause dilutional hyponatraemia and cerebral oedema. Adjust for fever, losses, cardiac or renal disease and reassess electrolytes and fluid balance regularly.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Maintenance fluids 4-2-1 calculation",
+      "50 mL per hour"
+     ],
+     [
+      "Hypotonic fluids hyponatraemia risk",
+      "Antidiuretic hormone excess with free water retention causing hyponatraemia"
+     ],
+     [
+      "Watch for",
+      "Exercise-associated hyponatraemia mechanism"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Fasting and deficits.** Percentage dehydration approximates percentage body weight lost as water, so 8 percent of 20 kg is about 1.6 litres. Neonates and infants have limited glycogen stores and high metabolic demand, risking perioperative hypoglycaemia during fasting and surgery. Resuscitate shock with isotonic boluses, replace deficit and maintenance over time, correct electrolytes and reassess perfusion, urine output and ongoing losses.",
+   "say": "Fasting and deficits. Percentage dehydration approximates percentage body weight lost as water, so 8 percent of 20 kg is about 1.6 litres. Neonates and infants have limited glycogen stores and high metabolic demand, risking perioperative hypoglycaemia during fasting and surgery. Resuscitate shock with isotonic boluses, replace deficit and maintenance over time, correct electrolytes and reassess perfusion, urine output and ongoing losses.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Dehydration deficit calculation child",
+      "1600 mL deficit"
+     ],
+     [
+      "Neonatal perioperative hypoglycaemia",
+      "Give dextrose-containing maintenance fluid and monitor glucose frequently"
+     ],
+     [
+      "Watch for",
+      "Parenteral nutrition perioperative planning"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hyponatraemia risk.** Diabetic ketoacidosis causes dehydration, electrolyte shifts and cerebral oedema risk that anaesthesia and surgery can worsen. Estimated blood volume in young children is about 80 mL/kg, so a 15 kg child has roughly 1200 mL and 250 mL is about one fifth. Resuscitate with careful fluids, insulin infusion, potassium replacement and frequent blood gases, balancing surgical urgency against metabolic stabilisation with diabetes and critical care teams.",
+   "say": "Hyponatraemia risk. Diabetic ketoacidosis causes dehydration, electrolyte shifts and cerebral oedema risk that anaesthesia and surgery can worsen. Estimated blood volume in young children is about 80 mL/kg, so a 15 kg child has roughly 1200 mL and 250 mL is about one fifth. Resuscitate with careful fluids, insulin infusion, potassium replacement and frequent blood gases, balancing surgical urgency against metabolic stabilisation with diabetes and critical care teams.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "DKA emergency surgery preparation",
+      "Potassium replacement, acidosis, dehydration and cerebral oedema risk"
+     ],
+     [
+      "Paediatric blood volume proportion",
+      "About one fifth of estimated blood volume"
+     ],
+     [
+      "Watch for",
+      "Maintenance fluids 4-2-1 calculation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Glucose management.** Restrictive transfusion thresholds around 70 g/L are safe in stable critically ill children without severe hypoxaemia, cardiac disease or ongoing bleeding. Citrate in blood products binds ionised calcium, causing hypotension, coagulopathy and QT prolongation during rapid transfusion. Assess symptoms, perfusion, lactate and trajectory, treat iron deficiency later and avoid transfusion risks when physiology is compensated.",
+   "say": "Glucose management. Restrictive transfusion thresholds around 70 g/L are safe in stable critically ill children without severe hypoxaemia, cardiac disease or ongoing bleeding. Citrate in blood products binds ionised calcium, causing hypotension, coagulopathy and QT prolongation during rapid transfusion. Assess symptoms, perfusion, lactate and trajectory, treat iron deficiency later and avoid transfusion risks when physiology is compensated.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Restrictive transfusion threshold children",
+      "Restrictive threshold with clinical assessment rather than automatic transfusion"
+     ],
+     [
+      "Massive transfusion hypocalcaemia",
+      "Intravenous calcium with continued balanced transfusion and warming"
+     ],
+     [
+      "Watch for",
+      "Dehydration deficit calculation child"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Blood volume by age.** Suxamethonium raises serum potassium and can precipitate arrhythmia in hyperkalaemia, renal failure or muscle disease. Pyloric stenosis causes loss of gastric hydrochloric acid, volume depletion and paradoxical aciduria, and anaesthesia before correction risks arrhythmia and hypoventilation. Use alternative neuromuscular blockade, monitor ECG, treat hyperkalaemia with calcium for membrane stabilisation and shifting or removal therapies, and involve nephrology.",
+   "say": "Blood volume by age. Suxamethonium raises serum potassium and can precipitate arrhythmia in hyperkalaemia, renal failure or muscle disease. Pyloric stenosis causes loss of gastric hydrochloric acid, volume depletion and paradoxical aciduria, and anaesthesia before correction risks arrhythmia and hypoventilation. Use alternative neuromuscular blockade, monitor ECG, treat hyperkalaemia with calcium for membrane stabilisation and shifting or removal therapies, and involve nephrology.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Hyperkalaemia suxamethonium avoidance",
+      "Avoid suxamethonium; prepare calcium, insulin-dextrose and potassium-lowering therapy"
+     ],
+     [
+      "Pyloric stenosis electrolyte correction",
+      "Resuscitate with chloride-containing fluids and potassium before pyloromyotomy"
+     ],
+     [
+      "Watch for",
+      "DKA emergency surgery preparation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Transfusion triggers.** Hartmann solution contains lactate that is metabolised to bicarbonate, and measured lactate may rise transiently without tissue hypoperfusion. Burn resuscitation can cause tissue oedema and intra-abdominal hypertension, impairing ventilation, renal perfusion and venous return. Interpret with perfusion, blood pressure, urine output, acid-base status and surgical findings rather than treating a single value in isolation.",
+   "say": "Transfusion triggers. Hartmann solution contains lactate that is metabolised to bicarbonate, and measured lactate may rise transiently without tissue hypoperfusion. Burn resuscitation can cause tissue oedema and intra-abdominal hypertension, impairing ventilation, renal perfusion and venous return. Interpret with perfusion, blood pressure, urine output, acid-base status and surgical findings rather than treating a single value in isolation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Hartmann lactate interpretation",
+      "Exogenous lactate in fluid may contribute; assess perfusion trends and other causes"
+     ],
+     [
+      "Burns abdominal compartment syndrome",
+      "Abdominal compartment syndrome from fluid overload and oedema"
+     ],
+     [
+      "Watch for",
+      "Restrictive transfusion threshold children"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Massive transfusion.** Neonatal transfusion requires special product selection for prematurity, immunodeficiency, intrauterine transfusion history and cytomegalovirus risk, with volume calculated by weight and slow administration. Sickle cell disease perioperative risk includes vaso-occlusive crisis, acute chest syndrome and stroke, worsened by hypoxia, dehydration, acidosis, hypothermia and pain. Monitor for fluid overload, hypothermia, hyperkalaemia and hypocalcaemia, especially in cardiac failure.",
+   "say": "Massive transfusion. Neonatal transfusion requires special product selection for prematurity, immunodeficiency, intrauterine transfusion history and cytomegalovirus risk, with volume calculated by weight and slow administration. Sickle cell disease perioperative risk includes vaso-occlusive crisis, acute chest syndrome and stroke, worsened by hypoxia, dehydration, acidosis, hypothermia and pain. Monitor for fluid overload, hypothermia, hyperkalaemia and hypocalcaemia, especially in cardiac failure.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Neonatal red cell transfusion safety",
+      "Leucodepleted, irradiated or CMV-safe per indication"
+     ],
+     [
+      "Sickle cell transfusion planning surgery",
+      "Haematology-guided exchange or top-up to reduce sickle haemoglobin percentage"
+     ],
+     [
+      "Watch for",
+      "Hyperkalaemia suxamethonium avoidance"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Calcium and potassium.** Fever, pain, hypotension and haemoglobinuria during transfusion suggest acute haemolysis from ABO incompatibility, a life-threatening emergency. Hypernatraemia reflects free water deficit and brain cells adapt by accumulating osmolytes, so rapid correction causes cerebral oedema. Stop transfusion, keep venous access with saline, resuscitate, notify transfusion laboratory, send samples and monitor renal function and coagulation.",
+   "say": "Calcium and potassium. Fever, pain, hypotension and haemoglobinuria during transfusion suggest acute haemolysis from ABO incompatibility, a life-threatening emergency. Hypernatraemia reflects free water deficit and brain cells adapt by accumulating osmolytes, so rapid correction causes cerebral oedema. Stop transfusion, keep venous access with saline, resuscitate, notify transfusion laboratory, send samples and monitor renal function and coagulation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Acute haemolytic transfusion reaction",
+      "Acute haemolytic transfusion reaction; stop transfusion"
+     ],
+     [
+      "Hypernatraemic dehydration correction rate",
+      "Gradual free water replacement with sodium monitoring"
+     ],
+     [
+      "Watch for",
+      "Hartmann lactate interpretation"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG29 intravenous fluid therapy in children",
+  "Association of Paediatric Anaesthetists guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

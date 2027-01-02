@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "onc-gynae-pathology",
+ "subject": "ss-onco-pathology",
+ "title": "Gynaecological tumour pathology and molecular classes",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Endometrial molecular class**. Endometrial carcinoma molecular classification recognises POLE ultramutated, mismatch repair deficient, p53 abnormal and no specific molecular profile groups with distinct prognosis and therapy implications. MSI-high/dMMR tumours form the MMRd class, intermediate prognosis, potential immunotherapy sensitivity in advanced disease and Lynch screening relevance. Testing order matters when multiple classifiers coexist.",
+   "say": "Endometrial molecular class. Endometrial carcinoma molecular classification recognises POLE ultramutated, mismatch repair deficient, p53 abnormal and no specific molecular profile groups with distinct prognosis and therapy implications. MSI-high/dMMR tumours form the MMRd class, intermediate prognosis, potential immunotherapy sensitivity in advanced disease and Lynch screening relevance. Testing order matters when multiple classifiers coexist.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Endometrial molecular class"
+     ],
+     [
+      "Key discriminator",
+      "Mismatch repair deficient class"
+     ],
+     [
+      "Common confusion",
+      "POLE ultramutated class tumour"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**p16 HPV surrogate**. Transforming high-risk HPV infection drives E6/E7 oncoproteins degrading p53 and Rb, causing diffuse block-type p16 overexpression used as surrogate marker in cervical and oropharyngeal squamous carcinoma. HPV-associated tumours have better prognosis than HPV-independent cancers. Gastric-type endocervical adenocarcinoma is HPV-independent, p16 negative or patchy, and aggressive. WHO classification now separates HPV-associated and HPV-independent cervical carcinomas because biology, precursor lesions and outcomes differ substantially.",
+   "say": "p16 HPV surrogate. Transforming high-risk HPV infection drives E6/E7 oncoproteins degrading p53 and Rb, causing diffuse block-type p16 overexpression used as surrogate marker in cervical and oropharyngeal squamous carcinoma. HPV-associated tumours have better prognosis than HPV-independent cancers. Gastric-type endocervical adenocarcinoma is HPV-independent, p16 negative or patchy, and aggressive. WHO classification now separates HPV-associated and HPV-independent cervical carcinomas because biology, precursor lesions and outcomes differ substantially.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "p16 HPV surrogate"
+     ],
+     [
+      "Key discriminator",
+      "p16 block positivity is a surrogate for transforming HPV infection"
+     ],
+     [
+      "Common confusion",
+      "HPV-independent gastric-type adenocarcinoma is p16 block positive"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Leiomyosarcoma criteria**. Uterine leiomyosarcoma diagnosis uses Stanford criteria: diffuse moderate-severe atypia, mitotic index at least 10 per 10 high-power fields and coagulative tumour cell necrosis, with two of three required. This case has all three. Morcellation of unsuspected leiomyosarcoma worsens prognosis, so preoperative assessment matters.",
+   "say": "Leiomyosarcoma criteria. Uterine leiomyosarcoma diagnosis uses Stanford criteria: diffuse moderate-severe atypia, mitotic index at least 10 per 10 high-power fields and coagulative tumour cell necrosis, with two of three required. This case has all three. Morcellation of unsuspected leiomyosarcoma worsens prognosis, so preoperative assessment matters.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Leiomyosarcoma criteria"
+     ],
+     [
+      "Key discriminator",
+      "Leiomyosarcoma of uterus"
+     ],
+     [
+      "Common confusion",
+      "Cellular leiomyoma, benign tumour"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Differentiated VIN pathway**. Differentiated VIN is HPV-independent, associated with lichen sclerosus, TP53 mutation and keratinising squamous carcinoma in older women, with subtle basal atypia, premature keratinisation and elongated rete ridges, easily missed. HPV-associated HSIL shows full-thickness atypia, p16 block positivity and occurs in younger women. Melanoma in situ expresses melanocytic markers, and extramammary Paget disease shows intraepidermal adenocarcinoma cells CK7 positive. Differentiated VIN has higher progression risk and shorter time to invasion than HSIL, requiring complete excision and surveillance.",
+   "say": "Differentiated VIN pathway. Differentiated VIN is HPV-independent, associated with lichen sclerosus, TP53 mutation and keratinising squamous carcinoma in older women, with subtle basal atypia, premature keratinisation and elongated rete ridges, easily missed. HPV-associated HSIL shows full-thickness atypia, p16 block positivity and occurs in younger women. Melanoma in situ expresses melanocytic markers, and extramammary Paget disease shows intraepidermal adenocarcinoma cells CK7 positive. Differentiated VIN has higher progression risk and shorter time to invasion than HSIL, requiring complete excision and surveillance.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Differentiated VIN pathway"
+     ],
+     [
+      "Key discriminator",
+      "HPV-independent, TP53-driven pathway"
+     ],
+     [
+      "Common confusion",
+      "HPV-associated HSIL pathway lesion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**POLE de-escalation**. POLE ultramutated endometrial cancers have excellent prognosis despite high grade and deep invasion, due to high neoantigen load and immune infiltrate, and trials support de-escalation omitting adjuvant therapy in early-stage POLE-mutated disease. Only pathogenic exonuclease domain mutations count, not variants of uncertain significance.",
+   "say": "POLE de-escalation. POLE ultramutated endometrial cancers have excellent prognosis despite high grade and deep invasion, due to high neoantigen load and immune infiltrate, and trials support de-escalation omitting adjuvant therapy in early-stage POLE-mutated disease. Only pathogenic exonuclease domain mutations count, not variants of uncertain significance.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "POLE de-escalation"
+     ],
+     [
+      "Key discriminator",
+      "Excellent prognosis"
+     ],
+     [
+      "Common confusion",
+      "Poor prognosis, mandatory chemoradiotherapy regardless stage"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Endometrial risk grouping**. Superficial myometrial invasion under 50%, grade 1 endometrioid, no LVSI and NSMP molecular profile indicates low to low-intermediate risk endometrial cancer where observation or vaginal brachytherapy is discussed based on age and other factors, avoiding external beam toxicity. High-risk features include deep invasion, grade 3, substantial LVSI, p53 abnormal or non-endometrioid histology. Stage is IA, not advanced.",
+   "say": "Endometrial risk grouping. Superficial myometrial invasion under 50%, grade 1 endometrioid, no LVSI and NSMP molecular profile indicates low to low-intermediate risk endometrial cancer where observation or vaginal brachytherapy is discussed based on age and other factors, avoiding external beam toxicity. High-risk features include deep invasion, grade 3, substantial LVSI, p53 abnormal or non-endometrioid histology. Stage is IA, not advanced.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Endometrial risk grouping"
+     ],
+     [
+      "Key discriminator",
+      "Low-intermediate risk"
+     ],
+     [
+      "Common confusion",
+      "High risk, mandatory external beam chemoradiotherapy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Substantial LVSI significance**. Substantial lymphovascular space invasion, defined as multifocal or diffuse LVSI, is a strong predictor of pelvic and distant recurrence in endometrial cancer independent of nodal status, and influences adjuvant external beam radiotherapy decisions in ESGO risk stratification. Focal LVSI carries less risk. LVSI does not equal distant metastasis, and HER2 testing is mainly for serous histology.",
+   "say": "Substantial LVSI significance. Substantial lymphovascular space invasion, defined as multifocal or diffuse LVSI, is a strong predictor of pelvic and distant recurrence in endometrial cancer independent of nodal status, and influences adjuvant external beam radiotherapy decisions in ESGO risk stratification. Focal LVSI carries less risk. LVSI does not equal distant metastasis, and HER2 testing is mainly for serous histology.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Substantial LVSI significance"
+     ],
+     [
+      "Key discriminator",
+      "Predicts pelvic recurrence"
+     ],
+     [
+      "Common confusion",
+      "Has no prognostic value if nodes are negative"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**STIC tubal origin**. Most high-grade serous carcinomas arise from fallopian tube fimbrial secretory cells through p53 signature and serous tubal intraepithelial carcinoma, then implant on ovary/peritoneum, explaining why risk-reducing salpingectomy and SEE-FIM protocol examination of fimbria are important. Ovarian surface epithelium origin is outdated. Endometriosis gives endometrioid/clear cell carcinoma, and germ cell tumours are distinct.",
+   "say": "STIC tubal origin. Most high-grade serous carcinomas arise from fallopian tube fimbrial secretory cells through p53 signature and serous tubal intraepithelial carcinoma, then implant on ovary/peritoneum, explaining why risk-reducing salpingectomy and SEE-FIM protocol examination of fimbria are important. Ovarian surface epithelium origin is outdated. Endometriosis gives endometrioid/clear cell carcinoma, and germ cell tumours are distinct.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "STIC tubal origin"
+     ],
+     [
+      "Key discriminator",
+      "Fimbrial secretory cell origin via STIC precursor"
+     ],
+     [
+      "Common confusion",
+      "Ovarian surface epithelium invagination origin mainly"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "WHO Classification of Tumours: Female Genital Tumours and ESGO/ESTRO/ESP endometrial and ovarian cancer guidance",
+  "WHO Classification of Tumours, IARC",
+  "NCCN Clinical Practice Guidelines in Oncology"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

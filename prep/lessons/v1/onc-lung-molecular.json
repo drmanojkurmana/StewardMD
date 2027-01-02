@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "onc-lung-molecular",
+ "subject": "ss-onco-pathology",
+ "title": "Lung cancer classification and predictive biomarkers",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**NSCLC broad profiling**. Advanced non-squamous NSCLC requires broad molecular profiling for actionable drivers including EGFR, ALK, ROS1, BRAF V600E, MET exon 14 skipping, RET, KRAS G12C, NTRK and HER2, plus PD-L1, because targeted therapies outperform chemotherapy-immunotherapy in driver-positive disease. Single-gene EGFR testing misses other fusions and mutations, PD-L1 alone is insufficient, and germline panels do not guide first-line lung cancer therapy. Tissue stewardship with multiplex NGS is preferred.",
+   "say": "NSCLC broad profiling. Advanced non-squamous NSCLC requires broad molecular profiling for actionable drivers including EGFR, ALK, ROS1, BRAF V600E, MET exon 14 skipping, RET, KRAS G12C, NTRK and HER2, plus PD-L1, because targeted therapies outperform chemotherapy-immunotherapy in driver-positive disease. Single-gene EGFR testing misses other fusions and mutations, PD-L1 alone is insufficient, and germline panels do not guide first-line lung cancer therapy. Tissue stewardship with multiplex NGS is preferred.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "NSCLC broad profiling"
+     ],
+     [
+      "Key discriminator",
+      "EGFR, ALK, ROS1, BRAF, MET, RET, KRAS, NTRK and HER2 testing"
+     ],
+     [
+      "Common confusion",
+      "Only EGFR exon 19 and L858R hotspot testing alone"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**ALK IHC interpretation**. Validated ALK immunohistochemistry with D5F3 is an approved standalone predictive test; strong diffuse staining indicates ALK rearrangement and eligibility for ALK inhibitors such as alectinib, which has superior CNS protection over crizotinib. FISH confirmation is not mandatory when IHC is performed with the validated assay and controls. PD-L1 status does not gate ALK therapy, and repeat biopsy would delay effective targeted treatment in a classic never-smoker phenotype.",
+   "say": "ALK IHC interpretation. Validated ALK immunohistochemistry with D5F3 is an approved standalone predictive test; strong diffuse staining indicates ALK rearrangement and eligibility for ALK inhibitors such as alectinib, which has superior CNS protection over crizotinib. FISH confirmation is not mandatory when IHC is performed with the validated assay and controls. PD-L1 status does not gate ALK therapy, and repeat biopsy would delay effective targeted treatment in a classic never-smoker phenotype.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "ALK IHC interpretation"
+     ],
+     [
+      "Key discriminator",
+      "ALK-positive, eligible for ALK inhibitor"
+     ],
+     [
+      "Common confusion",
+      "Equivocal, requires repeat biopsy before any decision"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Adenocarcinoma in situ**. Adenocarcinoma in situ is a localised lepidic tumour up to 3 cm with no invasion, no necrosis and no spread through air spaces, carrying essentially 100% disease-free survival after complete resection. Minimally invasive adenocarcinoma has invasion up to 5 mm. Invasive mucinous adenocarcinoma shows goblet/columnar mucinous cells, often multifocal with aerogenous spread and KRAS mutations.",
+   "say": "Adenocarcinoma in situ. Adenocarcinoma in situ is a localised lepidic tumour up to 3 cm with no invasion, no necrosis and no spread through air spaces, carrying essentially 100% disease-free survival after complete resection. Minimally invasive adenocarcinoma has invasion up to 5 mm. Invasive mucinous adenocarcinoma shows goblet/columnar mucinous cells, often multifocal with aerogenous spread and KRAS mutations.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Adenocarcinoma in situ"
+     ],
+     [
+      "Key discriminator",
+      "Adenocarcinoma in situ, near 100% disease-free survival if completely resected"
+     ],
+     [
+      "Common confusion",
+      "Minimally invasive adenocarcinoma with 4 mm invasion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**PD-L1 TPS high**. PD-L1 TPS at least 50% in driver-negative advanced NSCLC supports pembrolizumab monotherapy with durable survival benefit and less toxicity than chemotherapy combinations, though chemo-immunotherapy remains an option for high burden or symptomatic disease. Osimertinib needs EGFR mutation, bevacizumab is not used alone, and adjuvant regimens are inappropriate for metastatic disease.",
+   "say": "PD-L1 TPS high. PD-L1 TPS at least 50% in driver-negative advanced NSCLC supports pembrolizumab monotherapy with durable survival benefit and less toxicity than chemotherapy combinations, though chemo-immunotherapy remains an option for high burden or symptomatic disease. Osimertinib needs EGFR mutation, bevacizumab is not used alone, and adjuvant regimens are inappropriate for metastatic disease.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "PD-L1 TPS high"
+     ],
+     [
+      "Key discriminator",
+      "Pembrolizumab monotherapy is an option"
+     ],
+     [
+      "Common confusion",
+      "Osimertinib targeted therapy as first line"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Visceral pleural invasion**. In AJCC 8th edition lung staging, visceral pleural invasion upstages a tumour to T2a even if size would otherwise be T1, provided invasion beyond the elastic layer is confirmed, often needing elastic stain. A 3.5 cm tumour is already T2a by size, so pleural invasion confirms at least T2a rather than T4.",
+   "say": "Visceral pleural invasion. In AJCC 8th edition lung staging, visceral pleural invasion upstages a tumour to T2a even if size would otherwise be T1, provided invasion beyond the elastic layer is confirmed, often needing elastic stain. A 3.5 cm tumour is already T2a by size, so pleural invasion confirms at least T2a rather than T4.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Visceral pleural invasion"
+     ],
+     [
+      "Key discriminator",
+      "It upstages tumour to at least T2a"
+     ],
+     [
+      "Common confusion",
+      "It has no effect if size is under 4 cm"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**KRAS G12C inhibitor**. KRAS G12C inhibitors sotorasib and adagrasib covalently lock KRAS in inactive GDP-bound state and are approved after prior systemic therapy for KRAS G12C-mutated NSCLC. They are not first-line standard ahead of chemo-immunotherapy in most settings. Osimertinib, alectinib and selpercatinib target EGFR, ALK and RET respectively and require those alterations.",
+   "say": "KRAS G12C inhibitor. KRAS G12C inhibitors sotorasib and adagrasib covalently lock KRAS in inactive GDP-bound state and are approved after prior systemic therapy for KRAS G12C-mutated NSCLC. They are not first-line standard ahead of chemo-immunotherapy in most settings. Osimertinib, alectinib and selpercatinib target EGFR, ALK and RET respectively and require those alterations.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "KRAS G12C inhibitor"
+     ],
+     [
+      "Key discriminator",
+      "Sotorasib or adagrasib KRAS G12C inhibitor"
+     ],
+     [
+      "Common confusion",
+      "Osimertinib EGFR inhibitor therapy regimen"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Tissue stewardship cytology**. Cell blocks from effusions are valuable for diagnosis, immunophenotyping, PD-L1 and next-generation sequencing, and tissue stewardship means limiting immunostains to a minimal panel such as TTF-1 and p40 to preserve material for molecular testing. Modern NGS works on cytology cell blocks with adequate tumour fraction. Culture does not address cancer therapy selection, and decalcification is for bone specimens and degrades nucleic acids.",
+   "say": "Tissue stewardship cytology. Cell blocks from effusions are valuable for diagnosis, immunophenotyping, PD-L1 and next-generation sequencing, and tissue stewardship means limiting immunostains to a minimal panel such as TTF-1 and p40 to preserve material for molecular testing. Modern NGS works on cytology cell blocks with adequate tumour fraction. Culture does not address cancer therapy selection, and decalcification is for bone specimens and degrades nucleic acids.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Tissue stewardship cytology"
+     ],
+     [
+      "Key discriminator",
+      "Molecular profiling and PD-L1 before exhausting block on extra stains"
+     ],
+     [
+      "Common confusion",
+      "Repeat thoracentesis solely for culture and sensitivity"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**BRAF V600E NSCLC**. BRAF V600E-mutated NSCLC responds to combined BRAF and MEK inhibition with dabrafenib plus trametinib, and encorafenib-binimetinib is another option, mirroring melanoma biology where combination prevents paradoxical MAPK activation. Vemurafenib alone is inferior and more toxic. Osimertinib-savolitinib addresses EGFR with MET resistance, and entrectinib targets NTRK/ROS1 fusions.",
+   "say": "BRAF V600E NSCLC. BRAF V600E-mutated NSCLC responds to combined BRAF and MEK inhibition with dabrafenib plus trametinib, and encorafenib-binimetinib is another option, mirroring melanoma biology where combination prevents paradoxical MAPK activation. Vemurafenib alone is inferior and more toxic. Osimertinib-savolitinib addresses EGFR with MET resistance, and entrectinib targets NTRK/ROS1 fusions.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "BRAF V600E NSCLC"
+     ],
+     [
+      "Key discriminator",
+      "Dabrafenib plus trametinib BRAF/MEK inhibition"
+     ],
+     [
+      "Common confusion",
+      "Vemurafenib monotherapy without MEK inhibitor"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "WHO Classification of Tumours: Thoracic Tumours and IASLC/ESMO lung cancer biomarker guidance",
+  "WHO Classification of Tumours, IARC",
+  "NCCN Clinical Practice Guidelines in Oncology"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "neo-congenital-genetic",
+ "subject": "ss-neonatology",
+ "title": "Congenital anomalies, genetic and metabolic screening in newborns",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Newborn screening** detects phenylketonuria, congenital hypothyroidism, cystic fibrosis, galactosaemia, fatty acid oxidation, urea cycle, biotinidase, SCID and haemoglobin disorders before symptoms, when diet, hormone, enzyme, infection precautions or transplant referral prevent brain, liver, lung or immune injury. Positive screens need urgent confirmatory testing without delaying emergency treatment where indicated. Remember pku: Low phenylalanine diet. Remember galactosaemia: Stop galactose feeds.",
+   "say": "Newborn screening detects phenylketonuria, congenital hypothyroidism, cystic fibrosis, galactosaemia, fatty acid oxidation, urea cycle, biotinidase, SCID and haemoglobin disorders before symptoms, when diet, hormone, enzyme, infection precautions or transplant referral prevent brain, liver, lung or immune injury. Positive screens need urgent confirmatory testing without delaying emergency treatment where indicated. Remember pku: Low phenylalanine diet. Remember galactosaemia: Stop galactose feeds.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Disorder",
+     "Early treatment"
+    ],
+    "rows": [
+     [
+      "PKU",
+      "Low phenylalanine diet"
+     ],
+     [
+      "Congenital hypothyroidism",
+      "Levothyroxine"
+     ],
+     [
+      "Galactosaemia",
+      "Stop galactose feeds"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Metabolic emergencies** present with poor feeding, lethargy, vomiting, encephalopathy, hypoglycaemia, hyperammonaemia, acidosis or liver failure after protein, galactose or fasting exposure. Stop offending substrate briefly, suppress catabolism with dextrose, remove toxins, treat sepsis, involve metabolic team and consider dialysis for hyperammonaemia or severe leucine elevation. Remember hypoketotic hypoglycaemia, fasting: Fatty acid oxidation disorder. Remember hyperammonaemia, respiratory alkalosis: Urea cycle disorder.",
+   "say": "Metabolic emergencies present with poor feeding, lethargy, vomiting, encephalopathy, hypoglycaemia, hyperammonaemia, acidosis or liver failure after protein, galactose or fasting exposure. Stop offending substrate briefly, suppress catabolism with dextrose, remove toxins, treat sepsis, involve metabolic team and consider dialysis for hyperammonaemia or severe leucine elevation. Remember hypoketotic hypoglycaemia, fasting: Fatty acid oxidation disorder. Remember hyperammonaemia, respiratory alkalosis: Urea cycle disorder.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Pattern",
+     "Disorder"
+    ],
+    "rows": [
+     [
+      "Hyperammonaemia, respiratory alkalosis",
+      "Urea cycle disorder"
+     ],
+     [
+      "Hypoketotic hypoglycaemia, fasting",
+      "Fatty acid oxidation disorder"
+     ],
+     [
+      "Encephalopathy, sweet urine, ketosis",
+      "Maple syrup urine disease"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Chromosomal and syndromic disorders** such as Down, trisomy 18, Beckwith-Wiedemann, Apert, neurofibromatosis and Pierre Robin sequence need karyotype or genetics, cardiac, renal, brain, eye, hearing, airway, feeding and tumour surveillance by syndrome. Honest prognosis, family values, palliative options where life-limiting and early intervention planning accompany medical screening. Remember apert syndrome: Airway, eyes, skull pressure, hands.",
+   "say": "Chromosomal and syndromic disorders such as Down, trisomy 18, Beckwith-Wiedemann, Apert, neurofibromatosis and Pierre Robin sequence need karyotype or genetics, cardiac, renal, brain, eye, hearing, airway, feeding and tumour surveillance by syndrome. Honest prognosis, family values, palliative options where life-limiting and early intervention planning accompany medical screening. Remember apert syndrome: Airway, eyes, skull pressure, hands.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Syndrome",
+     "Surveillance"
+    ],
+    "rows": [
+     [
+      "Down syndrome",
+      "Heart, thyroid, hearing, vision, blood"
+     ],
+     [
+      "Beckwith-Wiedemann",
+      "Glucose, abdominal tumour ultrasound"
+     ],
+     [
+      "Apert syndrome",
+      "Airway, eyes, skull pressure, hands"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Congenital anomalies** including cleft lip and palate, diaphragmatic hernia, omphalocele, myelomeningocele and anorectal malformation need airway, feeding, infection, associated anomaly screening and staged surgical planning. Multiple anomalies prompt genetics and prognosis discussion before major surgery, balancing operative benefit, disability, family values and comfort care options. Remember cleft palate, pierre robin: Airway, feeding, hearing.",
+   "say": "Congenital anomalies including cleft lip and palate, diaphragmatic hernia, omphalocele, myelomeningocele and anorectal malformation need airway, feeding, infection, associated anomaly screening and staged surgical planning. Multiple anomalies prompt genetics and prognosis discussion before major surgery, balancing operative benefit, disability, family values and comfort care options. Remember cleft palate, pierre robin: Airway, feeding, hearing.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Anomaly",
+     "Priority"
+    ],
+    "rows": [
+     [
+      "Cleft palate, Pierre Robin",
+      "Airway, feeding, hearing"
+     ],
+     [
+      "Omphalocele",
+      "Sac protection, cardiac, chromosomal screen"
+     ],
+     [
+      "Myelomeningocele",
+      "Lesion protection, hydrocephalus, bladder"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Immunodeficiency screening** for SCID through T-cell receptor excision circles identifies infants before infection, when protective isolation, avoiding live vaccines, CMV precautions, immunoglobulin, antimicrobial prophylaxis and stem cell transplant or gene therapy referral save life. BCG, rotavirus and unirradiated blood can be fatal in T-cell deficiency. Remember protective isolation: Opportunistic infection prevention.",
+   "say": "Immunodeficiency screening for SCID through T-cell receptor excision circles identifies infants before infection, when protective isolation, avoiding live vaccines, CMV precautions, immunoglobulin, antimicrobial prophylaxis and stem cell transplant or gene therapy referral save life. BCG, rotavirus and unirradiated blood can be fatal in T-cell deficiency. Remember protective isolation: Opportunistic infection prevention.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Measure",
+     "Why"
+    ],
+    "rows": [
+     [
+      "Avoid live vaccines",
+      "Disseminated vaccine infection"
+     ],
+     [
+      "Protective isolation",
+      "Opportunistic infection prevention"
+     ],
+     [
+      "Transplant referral",
+      "Definitive immune reconstitution"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Genetic counselling** explains inheritance, recurrence, carrier testing, prenatal and preimplantation options, variable expression and family screening for metabolic, chromosomal, X-linked and dominant disorders. Consanguinity, maternal carrier status, previous affected children and newborn screen results guide testing, while avoiding blame and supporting cultural, religious and reproductive values. Remember dominant: NF1, Apert syndrome.",
+   "say": "Genetic counselling explains inheritance, recurrence, carrier testing, prenatal and preimplantation options, variable expression and family screening for metabolic, chromosomal, X-linked and dominant disorders. Consanguinity, maternal carrier status, previous affected children and newborn screen results guide testing, while avoiding blame and supporting cultural, religious and reproductive values. Remember dominant: NF1, Apert syndrome.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Inheritance",
+     "Example"
+    ],
+    "rows": [
+     [
+      "Autosomal recessive",
+      "PKU, galactosaemia, CF"
+     ],
+     [
+      "X-linked",
+      "OTC deficiency, haemophilia"
+     ],
+     [
+      "Dominant",
+      "NF1, Apert syndrome"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Dietary metabolic treatment** restricts phenylalanine, galactose, branched-chain amino acids, methionine or natural protein by disorder, with special formulas, vitamin or cofactor supplementation, growth, blood metabolite and micronutrient monitoring and sick-day emergency regimens. Dietitian-led treatment protects brain while avoiding protein, energy and micronutrient malnutrition from over-restriction. Remember pku: Low phenylalanine, tyrosine.",
+   "say": "Dietary metabolic treatment restricts phenylalanine, galactose, branched-chain amino acids, methionine or natural protein by disorder, with special formulas, vitamin or cofactor supplementation, growth, blood metabolite and micronutrient monitoring and sick-day emergency regimens. Dietitian-led treatment protects brain while avoiding protein, energy and micronutrient malnutrition from over-restriction. Remember pku: Low phenylalanine, tyrosine.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Disorder",
+     "Diet"
+    ],
+    "rows": [
+     [
+      "PKU",
+      "Low phenylalanine, tyrosine"
+     ],
+     [
+      "Galactosaemia",
+      "Galactose-free feeds"
+     ],
+     [
+      "MSUD",
+      "Branched-chain restriction"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Long-term surveillance** after congenital or metabolic diagnosis covers growth, development, hearing, vision, heart, kidney, liver, bones, tumours, puberty and family psychosocial support, coordinated by metabolic, genetics, syndrome and primary care teams. Emergency plans, medicine avoidance lists, school support and transition to adult services prevent crises and loss to follow-up. Positive newborn screens and congenital anomalies need named coordinator, confirmatory testing timeline, emergency diet or drug plan, family pedigree, recurrence risk, prenatal options for future pregnancies and written information in parents' language. Remember sensory: Hearing, ophthalmology.",
+   "say": "Long-term surveillance after congenital or metabolic diagnosis covers growth, development, hearing, vision, heart, kidney, liver, bones, tumours, puberty and family psychosocial support, coordinated by metabolic, genetics, syndrome and primary care teams. Emergency plans, medicine avoidance lists, school support and transition to adult services prevent crises and loss to follow-up. Positive newborn screens and congenital anomalies need named coordinator, confirmatory testing timeline, emergency diet or drug plan, family pedigree, recurrence risk, prenatal options for future pregnancies and written information in parents' language. Remember sensory: Hearing, ophthalmology.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Domain",
+     "Follow-up"
+    ],
+    "rows": [
+     [
+      "Development",
+      "Early intervention, school support"
+     ],
+     [
+      "Sensory",
+      "Hearing, ophthalmology"
+     ],
+     [
+      "Tumour risk",
+      "Syndrome-specific ultrasound, markers"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "American College of Medical Genetics newborn screening guidance",
+  "American Academy of Pediatrics congenital anomalies guidance",
+  "Society for Inherited Metabolic Disorders guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

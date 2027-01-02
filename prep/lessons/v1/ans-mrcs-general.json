@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "ans-mrcs-general",
+ "subject": "mrcs-anaesthesia",
+ "title": "General anaesthetic agents: intravenous and inhalational",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Propofol.** Propofol enhances GABA-A inhibition producing rapid hypnosis, dose-dependent apnoea, vasodilation and myocardial depression, with pain on injection reduced by lidocaine admixture or large vein use. Etomidate provides cardiovascular stability but inhibits adrenal steroid synthesis, causing cortisol suppression after even single dose and increased mortality with prolonged infusion in critical illness. It has antiemetic properties, no analgesia and requires airway and blood pressure support during induction.",
+   "say": "Propofol. Propofol enhances GABA-A inhibition producing rapid hypnosis, dose-dependent apnoea, vasodilation and myocardial depression, with pain on injection reduced by lidocaine admixture or large vein use. Etomidate provides cardiovascular stability but inhibits adrenal steroid synthesis, causing cortisol suppression after even single dose and increased mortality with prolonged infusion in critical illness. It has antiemetic properties, no analgesia and requires airway and blood pressure support during induction.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Propofol mechanism hypotension apnoea",
+      "GABA-A agonism causing hypnosis, vasodilation and myocardial depression with formulation irritation"
+     ],
+     [
+      "Etomidate adrenal suppression limitation",
+      "Adrenal suppression through 11-beta-hydroxylase inhibition"
+     ],
+     [
+      "Watch for",
+      "Methohexital ECT anaesthesia seizure"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Etomidate and ketamine.** Ketamine produces dissociative anaesthesia through NMDA antagonism, preserving airway reflexes relatively, stimulating sympathetic tone and bronchodilating, useful in asthma and shock. Thiopental is highly lipid soluble, entering brain rapidly then redistributing to muscle and fat, causing awakening after single bolus despite slow hepatic elimination and accumulation with repeated doses. Emergence hallucinations, hypersalivation, nausea, hypertension and caution in raised intracranial pressure or psychosis require planning.",
+   "say": "Etomidate and ketamine. Ketamine produces dissociative anaesthesia through NMDA antagonism, preserving airway reflexes relatively, stimulating sympathetic tone and bronchodilating, useful in asthma and shock. Thiopental is highly lipid soluble, entering brain rapidly then redistributing to muscle and fat, causing awakening after single bolus despite slow hepatic elimination and accumulation with repeated doses. Emergence hallucinations, hypersalivation, nausea, hypertension and caution in raised intracranial pressure or psychosis require planning.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Ketamine mechanism asthma hypotension",
+      "NMDA antagonism with sympathetic stimulation; emergence phenomena, hypersalivation and increased cerebral metabolic demand considerations"
+     ],
+     [
+      "Thiopental redistribution awakening mechanism",
+      "Redistribution from brain to muscle and fat terminates"
+     ],
+     [
+      "Watch for",
+      "Midazolam GABA flumazenil reversal caution"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Thiopental.** Blood-gas solubility determines how much volatile agent dissolves in blood before alveolar partial pressure rises, so low-solubility agents such as sevoflurane and desflurane induce and emerge rapidly. MAC is alveolar concentration at one atmosphere preventing purposeful movement in 50 percent of subjects to standard surgical stimulus, allowing potency comparison between volatile agents. Oil-gas solubility correlates with potency and minimum alveolar concentration.",
+   "say": "Thiopental. Blood-gas solubility determines how much volatile agent dissolves in blood before alveolar partial pressure rises, so low-solubility agents such as sevoflurane and desflurane induce and emerge rapidly. MAC is alveolar concentration at one atmosphere preventing purposeful movement in 50 percent of subjects to standard surgical stimulus, allowing potency comparison between volatile agents. Oil-gas solubility correlates with potency and minimum alveolar concentration.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Volatile blood-gas solubility induction speed",
+      "Blood-gas partition coefficient: lower solubility means"
+     ],
+     [
+      "Minimum alveolar concentration definition",
+      "Alveolar concentration preventing movement in 50% patients"
+     ],
+     [
+      "Watch for",
+      "Propofol mechanism hypotension apnoea"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Volatile agents.** Nitrous oxide is more soluble in blood than nitrogen, diffusing into bowel, pneumothorax, middle ear and air emboli faster than nitrogen exits, expanding closed gas spaces. Desflurane has very low blood-gas solubility for rapid induction and emergence but is pungent, irritating airways and causing sympathetic stimulation when concentration rises quickly. Avoid in pneumothorax, bowel obstruction, intracranial air, retinal gas bubble and prolonged use causing vitamin B12 inactivation.",
+   "say": "Volatile agents. Nitrous oxide is more soluble in blood than nitrogen, diffusing into bowel, pneumothorax, middle ear and air emboli faster than nitrogen exits, expanding closed gas spaces. Desflurane has very low blood-gas solubility for rapid induction and emergence but is pungent, irritating airways and causing sympathetic stimulation when concentration rises quickly. Avoid in pneumothorax, bowel obstruction, intracranial air, retinal gas bubble and prolonged use causing vitamin B12 inactivation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Nitrous oxide pneumothorax expansion contraindication",
+      "Diffuses into air-filled cavities faster than nitrogen leaves"
+     ],
+     [
+      "Desflurane rapid emergence airway pungency",
+      "Low solubility rapid kinetics with airway pungency"
+     ],
+     [
+      "Watch for",
+      "Ketamine mechanism asthma hypotension"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Nitrous oxide.** Total intravenous anaesthesia avoids volatile triggers and nitrous oxide, reduces postoperative nausea and allows titration in shared airway or neurosurgery. Accidental awareness with paralysis is traumatic and associated with light anaesthesia, neuromuscular blockade, difficult intubation, caesarean section, cardiac surgery and total intravenous anaesthesia delivery failure. Risks include awareness from infusion failure, hypotension, apnoea and propofol infusion syndrome with prolonged high-dose use, requiring pumps, lines, depth monitoring and backup plans.",
+   "say": "Nitrous oxide. Total intravenous anaesthesia avoids volatile triggers and nitrous oxide, reduces postoperative nausea and allows titration in shared airway or neurosurgery. Accidental awareness with paralysis is traumatic and associated with light anaesthesia, neuromuscular blockade, difficult intubation, caesarean section, cardiac surgery and total intravenous anaesthesia delivery failure. Risks include awareness from infusion failure, hypotension, apnoea and propofol infusion syndrome with prolonged high-dose use, requiring pumps, lines, depth monitoring and backup plans.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "TIVA advantages monitoring awareness",
+      "Reduced nausea, titratable depth, suitable for malignant hyperthermia"
+     ],
+     [
+      "Accidental awareness general anaesthesia response",
+      "Accidental awareness during general anaesthesia"
+     ],
+     [
+      "Watch for",
+      "Volatile blood-gas solubility induction speed"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**MAC and potency.** Malignant hyperthermia triggers are volatile anaesthetics and suxamethonium in genetically susceptible patients with ryanodine receptor variants. Volatile anaesthetics depress myocardial contractility, vasodilate and blunt baroreceptor responses dose-dependently, with agent differences in heart rate and coronary steal concerns historically for isoflurane. Trigger-free technique uses intravenous agents, opioids, benzodiazepines, nitrous oxide and non-depolarising blockers, with cleaned machine, dantrolene availability and temperature or carbon dioxide monitoring.",
+   "say": "MAC and potency. Malignant hyperthermia triggers are volatile anaesthetics and suxamethonium in genetically susceptible patients with ryanodine receptor variants. Volatile anaesthetics depress myocardial contractility, vasodilate and blunt baroreceptor responses dose-dependently, with agent differences in heart rate and coronary steal concerns historically for isoflurane. Trigger-free technique uses intravenous agents, opioids, benzodiazepines, nitrous oxide and non-depolarising blockers, with cleaned machine, dantrolene availability and temperature or carbon dioxide monitoring.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Malignant hyperthermia safe anaesthetic agents",
+      "Propofol, opioids, benzodiazepines, nitrous oxide and non-depolarising relaxants"
+     ],
+     [
+      "Isoflurane cardiovascular vasodilation profile",
+      "Volatile agents cause vasodilation and myocardial depression varying"
+     ],
+     [
+      "Watch for",
+      "Nitrous oxide pneumothorax expansion contraindication"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Total intravenous anaesthesia.** Sevoflurane is non-pungent and suitable for inhalational induction in children, with rapid emergence associated with delirium, while still triggering malignant hyperthermia and causing dose-dependent cardiorespiratory depression. Remifentanil is ultra-short-acting opioid hydrolysed by esterases independent of liver or kidney function, allowing titratable analgesia and rapid recovery but requiring transition analgesia before stopping. Compound A formation with soda lime is minimal at clinical fresh gas flows.",
+   "say": "Total intravenous anaesthesia. Sevoflurane is non-pungent and suitable for inhalational induction in children, with rapid emergence associated with delirium, while still triggering malignant hyperthermia and causing dose-dependent cardiorespiratory depression. Remifentanil is ultra-short-acting opioid hydrolysed by esterases independent of liver or kidney function, allowing titratable analgesia and rapid recovery but requiring transition analgesia before stopping. Compound A formation with soda lime is minimal at clinical fresh gas flows.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Sevoflurane paediatric induction emergence delirium",
+      "Rapid emergence, sweet smell for inhalational induction"
+     ],
+     [
+      "Remifentanil esterase metabolism rapid offset",
+      "Ester hydrolysis by non-specific plasma and tissue esterases"
+     ],
+     [
+      "Watch for",
+      "TIVA advantages monitoring awareness"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Awareness prevention.** Dexmedetomidine is selective alpha-2 agonist providing cooperative sedation, analgesia and reduced sympathetic tone with minimal respiratory depression, useful in intensive care and awake procedures. Intravenous anaesthetics such as propofol and thiopental reduce cerebral metabolic rate, coupled blood flow and intracranial pressure, provided mean arterial pressure and cerebral perfusion are maintained. Bradycardia, hypotension, dry mouth and loading dose hypertension require monitoring and caution in heart block.",
+   "say": "Awareness prevention. Dexmedetomidine is selective alpha-2 agonist providing cooperative sedation, analgesia and reduced sympathetic tone with minimal respiratory depression, useful in intensive care and awake procedures. Intravenous anaesthetics such as propofol and thiopental reduce cerebral metabolic rate, coupled blood flow and intracranial pressure, provided mean arterial pressure and cerebral perfusion are maintained. Bradycardia, hypotension, dry mouth and loading dose hypertension require monitoring and caution in heart block.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Dexmedetomidine alpha-2 sedation ICU",
+      "Alpha-2 agonism causing sedation, analgesia, sympatholysis"
+     ],
+     [
+      "Propofol cerebral metabolic rate ICP",
+      "Reduced cerebral blood flow and intracranial pressure when"
+     ],
+     [
+      "Watch for",
+      "Malignant hyperthermia safe anaesthetic agents"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Miller's Anesthesia",
+  "Association of Anaesthetists guidelines"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

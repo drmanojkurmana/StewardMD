@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "nan-cbf-autoregulation",
+ "subject": "ss-neuroanaesthesia",
+ "title": "Cerebral blood flow, autoregulation and CO2 reactivity",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Cerebral perfusion pressure** is mean arterial pressure minus intracranial pressure, or minus central venous pressure if that is higher. Normal cerebral blood flow is about 50 ml per 100 g per minute, higher in grey matter than white matter. When compliance is exhausted, small increases in blood, brain or cerebrospinal fluid volume cause steep intracranial pressure rises. Level the arterial transducer at the tragus in head-up patients so the displayed pressure reflects brain level rather than heart level.",
+   "say": "Cerebral perfusion pressure is mean arterial pressure minus intracranial pressure, or minus central venous pressure if that is higher. Normal cerebral blood flow is about 50 ml per 100 g per minute, higher in grey matter than white matter. When compliance is exhausted, small increases in blood, brain or cerebrospinal fluid volume cause steep intracranial pressure rises. Level the arterial transducer at the tragus in head-up patients so the displayed pressure reflects brain level rather than heart level.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "CPP",
+      "MAP minus ICP"
+     ],
+     [
+      "Normal CBF",
+      "About 50 ml/100 g/min"
+     ],
+     [
+      "Transducer",
+      "Level at tragus"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Autoregulation** keeps flow relatively constant across a mean arterial pressure range often quoted near 60 to 150 mmHg, though individual limits vary. Chronic hypertension shifts the curve rightward, while trauma, subarachnoid haemorrhage, ischaemia and volatile agents impair it. Below the lower limit flow falls with pressure; above the upper limit hyperaemia and oedema threaten. Premorbid pressure, intracranial pressure and pathology should set the target, not a single universal number for every neurosurgical patient.",
+   "say": "Autoregulation keeps flow relatively constant across a mean arterial pressure range often quoted near 60 to 150 mmHg, though individual limits vary. Chronic hypertension shifts the curve rightward, while trauma, subarachnoid haemorrhage, ischaemia and volatile agents impair it. Below the lower limit flow falls with pressure; above the upper limit hyperaemia and oedema threaten. Premorbid pressure, intracranial pressure and pathology should set the target, not a single universal number for every neurosurgical patient.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Range",
+      "Individual, often 60-150 MAP"
+     ],
+     [
+      "Hypertension",
+      "Curve shifted right"
+     ],
+     [
+      "Impaired by",
+      "Trauma, SAH, ischaemia"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Carbon dioxide reactivity** is rapid and powerful: flow changes roughly 3 to 4 percent per mmHg change in PaCO2 within physiological range. Hypercapnia vasodilates and raises blood volume; hypocapnia vasoconstricts and lowers intracranial pressure but risks ischaemia. Brief hyperventilation is a rescue bridge for herniation, not prolonged therapy. Chronic hypercapnia needs gradual targets because abrupt normalisation is relative hypocapnia for adapted cerebral vessels and perivascular pH.",
+   "say": "Carbon dioxide reactivity is rapid and powerful: flow changes roughly 3 to 4 percent per mmHg change in PaCO2 within physiological range. Hypercapnia vasodilates and raises blood volume; hypocapnia vasoconstricts and lowers intracranial pressure but risks ischaemia. Brief hyperventilation is a rescue bridge for herniation, not prolonged therapy. Chronic hypercapnia needs gradual targets because abrupt normalisation is relative hypocapnia for adapted cerebral vessels and perivascular pH.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Hypercapnia",
+      "Vasodilatation, ICP up"
+     ],
+     [
+      "Hypocapnia",
+      "Vasoconstriction, ischaemia risk"
+     ],
+     [
+      "Use",
+      "Brief rescue only"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Oxygen and metabolism** are tightly coupled. Hypoxaemia below about 60 mmHg vasodilates cerebral vessels, fever and seizures raise metabolic demand, and anaemia reduces oxygen content despite normal saturation. Propofol and barbiturates suppress metabolism with coupled flow reduction; volatile agents vasodilate at higher dose and uncouple flow. Ketamine, with controlled ventilation and co-sedation, does not consistently raise intracranial pressure, challenging older blanket prohibitions in neuroanaesthesia practice.",
+   "say": "Oxygen and metabolism are tightly coupled. Hypoxaemia below about 60 mmHg vasodilates cerebral vessels, fever and seizures raise metabolic demand, and anaemia reduces oxygen content despite normal saturation. Propofol and barbiturates suppress metabolism with coupled flow reduction; volatile agents vasodilate at higher dose and uncouple flow. Ketamine, with controlled ventilation and co-sedation, does not consistently raise intracranial pressure, challenging older blanket prohibitions in neuroanaesthesia practice.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Hypoxia",
+      "Vasodilatation"
+     ],
+     [
+      "Fever/seizure",
+      "Demand rises"
+     ],
+     [
+      "Propofol",
+      "Metabolism and flow fall"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Venous outflow** is as important as arterial inflow. Neck flexion or rotation, tight tube ties, high intrathoracic pressure and head-down tilt obstruct jugular drainage, increasing cerebral blood volume and surgical bleeding. Neutral neck alignment, modest head elevation, loose fixation and sensible airway pressures are first-line corrections for a congested brain. Positive end-expiratory pressure should be balanced against oxygenation rather than removed reflexively when lungs need recruitment.",
+   "say": "Venous outflow is as important as arterial inflow. Neck flexion or rotation, tight tube ties, high intrathoracic pressure and head-down tilt obstruct jugular drainage, increasing cerebral blood volume and surgical bleeding. Neutral neck alignment, modest head elevation, loose fixation and sensible airway pressures are first-line corrections for a congested brain. Positive end-expiratory pressure should be balanced against oxygenation rather than removed reflexively when lungs need recruitment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Obstruction",
+      "Flexion, ties, PEEP"
+     ],
+     [
+      "Effect",
+      "Congestion and bleeding"
+     ],
+     [
+      "Fix",
+      "Neutral neck, head up"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Secondary brain injury** follows hypotension, hypoxaemia, hypercapnia, fever, seizures, anaemia and hypo- or hyperglycaemia after the primary insult. Anaesthetic care aims to prevent these systemic insults while surgeons treat the lesion. Smooth induction avoids pressure swings when autoregulation is impaired or an aneurysm is unsecured. Vasoactive infusions, arterial monitoring and blood gas analysis allow precise control during transfer, positioning and emergence, all high-risk transitions.",
+   "say": "Secondary brain injury follows hypotension, hypoxaemia, hypercapnia, fever, seizures, anaemia and hypo- or hyperglycaemia after the primary insult. Anaesthetic care aims to prevent these systemic insults while surgeons treat the lesion. Smooth induction avoids pressure swings when autoregulation is impaired or an aneurysm is unsecured. Vasoactive infusions, arterial monitoring and blood gas analysis allow precise control during transfer, positioning and emergence, all high-risk transitions.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Avoid",
+      "Hypotension, hypoxia, fever"
+     ],
+     [
+      "Control",
+      "CO2, glucose, seizures"
+     ],
+     [
+      "Transitions",
+      "Induction, positioning, emergence"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Special circulations** behave differently. Ischaemic penumbra is pressure-passive and depends on collateral driving pressure before reperfusion, whereas after thrombectomy hypertension raises haemorrhage risk. Brain beside a high-flow arteriovenous malformation may suffer normal perfusion pressure breakthrough when steal is abolished. Mannitol can lower intracranial pressure yet worsen perfusion if diuresis drops arterial pressure more, reminding clinicians to track perfusion pressure rather than intracranial pressure alone.",
+   "say": "Special circulations behave differently. Ischaemic penumbra is pressure-passive and depends on collateral driving pressure before reperfusion, whereas after thrombectomy hypertension raises haemorrhage risk. Brain beside a high-flow arteriovenous malformation may suffer normal perfusion pressure breakthrough when steal is abolished. Mannitol can lower intracranial pressure yet worsen perfusion if diuresis drops arterial pressure more, reminding clinicians to track perfusion pressure rather than intracranial pressure alone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Penumbra",
+      "Pressure-dependent"
+     ],
+     [
+      "AVM",
+      "Breakthrough hyperaemia"
+     ],
+     [
+      "Mannitol",
+      "Watch MAP and volume"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Practical targets** integrate pathology: maintain oxygenation, normocapnia unless rescue hyperventilation is needed, adequate perfusion pressure for premorbid pressure and intracranial pressure, normothermia, normoglycaemia and unobstructed venous drainage. Choose agents for their cerebral and systemic effects together, because propofol's metabolic suppression is unhelpful if hypotension follows. Reassess brain bulk, pupils, gases and pressure after every intervention, and communicate targets explicitly with surgeons and neurocritical care teams.",
+   "say": "Practical targets integrate pathology: maintain oxygenation, normocapnia unless rescue hyperventilation is needed, adequate perfusion pressure for premorbid pressure and intracranial pressure, normothermia, normoglycaemia and unobstructed venous drainage. Choose agents for their cerebral and systemic effects together, because propofol's metabolic suppression is unhelpful if hypotension follows. Reassess brain bulk, pupils, gases and pressure after every intervention, and communicate targets explicitly with surgeons and neurocritical care teams.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Targets",
+      "Oxygen, CO2, CPP"
+     ],
+     [
+      "Agents",
+      "Brain plus systemic effects"
+     ],
+     [
+      "Reassess",
+      "After every intervention"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Cottrell and Patel's Neuroanesthesia",
+  "Brain Trauma Foundation Guidelines for Severe TBI"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

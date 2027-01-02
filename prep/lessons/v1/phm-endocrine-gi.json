@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "phm-endocrine-gi",
+ "subject": "mrcs-pharmacology",
+ "title": "Endocrine and gastrointestinal drugs",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Diabetes drugs** metformin hepatic glucose GI B12 renal lactic acidosis caution, sulfonylureas insulin secretion hypoglycaemia weight, SGLT2 inhibitors glycosuria cardiorenal benefit infection ketoacidosis sick-day rules, GLP-1 agonists weight cardiovascular GI gallbladder, DPP-4 inhibitors weight neutral pancreatitis caution, thiazolidinediones fluid retention fracture, insulin hypoglycaemia weight injection technique. Choice by HbA1c, kidney heart failure, weight, hypoglycaemia, pregnancy, frailty driving and patient preference. Remember sglt2 inhibitor: Heart kidney protection, genital infection ketoacidosis.",
+   "say": "Diabetes drugs metformin hepatic glucose GI B12 renal lactic acidosis caution, sulfonylureas insulin secretion hypoglycaemia weight, SGLT2 inhibitors glycosuria cardiorenal benefit infection ketoacidosis sick-day rules, GLP-1 agonists weight cardiovascular GI gallbladder, DPP-4 inhibitors weight neutral pancreatitis caution, thiazolidinediones fluid retention fracture, insulin hypoglycaemia weight injection technique. Choice by HbA1c, kidney heart failure, weight, hypoglycaemia, pregnancy, frailty driving and patient preference. Remember sglt2 inhibitor: Heart kidney protection, genital infection ketoacidosis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Class",
+     "Key benefit, harm"
+    ],
+    "rows": [
+     [
+      "SGLT2 inhibitor",
+      "Heart kidney protection, genital infection ketoacidosis"
+     ],
+     [
+      "GLP-1 agonist",
+      "Weight cardiovascular benefit, nausea gallbladder"
+     ],
+     [
+      "Sulfonylurea",
+      "Glucose lowering, prolonged hypoglycaemia weight gain"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Thyroid drugs** levothyroxine absorption timing interactions TSH monitoring over-replacement AF osteoporosis, carbimazole propylthiouracil agranulocytosis sore throat fever urgent FBC, liver pregnancy teratogenicity, beta-blocker adrenergic symptom control, radioactive iodine surgery definitive Graves toxic nodule options. Endocrine follow-up eye disease, pregnancy, cardiac bone comorbidity and sick-day steroid adrenal interactions guide dose. Remember carbimazole: Sore throat fever FBC agranulocytosis, liver, pregnancy.",
+   "say": "Thyroid drugs levothyroxine absorption timing interactions TSH monitoring over-replacement AF osteoporosis, carbimazole propylthiouracil agranulocytosis sore throat fever urgent FBC, liver pregnancy teratogenicity, beta-blocker adrenergic symptom control, radioactive iodine surgery definitive Graves toxic nodule options. Endocrine follow-up eye disease, pregnancy, cardiac bone comorbidity and sick-day steroid adrenal interactions guide dose. Remember carbimazole: Sore throat fever FBC agranulocytosis, liver, pregnancy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Drug",
+     "Monitor"
+    ],
+    "rows": [
+     [
+      "Levothyroxine",
+      "TSH free T4, pulse ECG, bone, absorption interactions"
+     ],
+     [
+      "Carbimazole",
+      "Sore throat fever FBC agranulocytosis, liver, pregnancy"
+     ],
+     [
+      "Beta-blocker thyrotoxicosis",
+      "Pulse BP, asthma heart failure caution"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Bone endocrine drugs** bisphosphonates osteoclast inhibition dosing posture oesophagitis dental osteonecrosis atypical fracture hypocalcaemia renal, denosumab RANKL rebound vertebral fractures delayed dose, teriparatide romosozumab specialist anabolic cardiovascular caution, calcium vitamin D deficiency correction, HRT menopause bone symptom VTE breast assessment. DEXA fracture risk falls exercise smoking alcohol nutrition complete osteoporosis care. Remember calcium vitamin d: Deficiency correction, hypercalcaemia kidney stone caution.",
+   "say": "Bone endocrine drugs bisphosphonates osteoclast inhibition dosing posture oesophagitis dental osteonecrosis atypical fracture hypocalcaemia renal, denosumab RANKL rebound vertebral fractures delayed dose, teriparatide romosozumab specialist anabolic cardiovascular caution, calcium vitamin D deficiency correction, HRT menopause bone symptom VTE breast assessment. DEXA fracture risk falls exercise smoking alcohol nutrition complete osteoporosis care. Remember calcium vitamin d: Deficiency correction, hypercalcaemia kidney stone caution.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Drug",
+     "Counselling"
+    ],
+    "rows": [
+     [
+      "Alendronate",
+      "Empty stomach upright water, dental thigh pain review"
+     ],
+     [
+      "Denosumab",
+      "Six-month timing, rebound fractures if delayed stopped"
+     ],
+     [
+      "Calcium vitamin D",
+      "Deficiency correction, hypercalcaemia kidney stone caution"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pituitary adrenal drugs** cabergoline prolactinoma impulse valvulopathy pregnancy, octreotide acromegaly gallstones glucose, hydrocortisone adrenal insufficiency stress sick-day emergency injection, fludrocortisone mineralocorticoid BP potassium oedema, ketoconazole metyrapone Cushing liver QT interactions. Endocrine multidisciplinary surgery radiotherapy fertility vision cardiometabolic surveillance determine long-term hormone control.",
+   "say": "Pituitary adrenal drugs cabergoline prolactinoma impulse valvulopathy pregnancy, octreotide acromegaly gallstones glucose, hydrocortisone adrenal insufficiency stress sick-day emergency injection, fludrocortisone mineralocorticoid BP potassium oedema, ketoconazole metyrapone Cushing liver QT interactions. Endocrine multidisciplinary surgery radiotherapy fertility vision cardiometabolic surveillance determine long-term hormone control.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Disorder",
+     "Drug principle"
+    ],
+    "rows": [
+     [
+      "Prolactinoma",
+      "Cabergoline tumour shrinkage, impulse control monitoring"
+     ],
+     [
+      "Acromegaly",
+      "Somatostatin analogue GH suppression, gallbladder glucose"
+     ],
+     [
+      "Adrenal insufficiency",
+      "Hydrocortisone sick-day stress emergency plan"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Acid suppression and ulcer drugs** PPI healing gastroprotection magnesium B12 bone kidney C. difficile interactions lowest effective dose, H2 blockers tolerance renal confusion, antacids alginates symptom relief interactions, H. pylori eradication resistance test cure, NSAID aspirin antiplatelet gastroprotection and alarm endoscopy. Barrett, severe oesophagitis, ulcer bleed prophylaxis indications justify long-term PPI with monitoring deprescribing review.",
+   "say": "Acid suppression and ulcer drugs PPI healing gastroprotection magnesium B12 bone kidney C. difficile interactions lowest effective dose, H2 blockers tolerance renal confusion, antacids alginates symptom relief interactions, H. pylori eradication resistance test cure, NSAID aspirin antiplatelet gastroprotection and alarm endoscopy. Barrett, severe oesophagitis, ulcer bleed prophylaxis indications justify long-term PPI with monitoring deprescribing review.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Drug",
+     "Issue"
+    ],
+    "rows": [
+     [
+      "PPI long term",
+      "Magnesium B12 bone kidney infection review"
+     ],
+     [
+      "H. pylori therapy",
+      "Resistance regimen, test cure, adherence adverse effects"
+     ],
+     [
+      "NSAID aspirin ulcer risk",
+      "Stop NSAID, PPI protection, cardiology antiplatelet plan"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Inflammatory bowel drugs** mesalazine ulcerative colitis maintenance renal monitoring, steroids induction not maintenance bone diabetes infection mood, thiopurines TPMT marrow liver pancreatitis infection malignancy, methotrexate teratogenic liver lung folate, biologics small molecules TB hepatitis infection vaccination cancer cardiovascular screening. Gastroenterology IBD team, surgery, nutrition, bone, anaemia, vaccination, cancer surveillance and flare rescue pathways prevent colectomy disability.",
+   "say": "Inflammatory bowel drugs mesalazine ulcerative colitis maintenance renal monitoring, steroids induction not maintenance bone diabetes infection mood, thiopurines TPMT marrow liver pancreatitis infection malignancy, methotrexate teratogenic liver lung folate, biologics small molecules TB hepatitis infection vaccination cancer cardiovascular screening. Gastroenterology IBD team, surgery, nutrition, bone, anaemia, vaccination, cancer surveillance and flare rescue pathways prevent colectomy disability.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Drug",
+     "Monitor"
+    ],
+    "rows": [
+     [
+      "Azathioprine",
+      "FBC liver, TPMT, pancreatitis, infection"
+     ],
+     [
+      "Biologic anti-TNF",
+      "TB hepatitis screening, infection, malignancy, heart failure"
+     ],
+     [
+      "Steroids IBD",
+      "Induction only, bone glucose BP mood infection"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Motility laxative antidiarrhoeal drugs** osmotic stimulant bulk laxatives constipation cause obstruction impaction review, loperamide diarrhoea IBS infection caution toxic megacolon, antispasmodics pain dry mouth retention, antiemetics QT extrapyramidal sedation, prokinetics metoclopramide domperidone movement cardiac risks. Bowel habit red flags weight loss bleeding anaemia obstruction infection determine investigation before symptomatic drug masking.",
+   "say": "Motility laxative antidiarrhoeal drugs osmotic stimulant bulk laxatives constipation cause obstruction impaction review, loperamide diarrhoea IBS infection caution toxic megacolon, antispasmodics pain dry mouth retention, antiemetics QT extrapyramidal sedation, prokinetics metoclopramide domperidone movement cardiac risks. Bowel habit red flags weight loss bleeding anaemia obstruction infection determine investigation before symptomatic drug masking.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Drug",
+     "Caution"
+    ],
+    "rows": [
+     [
+      "Macrogol senna",
+      "Hydration electrolytes, impaction obstruction assessment"
+     ],
+     [
+      "Loperamide",
+      "Infection, ulcerative colitis megacolon caution"
+     ],
+     [
+      "Metoclopramide",
+      "Extrapyramidal Parkinson worsening, QT duration limit"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Liver GI hormone drugs** spironolactone furosemide ascites electrolytes renal, lactulose rifaximin encephalopathy, beta-blocker variceal prophylaxis hypotension asthma, ursodeoxycholic acid cholestasis, pancreatic enzyme replacement nutrition fat-soluble vitamins, bile acid sequestrants interactions constipation. Hepatology gastroenterology dietitian transplant palliative multidisciplinary care balances symptom, nutrition, bleeding, infection and quality life outcomes. Endocrine gastrointestinal prescribing needs indication, baseline HbA1c, renal, liver, electrolytes, bone, blood count, pregnancy, interacting drugs, sick-day rules, monitoring interval and stopping criteria documented for patient and GP.",
+   "say": "Liver GI hormone drugs spironolactone furosemide ascites electrolytes renal, lactulose rifaximin encephalopathy, beta-blocker variceal prophylaxis hypotension asthma, ursodeoxycholic acid cholestasis, pancreatic enzyme replacement nutrition fat-soluble vitamins, bile acid sequestrants interactions constipation. Hepatology gastroenterology dietitian transplant palliative multidisciplinary care balances symptom, nutrition, bleeding, infection and quality life outcomes. Endocrine gastrointestinal prescribing needs indication, baseline HbA1c, renal, liver, electrolytes, bone, blood count, pregnancy, interacting drugs, sick-day rules, monitoring interval and stopping criteria documented for patient and GP.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Condition",
+     "Drug principle"
+    ],
+    "rows": [
+     [
+      "Cirrhosis ascites",
+      "Spironolactone furosemide ratio, electrolytes renal hold rules"
+     ],
+     [
+      "Hepatic encephalopathy",
+      "Lactulose titration, rifaximin, precipitant treatment"
+     ],
+     [
+      "Pancreatic insufficiency",
+      "Enzyme replacement meals, vitamins, diabetes screening"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "British National Formulary endocrine and gastrointestinal guidance",
+  "NICE NG28 Type 2 diabetes in adults management",
+  "NICE NG12 Suspected cancer and dyspepsia gastro-oesophageal guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

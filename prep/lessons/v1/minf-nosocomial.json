@@ -1,0 +1,272 @@
+{
+ "v": 1,
+ "module": "minf-nosocomial",
+ "subject": "mrcp-infectious-diseases",
+ "title": "Hospital-Acquired Infections and C. difficile",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Clostridioides difficile** infection follows antibiotic disruption of gut microbiota, causing toxin-mediated watery diarrhoea, cramps, fever and leukocytosis, ranging to pseudomembranous colitis and toxic megacolon. Oral vancomycin or fidaxomicin is first-line, with stopping inciting antibiotics where possible, fluids, isolation, soap and water hand hygiene and sporicidal cleaning because alcohol does not kill spores.",
+   "say": "Clostridioides difficile infection follows antibiotic disruption of gut microbiota, causing toxin-mediated watery diarrhoea, cramps, fever and leukocytosis, ranging to pseudomembranous colitis and toxic megacolon. Oral vancomycin or fidaxomicin is first-line, with stopping inciting antibiotics where possible, fluids, isolation, soap and water hand hygiene and sporicidal cleaning because alcohol does not kill spores.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Antibiotics, diarrhoea"
+     },
+     {
+      "id": "b",
+      "label": "Toxin test positive"
+     },
+     {
+      "id": "c",
+      "label": "Oral vancomycin, isolation"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Ventilator-associated pneumonia** arises from microaspiration of colonised oropharyngeal secretions around the endotracheal cuff, presenting with fever, purulent secretions, new infiltrate and worsening oxygenation. Prevention bundles include head elevation, oral care, subglottic suction, cuff pressure management, sedation breaks and daily extubation readiness to shorten ventilation, plus hand hygiene.",
+   "say": "Ventilator-associated pneumonia arises from microaspiration of colonised oropharyngeal secretions around the endotracheal cuff, presenting with fever, purulent secretions, new infiltrate and worsening oxygenation. Prevention bundles include head elevation, oral care, subglottic suction, cuff pressure management, sedation breaks and daily extubation readiness to shorten ventilation, plus hand hygiene.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Head up",
+      "30-45 degrees"
+     ],
+     [
+      "Oral care",
+      "Subglottic suction"
+     ],
+     [
+      "Shorten ventilation",
+      "Sedation breaks, breathing trials"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Catheter-related bloodstream infection** with Staphylococcus aureus, rigors on flushing and line cultures positive earlier than peripheral cultures is high risk for endocarditis and metastatic abscess. Remove the catheter, repeat cultures, perform echocardiography, give prolonged targeted therapy and search for metastatic infection. Lock therapy retention is reserved for selected uncomplicated coagulase-negative infections.",
+   "say": "Catheter-related bloodstream infection with Staphylococcus aureus, rigors on flushing and line cultures positive earlier than peripheral cultures is high risk for endocarditis and metastatic abscess. Remove the catheter, repeat cultures, perform echocardiography, give prolonged targeted therapy and search for metastatic infection. Lock therapy retention is reserved for selected uncomplicated coagulase-negative infections.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "S. aureus line infection",
+     "points": [
+      "Remove line, echo",
+      "Prolonged therapy"
+     ]
+    },
+    "right": {
+     "title": "Coagulase-negative, uncomplicated",
+     "points": [
+      "Lock therapy selected",
+      "Line essential"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**MRSA outbreaks** spread via hands, equipment and environment from nasal and skin colonisation. Control combines hand hygiene, contact precautions, isolation or cohorting, screening, decolonisation where indicated, environmental cleaning, device care and antimicrobial stewardship. Universal vancomycin prophylaxis drives resistance and kidney injury without replacing infection control fundamentals.",
+   "say": "MRSA outbreaks spread via hands, equipment and environment from nasal and skin colonisation. Control combines hand hygiene, contact precautions, isolation or cohorting, screening, decolonisation where indicated, environmental cleaning, device care and antimicrobial stewardship. Universal vancomycin prophylaxis drives resistance and kidney injury without replacing infection control fundamentals.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "MRSA wound infections"
+     },
+     {
+      "id": "b",
+      "label": "Screen, isolate, decolonise"
+     },
+     {
+      "id": "c",
+      "label": "Hand hygiene, cleaning, stewardship"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Asymptomatic bacteriuria** in catheterised patients shows cloudy urine, positive dipstick and mixed growth without fever or urinary symptoms, reflecting colonisation and inflammation. Antibiotics drive resistance and C. difficile without benefit, except in pregnancy or before traumatic urological procedures. Review catheter necessity, maintain closed drainage and assess other fever sources if symptoms develop.",
+   "say": "Asymptomatic bacteriuria in catheterised patients shows cloudy urine, positive dipstick and mixed growth without fever or urinary symptoms, reflecting colonisation and inflammation. Antibiotics drive resistance and C. difficile without benefit, except in pregnancy or before traumatic urological procedures. Review catheter necessity, maintain closed drainage and assess other fever sources if symptoms develop.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Cloudy urine, dipstick positive",
+      "Colonisation likely"
+     ],
+     [
+      "No symptoms",
+      "Do not treat"
+     ],
+     [
+      "Action",
+      "Review catheter, hydration"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Surgical site infection** with purulent discharge and dehiscence needs source control: open and drain the wound, debride necrotic tissue, send cultures, give systemic antibiotics for cellulitis or sepsis, support nutrition and assess for deep collection or anastomotic leak if systemic signs persist. Tight reclosure traps pus under pressure and worsens sepsis.",
+   "say": "Surgical site infection with purulent discharge and dehiscence needs source control: open and drain the wound, debride necrotic tissue, send cultures, give systemic antibiotics for cellulitis or sepsis, support nutrition and assess for deep collection or anastomotic leak if systemic signs persist. Tight reclosure traps pus under pressure and worsens sepsis.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Purulent wound, dehiscence"
+     },
+     {
+      "id": "b",
+      "label": "Open, drain, debride"
+     },
+     {
+      "id": "c",
+      "label": "Antibiotics, leak assessment"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Carbapenem-resistant organisms** spread via hands, equipment and wet environments such as sinks and drains, colonising gut and causing difficult-to-treat infections. Outbreak control prioritises screening contacts, isolation, dedicated equipment, enhanced cleaning, water and sink interventions, antimicrobial stewardship and genomic investigation. More carbapenem exposure selects further resistance rather than suppressing colonisation.",
+   "say": "Carbapenem-resistant organisms spread via hands, equipment and wet environments such as sinks and drains, colonising gut and causing difficult-to-treat infections. Outbreak control prioritises screening contacts, isolation, dedicated equipment, enhanced cleaning, water and sink interventions, antimicrobial stewardship and genomic investigation. More carbapenem exposure selects further resistance rather than suppressing colonisation.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Outbreak control",
+     "points": [
+      "Isolate, screen, clean sinks",
+      "Stewardship"
+     ]
+    },
+    "right": {
+     "title": "Counterproductive",
+     "points": [
+      "Prophylactic carbapenems",
+      "Shared equipment"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Antimicrobial stewardship** underpins hospital infection control: right drug, dose, route and duration, review intravenous to oral switch, stop dates, cultures before antibiotics where possible and de-escalation by sensitivities. Stewardship reduces C. difficile, resistance and drug toxicity while preserving effective therapy for sepsis, where early appropriate antibiotics and source control save lives.",
+   "say": "Antimicrobial stewardship underpins hospital infection control: right drug, dose, route and duration, review intravenous to oral switch, stop dates, cultures before antibiotics where possible and de-escalation by sensitivities. Stewardship reduces C. difficile, resistance and drug toxicity while preserving effective therapy for sepsis, where early appropriate antibiotics and source control save lives.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Start",
+      "Cultures, right drug early"
+     ],
+     [
+      "Review",
+      "IV to oral, de-escalate"
+     ],
+     [
+      "Stop",
+      "Defined duration, stop date"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Key pearls** are C. difficile needs oral vancomycin or fidaxomicin plus spore control, ventilator pneumonia prevention is a bundle reducing aspiration and ventilation days, Staphylococcus aureus line infection needs removal and echocardiography, asymptomatic catheter bacteriuria should not be treated, and stewardship with source control underpins every hospital infection decision. Patients and families should receive clear written advice, follow-up arrangements and escalation routes, with documentation shared across the treating team.",
+   "say": "Key pearls are C. difficile needs oral vancomycin or fidaxomicin plus spore control, ventilator pneumonia prevention is a bundle reducing aspiration and ventilation days, Staphylococcus aureus line infection needs removal and echocardiography, asymptomatic catheter bacteriuria should not be treated, and stewardship with source control underpins every hospital infection decision. Patients and families should receive clear written advice, follow-up arrangements and escalation routes, with documentation shared across the treating team.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Recognise hospital infection"
+     },
+     {
+      "id": "b",
+      "label": "Source control"
+     },
+     {
+      "id": "c",
+      "label": "Targeted antimicrobials"
+     },
+     {
+      "id": "d",
+      "label": "Prevent transmission"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE guideline NG51 Sepsis",
+  "IDSA Clostridioides difficile guidance",
+  "UK Health Security Agency infection prevention guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

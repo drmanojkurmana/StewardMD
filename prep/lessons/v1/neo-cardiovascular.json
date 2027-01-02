@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "neo-cardiovascular",
+ "subject": "ss-neonatology",
+ "title": "Neonatal cardiovascular disorders: ductus, pulmonary hypertension and shock",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Neonatal circulation** transitions from fetal parallel circulation with ductus arteriosus and foramen ovale shunts to postnatal series circulation as lungs expand and pulmonary resistance falls. Preterm ductus persistence, pulmonary hypertension, duct-dependent congenital heart disease and shock represent failures or persistence of transitional physiology needing echocardiography-guided, physiology-based treatment. Remember persistent ductus: Pulmonary overcirculation, systemic steal. Remember duct-dependent lesion: Collapse as duct closes.",
+   "say": "Neonatal circulation transitions from fetal parallel circulation with ductus arteriosus and foramen ovale shunts to postnatal series circulation as lungs expand and pulmonary resistance falls. Preterm ductus persistence, pulmonary hypertension, duct-dependent congenital heart disease and shock represent failures or persistence of transitional physiology needing echocardiography-guided, physiology-based treatment. Remember persistent ductus: Pulmonary overcirculation, systemic steal. Remember duct-dependent lesion: Collapse as duct closes.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Physiology",
+     "Problem"
+    ],
+    "rows": [
+     [
+      "Persistent ductus",
+      "Pulmonary overcirculation, systemic steal"
+     ],
+     [
+      "High pulmonary resistance",
+      "Right-to-left shunt, PPHN"
+     ],
+     [
+      "Duct-dependent lesion",
+      "Collapse as duct closes"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Patent ductus arteriosus** in very preterm infants causes bounding pulses, wide pulse pressure, ventilator dependence, renal and gut hypoperfusion and acidosis when haemodynamically significant. Fluid, ventilation, pharmacological closure, catheter or surgical options balance lung benefit against renal, gut, platelet and operative harms with serial echocardiography. Remember left atrial enlargement: Volume overload. Remember bounding pulses: Diastolic runoff.",
+   "say": "Patent ductus arteriosus in very preterm infants causes bounding pulses, wide pulse pressure, ventilator dependence, renal and gut hypoperfusion and acidosis when haemodynamically significant. Fluid, ventilation, pharmacological closure, catheter or surgical options balance lung benefit against renal, gut, platelet and operative harms with serial echocardiography. Remember left atrial enlargement: Volume overload. Remember bounding pulses: Diastolic runoff.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Sign",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Bounding pulses",
+      "Diastolic runoff"
+     ],
+     [
+      "Left atrial enlargement",
+      "Volume overload"
+     ],
+     [
+      "Oliguria, acidosis",
+      "Systemic steal"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Persistent pulmonary hypertension** causes labile hypoxaemia, pre-post ductal saturation difference and right-to-left shunting after meconium aspiration, sepsis, asphyxia or lung hypoplasia. Oxygen, lung recruitment, inhaled nitric oxide, systemic blood pressure and right ventricular support and treating underlying cause reduce pulmonary vascular resistance. Remember underlying sepsis or aspiration: Treat cause. Remember right-to-left shunt: Nitric oxide, pressure support.",
+   "say": "Persistent pulmonary hypertension causes labile hypoxaemia, pre-post ductal saturation difference and right-to-left shunting after meconium aspiration, sepsis, asphyxia or lung hypoplasia. Oxygen, lung recruitment, inhaled nitric oxide, systemic blood pressure and right ventricular support and treating underlying cause reduce pulmonary vascular resistance. Remember underlying sepsis or aspiration: Treat cause. Remember right-to-left shunt: Nitric oxide, pressure support.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Feature",
+     "Treatment"
+    ],
+    "rows": [
+     [
+      "Labile saturations",
+      "Oxygen, ventilation"
+     ],
+     [
+      "Right-to-left shunt",
+      "Nitric oxide, pressure support"
+     ],
+     [
+      "Underlying sepsis or aspiration",
+      "Treat cause"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Duct-dependent congenital heart disease** collapses as ductus closes with cyanosis, weak pulses, acidosis or shock depending on systemic or pulmonary dependence. Prostaglandin E1, resuscitation, glucose and temperature control and urgent cardiac centre transfer precede septostomy, catheter intervention or surgery such as arterial switch, coarctation repair or Norwood palliation. Remember coarctation, hypoplastic left heart: Systemic collapse, weak pulses.",
+   "say": "Duct-dependent congenital heart disease collapses as ductus closes with cyanosis, weak pulses, acidosis or shock depending on systemic or pulmonary dependence. Prostaglandin E1, resuscitation, glucose and temperature control and urgent cardiac centre transfer precede septostomy, catheter intervention or surgery such as arterial switch, coarctation repair or Norwood palliation. Remember coarctation, hypoplastic left heart: Systemic collapse, weak pulses.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Lesion",
+     "Presentation"
+    ],
+    "rows": [
+     [
+      "Coarctation, hypoplastic left heart",
+      "Systemic collapse, weak pulses"
+     ],
+     [
+      "Transposition",
+      "Severe cyanosis, mixing dependent"
+     ],
+     [
+      "Pulmonary atresia",
+      "Cyanosis as duct closes"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Neonatal shock** from sepsis, hypovolaemia, myocardial dysfunction, ductal steal, adrenal insufficiency or arrhythmia needs perfusion, lactate, urine, glucose and echocardiography assessment. Antibiotics, cautious fluids, physiology-matched inotropes, ventilation, hydrocortisone in selected refractory cases and source control protect brain, kidney and gut better than blood pressure number alone. Remember cardiogenic: Inotropy, afterload care.",
+   "say": "Neonatal shock from sepsis, hypovolaemia, myocardial dysfunction, ductal steal, adrenal insufficiency or arrhythmia needs perfusion, lactate, urine, glucose and echocardiography assessment. Antibiotics, cautious fluids, physiology-matched inotropes, ventilation, hydrocortisone in selected refractory cases and source control protect brain, kidney and gut better than blood pressure number alone. Remember cardiogenic: Inotropy, afterload care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Shock type",
+     "Support"
+    ],
+    "rows": [
+     [
+      "Septic",
+      "Antibiotics, fluids, inotropes"
+     ],
+     [
+      "Cardiogenic",
+      "Inotropy, afterload care"
+     ],
+     [
+      "Adrenal crisis",
+      "Hydrocortisone, saline, glucose"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Arrhythmias** include SVT with heart failure treated by vagal manoeuvres, adenosine and cardioversion if unstable; congenital heart block from maternal anti-Ro antibodies needing pacing assessment; and long QT torsades needing magnesium, electrolyte correction and cardiology genetics care. Verapamil in infant SVT and QT-prolonging drugs in long QT are dangerous. Remember long qt torsades: Magnesium, stop QT drugs.",
+   "say": "Arrhythmias include SVT with heart failure treated by vagal manoeuvres, adenosine and cardioversion if unstable; congenital heart block from maternal anti-Ro antibodies needing pacing assessment; and long QT torsades needing magnesium, electrolyte correction and cardiology genetics care. Verapamil in infant SVT and QT-prolonging drugs in long QT are dangerous. Remember long qt torsades: Magnesium, stop QT drugs.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Arrhythmia",
+     "Treatment"
+    ],
+    "rows": [
+     [
+      "SVT",
+      "Adenosine, cardioversion if unstable"
+     ],
+     [
+      "Complete heart block",
+      "Pacing assessment"
+     ],
+     [
+      "Long QT torsades",
+      "Magnesium, stop QT drugs"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Heart failure** from left-to-right shunts, cardiomyopathy, anaemia, arrhythmia or valve disease causes tachypnoea, feeding difficulty, sweating, hepatomegaly and poor growth. Diuretics, nutrition, infection prevention, transfusion or rhythm treatment by cause and cardiology timing of catheter or surgical closure prevent pulmonary vascular disease and growth failure. Remember large vsd: Failure at 4-8 weeks.",
+   "say": "Heart failure from left-to-right shunts, cardiomyopathy, anaemia, arrhythmia or valve disease causes tachypnoea, feeding difficulty, sweating, hepatomegaly and poor growth. Diuretics, nutrition, infection prevention, transfusion or rhythm treatment by cause and cardiology timing of catheter or surgical closure prevent pulmonary vascular disease and growth failure. Remember large vsd: Failure at 4-8 weeks.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Cause",
+     "Clue"
+    ],
+    "rows": [
+     [
+      "Large VSD",
+      "Failure at 4-8 weeks"
+     ],
+     [
+      "Severe anaemia",
+      "Hydrops, hepatosplenomegaly"
+     ],
+     [
+      "SVT",
+      "Rate 260, poor perfusion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Long-term cardiovascular follow-up** covers BPD pulmonary hypertension, single-ventricle palliation, arrhythmia devices, growth, neurodevelopment, immunisation, endocarditis prophylaxis advice where indicated and family counselling on prognosis, activity, medicines and emergency plans. Honest multidisciplinary discussion includes comfort care options where anatomy or comorbidity limits benefit. Daily cardiovascular review integrates perfusion, capillary refill, urine output, lactate, blood pressure, ductal signs, ventilation, oxygen need, fluid balance, haemoglobin, glucose, electrolytes and echocardiogram findings. Remember single ventricle: Staged surgery, development.",
+   "say": "Long-term cardiovascular follow-up covers BPD pulmonary hypertension, single-ventricle palliation, arrhythmia devices, growth, neurodevelopment, immunisation, endocarditis prophylaxis advice where indicated and family counselling on prognosis, activity, medicines and emergency plans. Honest multidisciplinary discussion includes comfort care options where anatomy or comorbidity limits benefit. Daily cardiovascular review integrates perfusion, capillary refill, urine output, lactate, blood pressure, ductal signs, ventilation, oxygen need, fluid balance, haemoglobin, glucose, electrolytes and echocardiogram findings. Remember single ventricle: Staged surgery, development.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Condition",
+     "Surveillance"
+    ],
+    "rows": [
+     [
+      "BPD pulmonary hypertension",
+      "Echo, growth, oxygen"
+     ],
+     [
+      "Single ventricle",
+      "Staged surgery, development"
+     ],
+     [
+      "Long QT",
+      "ECG, genetics, family screening"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "American Academy of Pediatrics neonatal cardiology guidance",
+  "European Society of Cardiology congenital heart disease guidelines",
+  "American Heart Association neonatal resuscitation and shock guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,271 @@
+{
+ "v": 1,
+ "module": "ahs-colorectal",
+ "subject": "adult-health-surgery",
+ "title": "Colorectal Cancer: Staging and Treatment",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Presentation** includes change in bowel habit, rectal bleeding, iron-deficiency anaemia, weight loss, abdominal mass or obstruction. Right-sided cancers often present with anaemia and mass, left-sided with bleeding and altered habit, rectal cancers with tenesmus, mucus and bleeding. Colonoscopy with biopsy diagnoses, and staging CT chest, abdomen and pelvis seeks metastases.",
+   "say": "Presentation includes change in bowel habit, rectal bleeding, iron-deficiency anaemia, weight loss, abdominal mass or obstruction. Right-sided cancers often present with anaemia and mass, left-sided with bleeding and altered habit, rectal cancers with tenesmus, mucus and bleeding. Colonoscopy with biopsy diagnoses, and staging CT chest, abdomen and pelvis seeks metastases.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Right colon",
+      "Anaemia, mass"
+     ],
+     [
+      "Left colon",
+      "Bleeding, habit change"
+     ],
+     [
+      "Rectum",
+      "Tenesmus, mucus, bleeding"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Rectal cancer staging** uses pelvic MRI to define tumour height, depth, nodal disease, extramural vascular invasion and distance to mesorectal fascia. Threatened circumferential margin or nodal disease usually receives neoadjuvant chemoradiotherapy or total neoadjuvant therapy before total mesorectal excision, improving local control and margin clearance. CEA is a baseline marker, not a staging substitute.",
+   "say": "Rectal cancer staging uses pelvic MRI to define tumour height, depth, nodal disease, extramural vascular invasion and distance to mesorectal fascia. Threatened circumferential margin or nodal disease usually receives neoadjuvant chemoradiotherapy or total neoadjuvant therapy before total mesorectal excision, improving local control and margin clearance. CEA is a baseline marker, not a staging substitute.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Pelvic MRI"
+     },
+     {
+      "id": "b",
+      "label": "Margin threatened?"
+     },
+     {
+      "id": "c",
+      "label": "Neoadjuvant therapy then surgery"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Colon cancer surgery** is oncological resection with adequate margins, feeding vessels at origin and draining lymph nodes en bloc, such as right hemicolectomy for caecal cancer. Limited segmental resection understages and risks recurrence; total colectomy is reserved for synchronous cancers, polyposis or specific hereditary situations. Laparoscopic and robotic approaches follow the same oncological principles.",
+   "say": "Colon cancer surgery is oncological resection with adequate margins, feeding vessels at origin and draining lymph nodes en bloc, such as right hemicolectomy for caecal cancer. Limited segmental resection understages and risks recurrence; total colectomy is reserved for synchronous cancers, polyposis or specific hereditary situations. Laparoscopic and robotic approaches follow the same oncological principles.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Oncological resection",
+     "points": [
+      "Margins plus nodal basin",
+      "Curative intent"
+     ]
+    },
+    "right": {
+     "title": "Limited resection",
+     "points": [
+      "Leaves nodes behind",
+      "Recurrence risk"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Adjuvant chemotherapy** for node-positive colon cancer improves survival by treating micrometastases, usually fluoropyrimidine with oxaliplatin, duration tailored by risk and neuropathy. Stage two decisions weigh T stage, obstruction, perforation, differentiation, lymphovascular invasion, nodal yield and mismatch repair status; deficient mismatch repair stage two tumours have good prognosis and do not benefit from fluoropyrimidine alone.",
+   "say": "Adjuvant chemotherapy for node-positive colon cancer improves survival by treating micrometastases, usually fluoropyrimidine with oxaliplatin, duration tailored by risk and neuropathy. Stage two decisions weigh T stage, obstruction, perforation, differentiation, lymphovascular invasion, nodal yield and mismatch repair status; deficient mismatch repair stage two tumours have good prognosis and do not benefit from fluoropyrimidine alone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Stage III",
+      "Adjuvant CAPOX or FOLFOX"
+     ],
+     [
+      "Stage II high risk",
+      "Discuss chemotherapy"
+     ],
+     [
+      "Stage II dMMR",
+      "Good prognosis, observe usually"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Obstructing cancer** in a frail patient may be decompressed by endoscopic self-expanding metal stent in suitable left-sided lesions, allowing resuscitation, staging and elective surgery, or palliation if incurable. Perforation, ischaemia or failed stenting needs emergency surgery such as Hartmann procedure. Stent risks include perforation, migration and re-obstruction, so selection and expertise matter.",
+   "say": "Obstructing cancer in a frail patient may be decompressed by endoscopic self-expanding metal stent in suitable left-sided lesions, allowing resuscitation, staging and elective surgery, or palliation if incurable. Perforation, ischaemia or failed stenting needs emergency surgery such as Hartmann procedure. Stent risks include perforation, migration and re-obstruction, so selection and expertise matter.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Obstruction, resuscitate"
+     },
+     {
+      "id": "b",
+      "label": "Stent if suitable"
+     },
+     {
+      "id": "c",
+      "label": "Elective surgery or palliation"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Liver metastases** are not automatically incurable. Selected patients with oligometastatic disease can achieve long-term survival by complete resection or ablation when all disease is cleared with adequate future liver remnant and no unresectable extrahepatic spread. Multidisciplinary assessment considers chemotherapy timing, molecular markers, remnant hypertrophy strategies and recurrence risk before hepatectomy.",
+   "say": "Liver metastases are not automatically incurable. Selected patients with oligometastatic disease can achieve long-term survival by complete resection or ablation when all disease is cleared with adequate future liver remnant and no unresectable extrahepatic spread. Multidisciplinary assessment considers chemotherapy timing, molecular markers, remnant hypertrophy strategies and recurrence risk before hepatectomy.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Resectable liver mets",
+     "points": [
+      "Complete clearance possible",
+      "Potential cure"
+     ]
+    },
+    "right": {
+     "title": "Widespread disease",
+     "points": [
+      "Systemic therapy",
+      "Palliative intent"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Hereditary syndromes** change management. Familial adenomatous polyposis from APC mutation causes hundreds of adenomas and near-certain cancer without prophylactic colectomy, timed by polyp burden and rectal involvement. Lynch syndrome from mismatch repair genes causes early colorectal and endometrial cancers; surveillance colonoscopy, aspirin discussion, immunotherapy for metastatic deficient mismatch repair tumours and family cascade testing follow.",
+   "say": "Hereditary syndromes change management. Familial adenomatous polyposis from APC mutation causes hundreds of adenomas and near-certain cancer without prophylactic colectomy, timed by polyp burden and rectal involvement. Lynch syndrome from mismatch repair genes causes early colorectal and endometrial cancers; surveillance colonoscopy, aspirin discussion, immunotherapy for metastatic deficient mismatch repair tumours and family cascade testing follow.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "FAP: APC",
+      "Prophylactic colectomy"
+     ],
+     [
+      "Lynch: MMR genes",
+      "Surveillance, cascade testing"
+     ],
+     [
+      "dMMR metastatic",
+      "Immunotherapy responsive"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Malignant polyps** need precise pathology after polypectomy: submucosal invasion depth, margin distance, differentiation, lymphovascular invasion and tumour budding estimate nodal metastasis risk. Low-risk completely excised T1 lesions may be surveilled colonoscopically, while high-risk features prompt oncological colectomy. Surveillance after curative treatment combines colonoscopy, CT and CEA to detect recurrence or metachronous lesions.",
+   "say": "Malignant polyps need precise pathology after polypectomy: submucosal invasion depth, margin distance, differentiation, lymphovascular invasion and tumour budding estimate nodal metastasis risk. Low-risk completely excised T1 lesions may be surveilled colonoscopically, while high-risk features prompt oncological colectomy. Surveillance after curative treatment combines colonoscopy, CT and CEA to detect recurrence or metachronous lesions.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Malignant polyp pathology"
+     },
+     {
+      "id": "b",
+      "label": "Risk stratify"
+     },
+     {
+      "id": "c",
+      "label": "Surveillance or colectomy"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Key pearls** are biopsy and stage before treatment, MRI for rectal margin decisions, oncological resection with nodal basin for colon cancer, adjuvant therapy by stage and mismatch repair status, and multidisciplinary planning for obstruction or liver metastases. Hereditary syndromes and malignant polyp pathology change operations, surveillance and family screening.",
+   "say": "Key pearls are biopsy and stage before treatment, MRI for rectal margin decisions, oncological resection with nodal basin for colon cancer, adjuvant therapy by stage and mismatch repair status, and multidisciplinary planning for obstruction or liver metastases. Hereditary syndromes and malignant polyp pathology change operations, surveillance and family screening.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Biopsy and stage"
+     },
+     {
+      "id": "b",
+      "label": "MRI rectum"
+     },
+     {
+      "id": "c",
+      "label": "Resect oncologically"
+     },
+     {
+      "id": "d",
+      "label": "Adjuvant and surveillance"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE guideline NG151 Colorectal cancer",
+  "ASCRS colon cancer guidelines"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

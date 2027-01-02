@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "pcc-asthma-bronchiolitis-croup",
+ "subject": "ss-paediatric-critical-care",
+ "title": "Acute severe asthma, bronchiolitis and croup in PICU",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Life-threatening asthma.** Silent chest, hypoxaemia, hypercapnia and altered consciousness indicate life-threatening asthma with failing ventilation. Intravenous bronchodilators such as aminophylline or salbutamol may be considered by specialists, but airway control should not be delayed. Ventilation must allow prolonged expiration to avoid dynamic hyperinflation and barotrauma. Key discriminator: hypercapnia with drowsiness and silent chest signals ventilatory failure needing airway control. Contrast: absent wheeze here reflects minimal air movement, not recovery.",
+   "say": "Life-threatening asthma. Silent chest, hypoxaemia, hypercapnia and altered consciousness indicate life-threatening asthma with failing ventilation. Intravenous bronchodilators such as aminophylline or salbutamol may be considered by specialists, but airway control should not be delayed. Ventilation must allow prolonged expiration to avoid dynamic hyperinflation and barotrauma. Key discriminator: hypercapnia with drowsiness and silent chest signals ventilatory failure needing airway control. Contrast: absent wheeze here reflects minimal air movement, not recovery.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Life-threatening asthma",
+      "Prepare for intubation and ventilation with senior anaesthesia help"
+     ],
+     [
+      "Why it fits",
+      "hypercapnia with drowsiness and silent chest signals ventilatory failure needing airway control."
+     ],
+     [
+      "Common confusion",
+      "Discharge home with inhalers because silent chest means wheeze has resolved completely now \u2014 absent wheeze here reflects minimal air movement, not recovery."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Ventilating severe asthma.** Dynamic hyperinflation raises intrathoracic pressure, reduces venous return and risks barotrauma. Lower rate, smaller tidal volume, longer expiration, bronchodilators and adequate sedation or blockade reduce air trapping. Permissive hypercapnia is accepted within pH limits. Brief disconnection may be needed in extremis to allow exhalation, with senior help. Key discriminator: longer expiration reduces trapped gas and restores venous return. Contrast: faster rate shortens expiration and worsens hyperinflation and hypotension.",
+   "say": "Ventilating severe asthma. Dynamic hyperinflation raises intrathoracic pressure, reduces venous return and risks barotrauma. Lower rate, smaller tidal volume, longer expiration, bronchodilators and adequate sedation or blockade reduce air trapping. Permissive hypercapnia is accepted within pH limits. Brief disconnection may be needed in extremis to allow exhalation, with senior help. Key discriminator: longer expiration reduces trapped gas and restores venous return. Contrast: faster rate shortens expiration and worsens hyperinflation and hypotension.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Ventilating severe asthma",
+      "Reduce respiratory rate and tidal volume, prolong expiratory time"
+     ],
+     [
+      "Why it fits",
+      "longer expiration reduces trapped gas and restores venous return."
+     ],
+     [
+      "Common confusion",
+      "Increase rate to 35 to blow off CO2 and improve blood pressure by raising intrathoracic pressure \u2014 faster rate shortens expiration and worsens hyperinflation and hypotension."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Epiglottitis airway safety.** Acute epiglottitis, classically Haemophilus influenzae type b in unimmunised children, can obstruct completely if distressed or instrumented. Minimal handling, upright positioning, senior anaesthesia and ENT, controlled inhalational induction and intubation in theatre, then antibiotics such as ceftriaxone, are safest. Direct throat inspection can precipitate obstruction. Key discriminator: controlled theatre airway avoids precipitating complete epiglottic obstruction. Contrast: tongue depressor examination can trigger laryngospasm and total obstruction.",
+   "say": "Epiglottitis airway safety. Acute epiglottitis, classically Haemophilus influenzae type b in unimmunised children, can obstruct completely if distressed or instrumented. Minimal handling, upright positioning, senior anaesthesia and ENT, controlled inhalational induction and intubation in theatre, then antibiotics such as ceftriaxone, are safest. Direct throat inspection can precipitate obstruction. Key discriminator: controlled theatre airway avoids precipitating complete epiglottic obstruction. Contrast: tongue depressor examination can trigger laryngospasm and total obstruction.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Epiglottitis airway safety",
+      "Keep child upright with parent, avoid throat inspection, summon anaesthesia and ENT"
+     ],
+     [
+      "Why it fits",
+      "controlled theatre airway avoids precipitating complete epiglottic obstruction."
+     ],
+     [
+      "Common confusion",
+      "Use tongue depressor to visualise epiglottis quickly before calling for senior airway help \u2014 tongue depressor examination can trigger laryngospasm and total obstruction."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Salbutamol adverse effects.** Frequent beta-2 agonists drive potassium intracellularly, raise glucose and cause tremor and tachycardia, especially with steroids and hypoxia. ECG monitoring, potassium replacement and spacing nebulisers as asthma improves are appropriate. DKA requires ketones and acidosis assessment; adrenal insufficiency typically causes hyperkalaemia, not hypokalaemia. Key discriminator: salbutamol shifts potassium into cells and stimulates heart and glucose release. Contrast: adrenal failure usually raises potassium and lowers glucose and sodium.",
+   "say": "Salbutamol adverse effects. Frequent beta-2 agonists drive potassium intracellularly, raise glucose and cause tremor and tachycardia, especially with steroids and hypoxia. ECG monitoring, potassium replacement and spacing nebulisers as asthma improves are appropriate. DKA requires ketones and acidosis assessment; adrenal insufficiency typically causes hyperkalaemia, not hypokalaemia. Key discriminator: salbutamol shifts potassium into cells and stimulates heart and glucose release. Contrast: adrenal failure usually raises potassium and lowers glucose and sodium.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Salbutamol adverse effects",
+      "Beta-agonist intracellular potassium shift and hyperglycaemia; replace potassium, monitor ECG and review salbutamol frequency"
+     ],
+     [
+      "Why it fits",
+      "salbutamol shifts potassium into cells and stimulates heart and glucose release."
+     ],
+     [
+      "Common confusion",
+      "Adrenal insufficiency causing hypokalaemia; give fludrocortisone and stop all bronchodilator therapy immediately \u2014 adrenal failure usually raises potassium and lowers glucose and sodium."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**SIADH fluids in bronchiolitis.** Bronchiolitis and respiratory distress increase ADH secretion, causing water retention and hyponatraemia, worsened by hypotonic fluids. Isotonic maintenance at reduced rate when indicated, frequent electrolytes, weights and fluid balance are safer. Hypertonic saline is for symptomatic severe hyponatraemia with seizures, not mild asymptomatic values. Key discriminator: isotonic cautious fluids avoid worsening SIADH-related hyponatraemia. Contrast: hypotonic fluid adds free water and lowers sodium further.",
+   "say": "SIADH fluids in bronchiolitis. Bronchiolitis and respiratory distress increase ADH secretion, causing water retention and hyponatraemia, worsened by hypotonic fluids. Isotonic maintenance at reduced rate when indicated, frequent electrolytes, weights and fluid balance are safer. Hypertonic saline is for symptomatic severe hyponatraemia with seizures, not mild asymptomatic values. Key discriminator: isotonic cautious fluids avoid worsening SIADH-related hyponatraemia. Contrast: hypotonic fluid adds free water and lowers sodium further.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "SIADH fluids in bronchiolitis",
+      "Use isotonic maintenance fluids at cautious rate, monitor sodium, weight and urine output for SIADH"
+     ],
+     [
+      "Why it fits",
+      "isotonic cautious fluids avoid worsening SIADH-related hyponatraemia."
+     ],
+     [
+      "Common confusion",
+      "Continue hypotonic fluids at full rate because hyponatraemia protects inflamed bronchioles from oedema \u2014 hypotonic fluid adds free water and lowers sodium further."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Anaphylaxis versus asthma.** Wheeze with angioedema, urticaria and hypotension after allergen exposure is anaphylaxis, even in an asthmatic child. Intramuscular adrenaline is first-line, repeated as needed, with oxygen, fluids for shock and monitoring for biphasic reaction. Antihistamines and steroids are adjuncts and must not delay adrenaline. Key discriminator: adrenaline reverses bronchospasm, vasodilation and airway oedema in anaphylaxis. Contrast: salbutamol does not treat angioedema or distributive shock adequately.",
+   "say": "Anaphylaxis versus asthma. Wheeze with angioedema, urticaria and hypotension after allergen exposure is anaphylaxis, even in an asthmatic child. Intramuscular adrenaline is first-line, repeated as needed, with oxygen, fluids for shock and monitoring for biphasic reaction. Antihistamines and steroids are adjuncts and must not delay adrenaline. Key discriminator: adrenaline reverses bronchospasm, vasodilation and airway oedema in anaphylaxis. Contrast: salbutamol does not treat angioedema or distributive shock adequately.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Anaphylaxis versus asthma",
+      "Intramuscular adrenaline immediately, oxygen, supine positioning with legs raised"
+     ],
+     [
+      "Why it fits",
+      "adrenaline reverses bronchospasm, vasodilation and airway oedema in anaphylaxis."
+     ],
+     [
+      "Common confusion",
+      "Nebulised salbutamol alone because wheeze in known asthma excludes anaphylaxis as a diagnosis \u2014 salbutamol does not treat angioedema or distributive shock adequately."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Asthma control optimisation.** Frequent reliever use, night waking and exacerbations indicate poor control and increased risk. Checking adherence, inhaler technique, spacer use, triggers, rhinitis, smoking or vaping exposure and providing a written action plan precede stepping up therapy. Long-term oral steroids cause major adverse effects and are last resort under specialist care. Key discriminator: technique, adherence and preventer optimisation address the root of poor control. Contrast: reliever overuse is a risk marker, not a control strategy.",
+   "say": "Asthma control optimisation. Frequent reliever use, night waking and exacerbations indicate poor control and increased risk. Checking adherence, inhaler technique, spacer use, triggers, rhinitis, smoking or vaping exposure and providing a written action plan precede stepping up therapy. Long-term oral steroids cause major adverse effects and are last resort under specialist care. Key discriminator: technique, adherence and preventer optimisation address the root of poor control. Contrast: reliever overuse is a risk marker, not a control strategy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Asthma control optimisation",
+      "Optimise inhaled corticosteroid adherence and technique with spacer, action plan and trigger or comorbidity review"
+     ],
+     [
+      "Why it fits",
+      "technique, adherence and preventer optimisation address the root of poor control."
+     ],
+     [
+      "Common confusion",
+      "Increase short-acting beta-agonist supply alone because reliever overuse indicates good self-management \u2014 reliever overuse is a risk marker, not a control strategy."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Barotrauma in asthma ventilation.** Asthma ventilation with air trapping risks barotrauma and pneumothorax. Unilateral hyperresonance, absent breath sounds and hypotension indicate tension pneumothorax needing immediate decompression and chest drain, plus lower pressures and longer expiration. Increasing volume or PEEP worsens leak and obstructive shock. Key discriminator: hyperresonance with shock after high pressures is tension pneumothorax until proven otherwise. Contrast: collapse gives dullness and shift toward, not hyperresonance with hypotension.",
+   "say": "Barotrauma in asthma ventilation. Asthma ventilation with air trapping risks barotrauma and pneumothorax. Unilateral hyperresonance, absent breath sounds and hypotension indicate tension pneumothorax needing immediate decompression and chest drain, plus lower pressures and longer expiration. Increasing volume or PEEP worsens leak and obstructive shock. Key discriminator: hyperresonance with shock after high pressures is tension pneumothorax until proven otherwise. Contrast: collapse gives dullness and shift toward, not hyperresonance with hypotension.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Barotrauma in asthma ventilation",
+      "Right tension pneumothorax from barotrauma; decompress and drain"
+     ],
+     [
+      "Why it fits",
+      "hyperresonance with shock after high pressures is tension pneumothorax until proven otherwise."
+     ],
+     [
+      "Common confusion",
+      "Mucus plug causing right collapse; increase tidal volume until breath sounds return on that side \u2014 collapse gives dullness and shift toward, not hyperresonance with hypotension."
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "PALICC-2: Second Pediatric Acute Lung Injury Consensus Conference",
+  "Surviving Sepsis Campaign International Guidelines for Children"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

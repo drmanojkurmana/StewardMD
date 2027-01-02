@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "mendo-thyroid-nodules-cancer",
+ "subject": "mrcp-endocrinology",
+ "title": "Thyroid nodules, thyroid cancer and neck lumps",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Ultrasound grading drives cytology.** Thyroid nodules are assessed by history, examination, TSH, ultrasound U grade, lymph nodes, vocal cord function and risk factors such as childhood irradiation or family history. Microcalcifications, irregular margins, taller-than-wide shape, extrathyroidal extension and abnormal nodes prompt ultrasound-guided fine needle aspiration and multidisciplinary referral despite normal TSH. Remember suspicious: Microcalcification, irregular margin.",
+   "say": "Ultrasound grading drives cytology. Thyroid nodules are assessed by history, examination, TSH, ultrasound U grade, lymph nodes, vocal cord function and risk factors such as childhood irradiation or family history. Microcalcifications, irregular margins, taller-than-wide shape, extrathyroidal extension and abnormal nodes prompt ultrasound-guided fine needle aspiration and multidisciplinary referral despite normal TSH. Remember suspicious: Microcalcification, irregular margin.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Suspicious",
+      "Microcalcification, irregular margin"
+     ],
+     [
+      "Test",
+      "TSH, ultrasound, FNAC"
+     ],
+     [
+      "Refer",
+      "Thyroid multidisciplinary team"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Papillary cancer surgery is risk-stratified.** Low-risk intrathyroidal papillary carcinoma may need lobectomy alone; total thyroidectomy facilitates radioiodine and thyroglobulin surveillance but increases hypoparathyroidism, voice injury and lifelong levothyroxine. Nodal metastasis, extrathyroidal extension, distant disease, histology and patient preference guide neck dissection, radioiodine and TSH suppression intensity. Remember high risk: Total thyroidectomy, nodes, radioiodine.",
+   "say": "Papillary cancer surgery is risk-stratified. Low-risk intrathyroidal papillary carcinoma may need lobectomy alone; total thyroidectomy facilitates radioiodine and thyroglobulin surveillance but increases hypoparathyroidism, voice injury and lifelong levothyroxine. Nodal metastasis, extrathyroidal extension, distant disease, histology and patient preference guide neck dissection, radioiodine and TSH suppression intensity. Remember high risk: Total thyroidectomy, nodes, radioiodine.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Low risk",
+      "Lobectomy may suffice"
+     ],
+     [
+      "High risk",
+      "Total thyroidectomy, nodes, radioiodine"
+     ],
+     [
+      "Balance",
+      "Recurrence versus surgical harm"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Follicular lesions need histology.** Fine needle aspiration cannot distinguish follicular adenoma from carcinoma because diagnosis requires capsular or vascular invasion. Thy3f follicular neoplasm usually needs diagnostic lobectomy, with completion thyroidectomy and radioiodine if high-risk carcinoma is confirmed. Cold dominant nodule in toxic multinodular goitre also needs ultrasound and cytology. Remember cold nodule: Sample despite toxic goitre.",
+   "say": "Follicular lesions need histology. Fine needle aspiration cannot distinguish follicular adenoma from carcinoma because diagnosis requires capsular or vascular invasion. Thy3f follicular neoplasm usually needs diagnostic lobectomy, with completion thyroidectomy and radioiodine if high-risk carcinoma is confirmed. Cold dominant nodule in toxic multinodular goitre also needs ultrasound and cytology. Remember cold nodule: Sample despite toxic goitre.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Thy3f",
+      "Follicular neoplasm, excise"
+     ],
+     [
+      "Diagnosis",
+      "Capsular or vascular invasion"
+     ],
+     [
+      "Cold nodule",
+      "Sample despite toxic goitre"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Medullary and anaplastic cancers behave differently.** Medullary carcinoma secretes calcitonin and CEA, associates with MEN2, phaeochromocytoma and hyperparathyroidism, and does not respond to radioiodine. RET testing, metanephrines, calcium and family screening precede surgery. Anaplastic carcinoma grows rapidly, invades airway and needs urgent staging, molecular testing, oncology and palliative planning. Remember medullary: Calcitonin, CEA, RET, MEN2.",
+   "say": "Medullary and anaplastic cancers behave differently. Medullary carcinoma secretes calcitonin and CEA, associates with MEN2, phaeochromocytoma and hyperparathyroidism, and does not respond to radioiodine. RET testing, metanephrines, calcium and family screening precede surgery. Anaplastic carcinoma grows rapidly, invades airway and needs urgent staging, molecular testing, oncology and palliative planning. Remember medullary: Calcitonin, CEA, RET, MEN2.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Medullary",
+      "Calcitonin, CEA, RET, MEN2"
+     ],
+     [
+      "Exclude",
+      "Phaeochromocytoma before anaesthesia"
+     ],
+     [
+      "Anaplastic",
+      "Airway, staging, palliation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Radioiodine needs radiation counselling.** After total thyroidectomy for intermediate or high-risk differentiated cancer, iodine-131 treats residual tissue and micrometastases. Isolation, contraception delay, breastfeeding cessation, salivary swelling, dry mouth, taste change, nausea, marrow suppression and small secondary malignancy risk are discussed. Thyroglobulin and scan surveillance detect recurrence. Remember precautions: Isolation, pregnancy delay.",
+   "say": "Radioiodine needs radiation counselling. After total thyroidectomy for intermediate or high-risk differentiated cancer, iodine-131 treats residual tissue and micrometastases. Isolation, contraception delay, breastfeeding cessation, salivary swelling, dry mouth, taste change, nausea, marrow suppression and small secondary malignancy risk are discussed. Thyroglobulin and scan surveillance detect recurrence. Remember precautions: Isolation, pregnancy delay.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Purpose",
+      "Residual tissue, micrometastases"
+     ],
+     [
+      "Precautions",
+      "Isolation, pregnancy delay"
+     ],
+     [
+      "Effects",
+      "Salivary, taste, marrow"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Surgical complications are endocrine and airway.** Hypoparathyroidism causes perioral tingling, carpopedal spasm, laryngospasm, seizures and prolonged QT from hypocalcaemia; calcium, active vitamin D, magnesium and ECG assessment are urgent. Recurrent laryngeal nerve injury causes hoarse breathy voice, weak cough and aspiration; nasendoscopy, speech and swallow therapy guide recovery.",
+   "say": "Surgical complications are endocrine and airway. Hypoparathyroidism causes perioral tingling, carpopedal spasm, laryngospasm, seizures and prolonged QT from hypocalcaemia; calcium, active vitamin D, magnesium and ECG assessment are urgent. Recurrent laryngeal nerve injury causes hoarse breathy voice, weak cough and aspiration; nasendoscopy, speech and swallow therapy guide recovery.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Hypocalcaemia",
+      "Tingling, spasm, long QT"
+     ],
+     [
+      "Treatment",
+      "Calcium, calcitriol, magnesium"
+     ],
+     [
+      "Voice",
+      "Recurrent laryngeal nerve injury"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Function and structure can diverge.** Toxic adenoma or multinodular goitre causes suppressed TSH, tremor, weight loss and atrial fibrillation, treated by beta-blocker, antithyroid drug bridge and radioiodine or surgery. Graves disease with severe ophthalmopathy or pregnancy plans may favour thyroidectomy over radioiodine. Retrosternal goitre causes Pemberton sign and airway compression needing CT and anaesthetic planning.",
+   "say": "Function and structure can diverge. Toxic adenoma or multinodular goitre causes suppressed TSH, tremor, weight loss and atrial fibrillation, treated by beta-blocker, antithyroid drug bridge and radioiodine or surgery. Graves disease with severe ophthalmopathy or pregnancy plans may favour thyroidectomy over radioiodine. Retrosternal goitre causes Pemberton sign and airway compression needing CT and anaesthetic planning.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Toxic nodule",
+      "Suppressed TSH, AF, tremor"
+     ],
+     [
+      "Graves eye",
+      "Surgery may beat radioiodine"
+     ],
+     [
+      "Retrosternal",
+      "Pemberton, airway, CT"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Surveillance balances recurrence and suppression harm.** Rising thyroglobulin with negative radioiodine scan suggests radioiodine-refractory recurrence needing neck ultrasound, CT, PET-CT and multidisciplinary options. TSH suppression reduces recurrence in high-risk disease but causes atrial fibrillation and bone loss; targets change with response, age, cardiac and bone health. Examination traps include levothyroxine suppression without cytology, radioiodine for medullary or anaplastic cancer, and reassurance from normal TSH or palpation. Strong answers grade ultrasound, sample suspicious nodules, stage nodes and vocal cords, and state surgical, radioiodine, suppression and surveillance plans explicitly.",
+   "say": "Surveillance balances recurrence and suppression harm. Rising thyroglobulin with negative radioiodine scan suggests radioiodine-refractory recurrence needing neck ultrasound, CT, PET-CT and multidisciplinary options. TSH suppression reduces recurrence in high-risk disease but causes atrial fibrillation and bone loss; targets change with response, age, cardiac and bone health. Examination traps include levothyroxine suppression without cytology, radioiodine for medullary or anaplastic cancer, and reassurance from normal TSH or palpation. Strong answers grade ultrasound, sample suspicious nodules, stage nodes and vocal cords, and state surgical, radioiodine, suppression and surveillance plans explicitly.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Thyroglobulin rise",
+      "Recurrence until proven otherwise"
+     ],
+     [
+      "Suppression",
+      "Recurrence versus AF, bone"
+     ],
+     [
+      "Review",
+      "Dynamic risk stratification"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG145 Thyroid disease: assessment and management",
+  "British Thyroid Association thyroid cancer guidelines",
+  "ATA thyroid nodules and differentiated thyroid cancer guideline"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "pl-med-heart-failure",
+ "subject": "plab-medicine",
+ "title": "Heart failure diagnosis and management",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Heart failure phenotypes** use ejection fraction: reduced at 40 percent or below, mildly reduced 41-49, preserved at least 50 with congestion and diastolic dysfunction. Natriuretic peptides and echo identify phenotype, cause and valve or infiltrative disease. Natriuretic peptides rise with age, AF and renal impairment and fall with obesity, so BNP supports rather than replaces echo, ECG, chest imaging and clinical congestion assessment in breathless patients.",
+   "say": "Heart failure phenotypes use ejection fraction: reduced at 40 percent or below, mildly reduced 41-49, preserved at least 50 with congestion and diastolic dysfunction. Natriuretic peptides and echo identify phenotype, cause and valve or infiltrative disease. Natriuretic peptides rise with age, AF and renal impairment and fall with obesity, so BNP supports rather than replaces echo, ECG, chest imaging and clinical congestion assessment in breathless patients.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "HFrEF",
+      "EF 40 or below"
+     ],
+     [
+      "HFpEF",
+      "EF 50 or above"
+     ],
+     [
+      "Echo",
+      "Cause and phenotype"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**HFrEF pillars** are ACE inhibitor or sacubitril-valsartan, beta-blocker, mineralocorticoid antagonist and SGLT2 inhibitor, titrated with pressure, renal function and potassium checks. Loop diuretics relieve congestion but do not replace prognostic therapy. Four-pillar therapy should be started and titrated rapidly during or soon after hospitalisation when stable, because delayed initiation loses prognostic benefit and patients are lost to follow-up after discharge.",
+   "say": "HFrEF pillars are ACE inhibitor or sacubitril-valsartan, beta-blocker, mineralocorticoid antagonist and SGLT2 inhibitor, titrated with pressure, renal function and potassium checks. Loop diuretics relieve congestion but do not replace prognostic therapy. Four-pillar therapy should be started and titrated rapidly during or soon after hospitalisation when stable, because delayed initiation loses prognostic benefit and patients are lost to follow-up after discharge.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Pillars",
+      "Four drug classes"
+     ],
+     [
+      "Diuretic",
+      "Congestion relief"
+     ],
+     [
+      "Monitor",
+      "Potassium, creatinine"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Acute pulmonary oedema** with hypertension needs sitting up, oxygen, IV furosemide and GTN when pressure allows, plus trigger treatment. Hypotension with cold peripheries and lactate indicates cardiogenic shock needing critical care and cause reversal. Acute heart failure phenotyping by blood pressure and perfusion separates hypertensive pulmonary oedema needing vasodilation from cardiogenic shock needing inotropes, revascularisation and mechanical support assessment.",
+   "say": "Acute pulmonary oedema with hypertension needs sitting up, oxygen, IV furosemide and GTN when pressure allows, plus trigger treatment. Hypotension with cold peripheries and lactate indicates cardiogenic shock needing critical care and cause reversal. Acute heart failure phenotyping by blood pressure and perfusion separates hypertensive pulmonary oedema needing vasodilation from cardiogenic shock needing inotropes, revascularisation and mechanical support assessment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Hypertensive oedema",
+      "Vasodilate and decongest"
+     ],
+     [
+      "Shock",
+      "Cold, hypotensive"
+     ],
+     [
+      "Trigger",
+      "ACS, arrhythmia, hypertension"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**HFpEF** is driven by hypertension, obesity, diabetes, AF and CKD with diastolic dysfunction. Diuretics, blood pressure control, comorbidity management, exercise and SGLT2 inhibitors reduce congestion and admissions; amyloidosis and HCM must be excluded. Potassium binders, diuretic adjustment and interacting drug review can preserve RAAS therapy through hyperkalaemia episodes, whereas permanent discontinuation after one abnormal result worsens long-term prognosis.",
+   "say": "HFpEF is driven by hypertension, obesity, diabetes, AF and CKD with diastolic dysfunction. Diuretics, blood pressure control, comorbidity management, exercise and SGLT2 inhibitors reduce congestion and admissions; amyloidosis and HCM must be excluded. Potassium binders, diuretic adjustment and interacting drug review can preserve RAAS therapy through hyperkalaemia episodes, whereas permanent discontinuation after one abnormal result worsens long-term prognosis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Drivers",
+      "Hypertension, obesity, AF"
+     ],
+     [
+      "Treat",
+      "Congestion and comorbidities"
+     ],
+     [
+      "Exclude",
+      "Amyloid, HCM"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Devices** include ICD for sudden death prevention in selected low EF patients and CRT for wide QRS, especially left bundle branch block, with persistent symptoms despite drugs. Optimal medical therapy and reassessment precede implantation decisions. HFpEF evaluation should actively exclude amyloidosis, hypertrophic cardiomyopathy, constrictive pericarditis, high-output failure and severe valve disease because specific treatments differ from generic comorbidity control.",
+   "say": "Devices include ICD for sudden death prevention in selected low EF patients and CRT for wide QRS, especially left bundle branch block, with persistent symptoms despite drugs. Optimal medical therapy and reassessment precede implantation decisions. HFpEF evaluation should actively exclude amyloidosis, hypertrophic cardiomyopathy, constrictive pericarditis, high-output failure and severe valve disease because specific treatments differ from generic comorbidity control.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "ICD",
+      "Sudden death risk"
+     ],
+     [
+      "CRT",
+      "Wide QRS dyssynchrony"
+     ],
+     [
+      "First",
+      "Optimise drugs"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Comorbidities** shape outcomes: AF rate and anticoagulation, iron deficiency treated with IV iron, CKD titration caution, diabetes, anaemia, sleep apnoea and alcohol abstinence in alcoholic cardiomyopathy. Treating drivers prevents admissions. Device decisions require life expectancy, comorbidity, patient preference and QRS morphology review; CRT benefit is greatest with left bundle branch block and wider QRS despite optimal drugs.",
+   "say": "Comorbidities shape outcomes: AF rate and anticoagulation, iron deficiency treated with IV iron, CKD titration caution, diabetes, anaemia, sleep apnoea and alcohol abstinence in alcoholic cardiomyopathy. Treating drivers prevents admissions. Device decisions require life expectancy, comorbidity, patient preference and QRS morphology review; CRT benefit is greatest with left bundle branch block and wider QRS despite optimal drugs.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "AF",
+      "Rate and anticoagulate"
+     ],
+     [
+      "Iron",
+      "IV replacement"
+     ],
+     [
+      "Alcohol",
+      "Abstinence improves function"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Self-management** uses daily weights, flexible diuretic plans, salt moderation, fluid awareness, vaccination and sick-day guidance for interacting drugs such as NSAIDs or trimethoprim. Early weight gain action prevents decompensation admissions. Rate control targets in AF with heart failure balance symptoms and tachycardia-mediated dysfunction against hypotension and bradycardia, with rhythm control or ablation considered when AF drives decompensation.",
+   "say": "Self-management uses daily weights, flexible diuretic plans, salt moderation, fluid awareness, vaccination and sick-day guidance for interacting drugs such as NSAIDs or trimethoprim. Early weight gain action prevents decompensation admissions. Rate control targets in AF with heart failure balance symptoms and tachycardia-mediated dysfunction against hypotension and bradycardia, with rhythm control or ablation considered when AF drives decompensation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Weights",
+      "Daily"
+     ],
+     [
+      "Flexible diuretic",
+      "Early action"
+     ],
+     [
+      "Avoid",
+      "NSAIDs"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Advanced heart failure** refractory to therapy needs transplant or LVAD assessment in parallel with palliative care, symptom control and advance planning. Honest prognosis discussion aligns interventions with patient goals and caregiver support. Daily weight action plans should specify diuretic dose change, fluid and salt advice, blood test timing and contact route, otherwise patients either wait too long or self-treat unsafely during congestion.",
+   "say": "Advanced heart failure refractory to therapy needs transplant or LVAD assessment in parallel with palliative care, symptom control and advance planning. Honest prognosis discussion aligns interventions with patient goals and caregiver support. Daily weight action plans should specify diuretic dose change, fluid and salt advice, blood test timing and contact route, otherwise patients either wait too long or self-treat unsafely during congestion.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Refractory",
+      "Advanced referral"
+     ],
+     [
+      "Parallel",
+      "Palliative care"
+     ],
+     [
+      "Goals",
+      "Patient priorities"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG106 Chronic heart failure in adults",
+  "ESC Heart Failure Guidelines",
+  "BNF heart failure therapy"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

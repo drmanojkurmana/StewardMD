@@ -1,0 +1,277 @@
+{
+ "v": 1,
+ "module": "mcc-ac-colic",
+ "subject": "mcc-acute-care",
+ "title": "Renal Colic and Obstructed Kidney",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Ureteric colic** is sudden severe loin-to-groin pain with restlessness, vomiting and microscopic haematuria, patients unable to lie still unlike peritonitis. Differential includes ruptured aneurysm, ectopic pregnancy, ovarian torsion, appendicitis and pyelonephritis. Pregnancy test, observations, urinalysis, creatinine, calcium and analgesia precede imaging decisions in every case. Serum calcium, urate, bicarbonate and stone history identify metabolic causes; fever or solitary kidney lowers admission threshold.",
+   "say": "Ureteric colic is sudden severe loin-to-groin pain with restlessness, vomiting and microscopic haematuria, patients unable to lie still unlike peritonitis. Differential includes ruptured aneurysm, ectopic pregnancy, ovarian torsion, appendicitis and pyelonephritis. Pregnancy test, observations, urinalysis, creatinine, calcium and analgesia precede imaging decisions in every case. Serum calcium, urate, bicarbonate and stone history identify metabolic causes; fever or solitary kidney lowers admission threshold.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Pain",
+      "Loin to groin, restless"
+     ],
+     [
+      "Urine",
+      "Haematuria common"
+     ],
+     [
+      "Exclude",
+      "Aneurysm, ectopic, torsion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Non-contrast CT kidneys ureters bladder** is gold standard confirming stone size, site, obstruction and alternative diagnoses. Ultrasound avoids radiation in pregnancy and children but misses many ureteric stones; MRI clarifies pregnancy cases. Plain radiograph misses radiolucent uric acid stones and cannot assess obstruction or alternative pathology reliably.",
+   "say": "Non-contrast CT kidneys ureters bladder is gold standard confirming stone size, site, obstruction and alternative diagnoses. Ultrasound avoids radiation in pregnancy and children but misses many ureteric stones; MRI clarifies pregnancy cases. Plain radiograph misses radiolucent uric acid stones and cannot assess obstruction or alternative pathology reliably.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Suspected colic"
+     },
+     {
+      "id": "b",
+      "label": "CT KUB"
+     },
+     {
+      "id": "c",
+      "label": "Size and site"
+     },
+     {
+      "id": "d",
+      "label": "Plan passage or intervention"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Analgesia** first choice is NSAID by intravenous or rectal route when no contraindication, reducing prostaglandin-mediated ureteric spasm and renal pelvic pressure with less vomiting than opioids. Check renal function, asthma, ulcer, anticoagulation and pregnancy. Opioids rescue inadequate response, antiemetics help, and persistent pain prompts diagnostic reassessment.",
+   "say": "Analgesia first choice is NSAID by intravenous or rectal route when no contraindication, reducing prostaglandin-mediated ureteric spasm and renal pelvic pressure with less vomiting than opioids. Check renal function, asthma, ulcer, anticoagulation and pregnancy. Opioids rescue inadequate response, antiemetics help, and persistent pain prompts diagnostic reassessment.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "NSAID first",
+     "points": [
+      "Targets prostaglandin mechanism",
+      "Less vomiting"
+     ]
+    },
+    "right": {
+     "title": "Opioid rescue",
+     "points": [
+      "Sedation, nausea",
+      "When NSAID unsuitable"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Infected obstructed kidney** is the emergency: fever, rigors, hypotension and hydronephrosis behind a stone need cultures, broad-spectrum antibiotics, resuscitation and urgent decompression by stent or nephrostomy. Antibiotics penetrate poorly behind obstruction. Definitive stone fragmentation waits until sepsis resolves and urine is sterile, chosen by anatomy and expertise. Alpha-blocker medical expulsive therapy selected distal stones specialist guidance, evidence modest and hypotension ejaculation effects counselled.",
+   "say": "Infected obstructed kidney is the emergency: fever, rigors, hypotension and hydronephrosis behind a stone need cultures, broad-spectrum antibiotics, resuscitation and urgent decompression by stent or nephrostomy. Antibiotics penetrate poorly behind obstruction. Definitive stone fragmentation waits until sepsis resolves and urine is sterile, chosen by anatomy and expertise. Alpha-blocker medical expulsive therapy selected distal stones specialist guidance, evidence modest and hypotension ejaculation effects counselled.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Fever plus obstruction"
+     },
+     {
+      "id": "b",
+      "label": "Antibiotics, resuscitation"
+     },
+     {
+      "id": "c",
+      "label": "Urgent decompression"
+     },
+     {
+      "id": "d",
+      "label": "Definitive stone treatment later"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Small distal stones** under five millimetres usually pass spontaneously with analgesia, antiemetic, fluids as thirst dictates, urine straining and safety-netting, provided no infection, AKI or uncontrolled pain. Forced overhydration raises pelvic pressure without hastening passage. Follow-up imaging confirms passage and excludes silent obstruction damaging kidney function.",
+   "say": "Small distal stones under five millimetres usually pass spontaneously with analgesia, antiemetic, fluids as thirst dictates, urine straining and safety-netting, provided no infection, AKI or uncontrolled pain. Forced overhydration raises pelvic pressure without hastening passage. Follow-up imaging confirms passage and excludes silent obstruction damaging kidney function.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Under 5 mm distal",
+      "Conservative passage likely"
+     ],
+     [
+      "Return if",
+      "Fever, vomiting, anuria, pain"
+     ],
+     [
+      "Follow-up",
+      "Confirm stone passed"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Intervention thresholds** depend size, site, symptoms, obstruction duration, solitary kidney, occupation and patient preference. Larger proximal stones discuss shock wave lithotripsy versus ureteroscopy success, retreatment, stent symptoms and anaesthetic risks. Bilateral obstruction or solitary kidney anuria with hyperkalaemia needs emergency decompression and renal support.",
+   "say": "Intervention thresholds depend size, site, symptoms, obstruction duration, solitary kidney, occupation and patient preference. Larger proximal stones discuss shock wave lithotripsy versus ureteroscopy success, retreatment, stent symptoms and anaesthetic risks. Bilateral obstruction or solitary kidney anuria with hyperkalaemia needs emergency decompression and renal support.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Shock wave",
+     "points": [
+      "Non-invasive",
+      "Lower stone-free, retreatment"
+     ]
+    },
+    "right": {
+     "title": "Ureteroscopy",
+     "points": [
+      "Higher clearance",
+      "Anaesthetic, stent symptoms"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Stone prevention** starts with fluid intake maintaining urine volume above about two and a half litres daily, moderating salt and animal protein, normal dietary calcium with meals, weight and metabolic assessment. Stone analysis, serum calcium, urate, urine metabolic screen in recurrent or high-risk formers guides thiazide, citrate or allopurinol decisions. Stent symptoms frequency urgency haematuria flank pain voiding need warning, removal date tracked preventing forgotten stent encrustation.",
+   "say": "Stone prevention starts with fluid intake maintaining urine volume above about two and a half litres daily, moderating salt and animal protein, normal dietary calcium with meals, weight and metabolic assessment. Stone analysis, serum calcium, urate, urine metabolic screen in recurrent or high-risk formers guides thiazide, citrate or allopurinol decisions. Stent symptoms frequency urgency haematuria flank pain voiding need warning, removal date tracked preventing forgotten stent encrustation.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Dilute urine"
+     },
+     {
+      "id": "b",
+      "label": "Moderate salt protein"
+     },
+     {
+      "id": "c",
+      "label": "Stone analysis"
+     },
+     {
+      "id": "d",
+      "label": "Metabolic prevention"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** colic plus fever equals infected obstruction until decompressed; colic plus anuria equals bilateral or solitary obstruction; pain out of proportion or hypotension in older patient reconsider aneurysm and mesenteric ischaemia. CT findings of alternative pathology such as ovarian torsion must override anchoring on stone diagnosis.",
+   "say": "Exam synthesis: colic plus fever equals infected obstruction until decompressed; colic plus anuria equals bilateral or solitary obstruction; pain out of proportion or hypotension in older patient reconsider aneurysm and mesenteric ischaemia. CT findings of alternative pathology such as ovarian torsion must override anchoring on stone diagnosis.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Red flags",
+     "points": [
+      "Fever, anuria, hypotension",
+      "Uncontrolled pain or vomiting"
+     ]
+    },
+    "right": {
+     "title": "Imaging trap",
+     "points": [
+      "No stone on CT",
+      "Seek alternative cause"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Special populations** pregnancy ultrasound MRI, decompression stent nephrostomy obstetric urology; children ultrasound metabolic causes anatomy; solitary kidney transplant kidney lower intervention threshold; anticoagulation shock wave ureteroscopy bleeding planning. Stone composition cystine uric acid struvite infection staghorn each prevention antimicrobial metabolic surgery strategies differ.",
+   "say": "Special populations pregnancy ultrasound MRI, decompression stent nephrostomy obstetric urology; children ultrasound metabolic causes anatomy; solitary kidney transplant kidney lower intervention threshold; anticoagulation shock wave ureteroscopy bleeding planning. Stone composition cystine uric acid struvite infection staghorn each prevention antimicrobial metabolic surgery strategies differ.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Pregnancy",
+      "Ultrasound, MRI, decompress"
+     ],
+     [
+      "Solitary kidney",
+      "Lower threshold intervention"
+     ],
+     [
+      "Stone type",
+      "Metabolic prevention tailored"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE guideline NG118 Renal and ureteric stones",
+  "EAU Guidelines on Urolithiasis"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

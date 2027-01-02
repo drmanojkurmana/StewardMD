@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "cm-health-economics",
+ "subject": "plab-community-medicine",
+ "title": "Health economics, NHS organisation and priority setting",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**QALYs and ICERs.** Incremental cost-effectiveness ratio divides extra cost by extra health gain, so 30,000 pounds divided by 1.5 QALYs equals 20,000 pounds per QALY. A QALY combines survival duration with health-related quality weight from zero for death to one for perfect health, allowing comparison across interventions. NICE typically considers thresholds around 20,000 to 30,000 pounds per QALY, modified by severity, uncertainty and end-of-life criteria.",
+   "say": "QALYs and ICERs. Incremental cost-effectiveness ratio divides extra cost by extra health gain, so 30,000 pounds divided by 1.5 QALYs equals 20,000 pounds per QALY. A QALY combines survival duration with health-related quality weight from zero for death to one for perfect health, allowing comparison across interventions. NICE typically considers thresholds around 20,000 to 30,000 pounds per QALY, modified by severity, uncertainty and end-of-life criteria.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "ICER calculation QALY cost-effectiveness",
+      "\u00a320,000 per QALY gained"
+     ],
+     [
+      "Quality-adjusted life year definition",
+      "One year lived in perfect health, combining length and quality of life"
+     ],
+     [
+      "Watch for",
+      "Allocative versus technical efficiency"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cost-effectiveness analysis.** Opportunity cost is the value of the best alternative forgone when resources are committed to one use, central to priority setting in fixed NHS budgets. Societal perspective includes costs and consequences beyond health service, such as productivity losses, informal care, travel and social care, giving broader welfare assessment. Decisions should compare health gained from new investment against health lost from displaced services.",
+   "say": "Cost-effectiveness analysis. Opportunity cost is the value of the best alternative forgone when resources are committed to one use, central to priority setting in fixed NHS budgets. Societal perspective includes costs and consequences beyond health service, such as productivity losses, informal care, travel and social care, giving broader welfare assessment. Decisions should compare health gained from new investment against health lost from displaced services.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Opportunity cost NHS resources",
+      "Opportunity cost: benefits forgone from next best alternative use of resources"
+     ],
+     [
+      "Societal perspective economic evaluation",
+      "Societal perspective"
+     ],
+     [
+      "Watch for",
+      "Ethical priority setting NHS criteria"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Opportunity cost.** Budget impact analysis estimates financial consequences for a payer over short time horizon, including uptake, implementation and displaced spending, distinct from long-term cost-effectiveness. Cost-minimisation compares costs when outcomes are proven equivalent, choosing least costly option including administration, monitoring and adverse event management. A programme can offer good value per QALY yet be unaffordable without phased introduction or disinvestment.",
+   "say": "Opportunity cost. Budget impact analysis estimates financial consequences for a payer over short time horizon, including uptake, implementation and displaced spending, distinct from long-term cost-effectiveness. Cost-minimisation compares costs when outcomes are proven equivalent, choosing least costly option including administration, monitoring and adverse event management. A programme can offer good value per QALY yet be unaffordable without phased introduction or disinvestment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Budget impact versus cost-effectiveness",
+      "Budget impact analysis"
+     ],
+     [
+      "Cost-minimisation identical outcomes",
+      "Cost-minimisation analysis"
+     ],
+     [
+      "Watch for",
+      "ICER calculation QALY cost-effectiveness"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Needs assessment.** NICE severity modifiers weight QALY gains more highly for conditions with large absolute or proportional QALY shortfall, allowing higher acceptable cost-effectiveness thresholds. Prescribing audit compares practice against formulary and guidelines to improve safety, effectiveness and value, identifying unwarranted variation, antimicrobial stewardship and generic switching opportunities. Clinical evidence, uncertainty, budget impact and price negotiations still determine recommendation and access.",
+   "say": "Needs assessment. NICE severity modifiers weight QALY gains more highly for conditions with large absolute or proportional QALY shortfall, allowing higher acceptable cost-effectiveness thresholds. Prescribing audit compares practice against formulary and guidelines to improve safety, effectiveness and value, identifying unwarranted variation, antimicrobial stewardship and generic switching opportunities. Clinical evidence, uncertainty, budget impact and price negotiations still determine recommendation and access.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "NICE severity modifier QALY",
+      "Allows higher cost per QALY threshold"
+     ],
+     [
+      "Prescribing audit medicines optimisation",
+      "Medicines optimisation and prescribing audit to improve quality"
+     ],
+     [
+      "Watch for",
+      "Opportunity cost NHS resources"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Commissioning.** Integrated Care Boards are NHS statutory bodies responsible for planning, commissioning and overseeing health services for local populations, working with local authorities and providers in integrated care systems. Clinical governance integrates audit, quality improvement, risk management, evidence-based practice and patient involvement to improve safety. They allocate resources, reduce inequalities and improve outcomes within national frameworks.",
+   "say": "Commissioning. Integrated Care Boards are NHS statutory bodies responsible for planning, commissioning and overseeing health services for local populations, working with local authorities and providers in integrated care systems. Clinical governance integrates audit, quality improvement, risk management, evidence-based practice and patient involvement to improve safety. They allocate resources, reduce inequalities and improve outcomes within national frameworks.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Integrated Care Board role England",
+      "Plan and commission health services for local populations within NHS budgets"
+     ],
+     [
+      "PDSA clinical governance quality improvement",
+      "Plan-Do-Study-Act cycles within clinical governance"
+     ],
+     [
+      "Watch for",
+      "Budget impact versus cost-effectiveness"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Quality and audit.** QALY gain equals duration in years multiplied by quality weight, so half a year at 0.4 equals 0.2 QALYs. Discounting reflects time preference and opportunity cost of capital, valuing future costs and QALYs less than immediate ones in present value terms. This illustrates why survival extension with severe disability or toxicity yields less utility than same duration in good health.",
+   "say": "Quality and audit. QALY gain equals duration in years multiplied by quality weight, so half a year at 0.4 equals 0.2 QALYs. Discounting reflects time preference and opportunity cost of capital, valuing future costs and QALYs less than immediate ones in present value terms. This illustrates why survival extension with severe disability or toxicity yields less utility than same duration in good health.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "QALY gain duration quality calculation",
+      "0.2 QALYs"
+     ],
+     [
+      "Discounting economic evaluation meaning",
+      "Future costs and health gains are valued less than present"
+     ],
+     [
+      "Watch for",
+      "NICE severity modifier QALY"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Resource allocation.** Disinvestment from interventions with limited evidence of benefit frees resources for higher-value care, provided exceptions, shared decision-making and alternative management such as physiotherapy and weight support are available. Sensitivity analysis varies parameters such as treatment effect, costs, utilities, discount rate and time horizon to test robustness of cost-effectiveness conclusions. NICE and local formularies identify low-value procedures through evidence review.",
+   "say": "Resource allocation. Disinvestment from interventions with limited evidence of benefit frees resources for higher-value care, provided exceptions, shared decision-making and alternative management such as physiotherapy and weight support are available. Sensitivity analysis varies parameters such as treatment effect, costs, utilities, discount rate and time horizon to test robustness of cost-effectiveness conclusions. NICE and local formularies identify low-value procedures through evidence review.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Disinvestment low-value procedures principle",
+      "Evidence-based commissioning reallocating resources to higher-value care"
+     ],
+     [
+      "Sensitivity analysis economic model",
+      "How results change when key assumptions, costs"
+     ],
+     [
+      "Watch for",
+      "Integrated Care Board role England"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Ethics of rationing.** Highly specialised technologies evaluation for very rare diseases considers severity, unmet need, uncertainty, innovation, equality and wider benefits alongside cost-effectiveness at higher thresholds. Service redesign evaluation needs clinical safety, patient experience, flow, readmissions, mortality, equity and whole-system costs, not activity alone. Decisions remain evidence-based and negotiated, balancing access for rare diseases against opportunity cost to other patients.",
+   "say": "Ethics of rationing. Highly specialised technologies evaluation for very rare diseases considers severity, unmet need, uncertainty, innovation, equality and wider benefits alongside cost-effectiveness at higher thresholds. Service redesign evaluation needs clinical safety, patient experience, flow, readmissions, mortality, equity and whole-system costs, not activity alone. Decisions remain evidence-based and negotiated, balancing access for rare diseases against opportunity cost to other patients.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Highly specialised technologies appraisal criteria",
+      "Severity, unmet need, uncertainty, innovation"
+     ],
+     [
+      "Same-day emergency care evaluation outcomes",
+      "Admission avoidance, patient experience, safety"
+     ],
+     [
+      "Watch for",
+      "QALY gain duration quality calculation"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE health technology evaluations manual",
+  "Oxford Handbook of Public Health Practice"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "pl-med-acs",
+ "subject": "plab-medicine",
+ "title": "Acute coronary syndrome and stable angina",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**STEMI** is occlusion MI needing immediate reperfusion, preferably primary PCI, with aspirin loading and transfer without waiting for troponin. Occlusion equivalents such as De Winter pattern and posterior MI also activate emergency pathways when pain continues. Prehospital ECG transmission and direct catheter laboratory activation shorten reperfusion time, while aspirin, anticoagulation and P2Y12 loading follow local primary PCI protocol rather than delaying transfer for repeated troponins.",
+   "say": "STEMI is occlusion MI needing immediate reperfusion, preferably primary PCI, with aspirin loading and transfer without waiting for troponin. Occlusion equivalents such as De Winter pattern and posterior MI also activate emergency pathways when pain continues. Prehospital ECG transmission and direct catheter laboratory activation shorten reperfusion time, while aspirin, anticoagulation and P2Y12 loading follow local primary PCI protocol rather than delaying transfer for repeated troponins.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "STEMI",
+      "Reperfuse immediately"
+     ],
+     [
+      "Aspirin",
+      "Loading dose"
+     ],
+     [
+      "Troponin",
+      "Do not wait"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**NSTEMI and unstable angina** are risk-stratified by GRACE score, ECG changes, troponin and haemodynamics. High-risk patients receive dual antiplatelet therapy, anticoagulation and early angiography; thrombolysis has no role without ST elevation occlusion. GRACE risk should be recalculated when haemodynamics, rhythm or bleeding changes, because a pain-free NSTEMI patient can move from early to immediate angiography with recurrent ischaemia or heart failure.",
+   "say": "NSTEMI and unstable angina are risk-stratified by GRACE score, ECG changes, troponin and haemodynamics. High-risk patients receive dual antiplatelet therapy, anticoagulation and early angiography; thrombolysis has no role without ST elevation occlusion. GRACE risk should be recalculated when haemodynamics, rhythm or bleeding changes, because a pain-free NSTEMI patient can move from early to immediate angiography with recurrent ischaemia or heart failure.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "GRACE",
+      "Guides timing"
+     ],
+     [
+      "High risk",
+      "Early angiography"
+     ],
+     [
+      "Thrombolysis",
+      "Not for NSTEMI"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Stable angina** treatment separates symptom control from event prevention. Beta-blocker or calcium channel blocker is first-line for symptoms, adding nitrates or other agents if needed, while aspirin, statin, blood pressure and diabetes control prevent events. GTN relief does not prove angina and lack of relief does not exclude infarction; oesophageal spasm, aortic dissection and pulmonary embolism remain differentials when pain character or examination is atypical.",
+   "say": "Stable angina treatment separates symptom control from event prevention. Beta-blocker or calcium channel blocker is first-line for symptoms, adding nitrates or other agents if needed, while aspirin, statin, blood pressure and diabetes control prevent events. GTN relief does not prove angina and lack of relief does not exclude infarction; oesophageal spasm, aortic dissection and pulmonary embolism remain differentials when pain character or examination is atypical.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Symptoms",
+      "Beta-blocker or CCB"
+     ],
+     [
+      "Events",
+      "Aspirin, statin"
+     ],
+     [
+      "Lifestyle",
+      "Smoking, exercise"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Complications** after MI include arrhythmia, heart failure, papillary muscle rupture, ventricular septal rupture, free wall rupture, pericarditis and Dressler syndrome. Sudden pulmonary oedema or shock days after MI needs urgent echo and surgical referral. Mechanical complications are sought with urgent echo when shock, new murmur or pulmonary oedema follows MI, because papillary rupture, septal rupture and free wall rupture need surgical rather than purely medical rescue.",
+   "say": "Complications after MI include arrhythmia, heart failure, papillary muscle rupture, ventricular septal rupture, free wall rupture, pericarditis and Dressler syndrome. Sudden pulmonary oedema or shock days after MI needs urgent echo and surgical referral. Mechanical complications are sought with urgent echo when shock, new murmur or pulmonary oedema follows MI, because papillary rupture, septal rupture and free wall rupture need surgical rather than purely medical rescue.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Early",
+      "Arrhythmia, shock"
+     ],
+     [
+      "Mechanical",
+      "Papillary, septal rupture"
+     ],
+     [
+      "Late",
+      "Dressler pericarditis"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Right ventricular infarct** complicates inferior MI with hypotension, raised JVP and clear lungs. Preload reduction from GTN, morphine or diuretics can collapse output; fluids, reperfusion and rhythm treatment support the right ventricle. Right ventricular infarct management also treats bradycardia and AV block, avoids preload reducers and reperfuses the right coronary artery, with fluids titrated against lung auscultation and oxygen saturation.",
+   "say": "Right ventricular infarct complicates inferior MI with hypotension, raised JVP and clear lungs. Preload reduction from GTN, morphine or diuretics can collapse output; fluids, reperfusion and rhythm treatment support the right ventricle. Right ventricular infarct management also treats bradycardia and AV block, avoids preload reducers and reperfuses the right coronary artery, with fluids titrated against lung auscultation and oxygen saturation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Clues",
+      "Hypotension, clear lungs"
+     ],
+     [
+      "Avoid",
+      "GTN, morphine"
+     ],
+     [
+      "Support",
+      "Fluids, reperfusion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Type 2 MI** is supply-demand ischaemia from anaemia, hypotension, tachyarrhythmia, hypoxia or sepsis. Treating the trigger is primary, while antiplatelet and angiography decisions balance bleeding and plaque disease evidence with cardiology input. Type 2 MI still needs cardiology follow-up because underlying coronary disease is common; treating anaemia or sepsis without later ischaemia assessment misses secondary prevention opportunities in survivors.",
+   "say": "Type 2 MI is supply-demand ischaemia from anaemia, hypotension, tachyarrhythmia, hypoxia or sepsis. Treating the trigger is primary, while antiplatelet and angiography decisions balance bleeding and plaque disease evidence with cardiology input. Type 2 MI still needs cardiology follow-up because underlying coronary disease is common; treating anaemia or sepsis without later ischaemia assessment misses secondary prevention opportunities in survivors.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Cause",
+      "Supply-demand mismatch"
+     ],
+     [
+      "Treat",
+      "Trigger first"
+     ],
+     [
+      "Balance",
+      "Bleeding risk"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Antiplatelet therapy** after stenting balances stent thrombosis against bleeding. Aspirin usually continues perioperatively, P2Y12 interruption is minimised with multidisciplinary planning, and clopidogrel activation is reduced by omeprazole through CYP2C19 inhibition. DAPT duration after stenting is individualised by bleeding, surgery, anticoagulation need and stent complexity, with proton pump protection for gastrointestinal risk and clear patient-held stent information.",
+   "say": "Antiplatelet therapy after stenting balances stent thrombosis against bleeding. Aspirin usually continues perioperatively, P2Y12 interruption is minimised with multidisciplinary planning, and clopidogrel activation is reduced by omeprazole through CYP2C19 inhibition. DAPT duration after stenting is individualised by bleeding, surgery, anticoagulation need and stent complexity, with proton pump protection for gastrointestinal risk and clear patient-held stent information.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Stent",
+      "DAPT protects"
+     ],
+     [
+      "Surgery",
+      "Plan interruption"
+     ],
+     [
+      "Omeprazole",
+      "Reduces clopidogrel activation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Secondary prevention** after ACS includes dual antiplatelet therapy duration by stent and bleeding risk, high-intensity statin, beta-blocker and ACE inhibitor where indicated, cardiac rehabilitation, smoking cessation and psychosocial support to reduce recurrence. Cardiac rehabilitation after ACS covers exercise, smoking, lipids, blood pressure, diabetes, mood, return to work and driving rules, reducing readmission beyond drug therapy alone.",
+   "say": "Secondary prevention after ACS includes dual antiplatelet therapy duration by stent and bleeding risk, high-intensity statin, beta-blocker and ACE inhibitor where indicated, cardiac rehabilitation, smoking cessation and psychosocial support to reduce recurrence. Cardiac rehabilitation after ACS covers exercise, smoking, lipids, blood pressure, diabetes, mood, return to work and driving rules, reducing readmission beyond drug therapy alone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Drugs",
+      "DAPT, statin, ACE inhibitor"
+     ],
+     [
+      "Rehab",
+      "Exercise and education"
+     ],
+     [
+      "Risk",
+      "Smoking, lipids, pressure"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG185 Acute coronary syndromes",
+  "ESC Acute Coronary Syndromes guideline",
+  "BNF antiplatelet therapy"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

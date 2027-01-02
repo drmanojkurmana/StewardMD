@@ -1,0 +1,190 @@
+{
+ "v": 1,
+ "module": "cph-antimicrobial-pkpd",
+ "subject": "ss-clinical-pharmacology",
+ "title": "Antimicrobial pharmacokinetics, stewardship and resistance",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Beta-lactam time above MIC.** Beta-lactams kill in a time-dependent manner, so efficacy correlates with fraction of the dosing interval free drug exceeds the MIC. Extended or continuous infusions, after a loading dose, improve target attainment for critically ill patients and higher MIC organisms, provided stability, compatibility and renal function are addressed with pharmacy and microbiology input. Aminoglycosides show concentration-dependent killing, so a high peak to MIC ratio and post-antibiotic effect support once-daily dosing with a low trough period to reduce toxicity in patients with adequate renal function.",
+   "say": "Beta-lactam time above MIC. Beta-lactams kill in a time-dependent manner, so efficacy correlates with fraction of the dosing interval free drug exceeds the MIC. Extended or continuous infusions, after a loading dose, improve target attainment for critically ill patients and higher MIC organisms, provided stability, compatibility and renal function are addressed with pharmacy and microbiology input. Aminoglycosides show concentration-dependent killing, so a high peak to MIC ratio and post-antibiotic effect support once-daily dosing with a low trough period to reduce toxicity in patients with adequate renal function.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Beta-lactam time above MIC",
+      "Extended or continuous infusion to maximise time above MIC"
+     ],
+     [
+      "Aminoglycoside peak MIC",
+      "Peak concentration to MIC ratio, with post-antibiotic effect"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Persistent MRSA bacteraemia.** Persistent Staphylococcus aureus bacteraemia signals endocarditis, infected devices, abscess or other metastatic foci and needs source control, repeat cultures, echocardiography and infectious diseases input. Drug exposure optimisation alone cannot sterilise an undrained focus or infected prosthesis. Oral vancomycin is not absorbed for systemic infection; it treats Clostridioides difficile colitis. Antimicrobial stewardship combines guidelines, pre-authorisation for selected agents, prospective audit and feedback, intravenous to oral switch criteria and documented review at 48 to 72 hours with indication, cultures and stop dates.",
+   "say": "Persistent MRSA bacteraemia. Persistent Staphylococcus aureus bacteraemia signals endocarditis, infected devices, abscess or other metastatic foci and needs source control, repeat cultures, echocardiography and infectious diseases input. Drug exposure optimisation alone cannot sterilise an undrained focus or infected prosthesis. Oral vancomycin is not absorbed for systemic infection; it treats Clostridioides difficile colitis. Antimicrobial stewardship combines guidelines, pre-authorisation for selected agents, prospective audit and feedback, intravenous to oral switch criteria and documented review at 48 to 72 hours with indication, cultures and stop dates.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Persistent MRSA bacteraemia",
+      "Search for uncontrolled source: line removal, echocardiography, metastatic infection imaging"
+     ],
+     [
+      "Stewardship review",
+      "Prospective audit and feedback with 48 to 72 hour antibiotic review and stop dates"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**IV to oral switch.** Intravenous to oral switch when clinically improving, haemodynamically stable and absorbing reduces line infection, cost and hospital stay without worse outcomes for many infections. Choice uses cultures, local policy and bioavailability; levofloxacin, metronidazole and linezolid have excellent oral absorption. Total duration should be the shortest effective course for the syndrome. Fluoroquinolones carry warnings for tendinopathy and rupture, especially with corticosteroids and older age, plus QT prolongation, central nervous system effects, dysglycaemia, neuropathy and aortic aneurysm risk.",
+   "say": "IV to oral switch. Intravenous to oral switch when clinically improving, haemodynamically stable and absorbing reduces line infection, cost and hospital stay without worse outcomes for many infections. Choice uses cultures, local policy and bioavailability; levofloxacin, metronidazole and linezolid have excellent oral absorption. Total duration should be the shortest effective course for the syndrome. Fluoroquinolones carry warnings for tendinopathy and rupture, especially with corticosteroids and older age, plus QT prolongation, central nervous system effects, dysglycaemia, neuropathy and aortic aneurysm risk.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "IV to oral switch",
+      "Switch to oral therapy with good bioavailability and set a stop date"
+     ],
+     [
+      "Fluoroquinolone harms",
+      "Increased risk of tendon rupture, QT prolongation, delirium and aortic complications"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**TB combination therapy.** Large bacillary populations contain spontaneous mutants resistant to individual drugs; combination therapy with different mechanisms prevents selection of resistance while sterilising lesions. Adherence support, drug susceptibility testing, HIV testing, liver and vision monitoring and public health notification are integral. Monotherapy or adding one drug to a failing regimen breeds multidrug resistance. MRSA carries mecA, encoding penicillin-binding protein 2a with low beta-lactam affinity, conferring resistance to most beta-lactams except newer anti-MRSA cephalosporins such as ceftaroline.",
+   "say": "TB combination therapy. Large bacillary populations contain spontaneous mutants resistant to individual drugs; combination therapy with different mechanisms prevents selection of resistance while sterilising lesions. Adherence support, drug susceptibility testing, HIV testing, liver and vision monitoring and public health notification are integral. Monotherapy or adding one drug to a failing regimen breeds multidrug resistance. MRSA carries mecA, encoding penicillin-binding protein 2a with low beta-lactam affinity, conferring resistance to most beta-lactams except newer anti-MRSA cephalosporins such as ceftaroline.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "TB combination therapy",
+      "Prevent emergence of resistance by killing mutants resistant to any single drug"
+     ],
+     [
+      "MRSA mechanism",
+      "mecA encoding PBP2a with low affinity for beta-lactams"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**C difficile colitis.** Antibiotic disruption of gut flora allows Clostridioides difficile toxin production causing colitis, from mild diarrhoea to toxic megacolon. Stop unnecessary antibiotics, isolate, hydrate, avoid antimotility agents and treat with oral vancomycin or fidaxomicin per severity and recurrence guidance. Intravenous vancomycin does not reach the colonic lumen adequately. AWaRe groups antibiotics by resistance potential and stewardship priority: Access agents are first or second choice for common infections with lower resistance potential, Watch agents need monitoring, and Reserve agents are last-resort for multidrug-resistant infections.",
+   "say": "C difficile colitis. Antibiotic disruption of gut flora allows Clostridioides difficile toxin production causing colitis, from mild diarrhoea to toxic megacolon. Stop unnecessary antibiotics, isolate, hydrate, avoid antimotility agents and treat with oral vancomycin or fidaxomicin per severity and recurrence guidance. Intravenous vancomycin does not reach the colonic lumen adequately. AWaRe groups antibiotics by resistance potential and stewardship priority: Access agents are first or second choice for common infections with lower resistance potential, Watch agents need monitoring, and Reserve agents are last-resort for multidrug-resistant infections.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "C difficile colitis",
+      "Clostridioides difficile; stop culprit antibiotic if possible, oral vancomycin or fidaxomicin"
+     ],
+     [
+      "AWaRe classification",
+      "Categorise antibiotics into Access, Watch and Reserve to guide appropriate use"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Sepsis antibiotic timing.** In septic shock, early appropriate empirical antibiotics, source control, fluids, vasopressors for persistent hypotension and lactate-guided resuscitation improve survival. Cultures should be taken promptly but must not delay antibiotics. Regimen choice uses likely source, local resistance, allergy, prior cultures and severity, then narrows with microbiology results at review. Daptomycin is inactivated by pulmonary surfactant, so it is ineffective for pneumonia even though it treats MRSA bacteraemia and right-sided endocarditis.",
+   "say": "Sepsis antibiotic timing. In septic shock, early appropriate empirical antibiotics, source control, fluids, vasopressors for persistent hypotension and lactate-guided resuscitation improve survival. Cultures should be taken promptly but must not delay antibiotics. Regimen choice uses likely source, local resistance, allergy, prior cultures and severity, then narrows with microbiology results at review. Daptomycin is inactivated by pulmonary surfactant, so it is ineffective for pneumonia even though it treats MRSA bacteraemia and right-sided endocarditis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Sepsis antibiotic timing",
+      "Give empirical antibiotics as soon as possible, ideally within one hour of recognition"
+     ],
+     [
+      "Daptomycin and pneumonia",
+      "Pulmonary surfactant inactivates daptomycin in the alveoli"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Linezolid adverse effects.** Linezolid inhibits bacterial protein synthesis and is a reversible monoamine oxidase inhibitor, so serotonergic and adrenergic interactions, including serotonin syndrome with SSRIs and hypertension with tyramine or sympathomimetics, can occur. Prolonged courses cause thrombocytopenia, anaemia, neuropathy and lactic acidosis. Blood counts, interacting medicines and duration need active review. ESBLs hydrolyse most penicillins, third-generation cephalosporins and aztreonam, often on plasmids carrying other resistance genes, while carbapenems remain active unless carbapenemases coexist.",
+   "say": "Linezolid adverse effects. Linezolid inhibits bacterial protein synthesis and is a reversible monoamine oxidase inhibitor, so serotonergic and adrenergic interactions, including serotonin syndrome with SSRIs and hypertension with tyramine or sympathomimetics, can occur. Prolonged courses cause thrombocytopenia, anaemia, neuropathy and lactic acidosis. Blood counts, interacting medicines and duration need active review. ESBLs hydrolyse most penicillins, third-generation cephalosporins and aztreonam, often on plasmids carrying other resistance genes, while carbapenems remain active unless carbapenemases coexist.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Linezolid adverse effects",
+      "Myelosuppression with prolonged use and reversible monoamine oxidase inhibition"
+     ],
+     [
+      "ESBL mechanism",
+      "Plasmid beta-lactamases hydrolysing penicillins, cephalosporins and aztreonam"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Rifampicin antiretroviral interaction.** Rifampicin potently induces CYP3A and transporters, markedly lowering protease inhibitors and many integrase inhibitors, risking HIV virological failure and resistance. Rifabutin is a weaker inducer often substituted, or antiretroviral regimens are adjusted with HIV and tuberculosis specialist input. Interactions must be checked whenever rifamycins start or stop, including contraception and transplant drugs. Metronidazole is a prodrug reduced by ferredoxin-like systems in anaerobes and some protozoa, generating radicals that damage DNA.",
+   "say": "Rifampicin antiretroviral interaction. Rifampicin potently induces CYP3A and transporters, markedly lowering protease inhibitors and many integrase inhibitors, risking HIV virological failure and resistance. Rifabutin is a weaker inducer often substituted, or antiretroviral regimens are adjusted with HIV and tuberculosis specialist input. Interactions must be checked whenever rifamycins start or stop, including contraception and transplant drugs. Metronidazole is a prodrug reduced by ferredoxin-like systems in anaerobes and some protozoa, generating radicals that damage DNA.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Rifampicin antiretroviral interaction",
+      "Rifampicin induces CYP3A metabolism, lowering protease inhibitor levels"
+     ],
+     [
+      "Metronidazole mechanism",
+      "Nitroreduction in low-redox organisms generates cytotoxic radicals damaging DNA"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "IDSA antimicrobial guidance",
+  "WHO AWaRe antibiotic stewardship framework"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

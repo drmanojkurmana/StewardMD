@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "pcc-ards-respiratory-failure",
+ "subject": "ss-paediatric-critical-care",
+ "title": "ARDS and refractory hypoxaemia in children",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**PARDS definition and lung protection.** PaO2/FiO2 is about 89 on PEEP 10 with bilateral infiltrates not explained by cardiac failure, meeting PARDS criteria with severe oxygenation impairment. Management prioritises low tidal volume by predicted body weight, plateau pressure limitation, sufficient PEEP to recruit without overdistension, conservative fluids after resuscitation, and treating pneumonia while avoiding ventilator-induced lung injury. Key discriminator: oxygenation index and imaging define PARDS; protect lung while maintaining recruitment. Contrast: echo excludes left atrial hypertension and infection explains infiltrates better than cardiac oedema.",
+   "say": "PARDS definition and lung protection. PaO2/FiO2 is about 89 on PEEP 10 with bilateral infiltrates not explained by cardiac failure, meeting PARDS criteria with severe oxygenation impairment. Management prioritises low tidal volume by predicted body weight, plateau pressure limitation, sufficient PEEP to recruit without overdistension, conservative fluids after resuscitation, and treating pneumonia while avoiding ventilator-induced lung injury. Key discriminator: oxygenation index and imaging define PARDS; protect lung while maintaining recruitment. Contrast: echo excludes left atrial hypertension and infection explains infiltrates better than cardiac oedema.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "PARDS definition and lung protection",
+      "Moderate-severe PARDS; lung-protective ventilation with adequate PEEP"
+     ],
+     [
+      "Why it fits",
+      "oxygenation index and imaging define PARDS; protect lung while maintaining recruitment."
+     ],
+     [
+      "Common confusion",
+      "Cardiogenic pulmonary oedema; aggressive diuresis and afterload reduction as the sole priority now \u2014 echo excludes left atrial hypertension and infection explains infiltrates better than cardiac oedema."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Prone positioning in severe PARDS.** Proning can improve ventilation-perfusion matching and dorsal recruitment in severe PARDS and is recommended in selected children when expertise exists. Inhaled nitric oxide may transiently improve oxygenation but lacks mortality benefit and should not delay escalation. Steroids are not routine rescue, and excess fluid worsens pulmonary oedema once perfusion is restored. Key discriminator: proning recruits dorsal lung and improves V/Q matching in severe hypoxaemia. Contrast: nitric oxide effect is transient and not a substitute for recruitment or ECMO assessment.",
+   "say": "Prone positioning in severe PARDS. Proning can improve ventilation-perfusion matching and dorsal recruitment in severe PARDS and is recommended in selected children when expertise exists. Inhaled nitric oxide may transiently improve oxygenation but lacks mortality benefit and should not delay escalation. Steroids are not routine rescue, and excess fluid worsens pulmonary oedema once perfusion is restored. Key discriminator: proning recruits dorsal lung and improves V/Q matching in severe hypoxaemia. Contrast: nitric oxide effect is transient and not a substitute for recruitment or ECMO assessment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Prone positioning in severe PARDS",
+      "Prone positioning with careful tube, line and pressure-area checks by an experienced"
+     ],
+     [
+      "Why it fits",
+      "proning recruits dorsal lung and improves V/Q matching in severe hypoxaemia."
+     ],
+     [
+      "Common confusion",
+      "Routine inhaled nitric oxide for several days as definitive therapy to avoid proning \u2014 nitric oxide effect is transient and not a substitute for recruitment or ECMO assessment."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Auto-PEEP and dynamic hyperinflation.** High peak with relatively lower plateau, wheeze and auto-PEEP indicate resistive load and air trapping. Shortening inspiration, lowering respiratory rate and tidal volume, allowing longer expiration, bronchodilators and checking tube patency reduce intrinsic PEEP and restore venous return. Increasing volume or rate worsens hyperinflation and hypotension. Key discriminator: expiratory flow limitation traps gas; longer expiration unloads the chest. Contrast: stiff ARDS raises plateau more than peak and needs smaller, not larger, volumes.",
+   "say": "Auto-PEEP and dynamic hyperinflation. High peak with relatively lower plateau, wheeze and auto-PEEP indicate resistive load and air trapping. Shortening inspiration, lowering respiratory rate and tidal volume, allowing longer expiration, bronchodilators and checking tube patency reduce intrinsic PEEP and restore venous return. Increasing volume or rate worsens hyperinflation and hypotension. Key discriminator: expiratory flow limitation traps gas; longer expiration unloads the chest. Contrast: stiff ARDS raises plateau more than peak and needs smaller, not larger, volumes.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Auto-PEEP and dynamic hyperinflation",
+      "Dynamic hyperinflation from expiratory flow limitation; reduce rate, prolong expiration"
+     ],
+     [
+      "Why it fits",
+      "expiratory flow limitation traps gas; longer expiration unloads the chest."
+     ],
+     [
+      "Common confusion",
+      "ARDS progression with stiff lungs; increase tidal volume and shorten expiratory time substantially \u2014 stiff ARDS raises plateau more than peak and needs smaller, not larger, volumes."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Neuromuscular blockade in PARDS.** Short-term neuromuscular blockade can improve synchrony, reduce oxygen consumption and permit lung-protective ventilation in severe PARDS when sedation and analgesia are adequate. It requires eye protection, pressure-area care, thrombosis considerations and reassessment for weakness. Paralysis without sedation risks awareness and distress and is unacceptable. Key discriminator: blockade can restore synchrony in severe PARDS when sedation is ensured. Contrast: paralysis masks pain and awareness; sedation and analgesia remain mandatory.",
+   "say": "Neuromuscular blockade in PARDS. Short-term neuromuscular blockade can improve synchrony, reduce oxygen consumption and permit lung-protective ventilation in severe PARDS when sedation and analgesia are adequate. It requires eye protection, pressure-area care, thrombosis considerations and reassessment for weakness. Paralysis without sedation risks awareness and distress and is unacceptable. Key discriminator: blockade can restore synchrony in severe PARDS when sedation is ensured. Contrast: paralysis masks pain and awareness; sedation and analgesia remain mandatory.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Neuromuscular blockade in PARDS",
+      "Neuromuscular blockade infusion with adequate sedation, analgesia, eye care and train-of-four or clinical monitoring"
+     ],
+     [
+      "Why it fits",
+      "blockade can restore synchrony in severe PARDS when sedation is ensured."
+     ],
+     [
+      "Common confusion",
+      "Paralysis without sedation because movement suppression alone ensures comfort and amnesia \u2014 paralysis masks pain and awareness; sedation and analgesia remain mandatory."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Bronchiolitis supportive escalation.** Bronchiolitis care is supportive: oxygen, hydration, suctioning and respiratory support. Recurrent apnoea, exhaustion or hypercapnic acidosis warrants CPAP or intubation. Bronchodilators, steroids and routine antibiotics do not improve outcomes in typical bronchiolitis. Fluids should meet needs, often cautiously because of SIADH risk, but severe restriction is not treatment. Key discriminator: apnoea and exhaustion need positive-pressure support and airway protection. Contrast: salbutamol and steroids lack benefit in typical viral bronchiolitis.",
+   "say": "Bronchiolitis supportive escalation. Bronchiolitis care is supportive: oxygen, hydration, suctioning and respiratory support. Recurrent apnoea, exhaustion or hypercapnic acidosis warrants CPAP or intubation. Bronchodilators, steroids and routine antibiotics do not improve outcomes in typical bronchiolitis. Fluids should meet needs, often cautiously because of SIADH risk, but severe restriction is not treatment. Key discriminator: apnoea and exhaustion need positive-pressure support and airway protection. Contrast: salbutamol and steroids lack benefit in typical viral bronchiolitis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Bronchiolitis supportive escalation",
+      "CPAP or intubation with ventilation depending on apnoea frequency, gas exchange"
+     ],
+     [
+      "Why it fits",
+      "apnoea and exhaustion need positive-pressure support and airway protection."
+     ],
+     [
+      "Common confusion",
+      "Oral salbutamol and steroids as first-line therapy to reverse bronchiolitis pathophysiology quickly \u2014 salbutamol and steroids lack benefit in typical viral bronchiolitis."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Ventilator-associated pneumonia.** New fever, purulent secretions, worsening oxygenation and infiltrate after 48 hours of ventilation suggest ventilator-associated pneumonia. Tracheal aspirate and blood cultures, empiric therapy per local resistance patterns, head-up positioning, oral care, subglottic suction where available and daily sedation or extubation readiness review are core. Thrombolysis without evidence is dangerous. Key discriminator: timing, secretions, infiltrate and oxygenation change fit VAP; culture and treat. Contrast: worsening oxygenation with new infiltrate is more than colonisation or tracheitis alone.",
+   "say": "Ventilator-associated pneumonia. New fever, purulent secretions, worsening oxygenation and infiltrate after 48 hours of ventilation suggest ventilator-associated pneumonia. Tracheal aspirate and blood cultures, empiric therapy per local resistance patterns, head-up positioning, oral care, subglottic suction where available and daily sedation or extubation readiness review are core. Thrombolysis without evidence is dangerous. Key discriminator: timing, secretions, infiltrate and oxygenation change fit VAP; culture and treat. Contrast: worsening oxygenation with new infiltrate is more than colonisation or tracheitis alone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Ventilator-associated pneumonia",
+      "Ventilator-associated pneumonia likely; obtain cultures, start guideline empiric antibiotics"
+     ],
+     [
+      "Why it fits",
+      "timing, secretions, infiltrate and oxygenation change fit VAP; culture and treat."
+     ],
+     [
+      "Common confusion",
+      "Ventilator-associated tracheitis only; withhold antibiotics and imaging because fever is expected after intubation \u2014 worsening oxygenation with new infiltrate is more than colonisation or tracheitis alone."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Post-extubation stridor.** Post-extubation stridor after prolonged or tight intubation suggests subglottic or laryngeal oedema. Nebulised adrenaline gives temporary relief, dexamethasone reduces oedema, and high-flow or CPAP may help while preparing for reintubation with a smaller tube if obstruction progresses. Salbutamol targets lower airways and antihistamines do not treat traumatic oedema. Key discriminator: adrenaline and steroid treat laryngeal oedema causing post-extubation stridor. Contrast: allergic angioedema would show lip or tongue swelling and exposure history.",
+   "say": "Post-extubation stridor. Post-extubation stridor after prolonged or tight intubation suggests subglottic or laryngeal oedema. Nebulised adrenaline gives temporary relief, dexamethasone reduces oedema, and high-flow or CPAP may help while preparing for reintubation with a smaller tube if obstruction progresses. Salbutamol targets lower airways and antihistamines do not treat traumatic oedema. Key discriminator: adrenaline and steroid treat laryngeal oedema causing post-extubation stridor. Contrast: allergic angioedema would show lip or tongue swelling and exposure history.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Post-extubation stridor",
+      "Nebulised adrenaline and corticosteroid for post-extubation laryngeal oedema, preparing for reintubation if worsening"
+     ],
+     [
+      "Why it fits",
+      "adrenaline and steroid treat laryngeal oedema causing post-extubation stridor."
+     ],
+     [
+      "Common confusion",
+      "Oral antihistamine alone because stridor after extubation usually reflects allergic angioedema in children \u2014 allergic angioedema would show lip or tongue swelling and exposure history."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**VV-ECMO referral criteria.** VV-ECMO supports gas exchange when severe PARDS remains refractory to optimised ventilation, proning and adjuncts, provided disease is potentially reversible and bleeding or irreversible organ injury does not preclude it. Early referral improves transfer safety. VV-ECMO does not directly support circulation, and ultra-protective ventilation continues to allow lung rest. Key discriminator: refractory reversible respiratory failure is the core VV-ECMO indication. Contrast: waiting for arrest worsens outcomes and may make transfer impossible.",
+   "say": "VV-ECMO referral criteria. VV-ECMO supports gas exchange when severe PARDS remains refractory to optimised ventilation, proning and adjuncts, provided disease is potentially reversible and bleeding or irreversible organ injury does not preclude it. Early referral improves transfer safety. VV-ECMO does not directly support circulation, and ultra-protective ventilation continues to allow lung rest. Key discriminator: refractory reversible respiratory failure is the core VV-ECMO indication. Contrast: waiting for arrest worsens outcomes and may make transfer impossible.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "VV-ECMO referral criteria",
+      "Refractory hypoxaemia despite optimal conventional therapy"
+     ],
+     [
+      "Why it fits",
+      "refractory reversible respiratory failure is the core VV-ECMO indication."
+     ],
+     [
+      "Common confusion",
+      "ECMO is indicated only after cardiac arrest, so referral should wait until CPR is required \u2014 waiting for arrest worsens outcomes and may make transfer impossible."
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "PALICC-2: Second Pediatric Acute Lung Injury Consensus Conference",
+  "Surviving Sepsis Campaign International Guidelines for Children"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

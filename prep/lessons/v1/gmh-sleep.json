@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "gmh-sleep",
+ "subject": "ss-geriatric-mental-health",
+ "title": "Sleep disorders and circadian disturbance in ageing",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Sleep in ageing** becomes lighter and more fragmented, with earlier sleep phase, more awakenings from pain, nocturia, reflux, apnoea and medication effects, but disabling insomnia is not inevitable. Assess sleep schedule, naps, caffeine, alcohol, mood, cognition, pain, breathlessness, leg symptoms, dream enactment, snoring and daytime function before prescribing hypnotics to any older adult. Remember snoring, apnoeas: Sleep apnoea.",
+   "say": "Sleep in ageing becomes lighter and more fragmented, with earlier sleep phase, more awakenings from pain, nocturia, reflux, apnoea and medication effects, but disabling insomnia is not inevitable. Assess sleep schedule, naps, caffeine, alcohol, mood, cognition, pain, breathlessness, leg symptoms, dream enactment, snoring and daytime function before prescribing hypnotics to any older adult. Remember snoring, apnoeas: Sleep apnoea.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Ask",
+     "Disorder"
+    ],
+    "rows": [
+     [
+      "Snoring, apnoeas",
+      "Sleep apnoea"
+     ],
+     [
+      "Dream enactment",
+      "REM behaviour disorder"
+     ],
+     [
+      "Evening leg urge",
+      "Restless legs"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Insomnia disorder** is treated first with CBT for insomnia: stimulus control, sleep restriction, cognitive therapy, fixed wake time, morning light, nap and caffeine limits and wind-down routine. Benefits persist without falls or dependence. Hypnotics and benzodiazepines are short-term exceptions, tapered promptly, especially with cognitive impairment, falls, apnoea, alcohol use or suicide risk. Remember bed for sleep only: Stimulus control.",
+   "say": "Insomnia disorder is treated first with CBT for insomnia: stimulus control, sleep restriction, cognitive therapy, fixed wake time, morning light, nap and caffeine limits and wind-down routine. Benefits persist without falls or dependence. Hypnotics and benzodiazepines are short-term exceptions, tapered promptly, especially with cognitive impairment, falls, apnoea, alcohol use or suicide risk. Remember bed for sleep only: Stimulus control.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "CBT-I element",
+     "Purpose"
+    ],
+    "rows": [
+     [
+      "Fixed wake time",
+      "Circadian anchor"
+     ],
+     [
+      "Bed for sleep only",
+      "Stimulus control"
+     ],
+     [
+      "Limit naps",
+      "Sleep drive"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Obstructive sleep apnoea** causes snoring, witnessed apnoeas, morning headache, hypersomnolence, resistant hypertension, arrhythmia and stroke risk. Sleep study, CPAP assessment, weight, alcohol and sedative review and driving advice are core. Residual sleepiness needs adherence, leak, thyroid, depression, opioid and alcohol review before wake-promoting drugs are considered. Remember sleepiness driving: Stop, notify, treat.",
+   "say": "Obstructive sleep apnoea causes snoring, witnessed apnoeas, morning headache, hypersomnolence, resistant hypertension, arrhythmia and stroke risk. Sleep study, CPAP assessment, weight, alcohol and sedative review and driving advice are core. Residual sleepiness needs adherence, leak, thyroid, depression, opioid and alcohol review before wake-promoting drugs are considered. Remember sleepiness driving: Stop, notify, treat.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Sign",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Witnessed apnoeas",
+      "Sleep study"
+     ],
+     [
+      "Resistant hypertension",
+      "Apnoea assessment"
+     ],
+     [
+      "Sleepiness driving",
+      "Stop, notify, treat"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**REM sleep behaviour disorder** causes dream enactment from loss of REM atonia and often precedes Parkinson disease or Lewy body dementia, especially with anosmia and constipation. Bedroom and partner safety, trigger review for antidepressants and alcohol, sleep study and specialist treatment with melatonin or cautious clonazepam balance injury prevention against falls and apnoea. Remember dream enactment: Injury prevention.",
+   "say": "REM sleep behaviour disorder causes dream enactment from loss of REM atonia and often precedes Parkinson disease or Lewy body dementia, especially with anosmia and constipation. Bedroom and partner safety, trigger review for antidepressants and alcohol, sleep study and specialist treatment with melatonin or cautious clonazepam balance injury prevention against falls and apnoea. Remember dream enactment: Injury prevention.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Feature",
+     "Implication"
+    ],
+    "rows": [
+     [
+      "Dream enactment",
+      "Injury prevention"
+     ],
+     [
+      "Anosmia, constipation",
+      "Synucleinopathy prodrome"
+     ],
+     [
+      "Sertraline trigger",
+      "Medication review"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Restless legs and periodic limb movements** disturb sleep and partners, linked to iron deficiency, renal failure and serotonergic or antihistamine drugs. Check ferritin, renal function and triggers, replace iron, use sleep measures and reserve gabapentinoids or dopamine agonists for severe cases, watching sedation, falls, impulse control and augmentation in older adults. Remember periodic limb movements: Kicking in sleep.",
+   "say": "Restless legs and periodic limb movements disturb sleep and partners, linked to iron deficiency, renal failure and serotonergic or antihistamine drugs. Check ferritin, renal function and triggers, replace iron, use sleep measures and reserve gabapentinoids or dopamine agonists for severe cases, watching sedation, falls, impulse control and augmentation in older adults. Remember periodic limb movements: Kicking in sleep.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Disorder",
+     "Clue"
+    ],
+    "rows": [
+     [
+      "Restless legs",
+      "Awake evening urge"
+     ],
+     [
+      "Periodic limb movements",
+      "Kicking in sleep"
+     ],
+     [
+      "Both",
+      "Iron, renal, drug review"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Circadian disturbance** includes advanced sleep phase with early evening sleepiness and early waking, and dementia sleep-wake reversal from low daylight, inactivity, long naps and evening caffeine. Morning or evening light timing, activity, fixed schedule and routine toileting and pain care restore rhythm more safely than sedatives, which worsen confusion and falls.",
+   "say": "Circadian disturbance includes advanced sleep phase with early evening sleepiness and early waking, and dementia sleep-wake reversal from low daylight, inactivity, long naps and evening caffeine. Morning or evening light timing, activity, fixed schedule and routine toileting and pain care restore rhythm more safely than sedatives, which worsen confusion and falls.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Pattern",
+     "Light and routine"
+    ],
+    "rows": [
+     [
+      "Advanced phase",
+      "Evening light, later bedtime"
+     ],
+     [
+      "Dementia reversal",
+      "Daylight, activity, limit naps"
+     ],
+     [
+      "Irregular schedule",
+      "Fixed wake time"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Mood, pain and medical causes** fragment sleep: depression early waking, anxiety sleep onset difficulty, heart failure orthopnoea, COPD breathlessness, reflux, nocturia, pain and medication timing. Treat underlying conditions, move diuretics earlier, review stimulants and sedatives and reassess sleep after medical optimisation before labelling primary insomnia or adding hypnotics.",
+   "say": "Mood, pain and medical causes fragment sleep: depression early waking, anxiety sleep onset difficulty, heart failure orthopnoea, COPD breathlessness, reflux, nocturia, pain and medication timing. Treat underlying conditions, move diuretics earlier, review stimulants and sedatives and reassess sleep after medical optimisation before labelling primary insomnia or adding hypnotics.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Cause",
+     "Sleep clue"
+    ],
+    "rows": [
+     [
+      "Depression",
+      "Early waking, anhedonia"
+     ],
+     [
+      "Heart failure",
+      "Orthopnoea, nocturia"
+     ],
+     [
+      "Pain, reflux",
+      "Repeated awakenings"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Safe prescribing** avoids chronic benzodiazepines, Z-drugs, antihistamine sleep aids and antipsychotics for insomnia in older adults because of falls, fractures, cognition loss, dependence, stroke and respiratory depression. Melatonin evidence is modest and dose needs review. Document indication, duration, taper plan, driving advice and function, and measure daytime alertness and activity, not only hours slept. Keep a two-week sleep diary recording bedtime, wake time, naps, caffeine, alcohol, pain, nocturia, snoring, dream enactment and daytime sleepiness before changing treatment.",
+   "say": "Safe prescribing avoids chronic benzodiazepines, Z-drugs, antihistamine sleep aids and antipsychotics for insomnia in older adults because of falls, fractures, cognition loss, dependence, stroke and respiratory depression. Melatonin evidence is modest and dose needs review. Document indication, duration, taper plan, driving advice and function, and measure daytime alertness and activity, not only hours slept. Keep a two-week sleep diary recording bedtime, wake time, naps, caffeine, alcohol, pain, nocturia, snoring, dream enactment and daytime sleepiness before changing treatment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Drug",
+     "Avoid because"
+    ],
+    "rows": [
+     [
+      "Benzodiazepine",
+      "Dependence, falls"
+     ],
+     [
+      "Diphenhydramine",
+      "Anticholinergic confusion"
+     ],
+     [
+      "Quetiapine",
+      "Stroke, metabolic harm"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG215 Insomnia and sleep disorders guidance",
+  "American Academy of Sleep Medicine clinical practice guidelines",
+  "British Geriatrics Society sleep in older adults guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

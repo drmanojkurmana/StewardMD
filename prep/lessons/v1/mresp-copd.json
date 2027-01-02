@@ -1,0 +1,242 @@
+{
+ "v": 1,
+ "module": "mresp-copd",
+ "subject": "mrcp-respiratory",
+ "title": "COPD: Diagnosis and Management",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**COPD** is persistent airflow limitation from airway and alveolar damage after significant exposure, usually tobacco smoke, biomass fuel or occupational dust. Chronic cough, sputum and progressive exertional breathlessness develop over years, with exacerbations accelerating decline. Diagnosis requires spirometry, not symptoms alone, and assessment covers breathlessness, exacerbation history, comorbidities and inhaler technique at every review. Documenting exposure history, exacerbation frequency and inhaler adherence at diagnosis creates the baseline against which every later treatment change is judged.",
+   "say": "COPD is persistent airflow limitation from airway and alveolar damage after significant exposure, usually tobacco smoke, biomass fuel or occupational dust. Chronic cough, sputum and progressive exertional breathlessness develop over years, with exacerbations accelerating decline. Diagnosis requires spirometry, not symptoms alone, and assessment covers breathlessness, exacerbation history, comorbidities and inhaler technique at every review. Documenting exposure history, exacerbation frequency and inhaler adherence at diagnosis creates the baseline against which every later treatment change is judged.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Feature",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Exposure",
+      "Smoke, biomass, dust"
+     ],
+     [
+      "Symptoms",
+      "Cough, sputum, dyspnoea"
+     ],
+     [
+      "Confirm",
+      "Post-bronchodilator spirometry"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Spirometry** after bronchodilator showing FEV1/FVC below 0.70 confirms persistent airflow limitation in the right clinical context. FEV1 percent predicted grades severity but correlates imperfectly with symptoms, so GOLD grouping uses symptom scores such as mMRC or CAT plus exacerbation history. Blood eosinophils help predict inhaled corticosteroid benefit when exacerbations persist despite bronchodilators.",
+   "say": "Spirometry after bronchodilator showing FEV1/FVC below 0.70 confirms persistent airflow limitation in the right clinical context. FEV1 percent predicted grades severity but correlates imperfectly with symptoms, so GOLD grouping uses symptom scores such as mMRC or CAT plus exacerbation history. Blood eosinophils help predict inhaled corticosteroid benefit when exacerbations persist despite bronchodilators.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Measure",
+     "Interpretation"
+    ],
+    "rows": [
+     [
+      "FEV1/FVC <0.70",
+      "Airflow limitation"
+     ],
+     [
+      "FEV1 % predicted",
+      "Severity grade"
+     ],
+     [
+      "Eosinophils",
+      "Steroid responsiveness"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Smoking cessation** is the intervention that most slows lung function decline, supported by behavioural help and pharmacotherapy such as varenicline or nicotine replacement. Influenza, pneumococcal and other recommended vaccinations reduce exacerbations, and pulmonary rehabilitation improves exercise capacity, breathlessness and quality of life. Occupational and biomass exposure reduction, nutrition and comorbidity treatment complete foundation care.",
+   "say": "Smoking cessation is the intervention that most slows lung function decline, supported by behavioural help and pharmacotherapy such as varenicline or nicotine replacement. Influenza, pneumococcal and other recommended vaccinations reduce exacerbations, and pulmonary rehabilitation improves exercise capacity, breathlessness and quality of life. Occupational and biomass exposure reduction, nutrition and comorbidity treatment complete foundation care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Stop smoking"
+     },
+     {
+      "id": "b",
+      "label": "Vaccinate"
+     },
+     {
+      "id": "c",
+      "label": "Pulmonary rehabilitation"
+     },
+     {
+      "id": "d",
+      "label": "Treat comorbidities"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Bronchodilators** are the mainstay of symptom control: short-acting agents for relief, and long-acting beta-agonist plus long-acting muscarinic antagonist dual therapy for persistent breathlessness or exacerbations. Correct inhaler technique and adherence should be checked before escalating, because poor technique mimics treatment failure. Nebulisers are reserved for patients unable to use inhalers effectively.",
+   "say": "Bronchodilators are the mainstay of symptom control: short-acting agents for relief, and long-acting beta-agonist plus long-acting muscarinic antagonist dual therapy for persistent breathlessness or exacerbations. Correct inhaler technique and adherence should be checked before escalating, because poor technique mimics treatment failure. Nebulisers are reserved for patients unable to use inhalers effectively.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Reliever",
+     "points": [
+      "Short-acting bronchodilator",
+      "As-needed use"
+     ]
+    },
+    "right": {
+     "title": "Maintenance",
+     "points": [
+      "LABA plus LAMA",
+      "Daily dual therapy"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Inhaled corticosteroids** are added as triple therapy when exacerbations continue despite dual bronchodilation, particularly with blood eosinophils at or above 300 cells per microlitre or asthma features. Benefit must be balanced against pneumonia risk, oral candidiasis and hoarseness. Patients with low eosinophils and recurrent pneumonia may be better served by steroid withdrawal under supervision.",
+   "say": "Inhaled corticosteroids are added as triple therapy when exacerbations continue despite dual bronchodilation, particularly with blood eosinophils at or above 300 cells per microlitre or asthma features. Benefit must be balanced against pneumonia risk, oral candidiasis and hoarseness. Patients with low eosinophils and recurrent pneumonia may be better served by steroid withdrawal under supervision.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Situation",
+     "Decision"
+    ],
+    "rows": [
+     [
+      "Exacerbations, high eosinophils",
+      "Add inhaled steroid"
+     ],
+     [
+      "Low eosinophils, pneumonia",
+      "Consider withdrawal"
+     ],
+     [
+      "Asthma overlap",
+      "Steroid indicated"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Exacerbations** present with worsening dyspnoea, cough and sputum volume or purulence beyond daily variation, often triggered by viral or bacterial infection. Treatment uses controlled oxygen targeting 88 to 92 percent when hypercapnia is a risk, nebulised bronchodilators, systemic corticosteroids and antibiotics when sputum is purulent or ventilation is required. Chest imaging and blood gases guide severity assessment.",
+   "say": "Exacerbations present with worsening dyspnoea, cough and sputum volume or purulence beyond daily variation, often triggered by viral or bacterial infection. Treatment uses controlled oxygen targeting 88 to 92 percent when hypercapnia is a risk, nebulised bronchodilators, systemic corticosteroids and antibiotics when sputum is purulent or ventilation is required. Chest imaging and blood gases guide severity assessment.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Assess gases"
+     },
+     {
+      "id": "b",
+      "label": "Controlled oxygen"
+     },
+     {
+      "id": "c",
+      "label": "Bronchodilators and steroids"
+     },
+     {
+      "id": "d",
+      "label": "Antibiotics if purulent"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Non-invasive ventilation** reduces intubation and mortality when acute hypercapnic respiratory failure with acidosis persists despite optimal medical therapy. Long-term oxygen for at least fifteen hours daily improves survival in severe resting hypoxaemia meeting blood gas criteria, assessed when stable. Home non-invasive ventilation benefits selected patients with persistent hypercapnia after an exacerbation requiring ventilation.",
+   "say": "Non-invasive ventilation reduces intubation and mortality when acute hypercapnic respiratory failure with acidosis persists despite optimal medical therapy. Long-term oxygen for at least fifteen hours daily improves survival in severe resting hypoxaemia meeting blood gas criteria, assessed when stable. Home non-invasive ventilation benefits selected patients with persistent hypercapnia after an exacerbation requiring ventilation.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Acute",
+     "points": [
+      "NIV for acidotic hypercapnia",
+      "Monitor pH and gases"
+     ]
+    },
+    "right": {
+     "title": "Chronic",
+     "points": [
+      "LTOT if severe hypoxaemia",
+      "Home NIV if persistent hypercapnia"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Advanced COPD** care includes lung volume reduction surgery or endobronchial valves for selected emphysema with hyperinflation, alpha-1 antitrypsin assessment in early or basal disease, and transplant referral in suitable younger patients. Breathlessness palliation, advance care planning, anxiety and depression treatment, and exacerbation action plans should accompany disease-modifying therapy throughout the illness trajectory. Regular review should revisit goals, inhaler technique, vaccination status and exacerbation plans rather than simply renewing prescriptions.",
+   "say": "Advanced COPD care includes lung volume reduction surgery or endobronchial valves for selected emphysema with hyperinflation, alpha-1 antitrypsin assessment in early or basal disease, and transplant referral in suitable younger patients. Breathlessness palliation, advance care planning, anxiety and depression treatment, and exacerbation action plans should accompany disease-modifying therapy throughout the illness trajectory. Regular review should revisit goals, inhaler technique, vaccination status and exacerbation plans rather than simply renewing prescriptions.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Option",
+     "Selected patients"
+    ],
+    "rows": [
+     [
+      "Volume reduction",
+      "Hyperinflated emphysema"
+     ],
+     [
+      "Augmentation",
+      "Alpha-1 deficiency"
+     ],
+     [
+      "Transplant",
+      "Advanced disease, suitable"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "GOLD Global Strategy for COPD",
+  "NICE guideline on chronic obstructive pulmonary disease"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

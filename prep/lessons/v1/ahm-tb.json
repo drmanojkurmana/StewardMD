@@ -1,0 +1,230 @@
+{
+ "v": 1,
+ "module": "ahm-tb",
+ "subject": "adult-health-medicine",
+ "title": "Tuberculosis",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Pulmonary tuberculosis** chronic cough, fever, night sweats, weight loss, haemoptysis, upper lobe cavitation, contacts, migration, HIV, immunosuppression, diabetes, silicosis risks. Sputum molecular test, smear/culture, resistance, HIV test, imaging, isolation airborne, notification, contact tracing. Empirical fluoroquinolone/antibiotics delay diagnosis resistance; negative smear does not exclude disease. In examinations, link pulmonary tuberculosis to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Pulmonary tuberculosis chronic cough, fever, night sweats, weight loss, haemoptysis, upper lobe cavitation, contacts, migration, HIV, immunosuppression, diabetes, silicosis risks. Sputum molecular test, smear/culture, resistance, HIV test, imaging, isolation airborne, notification, contact tracing. Empirical fluoroquinolone/antibiotics delay diagnosis resistance; negative smear does not exclude disease. In examinations, link pulmonary tuberculosis to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Features",
+      "Chronic cough, sweats, cavitation"
+     ],
+     [
+      "Tests",
+      "Molecular, culture, HIV"
+     ],
+     [
+      "Control",
+      "Isolation, notification, contacts"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Drug-susceptible treatment** two months isoniazid, rifampicin, pyrazinamide, ethambutol then four months isoniazid/rifampicin, directly observed/adherence support selected. Baseline liver, vision/colour, renal, HIV, pregnancy, interactions; pyridoxine neuropathy risk, orange urine rifampicin, hepatotoxicity symptoms urgent review. Steroids meningeal/pericardial, surgery selected complications, nutrition/social support. Clinically, drug-susceptible treatment should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Drug-susceptible treatment two months isoniazid, rifampicin, pyrazinamide, ethambutol then four months isoniazid/rifampicin, directly observed/adherence support selected. Baseline liver, vision/colour, renal, HIV, pregnancy, interactions; pyridoxine neuropathy risk, orange urine rifampicin, hepatotoxicity symptoms urgent review. Steroids meningeal/pericardial, surgery selected complications, nutrition/social support. Clinically, drug-susceptible treatment should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Regimen"
+     },
+     {
+      "id": "b",
+      "label": "Monitor"
+     },
+     {
+      "id": "c",
+      "label": "Support"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Extrapulmonary TB** lymph node, pleural, meningeal, spinal, abdominal, genitourinary, miliary patterns, biopsy/culture/molecular tissue, imaging, HIV. TB meningitis headache, cranial palsies, hydrocephalus, basal enhancement, lymphocytic low glucose CSF; empirical therapy plus steroids mortality benefit, neurosurgery hydrocephalus. Spinal Pott deformity/cord compression urgent MRI/specialist. Remember that extrapulmonary tb decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Extrapulmonary TB lymph node, pleural, meningeal, spinal, abdominal, genitourinary, miliary patterns, biopsy/culture/molecular tissue, imaging, HIV. TB meningitis headache, cranial palsies, hydrocephalus, basal enhancement, lymphocytic low glucose CSF; empirical therapy plus steroids mortality benefit, neurosurgery hydrocephalus. Spinal Pott deformity/cord compression urgent MRI/specialist. Remember that extrapulmonary tb decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Sites",
+     "points": [
+      "Node, pleura, meninges, spine",
+      "Therapy plus steroids"
+     ]
+    },
+    "right": {
+     "title": "Spine",
+     "points": [
+      "MRI cord compression"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Latent TB** positive IGRA/tuberculin, normal imaging, asymptomatic after active exclusion, preventive isoniazid/rifamycin regimens risk contacts, healthcare, HIV, anti-TNF/transplant. BCG protects severe childhood TB selected, not treat latency/adult pulmonary reliably. Liver monitoring preventive therapy alcohol/age/pregnancy, adherence completion, future symptom education. The practical pearl is recognising latent tb early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Latent TB positive IGRA/tuberculin, normal imaging, asymptomatic after active exclusion, preventive isoniazid/rifamycin regimens risk contacts, healthcare, HIV, anti-TNF/transplant. BCG protects severe childhood TB selected, not treat latency/adult pulmonary reliably. Liver monitoring preventive therapy alcohol/age/pregnancy, adherence completion, future symptom education. The practical pearl is recognising latent tb early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Diagnose",
+      "IGRA, exclude active"
+     ],
+     [
+      "Prevent",
+      "Isoniazid/rifamycin regimens"
+     ],
+     [
+      "BCG",
+      "Severe childhood protection"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**HIV-TB** early ART within two weeks very low CD4 except meningitis, rifampicin interactions dolutegravir dose/regimen, IRIS, cotrimoxazole prophylaxis, TB preventive after active exclusion. Disseminated disease blood/urine lipoarabinomannan selected, anaemia, hyponatraemia, imaging atypical low CD4. Integrated adherence, viral load, resistance, opportunistic prophylaxis, nutrition. In examinations, link hiv-tb to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "HIV-TB early ART within two weeks very low CD4 except meningitis, rifampicin interactions dolutegravir dose/regimen, IRIS, cotrimoxazole prophylaxis, TB preventive after active exclusion. Disseminated disease blood/urine lipoarabinomannan selected, anaemia, hyponatraemia, imaging atypical low CD4. Integrated adherence, viral load, resistance, opportunistic prophylaxis, nutrition. In examinations, link hiv-tb to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "ART"
+     },
+     {
+      "id": "b",
+      "label": "Diagnose"
+     },
+     {
+      "id": "c",
+      "label": "Monitor"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Drug-resistant TB** MDR isoniazid/rifampicin resistance, pre-XDR/XDR fluoroquinolone/bedaquiline/linezolid patterns, specialist all-oral BPaL/BPaLM susceptibility regimens, ECG, neuropathy, marrow, liver monitoring. Never add single drug failing regimen; infection control, contact drug resistance prophylaxis specialist, surgery adjunct localised. Adherence, adverse effects, mental health, social support completion. Clinically, drug-resistant tb should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Drug-resistant TB MDR isoniazid/rifampicin resistance, pre-XDR/XDR fluoroquinolone/bedaquiline/linezolid patterns, specialist all-oral BPaL/BPaLM susceptibility regimens, ECG, neuropathy, marrow, liver monitoring. Never add single drug failing regimen; infection control, contact drug resistance prophylaxis specialist, surgery adjunct localised. Adherence, adverse effects, mental health, social support completion. Clinically, drug-resistant tb should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "MDR",
+     "points": [
+      "INH, rifampicin resistance",
+      "BPaL/BPaLM specialist"
+     ]
+    },
+    "right": {
+     "title": "Monitor",
+     "points": [
+      "ECG, neuropathy, marrow"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Special situations** pregnancy isoniazid/rifampicin/ethambutol pyridoxine, streptomycin fetal ototoxicity avoid, pyrazinamide guideline variation. Children paucibacillary, gastric aspirate/stool molecular, contact source, growth/nutrition, meningitis/miliary BCG context. Diabetes, renal/liver dose adjustment, anti-TNF screening/reactivation, transplant, silicosis, smoking/alcohol cessation. Remember that special situations decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Special situations pregnancy isoniazid/rifampicin/ethambutol pyridoxine, streptomycin fetal ototoxicity avoid, pyrazinamide guideline variation. Children paucibacillary, gastric aspirate/stool molecular, contact source, growth/nutrition, meningitis/miliary BCG context. Diabetes, renal/liver dose adjustment, anti-TNF screening/reactivation, transplant, silicosis, smoking/alcohol cessation. Remember that special situations decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Pregnancy",
+      "Avoid streptomycin"
+     ],
+     [
+      "Children",
+      "Paucibacillary, source contact"
+     ],
+     [
+      "Screen",
+      "Anti-TNF, transplant, diabetes"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Public health** notification, contact evaluation, workplace/school risk, directly observed/video therapy, housing, migration, incarceration, substance use barriers. Treatment completion, culture conversion, relapse symptoms, post-TB lung disease breathlessness/fibrosis rehabilitation. Stigma/confidentiality, interpreter, financial support adherence; infection control airborne isolation smear-positive/cavitary until criteria met. The practical pearl is recognising public health early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Public health notification, contact evaluation, workplace/school risk, directly observed/video therapy, housing, migration, incarceration, substance use barriers. Treatment completion, culture conversion, relapse symptoms, post-TB lung disease breathlessness/fibrosis rehabilitation. Stigma/confidentiality, interpreter, financial support adherence; infection control airborne isolation smear-positive/cavitary until criteria met. The practical pearl is recognising public health early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Notify"
+     },
+     {
+      "id": "b",
+      "label": "Support"
+     },
+     {
+      "id": "c",
+      "label": "After"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "WHO tuberculosis guidelines",
+  "NICE NG33 tuberculosis"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "neo-haematology",
+ "subject": "ss-neonatology",
+ "title": "Neonatal haematology: anaemia, polycythaemia and bleeding",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Neonatal haematology** balances fetal haemoglobin transition, iron stores, blood sampling losses, haemolysis, infection, maternal antibodies and drugs. Anaemia, polycythaemia, thrombocytopenia, neutropenia, coagulopathy and thrombosis present with pallor, plethora, petechiae, bleeding, jaundice, hepatosplenomegaly or organ failure. Blood count, reticulocytes, bilirubin, coagulation, blood group and film guide cause-specific treatment. Remember anaemia, reticulocytosis, jaundice: Haemolysis. Remember petechiae, low platelets: Immune destruction, sepsis, DIC.",
+   "say": "Neonatal haematology balances fetal haemoglobin transition, iron stores, blood sampling losses, haemolysis, infection, maternal antibodies and drugs. Anaemia, polycythaemia, thrombocytopenia, neutropenia, coagulopathy and thrombosis present with pallor, plethora, petechiae, bleeding, jaundice, hepatosplenomegaly or organ failure. Blood count, reticulocytes, bilirubin, coagulation, blood group and film guide cause-specific treatment. Remember anaemia, reticulocytosis, jaundice: Haemolysis. Remember petechiae, low platelets: Immune destruction, sepsis, DIC.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Finding",
+     "Consider"
+    ],
+    "rows": [
+     [
+      "Anaemia, reticulocytosis, jaundice",
+      "Haemolysis"
+     ],
+     [
+      "Anaemia, low reticulocytes",
+      "Prematurity, marrow failure"
+     ],
+     [
+      "Petechiae, low platelets",
+      "Immune destruction, sepsis, DIC"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Anaemia** in preterm infants reflects low iron, growth, phlebotomy and low erythropoietin; haemolytic anaemia from alloimmunisation, ABO incompatibility, G6PD deficiency or spherocytosis adds jaundice, reticulocytosis and splenomegaly. Iron, minimising sampling, phototherapy, restrictive transfusion thresholds and exchange assessment balance oxygen delivery, kernicterus and transfusion risks. Remember haemolysis: Jaundice, reticulocytosis, positive DAT or spherocytes. Remember prematurity: Low reticulocytes, sampling losses.",
+   "say": "Anaemia in preterm infants reflects low iron, growth, phlebotomy and low erythropoietin; haemolytic anaemia from alloimmunisation, ABO incompatibility, G6PD deficiency or spherocytosis adds jaundice, reticulocytosis and splenomegaly. Iron, minimising sampling, phototherapy, restrictive transfusion thresholds and exchange assessment balance oxygen delivery, kernicterus and transfusion risks. Remember haemolysis: Jaundice, reticulocytosis, positive DAT or spherocytes. Remember prematurity: Low reticulocytes, sampling losses.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Anaemia type",
+     "Clue"
+    ],
+    "rows": [
+     [
+      "Prematurity",
+      "Low reticulocytes, sampling losses"
+     ],
+     [
+      "Haemolysis",
+      "Jaundice, reticulocytosis, positive DAT or spherocytes"
+     ],
+     [
+      "Marrow failure",
+      "Reticulocytopenia, anomalies"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Polycythaemia hyperviscosity** from chronic hypoxia, growth restriction, delayed clamping or twin transfusion causes plethora, jitteriness, hypoglycaemia, respiratory distress, feeding difficulty and thrombosis. Venous haematocrit confirmation, hydration, glucose and bilirubin monitoring and partial exchange only for severe symptomatic cases balance viscosity against procedure risks. Remember severe symptomatic: Partial exchange discussion. Remember respiratory distress, poor feeding: Hydration, hyperviscosity assessment.",
+   "say": "Polycythaemia hyperviscosity from chronic hypoxia, growth restriction, delayed clamping or twin transfusion causes plethora, jitteriness, hypoglycaemia, respiratory distress, feeding difficulty and thrombosis. Venous haematocrit confirmation, hydration, glucose and bilirubin monitoring and partial exchange only for severe symptomatic cases balance viscosity against procedure risks. Remember severe symptomatic: Partial exchange discussion. Remember respiratory distress, poor feeding: Hydration, hyperviscosity assessment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Sign",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Plethora, jitteriness",
+      "Check venous haematocrit, glucose"
+     ],
+     [
+      "Respiratory distress, poor feeding",
+      "Hydration, hyperviscosity assessment"
+     ],
+     [
+      "Severe symptomatic",
+      "Partial exchange discussion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Thrombocytopenia and bleeding** arise from maternal ITP or alloimmune destruction, sepsis, DIC, CMV, marrow failure or heparin-induced thrombocytopenia. Platelet count, coagulation, fibrinogen, film, infection and maternal history distinguish consumption, destruction and production failure. Transfusion thresholds, IVIG, antibiotics, stopping heparin and haematology input depend on bleeding, procedure and intracranial risk. Remember isolated severe low platelets: Immune destruction.",
+   "say": "Thrombocytopenia and bleeding arise from maternal ITP or alloimmune destruction, sepsis, DIC, CMV, marrow failure or heparin-induced thrombocytopenia. Platelet count, coagulation, fibrinogen, film, infection and maternal history distinguish consumption, destruction and production failure. Transfusion thresholds, IVIG, antibiotics, stopping heparin and haematology input depend on bleeding, procedure and intracranial risk. Remember isolated severe low platelets: Immune destruction.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Pattern",
+     "Cause"
+    ],
+    "rows": [
+     [
+      "Isolated severe low platelets",
+      "Immune destruction"
+     ],
+     [
+      "Low platelets, prolonged PT APTT, low fibrinogen",
+      "DIC sepsis"
+     ],
+     [
+      "Platelet fall after heparin with thrombosis",
+      "Heparin-induced thrombocytopenia"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Coagulopathy** from vitamin K deficiency, liver failure, haemophilia or DIC causes bleeding with different PT, APTT, platelet and fibrinogen patterns. Vitamin K prophylaxis prevents late intracranial bleeding; emergency IV vitamin K, plasma or PCC, factor replacement, liver evaluation and neurosurgical assessment treat established haemorrhage by cause and severity. Remember aptt only prolonged: Haemophilia.",
+   "say": "Coagulopathy from vitamin K deficiency, liver failure, haemophilia or DIC causes bleeding with different PT, APTT, platelet and fibrinogen patterns. Vitamin K prophylaxis prevents late intracranial bleeding; emergency IV vitamin K, plasma or PCC, factor replacement, liver evaluation and neurosurgical assessment treat established haemorrhage by cause and severity. Remember aptt only prolonged: Haemophilia.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Pattern",
+     "Diagnosis"
+    ],
+    "rows": [
+     [
+      "PT and APTT prolonged, platelets normal",
+      "Vitamin K deficiency, liver disease"
+     ],
+     [
+      "APTT only prolonged",
+      "Haemophilia"
+     ],
+     [
+      "PT APTT prolonged, platelets and fibrinogen low",
+      "DIC"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Thrombosis** in renal vein, central lines, cerebral sinuses or heparin-induced disease associates with dehydration, polycythaemia, sepsis, catheters, maternal diabetes and prothrombotic disorders. Doppler imaging, hydration, haematology-guided anticoagulation, line review and organ function monitoring balance clot extension against intracranial and systemic bleeding in preterm infants. Remember cerebral sinus: Seizures, encephalopathy.",
+   "say": "Thrombosis in renal vein, central lines, cerebral sinuses or heparin-induced disease associates with dehydration, polycythaemia, sepsis, catheters, maternal diabetes and prothrombotic disorders. Doppler imaging, hydration, haematology-guided anticoagulation, line review and organ function monitoring balance clot extension against intracranial and systemic bleeding in preterm infants. Remember cerebral sinus: Seizures, encephalopathy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Site",
+     "Clue"
+    ],
+    "rows": [
+     [
+      "Renal vein",
+      "Flank mass, haematuria, hypertension"
+     ],
+     [
+      "Central line",
+      "Limb swelling, line dysfunction"
+     ],
+     [
+      "Cerebral sinus",
+      "Seizures, encephalopathy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Transfusion practice** uses restrictive thresholds, leukodepleted and irradiated or CMV-safe components where indicated, minimising donor exposure and phlebotomy, and counselling on infection, alloimmunisation, iron overload, circulatory overload and NEC association. Platelet, plasma, cryoprecipitate and red cell choices follow bleeding, counts, coagulation and procedure needs, not numbers alone. Remember red cells: Symptomatic anaemia, oxygen need.",
+   "say": "Transfusion practice uses restrictive thresholds, leukodepleted and irradiated or CMV-safe components where indicated, minimising donor exposure and phlebotomy, and counselling on infection, alloimmunisation, iron overload, circulatory overload and NEC association. Platelet, plasma, cryoprecipitate and red cell choices follow bleeding, counts, coagulation and procedure needs, not numbers alone. Remember red cells: Symptomatic anaemia, oxygen need.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Component",
+     "Indication"
+    ],
+    "rows": [
+     [
+      "Red cells",
+      "Symptomatic anaemia, oxygen need"
+     ],
+     [
+      "Platelets",
+      "Bleeding, severe thrombocytopenia, procedure"
+     ],
+     [
+      "Plasma, cryoprecipitate",
+      "Coagulopathy with bleeding"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Long-term follow-up** covers growth, iron, neurodevelopment, hearing after hyperbilirubinaemia or CMV, renal function after thrombosis, cancer surveillance in marrow failure syndromes, family genetic screening and immunisation after splenectomy or transfusion. Haematology, audiology, ophthalmology, developmental and primary care coordination prevent late complications being missed after neonatal discharge. Transfusion decisions should record indication, haemoglobin, symptoms, oxygen need, growth, reticulocytes, iron status, blood loss from sampling, donor exposure and parental consent discussion. Remember marrow failure syndrome: Growth, cancer, family screening.",
+   "say": "Long-term follow-up covers growth, iron, neurodevelopment, hearing after hyperbilirubinaemia or CMV, renal function after thrombosis, cancer surveillance in marrow failure syndromes, family genetic screening and immunisation after splenectomy or transfusion. Haematology, audiology, ophthalmology, developmental and primary care coordination prevent late complications being missed after neonatal discharge. Transfusion decisions should record indication, haemoglobin, symptoms, oxygen need, growth, reticulocytes, iron status, blood loss from sampling, donor exposure and parental consent discussion. Remember marrow failure syndrome: Growth, cancer, family screening.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Condition",
+     "Surveillance"
+    ],
+    "rows": [
+     [
+      "Haemolysis, kernicterus risk",
+      "Hearing, development"
+     ],
+     [
+      "Marrow failure syndrome",
+      "Growth, cancer, family screening"
+     ],
+     [
+      "Renal vein thrombosis",
+      "Blood pressure, renal function"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "British Society for Haematology neonatal transfusion guidance",
+  "American Academy of Pediatrics hyperbilirubinaemia and haematology guidance",
+  "International neonatal thrombosis guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

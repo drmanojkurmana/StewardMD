@@ -4,7 +4,7 @@
  "source": "stewardmd",
  "licence": "StewardMD",
  "citation": "StewardMD PrepNucleus",
- "modifications": "AI-generated, auto-checked (Layer B)",
+ "modifications": "AI-generated, auto-checked (Layer B); expanded topics in overlay set maikgold4",
  "subject": null,
  "branch": "ss-paediatrics",
  "title": {
@@ -26,23 +26,23 @@
  "flagLegend": {
   "exp-letter": {
    "en": "The explanation names a different option letter than the key",
-   "hi": "व्याख्या में बताया गया विकल्प-अक्षर उत्तर-कुंजी से अलग है"
+   "hi": "\u0935\u094d\u092f\u093e\u0916\u094d\u092f\u093e \u092e\u0947\u0902 \u092c\u0924\u093e\u092f\u093e \u0917\u092f\u093e \u0935\u093f\u0915\u0932\u094d\u092a-\u0905\u0915\u094d\u0937\u0930 \u0909\u0924\u094d\u0924\u0930-\u0915\u0941\u0902\u091c\u0940 \u0938\u0947 \u0905\u0932\u0917 \u0939\u0948"
   },
   "exp-text": {
    "en": "The explanation restates a different option than the key",
-   "hi": "व्याख्या उत्तर-कुंजी से अलग विकल्प का उल्लेख करती है"
+   "hi": "\u0935\u094d\u092f\u093e\u0916\u094d\u092f\u093e \u0909\u0924\u094d\u0924\u0930-\u0915\u0941\u0902\u091c\u0940 \u0938\u0947 \u0905\u0932\u0917 \u0935\u093f\u0915\u0932\u094d\u092a \u0915\u093e \u0909\u0932\u094d\u0932\u0947\u0916 \u0915\u0930\u0924\u0940 \u0939\u0948"
   },
   "dup-key": {
    "en": "The source holds this question twice with different keys",
-   "hi": "स्रोत में यह प्रश्न दो बार है और उत्तर-कुंजी अलग-अलग हैं"
+   "hi": "\u0938\u094d\u0930\u094b\u0924 \u092e\u0947\u0902 \u092f\u0939 \u092a\u094d\u0930\u0936\u094d\u0928 \u0926\u094b \u092c\u093e\u0930 \u0939\u0948 \u0914\u0930 \u0909\u0924\u094d\u0924\u0930-\u0915\u0941\u0902\u091c\u0940 \u0905\u0932\u0917-\u0905\u0932\u0917 \u0939\u0948\u0902"
   },
   "dup-stem": {
    "en": "The same question stem appears elsewhere with a different key",
-   "hi": "यही प्रश्न-वाक्य कहीं और अलग उत्तर-कुंजी के साथ मिलता है"
+   "hi": "\u092f\u0939\u0940 \u092a\u094d\u0930\u0936\u094d\u0928-\u0935\u093e\u0915\u094d\u092f \u0915\u0939\u0940\u0902 \u0914\u0930 \u0905\u0932\u0917 \u0909\u0924\u094d\u0924\u0930-\u0915\u0941\u0902\u091c\u0940 \u0915\u0947 \u0938\u093e\u0925 \u092e\u093f\u0932\u0924\u093e \u0939\u0948"
   },
   "disputed": {
    "en": "An independent blind solve chose a different answer than the key",
-   "hi": "स्वतंत्र जाँच ने उत्तर-कुंजी से अलग उत्तर चुना"
+   "hi": "\u0938\u094d\u0935\u0924\u0902\u0924\u094d\u0930 \u091c\u093e\u0901\u091a \u0928\u0947 \u0909\u0924\u094d\u0924\u0930-\u0915\u0941\u0902\u091c\u0940 \u0938\u0947 \u0905\u0932\u0917 \u0909\u0924\u094d\u0924\u0930 \u091a\u0941\u0928\u093e"
   }
  },
  "groups": [
@@ -50,6 +50,12 @@
    "id": "ss-paediatric-neurology-g",
    "title": {
     "en": "Paediatric Neurology"
+   }
+  },
+  {
+   "id": "ss-paediatric-neurology-gold5",
+   "title": {
+    "en": "Paediatric Neurology \u2014 expanded topics"
    }
   }
  ],
@@ -81,6 +87,156 @@
    "file": "mcq/pnr-neuromuscular-development.json",
    "size": "l",
    "target": 80,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pnr-cerebral-palsy",
+   "title": {
+    "en": "Cerebral palsy: classification, causes and management"
+   },
+   "group": "ss-paediatric-neurology-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pnr-cerebral-palsy.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pnr-childhood-stroke",
+   "title": {
+    "en": "Childhood arterial ischaemic stroke and cerebral vasculopathy"
+   },
+   "group": "ss-paediatric-neurology-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pnr-childhood-stroke.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pnr-cns-infections",
+   "title": {
+    "en": "CNS infections in children: meningitis, encephalitis and brain abscess"
+   },
+   "group": "ss-paediatric-neurology-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pnr-cns-infections.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pnr-headache-raised-icp",
+   "title": {
+    "en": "Headache, migraine and raised intracranial pressure in children"
+   },
+   "group": "ss-paediatric-neurology-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pnr-headache-raised-icp.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pnr-hydrocephalus-spina",
+   "title": {
+    "en": "Hydrocephalus, neural tube defects and spinal disorders in children"
+   },
+   "group": "ss-paediatric-neurology-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pnr-hydrocephalus-spina.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pnr-metabolic-genetic",
+   "title": {
+    "en": "Metabolic and genetic neurological disorders in children"
+   },
+   "group": "ss-paediatric-neurology-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pnr-metabolic-genetic.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pnr-movement-disorders",
+   "title": {
+    "en": "Movement disorders in children: tics, dystonia, chorea and ataxia"
+   },
+   "group": "ss-paediatric-neurology-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pnr-movement-disorders.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pnr-neonatal-seizures-hie",
+   "title": {
+    "en": "Neonatal seizures and hypoxic-ischaemic encephalopathy"
+   },
+   "group": "ss-paediatric-neurology-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pnr-neonatal-seizures-hie.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pnr-neurocutaneous-tumours",
+   "title": {
+    "en": "Neurocutaneous syndromes and childhood brain tumours"
+   },
+   "group": "ss-paediatric-neurology-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pnr-neurocutaneous-tumours.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "pnr-neuroimmunology",
+   "title": {
+    "en": "Neuroimmunology in children: autoimmune encephalitis, MS, MOGAD and Guillain-Barre"
+   },
+   "group": "ss-paediatric-neurology-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/pnr-neuroimmunology.json",
+   "size": "m",
+   "target": 20,
    "lic": null,
    "cite": null
   }

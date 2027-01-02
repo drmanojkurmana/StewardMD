@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "mcard-ventricular-icd",
+ "subject": "mrcp-cardiology",
+ "title": "Ventricular arrhythmias, ICD and sudden cardiac death prevention",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Ventricular arrhythmias** range from ectopics and non-sustained VT to sustained monomorphic VT, polymorphic VT, torsades and ventricular fibrillation. Haemodynamic instability needs synchronised cardioversion for sustained VT with pulse and defibrillation for VF or pulseless VT, plus electrolyte, ischaemia, heart failure, drug and inherited syndrome cause treatment and electrophysiology follow-up. Remember unstable sustained vt: Synchronised cardioversion.",
+   "say": "Ventricular arrhythmias range from ectopics and non-sustained VT to sustained monomorphic VT, polymorphic VT, torsades and ventricular fibrillation. Haemodynamic instability needs synchronised cardioversion for sustained VT with pulse and defibrillation for VF or pulseless VT, plus electrolyte, ischaemia, heart failure, drug and inherited syndrome cause treatment and electrophysiology follow-up. Remember unstable sustained vt: Synchronised cardioversion.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Arrhythmia",
+     "Emergency treatment"
+    ],
+    "rows": [
+     [
+      "Unstable sustained VT",
+      "Synchronised cardioversion"
+     ],
+     [
+      "VF, pulseless VT",
+      "Defibrillation, CPR"
+     ],
+     [
+      "Torsades",
+      "Magnesium, potassium, stop QT drugs"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**ICD indications** include secondary prevention after survived VF or sustained VT without reversible cause, primary prevention in selected low ejection fraction cardiomyopathy despite optimal therapy, and high-risk inherited or infiltrative disease such as hypertrophic cardiomyopathy, arrhythmogenic cardiomyopathy, long QT, Brugada, CPVT and cardiac sarcoidosis by multiparametric risk and shared decision. Remember primary prevention: EF \u226435%, NYHA II-III, optimal therapy.",
+   "say": "ICD indications include secondary prevention after survived VF or sustained VT without reversible cause, primary prevention in selected low ejection fraction cardiomyopathy despite optimal therapy, and high-risk inherited or infiltrative disease such as hypertrophic cardiomyopathy, arrhythmogenic cardiomyopathy, long QT, Brugada, CPVT and cardiac sarcoidosis by multiparametric risk and shared decision. Remember primary prevention: EF \u226435%, NYHA II-III, optimal therapy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Indication",
+     "Example"
+    ],
+    "rows": [
+     [
+      "Secondary prevention",
+      "Survived VF, sustained VT"
+     ],
+     [
+      "Primary prevention",
+      "EF \u226435%, NYHA II-III, optimal therapy"
+     ],
+     [
+      "Inherited high risk",
+      "HCM, ARVC, LQTS, Brugada, CPVT"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**CRT-D** benefits heart failure with reduced ejection fraction, wide left bundle branch block, sinus rhythm and persistent symptoms despite optimal therapy, improving dyssynchrony, symptoms, hospitalisation and mortality. Device choice balances QRS width and morphology, ejection fraction, rhythm, life expectancy, patient preference, shock burden and complication risks. Remember atrial fibrillation, narrow qrs: Individualised, less certain benefit.",
+   "say": "CRT-D benefits heart failure with reduced ejection fraction, wide left bundle branch block, sinus rhythm and persistent symptoms despite optimal therapy, improving dyssynchrony, symptoms, hospitalisation and mortality. Device choice balances QRS width and morphology, ejection fraction, rhythm, life expectancy, patient preference, shock burden and complication risks. Remember atrial fibrillation, narrow qrs: Individualised, less certain benefit.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Feature",
+     "CRT relevance"
+    ],
+    "rows": [
+     [
+      "LBBB QRS \u2265150 ms",
+      "Greatest resynchronisation benefit"
+     ],
+     [
+      "EF \u226435%, NYHA II-III",
+      "CRT-D assessment"
+     ],
+     [
+      "Atrial fibrillation, narrow QRS",
+      "Individualised, less certain benefit"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**ICD complications** include inappropriate shocks from AF, SVT, lead noise or oversensing; infection with pocket inflammation and bacteraemia; lead fracture or displacement; haematoma, pneumothorax and tricuspid injury. Device interrogation, reprogramming, rate control, anticoagulation, lead revision or complete extraction for infection and psychological support after shocks are core follow-up. Remember inappropriate shocks: Interrogate, reprogram, treat AF or lead noise.",
+   "say": "ICD complications include inappropriate shocks from AF, SVT, lead noise or oversensing; infection with pocket inflammation and bacteraemia; lead fracture or displacement; haematoma, pneumothorax and tricuspid injury. Device interrogation, reprogramming, rate control, anticoagulation, lead revision or complete extraction for infection and psychological support after shocks are core follow-up. Remember inappropriate shocks: Interrogate, reprogram, treat AF or lead noise.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Complication",
+     "Response"
+    ],
+    "rows": [
+     [
+      "Inappropriate shocks",
+      "Interrogate, reprogram, treat AF or lead noise"
+     ],
+     [
+      "Device infection",
+      "Antibiotics, complete extraction assessment"
+     ],
+     [
+      "Lead fracture",
+      "Suspend tachytherapy monitored, revision plan"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Inherited arrhythmia syndromes** cause sudden death with structurally normal or cardiomyopathic hearts: long QT swimming or auditory triggers, Brugada nocturnal VF, CPVT exertional bidirectional VT, WPW pre-excited AF, HCM and ARVC exercise-related VT. Trigger avoidance, beta-blocker, flecainide, quinidine, ablation, sympathetic denervation, ICD and family genetic screening are syndrome-specific. Remember brugada: Type 1 V1-V3, nocturnal VF.",
+   "say": "Inherited arrhythmia syndromes cause sudden death with structurally normal or cardiomyopathic hearts: long QT swimming or auditory triggers, Brugada nocturnal VF, CPVT exertional bidirectional VT, WPW pre-excited AF, HCM and ARVC exercise-related VT. Trigger avoidance, beta-blocker, flecainide, quinidine, ablation, sympathetic denervation, ICD and family genetic screening are syndrome-specific. Remember brugada: Type 1 V1-V3, nocturnal VF.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Syndrome",
+     "Clue"
+    ],
+    "rows": [
+     [
+      "Long QT",
+      "QTc prolongation, swimming syncope"
+     ],
+     [
+      "Brugada",
+      "Type 1 V1-V3, nocturnal VF"
+     ],
+     [
+      "CPVT",
+      "Exertional bidirectional VT, normal QT"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**VT burden treatment** uses beta-blocker, amiodarone or other antiarrhythmics balancing toxicity, catheter ablation for scar-related monomorphic VT or high ectopic burden cardiomyopathy, ICD antitachycardia pacing optimisation, heart failure, ischaemia and electrolyte management and electrical storm sedation and critical care. Shocks terminate episodes but do not prevent recurrence. Remember antiarrhythmic drugs: Suppress recurrence, monitor toxicity.",
+   "say": "VT burden treatment uses beta-blocker, amiodarone or other antiarrhythmics balancing toxicity, catheter ablation for scar-related monomorphic VT or high ectopic burden cardiomyopathy, ICD antitachycardia pacing optimisation, heart failure, ischaemia and electrolyte management and electrical storm sedation and critical care. Shocks terminate episodes but do not prevent recurrence. Remember antiarrhythmic drugs: Suppress recurrence, monitor toxicity.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Strategy",
+     "Purpose"
+    ],
+    "rows": [
+     [
+      "Antitachycardia pacing",
+      "Painlessly terminate monomorphic VT"
+     ],
+     [
+      "Catheter ablation",
+      "Reduce scar VT or ectopic burden"
+     ],
+     [
+      "Antiarrhythmic drugs",
+      "Suppress recurrence, monitor toxicity"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Sudden death prevention timing** after myocardial infarction, revascularisation, myocarditis or new cardiomyopathy requires waiting periods, optimal therapy, EF reassessment and wearable defibrillator or monitoring in selected high-risk patients before primary ICD. Secondary prevention sustained arrhythmia beyond reversible phase, high-risk inherited disease and cardiac sarcoid AV block follow different, earlier device pathways.",
+   "say": "Sudden death prevention timing after myocardial infarction, revascularisation, myocarditis or new cardiomyopathy requires waiting periods, optimal therapy, EF reassessment and wearable defibrillator or monitoring in selected high-risk patients before primary ICD. Secondary prevention sustained arrhythmia beyond reversible phase, high-risk inherited disease and cardiac sarcoid AV block follow different, earlier device pathways.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Situation",
+     "Timing"
+    ],
+    "rows": [
+     [
+      "Early post-MI low EF",
+      "Optimise, reassess EF, wearable assessment"
+     ],
+     [
+      "Survived VF no reversible cause",
+      "Secondary ICD assessment"
+     ],
+     [
+      "Cardiac sarcoid AV block, VT",
+      "ICD assessment despite EF >35%"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Living with ICD** needs shock action plan, driving and exercise advice, device identification, MRI and procedure precautions, family CPR awareness, psychological support, end-of-life deactivation discussion when shocks burden outweigh benefit and advance care planning. Deactivation of tachytherapy is programming decision separate from pacing and does not require surgical removal. After every ICD therapy, interrogate device, classify appropriate or inappropriate shock, review electrolytes, ischaemia, heart failure, drugs, lead integrity, detection programming, antitachycardia pacing, driving restrictions and psychological impact.",
+   "say": "Living with ICD needs shock action plan, driving and exercise advice, device identification, MRI and procedure precautions, family CPR awareness, psychological support, end-of-life deactivation discussion when shocks burden outweigh benefit and advance care planning. Deactivation of tachytherapy is programming decision separate from pacing and does not require surgical removal. After every ICD therapy, interrogate device, classify appropriate or inappropriate shock, review electrolytes, ischaemia, heart failure, drugs, lead integrity, detection programming, antitachycardia pacing, driving restrictions and psychological impact.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Topic",
+     "Counselling"
+    ],
+    "rows": [
+     [
+      "Shock plan",
+      "When to seek care, driving rules"
+     ],
+     [
+      "Psychological impact",
+      "Anxiety, depression, PTSD support"
+     ],
+     [
+      "End of life",
+      "Tachytherapy deactivation option, best interests"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESC Guidelines for management of ventricular arrhythmias and prevention of sudden cardiac death",
+  "NICE TA314 Implantable cardioverter defibrillators and cardiac resynchronisation therapy",
+  "ESC Guidelines on cardiac pacing and cardiac resynchronisation therapy"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

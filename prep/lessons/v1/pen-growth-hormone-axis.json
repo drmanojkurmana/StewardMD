@@ -1,0 +1,251 @@
+{
+ "v": 1,
+ "module": "pen-growth-hormone-axis",
+ "subject": "ss-paediatric-endocrinology",
+ "title": "Growth Hormone Axis, Deficiency and Therapy",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Growth hormone axis** links hypothalamic GHRH and somatostatin, pituitary growth hormone, hepatic and tissue IGF-1, nutrition, thyroid hormone, sex steroids and chronic disease. Growth velocity is the clinical readout. Low IGF-1 occurs in deficiency but also undernutrition, liver disease, hypothyroidism and illness, so biochemistry never replaces auxology and context.",
+   "say": "Growth hormone axis links hypothalamic GHRH and somatostatin, pituitary growth hormone, hepatic and tissue IGF-1, nutrition, thyroid hormone, sex steroids and chronic disease. Growth velocity is the clinical readout. Low IGF-1 occurs in deficiency but also undernutrition, liver disease, hypothyroidism and illness, so biochemistry never replaces auxology and context.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Hypothalamus",
+      "GHRH and somatostatin balance"
+     ],
+     [
+      "Pituitary",
+      "Growth hormone secretion"
+     ],
+     [
+      "IGF-1",
+      "Nutrition and illness also lower it"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Growth hormone deficiency** causes falling height centiles, low velocity, delayed bone age and low IGF-1 or IGFBP-3, sometimes with neonatal hypoglycaemia or micropenis in congenital disease. Diagnosis integrates auxology, exclusion of systemic causes, stimulation testing where appropriate, pituitary MRI and genetics. Structural or multiple hormone deficiency predicts permanence.",
+   "say": "Growth hormone deficiency causes falling height centiles, low velocity, delayed bone age and low IGF-1 or IGFBP-3, sometimes with neonatal hypoglycaemia or micropenis in congenital disease. Diagnosis integrates auxology, exclusion of systemic causes, stimulation testing where appropriate, pituitary MRI and genetics. Structural or multiple hormone deficiency predicts permanence.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Pattern"
+     },
+     {
+      "id": "b",
+      "label": "Support"
+     },
+     {
+      "id": "c",
+      "label": "Confirm"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Stimulation tests** are non-physiological, assay-dependent and poorly reproducible, with false positives in obesity, delayed puberty and undernutrition. Sex-steroid priming, repeat testing or observation may be needed in peripubertal children. Treating a peak number rather than the child risks unnecessary injections, cost and false labelling, while missing true deficiency harms height and metabolism.",
+   "say": "Stimulation tests are non-physiological, assay-dependent and poorly reproducible, with false positives in obesity, delayed puberty and undernutrition. Sex-steroid priming, repeat testing or observation may be needed in peripubertal children. Treating a peak number rather than the child risks unnecessary injections, cost and false labelling, while missing true deficiency harms height and metabolism.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Limits",
+     "points": [
+      "Poor reproducibility, arbitrary cut-offs",
+      "Obesity, delayed puberty"
+     ]
+    },
+    "right": {
+     "title": "Principle",
+     "points": [
+      "Auxology overrides one peak"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Growth hormone insensitivity** gives severe short stature with normal or high growth hormone and very low IGF-1 that fails to rise after growth hormone, as in Laron syndrome from receptor defects. Primary IGF-1 deficiency may respond to recombinant IGF-1 in specialist care. Bioinactive growth hormone and partial insensitivity blur boundaries and need expert interpretation.",
+   "say": "Growth hormone insensitivity gives severe short stature with normal or high growth hormone and very low IGF-1 that fails to rise after growth hormone, as in Laron syndrome from receptor defects. Primary IGF-1 deficiency may respond to recombinant IGF-1 in specialist care. Bioinactive growth hormone and partial insensitivity blur boundaries and need expert interpretation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Laron",
+      "High GH, low IGF-1, receptor defect"
+     ],
+     [
+      "Treatment",
+      "Recombinant IGF-1 in selected cases"
+     ],
+     [
+      "Partial defects",
+      "Specialist interpretation needed"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Indications beyond deficiency** include Turner syndrome, persistent short stature after small-for-gestational-age birth, SHOX deficiency, Noonan syndrome, Prader-Willi syndrome and chronic kidney disease in selected children. Benefit, eligibility, cardiac or respiratory risks, glucose monitoring and family goals differ by condition. Earlier treatment and adequate duration generally favour adult-height outcome.",
+   "say": "Indications beyond deficiency include Turner syndrome, persistent short stature after small-for-gestational-age birth, SHOX deficiency, Noonan syndrome, Prader-Willi syndrome and chronic kidney disease in selected children. Benefit, eligibility, cardiac or respiratory risks, glucose monitoring and family goals differ by condition. Earlier treatment and adequate duration generally favour adult-height outcome.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Turner and SGA"
+     },
+     {
+      "id": "b",
+      "label": "Prader-Willi"
+     },
+     {
+      "id": "c",
+      "label": "CKD"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Monitoring therapy** tracks height velocity, weight, puberty, IGF-1, thyroid and glucose status, adherence, injection sites, scoliosis and headache or visual symptoms. Dose aims for good growth without supraphysiological IGF-1. Growth hormone can unmask central hypothyroidism or adrenal insufficiency, so pituitary axes are reviewed after starting or changing dose.",
+   "say": "Monitoring therapy tracks height velocity, weight, puberty, IGF-1, thyroid and glucose status, adherence, injection sites, scoliosis and headache or visual symptoms. Dose aims for good growth without supraphysiological IGF-1. Growth hormone can unmask central hypothyroidism or adrenal insufficiency, so pituitary axes are reviewed after starting or changing dose.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Growth",
+     "points": [
+      "Velocity, puberty, bone age",
+      "IGF-1, glucose, thyroid, scoliosis"
+     ]
+    },
+    "right": {
+     "title": "Unmasking",
+     "points": [
+      "Thyroid or adrenal insufficiency"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Adverse effects** include benign intracranial hypertension with headache, vomiting and papilloedema, slipped capital femoral epiphysis with hip or knee pain and limp, glucose intolerance, fluid retention and scoliosis progression. Families need red-flag advice. Long-acting weekly preparations reduce injection burden but have product-specific dosing, IGF-1 timing and eligibility.",
+   "say": "Adverse effects include benign intracranial hypertension with headache, vomiting and papilloedema, slipped capital femoral epiphysis with hip or knee pain and limp, glucose intolerance, fluid retention and scoliosis progression. Families need red-flag advice. Long-acting weekly preparations reduce injection burden but have product-specific dosing, IGF-1 timing and eligibility.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Headache",
+      "Exclude intracranial hypertension"
+     ],
+     [
+      "Hip pain",
+      "Exclude slipped epiphysis urgently"
+     ],
+     [
+      "Weekly GH",
+      "Convenience, product-specific monitoring"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Excess and transition** complete the axis. Growth hormone-secreting adenoma before epiphyseal fusion causes gigantism; later it causes acromegaly with acral change, sleep apnoea and insulin resistance. At final height, isolated idiopathic deficiency is retested after washout, while structural, genetic or multiple pituitary disease usually persists and needs adult replacement assessment.",
+   "say": "Excess and transition complete the axis. Growth hormone-secreting adenoma before epiphyseal fusion causes gigantism; later it causes acromegaly with acral change, sleep apnoea and insulin resistance. At final height, isolated idiopathic deficiency is retested after washout, while structural, genetic or multiple pituitary disease usually persists and needs adult replacement assessment.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Gigantism"
+     },
+     {
+      "id": "b",
+      "label": "Acromegaly"
+     },
+     {
+      "id": "c",
+      "label": "Transition"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** auxology is the anchor: falling centiles and low velocity support deficiency, normal velocity argues against it despite one low stimulation peak. High growth hormone with low IGF-1 suggests insensitivity, while high IGF-1 with accelerated growth suggests excess. Therapy monitoring always includes IGF-1, glucose, thyroid status, puberty, adherence and red-flag symptoms. Use growth charts, pubertal staging, targeted investigations and guideline-based referral thresholds together, and revisit the diagnosis if tempo, treatment response or family history does not fit the initial formulation.",
+   "say": "Exam synthesis: auxology is the anchor: falling centiles and low velocity support deficiency, normal velocity argues against it despite one low stimulation peak. High growth hormone with low IGF-1 suggests insensitivity, while high IGF-1 with accelerated growth suggests excess. Therapy monitoring always includes IGF-1, glucose, thyroid status, puberty, adherence and red-flag symptoms. Use growth charts, pubertal staging, targeted investigations and guideline-based referral thresholds together, and revisit the diagnosis if tempo, treatment response or family history does not fit the initial formulation.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Falling centiles",
+     "points": [
+      "Supports deficiency",
+      "Does not override auxology"
+     ]
+    },
+    "right": {
+     "title": "High GH, low IGF-1",
+     "points": [
+      "Insensitivity pattern"
+     ]
+    }
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "PES/ESPE growth hormone guidance",
+  "ESPE growth disorders guidance",
+  "Endocrine Society transition guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

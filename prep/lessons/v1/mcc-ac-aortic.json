@@ -1,0 +1,276 @@
+{
+ "v": 1,
+ "module": "mcc-ac-aortic",
+ "subject": "mcc-acute-care",
+ "title": "Aortic Dissection and Aneurysm Emergencies",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Dissection pain** is abrupt, tearing or ripping, maximal at onset, migrating to back or abdomen as the flap propagates. Pulse deficits, inter-arm blood pressure difference, new aortic regurgitation murmur, stroke or limb ischaemia reveal branch involvement. Predisposition includes hypertension, bicuspid valve, Marfan syndrome, pregnancy and previous aortic surgery. D-dimer has no role excluding dissection when clinical suspicion is high, and troponin may rise coronary ostial involvement demand ischaemia.",
+   "say": "Dissection pain is abrupt, tearing or ripping, maximal at onset, migrating to back or abdomen as the flap propagates. Pulse deficits, inter-arm blood pressure difference, new aortic regurgitation murmur, stroke or limb ischaemia reveal branch involvement. Predisposition includes hypertension, bicuspid valve, Marfan syndrome, pregnancy and previous aortic surgery. D-dimer has no role excluding dissection when clinical suspicion is high, and troponin may rise coronary ostial involvement demand ischaemia.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Pain",
+      "Tearing, maximal onset"
+     ],
+     [
+      "Pulses",
+      "Deficit, pressure difference"
+     ],
+     [
+      "Branches",
+      "Stroke, limb, gut, kidney"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Type A versus type B** determines treatment. Ascending involvement threatens tamponade, coronary occlusion and aortic valve rupture, needing emergency cardiothoracic surgery. Uncomplicated descending dissection is managed with anti-impulse therapy, analgesia, monitoring and surveillance imaging, reserving endovascular intervention for rupture, malperfusion, refractory pain or expansion.",
+   "say": "Type A versus type B determines treatment. Ascending involvement threatens tamponade, coronary occlusion and aortic valve rupture, needing emergency cardiothoracic surgery. Uncomplicated descending dissection is managed with anti-impulse therapy, analgesia, monitoring and surveillance imaging, reserving endovascular intervention for rupture, malperfusion, refractory pain or expansion.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Type A ascending",
+     "points": [
+      "Emergency surgery",
+      "Tamponade risk"
+     ]
+    },
+    "right": {
+     "title": "Type B descending",
+     "points": [
+      "Medical anti-impulse",
+      "Intervene if complicated"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Anti-impulse therapy** reduces aortic wall shear stress by lowering heart rate and contractility before vasodilatation. Beta-blockade first, then vasodilator if pressure remains high; vasodilator alone causes reflex tachycardia and greater dP/dt, propagating the tear. Pain control also blunts sympathetic surge driving pressure and heart rate.",
+   "say": "Anti-impulse therapy reduces aortic wall shear stress by lowering heart rate and contractility before vasodilatation. Beta-blockade first, then vasodilator if pressure remains high; vasodilator alone causes reflex tachycardia and greater dP/dt, propagating the tear. Pain control also blunts sympathetic surge driving pressure and heart rate.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Beta-blocker first"
+     },
+     {
+      "id": "b",
+      "label": "Heart rate falls"
+     },
+     {
+      "id": "c",
+      "label": "Add vasodilator"
+     },
+     {
+      "id": "d",
+      "label": "Shear stress reduced"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Imaging** is CT aortography of the whole aorta in stable patients, showing entry tear, true and false lumens, branch malperfusion and pericardial blood for surgical planning. Unstable tamponade goes to theatre with bedside ultrasound evidence rather than scanner delay. Chest radiograph mediastinal width is insensitive and never excludes dissection. Analgesia, quiet monitored environment and avoiding Valsalva straining reduce sympathetic surges while imaging and theatre are arranged.",
+   "say": "Imaging is CT aortography of the whole aorta in stable patients, showing entry tear, true and false lumens, branch malperfusion and pericardial blood for surgical planning. Unstable tamponade goes to theatre with bedside ultrasound evidence rather than scanner delay. Chest radiograph mediastinal width is insensitive and never excludes dissection. Analgesia, quiet monitored environment and avoiding Valsalva straining reduce sympathetic surges while imaging and theatre are arranged.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Stable",
+      "CT whole aorta"
+     ],
+     [
+      "Unstable tamponade",
+      "Theatre, bedside echo"
+     ],
+     [
+      "CXR",
+      "Cannot exclude dissection"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Tamponade** from ascending rupture into pericardium causes hypotension, distended neck veins and pulsus paradoxus, dependent on compensatory tachycardia. Definitive treatment is surgery; complete pericardiocentesis can raise transmural pressure and precipitate free rupture, so drainage is only controlled small-volume bridge directed by the surgical team.",
+   "say": "Tamponade from ascending rupture into pericardium causes hypotension, distended neck veins and pulsus paradoxus, dependent on compensatory tachycardia. Definitive treatment is surgery; complete pericardiocentesis can raise transmural pressure and precipitate free rupture, so drainage is only controlled small-volume bridge directed by the surgical team.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Ascending tear"
+     },
+     {
+      "id": "b",
+      "label": "Pericardial blood"
+     },
+     {
+      "id": "c",
+      "label": "Tamponade physiology"
+     },
+     {
+      "id": "d",
+      "label": "Emergency surgery"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Malperfusion** sequencing follows the centre first: ascending repair restores true lumen flow to brain, gut, kidneys and limbs, then peripheral perfusion is reassessed for fasciotomy or bypass. Operating on a leg first leaves the lethal ascending tear untreated, and thrombolysis anywhere in dissection risks fatal haemorrhage.",
+   "say": "Malperfusion sequencing follows the centre first: ascending repair restores true lumen flow to brain, gut, kidneys and limbs, then peripheral perfusion is reassessed for fasciotomy or bypass. Operating on a leg first leaves the lethal ascending tear untreated, and thrombolysis anywhere in dissection risks fatal haemorrhage.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Central first",
+     "points": [
+      "Repair ascending aorta",
+      "Reassess branches"
+     ]
+    },
+    "right": {
+     "title": "Avoid",
+     "points": [
+      "Peripheral bypass first",
+      "Thrombolysis or anticoagulation"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Ruptured abdominal aneurysm** presents pain, hypotension and pulsatile mass; unstable patients need major haemorrhage activation and immediate theatre or hybrid suite without CT delay, while stable patients get CT angiography to plan open or endovascular repair. Permissive hypotension before control avoids dislodging clot with over-resuscitation. Connective tissue features lens dislocation, arachnoid dural ectasia, bifid uvula and family sudden death prompt genetics referral.",
+   "say": "Ruptured abdominal aneurysm presents pain, hypotension and pulsatile mass; unstable patients need major haemorrhage activation and immediate theatre or hybrid suite without CT delay, while stable patients get CT angiography to plan open or endovascular repair. Permissive hypotension before control avoids dislodging clot with over-resuscitation. Connective tissue features lens dislocation, arachnoid dural ectasia, bifid uvula and family sudden death prompt genetics referral.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Unstable",
+      "Theatre or hybrid suite"
+     ],
+     [
+      "Stable",
+      "CT angiography planning"
+     ],
+     [
+      "Resuscitation",
+      "Blood products, permissive pressure"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** tearing pain plus pulse deficit is dissection until CT proves otherwise; ascending means surgery, descending uncomplicated means anti-impulse control. Never thrombolyse or anticoagulate suspected dissection, never vasodilate before rate control, and never let imaging delay theatre in tamponade or ruptured aneurysm with instability.",
+   "say": "Exam synthesis: tearing pain plus pulse deficit is dissection until CT proves otherwise; ascending means surgery, descending uncomplicated means anti-impulse control. Never thrombolyse or anticoagulate suspected dissection, never vasodilate before rate control, and never let imaging delay theatre in tamponade or ruptured aneurysm with instability.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Act fast",
+     "points": [
+      "CT aorta if stable",
+      "Surgery type A"
+     ]
+    },
+    "right": {
+     "title": "Never",
+     "points": [
+      "Thrombolysis",
+      "Vasodilator before beta-blockade"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Long-term surveillance** after dissection repair or medical management includes blood pressure heart rate control, smoking cessation, lipid management, repeat cross-sectional imaging false lumen expansion aneurysm growth, family screening connective tissue disease, pregnancy counselling Marfan Loeys-Dietz vascular Ehlers-Danlos, and education return immediately tearing pain syncope neurological symptoms.",
+   "say": "Long-term surveillance after dissection repair or medical management includes blood pressure heart rate control, smoking cessation, lipid management, repeat cross-sectional imaging false lumen expansion aneurysm growth, family screening connective tissue disease, pregnancy counselling Marfan Loeys-Dietz vascular Ehlers-Danlos, and education return immediately tearing pain syncope neurological symptoms.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Surveillance imaging"
+     },
+     {
+      "id": "b",
+      "label": "Pressure rate control"
+     },
+     {
+      "id": "c",
+      "label": "Family screening"
+     },
+     {
+      "id": "d",
+      "label": "Return if tearing pain"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESC Guidelines on aortic diseases"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

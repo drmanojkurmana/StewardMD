@@ -1,0 +1,230 @@
+{
+ "v": 1,
+ "module": "ahm-headache",
+ "subject": "adult-health-medicine",
+ "title": "Headache",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Headache assessment** separates primary migraine, tension, cluster from secondary dangerous causes by onset, pattern, triggers, neurology, fever, rash, pregnancy, cancer, immunosuppression, trauma and medication overuse. Thunderclap, progressive, positional, exertional, new older age, papilloedema, focal deficit or systemic features need urgent investigation. Examination includes BP, temperature, fundoscopy, neurology, temporal arteries and neck. In examinations, link headache assessment to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Headache assessment separates primary migraine, tension, cluster from secondary dangerous causes by onset, pattern, triggers, neurology, fever, rash, pregnancy, cancer, immunosuppression, trauma and medication overuse. Thunderclap, progressive, positional, exertional, new older age, papilloedema, focal deficit or systemic features need urgent investigation. Examination includes BP, temperature, fundoscopy, neurology, temporal arteries and neck. In examinations, link headache assessment to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Primary",
+      "Migraine, tension, cluster"
+     ],
+     [
+      "Secondary",
+      "Thunderclap, progressive, systemic"
+     ],
+     [
+      "Examine",
+      "BP, fundus, neurology"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Migraine** is recurrent unilateral pulsating pain, nausea, photo/phonophobia, aggravated activity, sometimes aura visual/sensory speech gradually spreading and resolving. Acute NSAID/paracetamol plus antiemetic, triptan early pain phase if inadequate, avoid opioids and overuse. Preventives candesartan, topiramate, amitriptyline, beta-blocker or CGRP therapies by frequency, disability, comorbidity and pregnancy plans. Clinically, migraine should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Migraine is recurrent unilateral pulsating pain, nausea, photo/phonophobia, aggravated activity, sometimes aura visual/sensory speech gradually spreading and resolving. Acute NSAID/paracetamol plus antiemetic, triptan early pain phase if inadequate, avoid opioids and overuse. Preventives candesartan, topiramate, amitriptyline, beta-blocker or CGRP therapies by frequency, disability, comorbidity and pregnancy plans. Clinically, migraine should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Features"
+     },
+     {
+      "id": "b",
+      "label": "Acute"
+     },
+     {
+      "id": "c",
+      "label": "Prevent"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cluster headache** causes excruciating unilateral orbital pain, tearing, red eye, nasal congestion, ptosis and restlessness, attacks fifteen minutes to three hours in bouts, often nocturnal men. Acute high-flow oxygen and subcutaneous/nasal triptan; verapamil preventive specialist ECG monitoring. Migraine patients lie still dark room, cluster patients pace, a useful discriminator. Remember that cluster headache decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Cluster headache causes excruciating unilateral orbital pain, tearing, red eye, nasal congestion, ptosis and restlessness, attacks fifteen minutes to three hours in bouts, often nocturnal men. Acute high-flow oxygen and subcutaneous/nasal triptan; verapamil preventive specialist ECG monitoring. Migraine patients lie still dark room, cluster patients pace, a useful discriminator. Remember that cluster headache decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Features",
+     "points": [
+      "Orbital, autonomic, restless",
+      "Oxygen, triptan"
+     ]
+    },
+    "right": {
+     "title": "Prevent",
+     "points": [
+      "Verapamil, ECG monitoring"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Medication-overuse headache** transforms episodic migraine/tension to near-daily headache when triptans/opioids used ten or more days monthly, simple analgesics fifteen or more. Education, withdrawal overused drugs, preventive therapy and follow-up expect transient worsening. Opioid/codeine withdrawal supervision, mood/sleep treatment and limiting acute medication days prevent relapse chronification. The practical pearl is recognising medication-overuse headache early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Medication-overuse headache transforms episodic migraine/tension to near-daily headache when triptans/opioids used ten or more days monthly, simple analgesics fifteen or more. Education, withdrawal overused drugs, preventive therapy and follow-up expect transient worsening. Opioid/codeine withdrawal supervision, mood/sleep treatment and limiting acute medication days prevent relapse chronification. The practical pearl is recognising medication-overuse headache early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Threshold",
+      "Triptans 10, analgesics 15 days"
+     ],
+     [
+      "Treat",
+      "Withdraw, preventive"
+     ],
+     [
+      "Support",
+      "Mood, sleep, follow-up"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Giant cell arteritis** over fifty with new temporal headache, scalp tenderness, jaw claudication, shoulder girdle pain, raised ESR/CRP and visual symptoms threatens blindness. Start high-dose glucocorticoids immediately strong suspicion, urgent rheumatology/ophthalmology, temporal artery ultrasound/biopsy promptly without delaying steroids. Bone, gastric, glucose and infection prophylaxis/monitoring accompany prolonged taper. In examinations, link giant cell arteritis to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Giant cell arteritis over fifty with new temporal headache, scalp tenderness, jaw claudication, shoulder girdle pain, raised ESR/CRP and visual symptoms threatens blindness. Start high-dose glucocorticoids immediately strong suspicion, urgent rheumatology/ophthalmology, temporal artery ultrasound/biopsy promptly without delaying steroids. Bone, gastric, glucose and infection prophylaxis/monitoring accompany prolonged taper. In examinations, link giant cell arteritis to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Clues"
+     },
+     {
+      "id": "b",
+      "label": "Act"
+     },
+     {
+      "id": "c",
+      "label": "Protect"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Subarachnoid haemorrhage** thunderclap peak within minute, vomiting, neck stiffness, collapse or seizure needs emergency CT, CT angiography and/or lumbar puncture pathway timing, neurosurgical referral. Normal CT does not absolutely exclude all contexts/timings. Aneurysm securing clipping/coiling, nimodipine, hydrocephalus and vasospasm monitoring specialist neurocritical care prevent rebleed/delayed ischaemia. Clinically, subarachnoid haemorrhage should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Subarachnoid haemorrhage thunderclap peak within minute, vomiting, neck stiffness, collapse or seizure needs emergency CT, CT angiography and/or lumbar puncture pathway timing, neurosurgical referral. Normal CT does not absolutely exclude all contexts/timings. Aneurysm securing clipping/coiling, nimodipine, hydrocephalus and vasospasm monitoring specialist neurocritical care prevent rebleed/delayed ischaemia. Clinically, subarachnoid haemorrhage should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Onset",
+     "points": [
+      "Thunderclap peak minute",
+      "CT, CTA, LP pathway"
+     ]
+    },
+    "right": {
+     "title": "Treat",
+     "points": [
+      "Secure aneurysm, nimodipine"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Raised intracranial pressure** headache worse lying, coughing, morning vomiting, papilloedema, visual obscurations, pulsatile tinnitus in idiopathic intracranial hypertension young women obesity, or mass/venous thrombosis. Urgent imaging/venography, ophthalmology visual fields, lumbar puncture opening pressure after imaging, weight loss, acetazolamide and vision protection. Low pressure post-LP headache opposite postural pattern, blood patch persistent. Remember that raised intracranial pressure decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Raised intracranial pressure headache worse lying, coughing, morning vomiting, papilloedema, visual obscurations, pulsatile tinnitus in idiopathic intracranial hypertension young women obesity, or mass/venous thrombosis. Urgent imaging/venography, ophthalmology visual fields, lumbar puncture opening pressure after imaging, weight loss, acetazolamide and vision protection. Low pressure post-LP headache opposite postural pattern, blood patch persistent. Remember that raised intracranial pressure decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "High pressure",
+      "Papilloedema, visual obscurations"
+     ],
+     [
+      "IIH",
+      "Weight, acetazolamide, vision"
+     ],
+     [
+      "Low pressure",
+      "Worse standing, blood patch"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pregnancy headache** severe with hypertension, proteinuria, visual disturbance after twenty weeks is pre-eclampsia until proven otherwise, needing urgent obstetric BP control, magnesium seizure prophylaxis, fetal monitoring and delivery planning. Migraine may worsen/change pregnancy, but new neurology, fever, thunderclap or hypertension overrides benign attribution and demands emergency assessment. The practical pearl is recognising pregnancy headache early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Pregnancy headache severe with hypertension, proteinuria, visual disturbance after twenty weeks is pre-eclampsia until proven otherwise, needing urgent obstetric BP control, magnesium seizure prophylaxis, fetal monitoring and delivery planning. Migraine may worsen/change pregnancy, but new neurology, fever, thunderclap or hypertension overrides benign attribution and demands emergency assessment. The practical pearl is recognising pregnancy headache early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Pre-eclampsia"
+     },
+     {
+      "id": "b",
+      "label": "Treat"
+     },
+     {
+      "id": "c",
+      "label": "Rule"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG150 headaches in over 12s",
+  "International Classification of Headache Disorders"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

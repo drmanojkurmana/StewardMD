@@ -1,0 +1,251 @@
+{
+ "v": 1,
+ "module": "pen-pubertal-disorders",
+ "subject": "ss-paediatric-endocrinology",
+ "title": "Precocious and Delayed Puberty, Hypogonadism and Gynaecomastia",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Normal puberty** begins with breast development in girls and testicular enlargement in boys, driven by GnRH pulsatility, gonadotropins and sex steroids. Timing, tempo, growth velocity, bone age and family pattern matter more than one examination. Precocious puberty is secondary sexual development before eight years in girls or nine years in boys, with progression defining significance.",
+   "say": "Normal puberty begins with breast development in girls and testicular enlargement in boys, driven by GnRH pulsatility, gonadotropins and sex steroids. Timing, tempo, growth velocity, bone age and family pattern matter more than one examination. Precocious puberty is secondary sexual development before eight years in girls or nine years in boys, with progression defining significance.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Girls",
+      "Breast development first usually"
+     ],
+     [
+      "Boys",
+      "Testicular enlargement first"
+     ],
+     [
+      "Assess",
+      "Timing, tempo, growth, bone age"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Central precocious puberty** is early GnRH activation with pubertal LH, growth acceleration and advanced bone age, risking compromised adult height and psychosocial distress. Brain MRI is especially important in boys, very young children and neurological signs. GnRH analogues suppress pituitary gonadotropes when progression, height prediction or wellbeing justify treatment.",
+   "say": "Central precocious puberty is early GnRH activation with pubertal LH, growth acceleration and advanced bone age, risking compromised adult height and psychosocial distress. Brain MRI is especially important in boys, very young children and neurological signs. GnRH analogues suppress pituitary gonadotropes when progression, height prediction or wellbeing justify treatment.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "GnRH early"
+     },
+     {
+      "id": "b",
+      "label": "MRI"
+     },
+     {
+      "id": "c",
+      "label": "Treatment"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Peripheral precocity** is sex-steroid production or exposure independent of GnRH, so LH and FSH are suppressed despite virilisation or feminisation. Causes include ovarian cysts, McCune-Albright syndrome, adrenal or gonadal tumours, hCG secretion, CAH and exogenous steroids. Treatment targets the source; GnRH analogues alone do not control autonomous steroid production.",
+   "say": "Peripheral precocity is sex-steroid production or exposure independent of GnRH, so LH and FSH are suppressed despite virilisation or feminisation. Causes include ovarian cysts, McCune-Albright syndrome, adrenal or gonadal tumours, hCG secretion, CAH and exogenous steroids. Treatment targets the source; GnRH analogues alone do not control autonomous steroid production.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Gonadotropins",
+     "points": [
+      "Suppressed despite sex steroids",
+      "Cysts, tumours, CAH, McCune-Albright"
+     ]
+    },
+    "right": {
+     "title": "Treat",
+     "points": [
+      "Source, not GnRH alone"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Benign variants** include premature thelarche, isolated breast tissue without growth acceleration, and premature adrenarche, pubic hair and body odour without gonadarche. Observation with safety-netting avoids overtreatment, while progression, virilisation, bleeding, growth acceleration or marked bone-age advance prompts referral. Distinguishing tempo from pathology is a core examination skill.",
+   "say": "Benign variants include premature thelarche, isolated breast tissue without growth acceleration, and premature adrenarche, pubic hair and body odour without gonadarche. Observation with safety-netting avoids overtreatment, while progression, virilisation, bleeding, growth acceleration or marked bone-age advance prompts referral. Distinguishing tempo from pathology is a core examination skill.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Thelarche",
+      "Isolated breast, normal growth"
+     ],
+     [
+      "Adrenarche",
+      "Pubic hair, no gonadarche"
+     ],
+     [
+      "Refer",
+      "Progression, virilisation, bleeding"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Delayed puberty** is absent breast development by thirteen years in girls or testicular enlargement by fourteen years in boys, or arrested progression. Constitutional delay is common with delayed bone age and family history, but chronic disease, undernutrition, hypothyroidism, hyperprolactinaemia, gonadal failure and GnRH deficiency must be excluded, especially with growth failure or red flags.",
+   "say": "Delayed puberty is absent breast development by thirteen years in girls or testicular enlargement by fourteen years in boys, or arrested progression. Constitutional delay is common with delayed bone age and family history, but chronic disease, undernutrition, hypothyroidism, hyperprolactinaemia, gonadal failure and GnRH deficiency must be excluded, especially with growth failure or red flags.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Constitutional"
+     },
+     {
+      "id": "b",
+      "label": "Exclude"
+     },
+     {
+      "id": "c",
+      "label": "Red flags"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hypogonadism patterns** separate primary gonadal failure, with low sex steroids and raised LH and FSH, from hypogonadotropic disease, with low or inappropriately normal gonadotropins. Turner and Klinefelter syndromes, chemotherapy and gonadal dysgenesis cause primary failure; Kallmann syndrome, pituitary disease, energy deficit and chronic illness suppress GnRH. Karyotype and pituitary assessment follow pattern.",
+   "say": "Hypogonadism patterns separate primary gonadal failure, with low sex steroids and raised LH and FSH, from hypogonadotropic disease, with low or inappropriately normal gonadotropins. Turner and Klinefelter syndromes, chemotherapy and gonadal dysgenesis cause primary failure; Kallmann syndrome, pituitary disease, energy deficit and chronic illness suppress GnRH. Karyotype and pituitary assessment follow pattern.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Primary",
+     "points": [
+      "High LH and FSH, gonad fails",
+      "Low LH and FSH, GnRH or pituitary"
+     ]
+    },
+    "right": {
+     "title": "Pattern",
+     "points": [
+      "Directs karyotype or MRI"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Adolescent PCOS and amenorrhoea** require careful timing. PCOS needs persistent ovulatory dysfunction beyond post-menarcheal irregularity plus hyperandrogenism after excluding mimics; ultrasound is not recommended soon after menarche. Functional hypothalamic amenorrhoea from energy deficit suppresses GnRH and harms bone, while outflow obstruction gives cyclic pain with normal puberty.",
+   "say": "Adolescent PCOS and amenorrhoea require careful timing. PCOS needs persistent ovulatory dysfunction beyond post-menarcheal irregularity plus hyperandrogenism after excluding mimics; ultrasound is not recommended soon after menarche. Functional hypothalamic amenorrhoea from energy deficit suppresses GnRH and harms bone, while outflow obstruction gives cyclic pain with normal puberty.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "PCOS",
+      "Persistent anovulation plus androgen excess"
+     ],
+     [
+      "FHA",
+      "Energy deficit, low oestrogen, bone loss"
+     ],
+     [
+      "Obstruction",
+      "Cyclic pain, normal puberty"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Puberty induction and gynaecomastia** illustrate balance. Turner syndrome and hypogonadism need gradual sex-steroid escalation mimicking puberty for height, bone, uterine or virilisation outcomes. Pubertal gynaecomastia usually regresses and needs reassurance, reserving investigation for prepubertal, rapidly progressive, persistent or syndromic cases, and surgery for severe persistent disease after endocrine review.",
+   "say": "Puberty induction and gynaecomastia illustrate balance. Turner syndrome and hypogonadism need gradual sex-steroid escalation mimicking puberty for height, bone, uterine or virilisation outcomes. Pubertal gynaecomastia usually regresses and needs reassurance, reserving investigation for prepubertal, rapidly progressive, persistent or syndromic cases, and surgery for severe persistent disease after endocrine review.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Induction"
+     },
+     {
+      "id": "b",
+      "label": "Gynaecomastia"
+     },
+     {
+      "id": "c",
+      "label": "Investigate"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** first decide whether gonadotropins are pubertal, suppressed or raised, then whether growth and bone age are accelerating. Pubertal LH means central activation; suppressed gonadotropins with sex steroids mean peripheral source; raised gonadotropins with low sex steroids mean gonadal failure. Tempo over serial visits separates benign variants from progressive precocity or true delayed puberty. Use growth charts, pubertal staging, targeted investigations and guideline-based referral thresholds together, and revisit the diagnosis if tempo, treatment response or family history does not fit the initial formulation.",
+   "say": "Exam synthesis: first decide whether gonadotropins are pubertal, suppressed or raised, then whether growth and bone age are accelerating. Pubertal LH means central activation; suppressed gonadotropins with sex steroids mean peripheral source; raised gonadotropins with low sex steroids mean gonadal failure. Tempo over serial visits separates benign variants from progressive precocity or true delayed puberty. Use growth charts, pubertal staging, targeted investigations and guideline-based referral thresholds together, and revisit the diagnosis if tempo, treatment response or family history does not fit the initial formulation.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "LH pubertal",
+     "points": [
+      "Central precocity",
+      "Peripheral sex-steroid source"
+     ]
+    },
+    "right": {
+     "title": "LH and FSH raised",
+     "points": [
+      "Gonadal failure"
+     ]
+    }
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESPE/PES puberty guidance",
+  "Endocrine Society hypogonadism guideline",
+  "International evidence-based PCOS guideline 2023"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

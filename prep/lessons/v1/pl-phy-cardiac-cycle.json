@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "pl-phy-cardiac-cycle",
+ "subject": "plab-physiology",
+ "title": "Cardiac cycle, ECG and heart sounds physiology",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Cardiac output ejection fraction.** Cardiac output equals heart rate multiplied by stroke volume, 70 times 70 mL giving 4.9 L/min. Ejection fraction equals stroke volume divided by end-diastolic volume, 70 divided by 120, about 58 percent, within normal range. End-systolic volume is residual volume after ejection, not numerator for ejection fraction. Key discriminator: heart rate times stroke volume gives output; stroke over end-diastolic gives ejection fraction. Contrast: multiplying end-diastolic volume by rate overestimates output and misstates ejection fraction.",
+   "say": "Cardiac output ejection fraction. Cardiac output equals heart rate multiplied by stroke volume, 70 times 70 mL giving 4.9 L/min. Ejection fraction equals stroke volume divided by end-diastolic volume, 70 divided by 120, about 58 percent, within normal range. End-systolic volume is residual volume after ejection, not numerator for ejection fraction. Key discriminator: heart rate times stroke volume gives output; stroke over end-diastolic gives ejection fraction. Contrast: multiplying end-diastolic volume by rate overestimates output and misstates ejection fraction.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Cardiac output ejection fraction",
+      "Cardiac output about 4.9 L/min and ejection fraction about 58 percent from stroke volume divided by end-diastolic volume"
+     ],
+     [
+      "Why it fits",
+      "heart rate times stroke volume gives output; stroke over end-diastolic gives ejection fraction."
+     ],
+     [
+      "Common confusion",
+      "Cardiac output about 8.4 L/min and ejection fraction about 42 percent from end-systolic volume divided by heart rate \u2014 multiplying end-diastolic volume by rate overestimates output and misstates ejection fraction."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Physiological S2 splitting.** Physiological splitting of S2 occurs because inspiration lowers intrathoracic pressure, increases systemic venous return and right ventricular stroke volume, prolonging RV ejection and delaying pulmonary component. Left-sided filling transiently falls. Fixed splitting in ASD does not vary normally with respiration. Key discriminator: increased RV filling delays pulmonary closure widening S2 split inspiration. Contrast: inspiration increases, not reduces, right heart venous return.",
+   "say": "Physiological S2 splitting. Physiological splitting of S2 occurs because inspiration lowers intrathoracic pressure, increases systemic venous return and right ventricular stroke volume, prolonging RV ejection and delaying pulmonary component. Left-sided filling transiently falls. Fixed splitting in ASD does not vary normally with respiration. Key discriminator: increased RV filling delays pulmonary closure widening S2 split inspiration. Contrast: inspiration increases, not reduces, right heart venous return.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Physiological S2 splitting",
+      "Inspiration increases right ventricular filling and ejection time, delaying pulmonary valve closure relative to aortic closure"
+     ],
+     [
+      "Why it fits",
+      "increased RV filling delays pulmonary closure widening S2 split inspiration."
+     ],
+     [
+      "Common confusion",
+      "Inspiration reduces venous return to right heart, causing pulmonary valve to close earlier than aortic valve \u2014 inspiration increases, not reduces, right heart venous return."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Exercise haemodynamics resistance.** Mean arterial pressure equals cardiac output times total peripheral resistance. Exercising muscle releases metabolites, adenosine, potassium, hydrogen ions and nitric oxide causing local vasodilation, reducing resistance despite sympathetic vasoconstriction elsewhere. Muscle pump and venoconstriction increase venous return and stroke volume. Key discriminator: active muscle vasodilation lowers resistance balancing higher cardiac output. Contrast: vasoconstriction in active muscle would impair perfusion and raise pressure excessively.",
+   "say": "Exercise haemodynamics resistance. Mean arterial pressure equals cardiac output times total peripheral resistance. Exercising muscle releases metabolites, adenosine, potassium, hydrogen ions and nitric oxide causing local vasodilation, reducing resistance despite sympathetic vasoconstriction elsewhere. Muscle pump and venoconstriction increase venous return and stroke volume. Key discriminator: active muscle vasodilation lowers resistance balancing higher cardiac output. Contrast: vasoconstriction in active muscle would impair perfusion and raise pressure excessively.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Exercise haemodynamics resistance",
+      "Metabolic vasodilation in active skeletal muscle reduces total peripheral resistance"
+     ],
+     [
+      "Why it fits",
+      "active muscle vasodilation lowers resistance balancing higher cardiac output."
+     ],
+     [
+      "Common confusion",
+      "Generalised vasoconstriction in active muscle raises resistance so pressure rises proportionally with cardiac output typically \u2014 vasoconstriction in active muscle would impair perfusion and raise pressure excessively."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Frank-Starling law.** Frank-Starling law states increased venous return raises end-diastolic volume and sarcomere length, enhancing calcium sensitivity and cross-bridge formation, increasing stroke volume until optimal length exceeded. This matches right and left outputs beat to beat. Failing heart curve is flattened and shifted down. Key discriminator: preload stretch increases stroke volume by Frank-Starling mechanism. Contrast: sarcomere stretch toward optimum increases force, not shortening reduction.",
+   "say": "Frank-Starling law. Frank-Starling law states increased venous return raises end-diastolic volume and sarcomere length, enhancing calcium sensitivity and cross-bridge formation, increasing stroke volume until optimal length exceeded. This matches right and left outputs beat to beat. Failing heart curve is flattened and shifted down. Key discriminator: preload stretch increases stroke volume by Frank-Starling mechanism. Contrast: sarcomere stretch toward optimum increases force, not shortening reduction.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Frank-Starling law",
+      "Increased end-diastolic volume stretches sarcomeres toward optimal length, increasing stroke volume and cardiac output"
+     ],
+     [
+      "Why it fits",
+      "preload stretch increases stroke volume by Frank-Starling mechanism."
+     ],
+     [
+      "Common confusion",
+      "Increased preload shortens sarcomeres below optimal length, reducing force and stroke volume immediately in healthy heart \u2014 sarcomere stretch toward optimum increases force, not shortening reduction."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Mitral regurgitation murmur.** Mitral regurgitation produces pansystolic murmur apex radiating axilla as blood regurgitates into left atrium during systole, soft S1 from incomplete leaflet closure and displaced apex from LV volume overload dilation. Mitral stenosis is mid-diastolic rumble with opening snap. Compensatory hypertrophy or dilation reveals whether pressure or volume overload predominates. Key discriminator: pansystolic apex murmur axilla radiation defines mitral regurgitation volume overload. Contrast: mitral stenosis murmur is diastolic, not pansystolic blowing apex axilla.",
+   "say": "Mitral regurgitation murmur. Mitral regurgitation produces pansystolic murmur apex radiating axilla as blood regurgitates into left atrium during systole, soft S1 from incomplete leaflet closure and displaced apex from LV volume overload dilation. Mitral stenosis is mid-diastolic rumble with opening snap. Compensatory hypertrophy or dilation reveals whether pressure or volume overload predominates. Key discriminator: pansystolic apex murmur axilla radiation defines mitral regurgitation volume overload. Contrast: mitral stenosis murmur is diastolic, not pansystolic blowing apex axilla.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Mitral regurgitation murmur",
+      "Mitral regurgitation causing systolic backflow left atrium, volume overload left atrium ventricle"
+     ],
+     [
+      "Why it fits",
+      "pansystolic apex murmur axilla radiation defines mitral regurgitation volume overload."
+     ],
+     [
+      "Common confusion",
+      "Mitral stenosis diastolic rumble apex because pansystolic murmur radiation axilla indicates obstructed mitral inflow \u2014 mitral stenosis murmur is diastolic, not pansystolic blowing apex axilla."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**WPW delta wave mechanism.** WPW accessory Kent bundle conducts atrial impulse to ventricle bypassing AV nodal delay, short PR and delta wave slurred QRS upstroke from early ventricular activation. Orthodromic AV re-entry SVT common; pre-excited AF can conduct rapidly dangerously. Ablation is curative in symptomatic patients. Key discriminator: accessory pathway pre-excitation causes short PR delta wave WPW pattern. Contrast: bundle branch block prolongs QRS without short PR delta pre-excitation.",
+   "say": "WPW delta wave mechanism. WPW accessory Kent bundle conducts atrial impulse to ventricle bypassing AV nodal delay, short PR and delta wave slurred QRS upstroke from early ventricular activation. Orthodromic AV re-entry SVT common; pre-excited AF can conduct rapidly dangerously. Ablation is curative in symptomatic patients. Key discriminator: accessory pathway pre-excitation causes short PR delta wave WPW pattern. Contrast: bundle branch block prolongs QRS without short PR delta pre-excitation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "WPW delta wave mechanism",
+      "Wolff-Parkinson-White accessory pathway bypassing AV node causing ventricular pre-excitation delta wave"
+     ],
+     [
+      "Why it fits",
+      "accessory pathway pre-excitation causes short PR delta wave WPW pattern."
+     ],
+     [
+      "Common confusion",
+      "Bundle branch block delayed ventricular conduction because short PR delta wave indicate infranodal His Purkinje disease \u2014 bundle branch block prolongs QRS without short PR delta pre-excitation."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Anaemia high output compensation.** Arterial oxygen content falls with haemoglobin, compensation increases cardiac output through tachycardia, increased stroke volume, reduced viscosity and peripheral vasodilation from tissue hypoxia metabolites. High-output failure can develop if severe chronic. Oxygen extraction also increases. Pressure, volume and valve timing must be read together rather than from one number. Key discriminator: high output low resistance compensation offsets low haemoglobin oxygen content. Contrast: affinity shifts cannot replace lost haemoglobin carrying capacity alone.",
+   "say": "Anaemia high output compensation. Arterial oxygen content falls with haemoglobin, compensation increases cardiac output through tachycardia, increased stroke volume, reduced viscosity and peripheral vasodilation from tissue hypoxia metabolites. High-output failure can develop if severe chronic. Oxygen extraction also increases. Pressure, volume and valve timing must be read together rather than from one number. Key discriminator: high output low resistance compensation offsets low haemoglobin oxygen content. Contrast: affinity shifts cannot replace lost haemoglobin carrying capacity alone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Anaemia high output compensation",
+      "Reduced blood viscosity and systemic resistance plus increased sympathetic drive raise stroke volume heart rate cardiac output compensating low oxygen content"
+     ],
+     [
+      "Why it fits",
+      "high output low resistance compensation offsets low haemoglobin oxygen content."
+     ],
+     [
+      "Common confusion",
+      "Increased haemoglobin oxygen affinity alone maintains delivery without cardiac output change in severe anaemia physiology \u2014 affinity shifts cannot replace lost haemoglobin carrying capacity alone."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Wedge pressure LV failure.** Raised LVEDP and wedge pressure indicate left-sided filling pressure elevation, transmitted to pulmonary capillaries causing interstitial or alveolar oedema when hydrostatic pressure exceeds oncotic pressure. Low output confirms pump failure or severe valve disease rather than simple vasodilation. Refractory period and conduction pathway explain rhythm stability and arrhythmia vulnerability. Key discriminator: high wedge LVEDP low output define left ventricular failure pulmonary oedema. Contrast: wedge twenty-six is high, not hypovolaemic low filling pressure.",
+   "say": "Wedge pressure LV failure. Raised LVEDP and wedge pressure indicate left-sided filling pressure elevation, transmitted to pulmonary capillaries causing interstitial or alveolar oedema when hydrostatic pressure exceeds oncotic pressure. Low output confirms pump failure or severe valve disease rather than simple vasodilation. Refractory period and conduction pathway explain rhythm stability and arrhythmia vulnerability. Key discriminator: high wedge LVEDP low output define left ventricular failure pulmonary oedema. Contrast: wedge twenty-six is high, not hypovolaemic low filling pressure.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Wedge pressure LV failure",
+      "Left ventricular failure with raised filling pressures transmitted pulmonary veins causing pulmonary oedema"
+     ],
+     [
+      "Why it fits",
+      "high wedge LVEDP low output define left ventricular failure pulmonary oedema."
+     ],
+     [
+      "Common confusion",
+      "Hypovolaemia low filling pressures because wedge pressure twenty-six indicates underfilled left heart needing fluids \u2014 wedge twenty-six is high, not hypovolaemic low filling pressure."
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Guyton and Hall Textbook of Medical Physiology",
+  "Ganong's Review of Medical Physiology"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

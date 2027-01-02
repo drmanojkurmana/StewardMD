@@ -1,0 +1,230 @@
+{
+ "v": 1,
+ "module": "ahm-hypertension",
+ "subject": "adult-health-medicine",
+ "title": "Hypertension",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Diagnosis** requires out-of-office ambulatory/home BP confirmation excluding white-coat effect, masked hypertension detection and target organ assessment. Clinic thresholds differ home/ambulatory; technique cuff size, rest, arm support, repeat readings, no caffeine/exercise/smoking beforehand. Assess urine ACR, eGFR, electrolytes, HbA1c, lipids, ECG, fundus selected, cardiovascular risk and secondary clues. In examinations, link diagnosis to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Diagnosis requires out-of-office ambulatory/home BP confirmation excluding white-coat effect, masked hypertension detection and target organ assessment. Clinic thresholds differ home/ambulatory; technique cuff size, rest, arm support, repeat readings, no caffeine/exercise/smoking beforehand. Assess urine ACR, eGFR, electrolytes, HbA1c, lipids, ECG, fundus selected, cardiovascular risk and secondary clues. In examinations, link diagnosis to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Confirm",
+      "Home or ambulatory BP"
+     ],
+     [
+      "Technique",
+      "Cuff, rest, repeats"
+     ],
+     [
+      "Assess",
+      "Kidney, heart, risk"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Treatment thresholds** by stage, age, diabetes, kidney disease, cardiovascular risk and target organ damage, lifestyle all patients. Salt reduction, weight, exercise, alcohol, smoking, Mediterranean/DASH diet lower BP and events. Drug treatment prevents stroke, heart failure, kidney progression; targets individualised frailty, postural symptoms, diabetes/albuminuria and tolerability. Clinically, treatment thresholds should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Treatment thresholds by stage, age, diabetes, kidney disease, cardiovascular risk and target organ damage, lifestyle all patients. Salt reduction, weight, exercise, alcohol, smoking, Mediterranean/DASH diet lower BP and events. Drug treatment prevents stroke, heart failure, kidney progression; targets individualised frailty, postural symptoms, diabetes/albuminuria and tolerability. Clinically, treatment thresholds should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Lifestyle"
+     },
+     {
+      "id": "b",
+      "label": "Drugs"
+     },
+     {
+      "id": "c",
+      "label": "Target"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**First-line drugs** ACE inhibitor/ARB younger/non-Black or diabetes/albuminuria, calcium blocker older/Black African, thiazide-like diuretic combinations stepwise. Most need two or three drugs single-pill combinations adherence. Beta-blockers compelling rate/ischaemia/HF indications, alpha/spironolactone resistant hypertension specialist, monitor electrolytes/renal after RAAS/diuretic changes. Remember that first-line drugs decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "First-line drugs ACE inhibitor/ARB younger/non-Black or diabetes/albuminuria, calcium blocker older/Black African, thiazide-like diuretic combinations stepwise. Most need two or three drugs single-pill combinations adherence. Beta-blockers compelling rate/ischaemia/HF indications, alpha/spironolactone resistant hypertension specialist, monitor electrolytes/renal after RAAS/diuretic changes. Remember that first-line drugs decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "ACE/ARB",
+     "points": [
+      "Diabetes, albuminuria",
+      "Older, Black African"
+     ]
+    },
+    "right": {
+     "title": "Combine",
+     "points": [
+      "Single-pill adherence"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Resistant hypertension** uncontrolled three drugs including diuretic needs adherence, out-of-office confirmation, sodium/alcohol/NSAID/steroid review, secondary causes and spironolactone fourth-line potassium/renal permitting. Primary aldosteronism, renal artery stenosis, CKD, thyroid, Cushing, phaeochromocytoma, sleep apnoea clues guide testing. White-coat, cuff size and non-adherence commonly mimic resistance. The practical pearl is recognising resistant hypertension early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Resistant hypertension uncontrolled three drugs including diuretic needs adherence, out-of-office confirmation, sodium/alcohol/NSAID/steroid review, secondary causes and spironolactone fourth-line potassium/renal permitting. Primary aldosteronism, renal artery stenosis, CKD, thyroid, Cushing, phaeochromocytoma, sleep apnoea clues guide testing. White-coat, cuff size and non-adherence commonly mimic resistance. The practical pearl is recognising resistant hypertension early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Check",
+      "Adherence, home BP, culprits"
+     ],
+     [
+      "Fourth line",
+      "Spironolactone"
+     ],
+     [
+      "Secondary",
+      "Aldosterone, renal, apnoea"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hypertensive emergency** severe BP with acute retinal, renal, cardiac, neurological damage needs hospital controlled lowering, not precipitous normalisation. Malignant hypertension papilloedema/AKI, aortic dissection, eclampsia, pulmonary oedema, encephalopathy have specific targets/drugs. Asymptomatic severe hypertension usually oral therapy, assessment and close follow-up rather than IV emergency treatment. In examinations, link hypertensive emergency to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Hypertensive emergency severe BP with acute retinal, renal, cardiac, neurological damage needs hospital controlled lowering, not precipitous normalisation. Malignant hypertension papilloedema/AKI, aortic dissection, eclampsia, pulmonary oedema, encephalopathy have specific targets/drugs. Asymptomatic severe hypertension usually oral therapy, assessment and close follow-up rather than IV emergency treatment. In examinations, link hypertensive emergency to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Emergency"
+     },
+     {
+      "id": "b",
+      "label": "Lower"
+     },
+     {
+      "id": "c",
+      "label": "Asymptomatic"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pregnancy hypertension** labetalol, methyldopa, modified-release nifedipine; ACE/ARB/renin inhibitors fetotoxic stop/switch. Pre-eclampsia headache, visual, epigastric pain, proteinuria, liver/platelet abnormalities after twenty weeks needs urgent obstetric BP, magnesium, fetal monitoring, delivery planning. Chronic hypertension aspirin prophylaxis risk-assessed, postpartum BP/medication breastfeeding review. Clinically, pregnancy hypertension should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Pregnancy hypertension labetalol, methyldopa, modified-release nifedipine; ACE/ARB/renin inhibitors fetotoxic stop/switch. Pre-eclampsia headache, visual, epigastric pain, proteinuria, liver/platelet abnormalities after twenty weeks needs urgent obstetric BP, magnesium, fetal monitoring, delivery planning. Chronic hypertension aspirin prophylaxis risk-assessed, postpartum BP/medication breastfeeding review. Clinically, pregnancy hypertension should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Drugs",
+     "points": [
+      "Labetalol, methyldopa, nifedipine",
+      "ACE, ARB fetotoxic"
+     ]
+    },
+    "right": {
+     "title": "Pre-eclampsia",
+     "points": [
+      "Urgent obstetric pathway"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Frailty/postural hypotension** lying-standing BP, falls, cognition, polypharmacy and goals individualise targets. Deprescribe/adjust culprits timing/classes, hydration, compression, physiotherapy, home safety, avoid intensive systolic lowering dizziness/syncope. Stroke prevention still matters; gradual changes monitoring prevents rebound severe hypertension or falls fracture. Remember that frailty/postural hypotension decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Frailty/postural hypotension lying-standing BP, falls, cognition, polypharmacy and goals individualise targets. Deprescribe/adjust culprits timing/classes, hydration, compression, physiotherapy, home safety, avoid intensive systolic lowering dizziness/syncope. Stroke prevention still matters; gradual changes monitoring prevents rebound severe hypertension or falls fracture. Remember that frailty/postural hypotension decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Measure",
+      "Lying-standing BP"
+     ],
+     [
+      "Adjust",
+      "Culprits, timing, dose"
+     ],
+     [
+      "Balance",
+      "Stroke versus falls"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cardiovascular risk package** BP is one component: statin risk, smoking cessation, diabetes screening/control, lipids, weight, activity, alcohol, kidney protection SGLT2/RAAS albuminuria selected. Aspirin not routine primary prevention bleeding. Annual review BP control, renal/electrolytes, ACR, HbA1c, lipids, adherence, adverse effects and home readings empowers self-management. The practical pearl is recognising cardiovascular risk package early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Cardiovascular risk package BP is one component: statin risk, smoking cessation, diabetes screening/control, lipids, weight, activity, alcohol, kidney protection SGLT2/RAAS albuminuria selected. Aspirin not routine primary prevention bleeding. Annual review BP control, renal/electrolytes, ACR, HbA1c, lipids, adherence, adverse effects and home readings empowers self-management. The practical pearl is recognising cardiovascular risk package early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Package"
+     },
+     {
+      "id": "b",
+      "label": "Kidney"
+     },
+     {
+      "id": "c",
+      "label": "Review"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG136 hypertension",
+  "ESC hypertension guideline"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

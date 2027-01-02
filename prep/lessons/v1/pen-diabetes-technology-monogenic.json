@@ -1,0 +1,251 @@
+{
+ "v": 1,
+ "module": "pen-diabetes-technology-monogenic",
+ "subject": "ss-paediatric-endocrinology",
+ "title": "Monogenic Diabetes, Diabetes Technology and Special Types",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Monogenic diabetes** is suspected with diabetes before six months, negative autoantibodies, preserved C-peptide, lean phenotype, strong multigenerational early diabetes or syndromic features. Genetic diagnosis changes treatment, prognosis and family cascade testing. MODY genes include GCK, HNF1A and HNF4A; neonatal diabetes genes include KCNJ11, ABCC8 and INS, with different therapy implications.",
+   "say": "Monogenic diabetes is suspected with diabetes before six months, negative autoantibodies, preserved C-peptide, lean phenotype, strong multigenerational early diabetes or syndromic features. Genetic diagnosis changes treatment, prognosis and family cascade testing. MODY genes include GCK, HNF1A and HNF4A; neonatal diabetes genes include KCNJ11, ABCC8 and INS, with different therapy implications.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Suspect",
+      "Early, antibody-negative, familial, syndromic"
+     ],
+     [
+      "Test",
+      "Genetics changes treatment"
+     ],
+     [
+      "Genes",
+      "GCK, HNF1A, KCNJ11, ABCC8, INS"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**GCK-MODY** resets glucose sensing, causing stable mild fasting hyperglycaemia, small oral glucose tolerance rise and low complication risk, usually needing no glucose-lowering drug outside pregnancy counselling. **HNF1A-MODY** causes progressive beta-cell dysfunction with marked sulfonylurea sensitivity, often allowing transfer from insulin. Gene-specific care prevents both overtreatment and undertreatment.",
+   "say": "GCK-MODY resets glucose sensing, causing stable mild fasting hyperglycaemia, small oral glucose tolerance rise and low complication risk, usually needing no glucose-lowering drug outside pregnancy counselling. HNF1A-MODY causes progressive beta-cell dysfunction with marked sulfonylurea sensitivity, often allowing transfer from insulin. Gene-specific care prevents both overtreatment and undertreatment.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "GCK"
+     },
+     {
+      "id": "b",
+      "label": "HNF1A"
+     },
+     {
+      "id": "c",
+      "label": "Lesson"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Neonatal diabetes** before six months is usually monogenic. Activating potassium-channel variants keep beta cells hyperpolarised, and sulfonylureas close the channel, allowing many infants to transfer from insulin with better control. Transient neonatal diabetes from 6q24 imprinting remits but relapses later, so surveillance continues despite apparent cure.",
+   "say": "Neonatal diabetes before six months is usually monogenic. Activating potassium-channel variants keep beta cells hyperpolarised, and sulfonylureas close the channel, allowing many infants to transfer from insulin with better control. Transient neonatal diabetes from 6q24 imprinting remits but relapses later, so surveillance continues despite apparent cure.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Under six months",
+     "points": [
+      "Genetic testing urgent",
+      "Sulfonylurea may replace insulin"
+     ]
+    },
+    "right": {
+     "title": "Transient",
+     "points": [
+      "Remission with relapse risk"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Special diabetes types** include cystic fibrosis-related diabetes, pancreatogenic diabetes, steroid-induced and post-transplant diabetes. CF-related diabetes shows postprandial hyperglycaemia with normal HbA1c, so annual oral glucose tolerance testing matters. Pancreatic disease adds malabsorption and glucagon loss; steroids and tacrolimus add insulin resistance. Classification directs screening, nutrition and drug choice.",
+   "say": "Special diabetes types include cystic fibrosis-related diabetes, pancreatogenic diabetes, steroid-induced and post-transplant diabetes. CF-related diabetes shows postprandial hyperglycaemia with normal HbA1c, so annual oral glucose tolerance testing matters. Pancreatic disease adds malabsorption and glucagon loss; steroids and tacrolimus add insulin resistance. Classification directs screening, nutrition and drug choice.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "CFRD",
+      "OGTT screening, HbA1c can miss"
+     ],
+     [
+      "Pancreatogenic",
+      "Malabsorption, hypoglycaemia risk"
+     ],
+     [
+      "Steroids or transplant",
+      "Insulin resistance pattern"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Sensor metrics** complement HbA1c. Time in range, time below range, variability and ambulatory glucose profiles reveal hypoglycaemia and patterns that HbA1c averages away or anaemia distorts. Targets are individualised to hypoglycaemia awareness, age, technology and quality of life. Data review with families should problem-solve, not police, the young person.",
+   "say": "Sensor metrics complement HbA1c. Time in range, time below range, variability and ambulatory glucose profiles reveal hypoglycaemia and patterns that HbA1c averages away or anaemia distorts. Targets are individualised to hypoglycaemia awareness, age, technology and quality of life. Data review with families should problem-solve, not police, the young person.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Time in range"
+     },
+     {
+      "id": "b",
+      "label": "Time below range"
+     },
+     {
+      "id": "c",
+      "label": "Review"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pump and automated delivery** improve control and reduce hypoglycaemia for many children, but hybrid systems still need meal announcement, pre-meal boluses and carbohydrate counting. Pump failure rapidly causes ketosis because no long-acting insulin depot exists; correction by injection, set change, fluids and ketone monitoring are urgent. Backup pens and written failure plans are mandatory.",
+   "say": "Pump and automated delivery improve control and reduce hypoglycaemia for many children, but hybrid systems still need meal announcement, pre-meal boluses and carbohydrate counting. Pump failure rapidly causes ketosis because no long-acting insulin depot exists; correction by injection, set change, fluids and ketone monitoring are urgent. Backup pens and written failure plans are mandatory.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Automation",
+     "points": [
+      "Adjusts basal, meals still need bolus",
+      "Ketosis risk, inject correction"
+     ]
+    },
+    "right": {
+     "title": "Backup",
+     "points": [
+      "Pens, ketone strips, written plan"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Staging and immunotherapy** reframe type 1 diabetes. Multiple autoantibodies with normoglycaemia is stage 1, dysglycaemia stage 2 and clinical diabetes stage 3. Disease-modifying therapy can delay progression in selected individuals in some jurisdictions, but none cure established disease or replace insulin. Family screening needs psychological and ethical counselling.",
+   "say": "Staging and immunotherapy reframe type 1 diabetes. Multiple autoantibodies with normoglycaemia is stage 1, dysglycaemia stage 2 and clinical diabetes stage 3. Disease-modifying therapy can delay progression in selected individuals in some jurisdictions, but none cure established disease or replace insulin. Family screening needs psychological and ethical counselling.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Stage 1",
+      "Multiple antibodies, normal glucose"
+     ],
+     [
+      "Stage 2",
+      "Dysglycaemia before symptoms"
+     ],
+     [
+      "Therapy",
+      "Delay possible, cure not established"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Adolescent realities** include school plans, driving and hypoglycaemia law, alcohol-related delayed hypoglycaemia, eating disorders with insulin omission, contraception and pregnancy planning, and structured transition to adult care. Technology continuity, complication screening, mental-health support and autonomy with safety nets prevent disengagement and ketoacidosis during transfer.",
+   "say": "Adolescent realities include school plans, driving and hypoglycaemia law, alcohol-related delayed hypoglycaemia, eating disorders with insulin omission, contraception and pregnancy planning, and structured transition to adult care. Technology continuity, complication screening, mental-health support and autonomy with safety nets prevent disengagement and ketoacidosis during transfer.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "School and driving"
+     },
+     {
+      "id": "b",
+      "label": "Alcohol and eating disorders"
+     },
+     {
+      "id": "c",
+      "label": "Transition"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** classification is treatment. GCK-MODY usually needs no drug, HNF1A-MODY is sulfonylurea sensitive, potassium-channel neonatal diabetes may transfer from insulin, and cystic fibrosis-related diabetes is missed by HbA1c alone. Closed-loop technology still needs meal boluses and pump-failure plans, while staging and transition care shape long-term safety. Use growth charts, pubertal staging, targeted investigations and guideline-based referral thresholds together, and revisit the diagnosis if tempo, treatment response or family history does not fit the initial formulation.",
+   "say": "Exam synthesis: classification is treatment. GCK-MODY usually needs no drug, HNF1A-MODY is sulfonylurea sensitive, potassium-channel neonatal diabetes may transfer from insulin, and cystic fibrosis-related diabetes is missed by HbA1c alone. Closed-loop technology still needs meal boluses and pump-failure plans, while staging and transition care shape long-term safety. Use growth charts, pubertal staging, targeted investigations and guideline-based referral thresholds together, and revisit the diagnosis if tempo, treatment response or family history does not fit the initial formulation.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "GCK",
+     "points": [
+      "Usually no drug",
+      "Sulfonylurea sensitivity"
+     ]
+    },
+    "right": {
+     "title": "Closed loop",
+     "points": [
+      "Meal bolus and failure plan still needed"
+     ]
+    }
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ISPAD monogenic diabetes guideline",
+  "ISPAD diabetes technology guideline",
+  "ADA Standards of Care youth diabetes guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

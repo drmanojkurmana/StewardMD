@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "gmh-psychopharmacology",
+ "subject": "ss-geriatric-mental-health",
+ "title": "Psychopharmacology and deprescribing in older adults",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Ageing pharmacology** combines reduced renal and hepatic clearance, increased brain sensitivity, lower body water, polypharmacy and frailty. Standard adult doses often overdose older adults. Start low, go slow, change one drug at a time, monitor blood pressure, cognition, falls, electrolytes and renal function, and record indication, target, review date and stopping plan for every psychotropic prescribed. Remember reduced clearance: Drug accumulation.",
+   "say": "Ageing pharmacology combines reduced renal and hepatic clearance, increased brain sensitivity, lower body water, polypharmacy and frailty. Standard adult doses often overdose older adults. Start low, go slow, change one drug at a time, monitor blood pressure, cognition, falls, electrolytes and renal function, and record indication, target, review date and stopping plan for every psychotropic prescribed. Remember reduced clearance: Drug accumulation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Change",
+     "Effect"
+    ],
+    "rows": [
+     [
+      "Reduced clearance",
+      "Drug accumulation"
+     ],
+     [
+      "Brain sensitivity",
+      "Sedation, confusion"
+     ],
+     [
+      "Polypharmacy",
+      "Interactions, falls"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Anticholinergic burden** from tricyclics, paroxetine, oxybutynin, diphenhydramine and some antipsychotics causes confusion, delirium, constipation, retention, dry mouth, blurred vision and falls, and is linked to dementia risk. Score total burden, stop or switch culprits, treat bowel and bladder effects and choose less anticholinergic alternatives, especially in dementia, glaucoma and prostatic obstruction. Remember retention, constipation: Paroxetine, diphenhydramine.",
+   "say": "Anticholinergic burden from tricyclics, paroxetine, oxybutynin, diphenhydramine and some antipsychotics causes confusion, delirium, constipation, retention, dry mouth, blurred vision and falls, and is linked to dementia risk. Score total burden, stop or switch culprits, treat bowel and bladder effects and choose less anticholinergic alternatives, especially in dementia, glaucoma and prostatic obstruction. Remember retention, constipation: Paroxetine, diphenhydramine.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Effect",
+     "Drug examples"
+    ],
+    "rows": [
+     [
+      "Confusion, delirium",
+      "Amitriptyline, oxybutynin"
+     ],
+     [
+      "Retention, constipation",
+      "Paroxetine, diphenhydramine"
+     ],
+     [
+      "Falls",
+      "Cumulative burden"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Sedative burden** from benzodiazepines, Z-drugs, pregabalin, opioids and sedating antipsychotics causes falls, fractures, cognitive impairment, respiratory depression and dependence. Taper gradually with CBT for insomnia and anxiety, pain rehabilitation and alcohol reduction. Antipsychotics are not sleeping tablets, and combining sedatives in COPD or sleep apnoea is particularly dangerous. Remember pregabalin plus opioid: Respiratory depression.",
+   "say": "Sedative burden from benzodiazepines, Z-drugs, pregabalin, opioids and sedating antipsychotics causes falls, fractures, cognitive impairment, respiratory depression and dependence. Taper gradually with CBT for insomnia and anxiety, pain rehabilitation and alcohol reduction. Antipsychotics are not sleeping tablets, and combining sedatives in COPD or sleep apnoea is particularly dangerous. Remember pregabalin plus opioid: Respiratory depression.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Sedative",
+     "Main harm"
+    ],
+    "rows": [
+     [
+      "Benzodiazepine",
+      "Dependence, falls"
+     ],
+     [
+      "Z-drug",
+      "Cognition, fracture"
+     ],
+     [
+      "Pregabalin plus opioid",
+      "Respiratory depression"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Key interactions** include SSRI with NSAID or anticoagulant bleeding, SSRI with tramadol or MAO inhibitors causing serotonin syndrome, lithium with NSAIDs, ACE inhibitors, ARBs and thiazides causing toxicity, carbamazepine enzyme induction and SIADH, and valproate raising lamotrigine levels and rash risk. Pharmacy review before every new psychotropic prevents most predictable harm. Remember ssri plus nsaid: GI bleeding.",
+   "say": "Key interactions include SSRI with NSAID or anticoagulant bleeding, SSRI with tramadol or MAO inhibitors causing serotonin syndrome, lithium with NSAIDs, ACE inhibitors, ARBs and thiazides causing toxicity, carbamazepine enzyme induction and SIADH, and valproate raising lamotrigine levels and rash risk. Pharmacy review before every new psychotropic prevents most predictable harm. Remember ssri plus nsaid: GI bleeding.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Combination",
+     "Result"
+    ],
+    "rows": [
+     [
+      "SSRI plus NSAID",
+      "GI bleeding"
+     ],
+     [
+      "SSRI plus tramadol",
+      "Serotonin syndrome"
+     ],
+     [
+      "Lithium plus thiazide",
+      "Lithium toxicity"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cardiac and metabolic monitoring** covers QT prolongation from citalopram, haloperidol, methadone and combinations, orthostasis from alpha-blocking drugs, and weight, glucose and lipids from olanzapine, quetiapine, mirtazapine and valproate. Correct potassium and magnesium, check ECG when QTc risk accumulates, measure lying-standing blood pressure and review falls and bone health regularly. Remember orthostasis: Lying-standing BP.",
+   "say": "Cardiac and metabolic monitoring covers QT prolongation from citalopram, haloperidol, methadone and combinations, orthostasis from alpha-blocking drugs, and weight, glucose and lipids from olanzapine, quetiapine, mirtazapine and valproate. Correct potassium and magnesium, check ECG when QTc risk accumulates, measure lying-standing blood pressure and review falls and bone health regularly. Remember orthostasis: Lying-standing BP.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Risk",
+     "Monitor"
+    ],
+    "rows": [
+     [
+      "QT prolongation",
+      "ECG, electrolytes"
+     ],
+     [
+      "Orthostasis",
+      "Lying-standing BP"
+     ],
+     [
+      "Metabolic syndrome",
+      "Weight, HbA1c, lipids"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Deprescribing** starts with indication, benefit, harm, patient priorities and withdrawal risk. Taper benzodiazepines, hypnotics, antipsychotics in dementia and antidepressants gradually, monitor relapse and withdrawal, and replace drugs with psychological, physical and social treatments where possible. Structured medication review with pharmacists reduces adverse drug admissions in polypharmacy and frailty.",
+   "say": "Deprescribing starts with indication, benefit, harm, patient priorities and withdrawal risk. Taper benzodiazepines, hypnotics, antipsychotics in dementia and antidepressants gradually, monitor relapse and withdrawal, and replace drugs with psychological, physical and social treatments where possible. Structured medication review with pharmacists reduces adverse drug admissions in polypharmacy and frailty.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Step",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Review indication",
+      "Stop if absent"
+     ],
+     [
+      "Assess harm",
+      "Falls, cognition, BP"
+     ],
+     [
+      "Taper",
+      "Slow, monitored"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Renal and hepatic dosing** requires eGFR-based adjustment for lithium, pregabalin, many antidepressants and antipsychotics, and caution with valproate in liver disease and thrombocytopenia. Low body weight, dehydration and acute illness rapidly change drug handling, so sick-day rules, hydration advice and early blood tests during illness prevent toxicity in older adults.",
+   "say": "Renal and hepatic dosing requires eGFR-based adjustment for lithium, pregabalin, many antidepressants and antipsychotics, and caution with valproate in liver disease and thrombocytopenia. Low body weight, dehydration and acute illness rapidly change drug handling, so sick-day rules, hydration advice and early blood tests during illness prevent toxicity in older adults.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Organ",
+     "Drugs"
+    ],
+    "rows": [
+     [
+      "Kidney",
+      "Lithium, pregabalin"
+     ],
+     [
+      "Liver",
+      "Valproate, carbamazepine"
+     ],
+     [
+      "Acute illness",
+      "Sick-day review"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Prescribing governance** documents diagnosis, target symptoms, consent or best-interests process, baseline monitoring, review date and deprescribing plan. Avoid prescribing cascades where adverse effects are treated with more drugs. Involve patients, families, pharmacists and specialists, simplify regimens to match capacity, and measure function, falls and quality of life, not only symptom scores. Before adding any psychotropic, list every prescribed, over-the-counter, herbal and as-needed medicine, calculate anticholinergic and sedative burden, check renal function, electrolytes, ECG, blood pressure lying and standing, falls, cognition and driving.",
+   "say": "Prescribing governance documents diagnosis, target symptoms, consent or best-interests process, baseline monitoring, review date and deprescribing plan. Avoid prescribing cascades where adverse effects are treated with more drugs. Involve patients, families, pharmacists and specialists, simplify regimens to match capacity, and measure function, falls and quality of life, not only symptom scores. Before adding any psychotropic, list every prescribed, over-the-counter, herbal and as-needed medicine, calculate anticholinergic and sedative burden, check renal function, electrolytes, ECG, blood pressure lying and standing, falls, cognition and driving.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Record",
+     "Why"
+    ],
+    "rows": [
+     [
+      "Indication, target",
+      "Benefit assessment"
+     ],
+     [
+      "Monitoring",
+      "Early harm detection"
+     ],
+     [
+      "Review date",
+      "Deprescribing prompt"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "British National Formulary prescribing in older adults",
+  "American Geriatrics Society Beers Criteria",
+  "NICE NG5 Medicines optimisation"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

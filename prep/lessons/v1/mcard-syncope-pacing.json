@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "mcard-syncope-pacing",
+ "subject": "mrcp-cardiology",
+ "title": "Syncope, bradycardia and pacing",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Syncope** is transient loss of consciousness from cerebral hypoperfusion with rapid onset, short duration and spontaneous recovery. History distinguishes reflex vasovagal or carotid sinus, orthostatic hypotension, cardiac arrhythmia or structural obstruction and mimics such as epilepsy, hypoglycaemia and psychogenic pseudosyncope. Prodrome, triggers, posture, exertion, palpitations, chest pain, family sudden death, medicines, ECG and lying-standing blood pressure stratify risk. Remember vasovagal: Standing, heat, nausea, sweating, pallor.",
+   "say": "Syncope is transient loss of consciousness from cerebral hypoperfusion with rapid onset, short duration and spontaneous recovery. History distinguishes reflex vasovagal or carotid sinus, orthostatic hypotension, cardiac arrhythmia or structural obstruction and mimics such as epilepsy, hypoglycaemia and psychogenic pseudosyncope. Prodrome, triggers, posture, exertion, palpitations, chest pain, family sudden death, medicines, ECG and lying-standing blood pressure stratify risk. Remember vasovagal: Standing, heat, nausea, sweating, pallor.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Type",
+     "Clue"
+    ],
+    "rows": [
+     [
+      "Vasovagal",
+      "Standing, heat, nausea, sweating, pallor"
+     ],
+     [
+      "Orthostatic",
+      "Standing, drug culprits, BP fall"
+     ],
+     [
+      "Cardiac",
+      "Exertion, no prodrome, palpitations, abnormal ECG"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cardiac syncope red flags** include exertional or supine syncope, palpitations, chest pain, breathlessness, murmur, heart failure, abnormal ECG conduction or repolarisation, family sudden death and syncope while driving. Urgent cardiology, rhythm monitoring, echocardiography, driving cessation and licensing notification protect patient and public while intermittent arrhythmia or structural disease is investigated. Remember bifascicular block, abrupt syncope: Loop recorder, EP assessment.",
+   "say": "Cardiac syncope red flags include exertional or supine syncope, palpitations, chest pain, breathlessness, murmur, heart failure, abnormal ECG conduction or repolarisation, family sudden death and syncope while driving. Urgent cardiology, rhythm monitoring, echocardiography, driving cessation and licensing notification protect patient and public while intermittent arrhythmia or structural disease is investigated. Remember bifascicular block, abrupt syncope: Loop recorder, EP assessment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Red flag",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Exertional syncope",
+      "Urgent cardiology, echo"
+     ],
+     [
+      "Bifascicular block, abrupt syncope",
+      "Loop recorder, EP assessment"
+     ],
+     [
+      "Syncope driving",
+      "Stop driving, notify authority"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Bradycardia pacing indications** include symptomatic sinus node dysfunction, Mobitz II, high-grade and complete AV block, alternating bundle branch block and selected cardioinhibitory reflex syncope with documented asystole and injury. Dual-chamber rate-responsive pacing preserves AV synchrony in sinus node disease; ventricular-only pacing risks pacemaker syndrome. Athletic vagal bradycardia without symptoms needs no pacing. Remember heart failure wide lbbb: CRT with or without defibrillator.",
+   "say": "Bradycardia pacing indications include symptomatic sinus node dysfunction, Mobitz II, high-grade and complete AV block, alternating bundle branch block and selected cardioinhibitory reflex syncope with documented asystole and injury. Dual-chamber rate-responsive pacing preserves AV synchrony in sinus node disease; ventricular-only pacing risks pacemaker syndrome. Athletic vagal bradycardia without symptoms needs no pacing. Remember heart failure wide lbbb: CRT with or without defibrillator.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Indication",
+     "Device"
+    ],
+    "rows": [
+     [
+      "Sinus node dysfunction",
+      "Dual-chamber rate-responsive"
+     ],
+     [
+      "Complete heart block",
+      "Dual-chamber pacing assessment"
+     ],
+     [
+      "Heart failure wide LBBB",
+      "CRT with or without defibrillator"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pacemaker complications** include lead displacement failure to capture or sense, infection with pocket inflammation and bacteraemia, haematoma, pneumothorax, tricuspid regurgitation, pacemaker syndrome and battery depletion. Fever, pocket pain, syncope, spikes without capture or S. aureus bacteraemia need urgent device interrogation, cultures, echocardiography, cardiology and extraction assessment for infection.",
+   "say": "Pacemaker complications include lead displacement failure to capture or sense, infection with pocket inflammation and bacteraemia, haematoma, pneumothorax, tricuspid regurgitation, pacemaker syndrome and battery depletion. Fever, pocket pain, syncope, spikes without capture or S. aureus bacteraemia need urgent device interrogation, cultures, echocardiography, cardiology and extraction assessment for infection.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Complication",
+     "Clue"
+    ],
+    "rows": [
+     [
+      "Failure to capture",
+      "Spikes without depolarisation"
+     ],
+     [
+      "Device infection",
+      "Pocket erythema, bacteraemia, vegetation"
+     ],
+     [
+      "Pacemaker syndrome",
+      "Hypotension, cannon A waves, AV dyssynchrony"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Inherited arrhythmia syncope** includes long QT triggered by swimming, exercise, auditory stimuli or drugs; Brugada nocturnal syncope with type 1 ECG; catecholaminergic polymorphic VT exertional syncope; and WPW pre-excited AF. Stop QT and sodium-blocking culprits, correct electrolytes, beta-blocker, genetics, family screening, exercise advice, ablation or ICD assessment by syndrome and risk.",
+   "say": "Inherited arrhythmia syncope includes long QT triggered by swimming, exercise, auditory stimuli or drugs; Brugada nocturnal syncope with type 1 ECG; catecholaminergic polymorphic VT exertional syncope; and WPW pre-excited AF. Stop QT and sodium-blocking culprits, correct electrolytes, beta-blocker, genetics, family screening, exercise advice, ablation or ICD assessment by syndrome and risk.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Syndrome",
+     "Trigger or ECG"
+    ],
+    "rows": [
+     [
+      "Long QT",
+      "Swimming, QTc prolongation, family death"
+     ],
+     [
+      "Brugada",
+      "Nocturnal syncope, type 1 V1-V3 pattern"
+     ],
+     [
+      "WPW",
+      "Delta wave, short PR, rapid tachycardia"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Structural syncope** from severe aortic stenosis, hypertrophic cardiomyopathy, pulmonary hypertension, tamponade or prosthetic valve dysfunction presents exertional dyspnoea, chest pain, murmur, loud P2 or heart failure. Echocardiography, activity restriction, vasodilator caution in fixed obstruction, valve replacement, pulmonary hypertension centre or cardiomyopathy risk stratification treat cause rather than pacing reflex pathways.",
+   "say": "Structural syncope from severe aortic stenosis, hypertrophic cardiomyopathy, pulmonary hypertension, tamponade or prosthetic valve dysfunction presents exertional dyspnoea, chest pain, murmur, loud P2 or heart failure. Echocardiography, activity restriction, vasodilator caution in fixed obstruction, valve replacement, pulmonary hypertension centre or cardiomyopathy risk stratification treat cause rather than pacing reflex pathways.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Lesion",
+     "Syncope mechanism"
+    ],
+    "rows": [
+     [
+      "Severe aortic stenosis",
+      "Fixed outflow obstruction on exertion"
+     ],
+     [
+      "Pulmonary hypertension",
+      "Right ventricular output failure"
+     ],
+     [
+      "Hypertrophic cardiomyopathy",
+      "Obstruction, arrhythmia, ischaemia"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Orthostatic and reflex treatment** reviews culprit drugs, hydration, salt where appropriate, compression stockings, counter-pressure manoeuvres, head-up sleep, falls assessment and midodrine or fludrocortisone in selected autonomic failure balancing supine hypertension. Education, trigger avoidance and driving advice reduce injury; pacing is selective for documented cardioinhibitory recurrent injurious syncope.",
+   "say": "Orthostatic and reflex treatment reviews culprit drugs, hydration, salt where appropriate, compression stockings, counter-pressure manoeuvres, head-up sleep, falls assessment and midodrine or fludrocortisone in selected autonomic failure balancing supine hypertension. Education, trigger avoidance and driving advice reduce injury; pacing is selective for documented cardioinhibitory recurrent injurious syncope.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Mechanism",
+     "Treatment"
+    ],
+    "rows": [
+     [
+      "Vasovagal",
+      "Education, hydration, counter-manoeuvres"
+     ],
+     [
+      "Orthostatic drugs",
+      "Medication review, falls plan"
+     ],
+     [
+      "Autonomic failure",
+      "Compression, midodrine assessment"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Driving and safety** after syncope depend on cause, prodrome, recurrence, treatment and jurisdiction rules. Unexplained, cardiac, exertional or driving syncope requires cessation and notification until specialist assessment and treatment criteria met. Document advice, involve family, assess falls, fractures, occupation, heights, swimming and machinery risks, and arrange follow-up rhythm monitoring where episodes remain unexplained. Document syncope phenotype, triggers, prodrome, injuries, driving occupation risks, ECG conduction and repolarisation, orthostatic vitals, medicines, echo findings, rhythm monitoring result and treatment decision in a shared plan.",
+   "say": "Driving and safety after syncope depend on cause, prodrome, recurrence, treatment and jurisdiction rules. Unexplained, cardiac, exertional or driving syncope requires cessation and notification until specialist assessment and treatment criteria met. Document advice, involve family, assess falls, fractures, occupation, heights, swimming and machinery risks, and arrange follow-up rhythm monitoring where episodes remain unexplained. Document syncope phenotype, triggers, prodrome, injuries, driving occupation risks, ECG conduction and repolarisation, orthostatic vitals, medicines, echo findings, rhythm monitoring result and treatment decision in a shared plan.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Situation",
+     "Advice"
+    ],
+    "rows": [
+     [
+      "Unexplained driving syncope",
+      "Stop, notify, investigate"
+     ],
+     [
+      "Treated vasovagal with prodrome",
+      "Jurisdiction-specific restriction"
+     ],
+     [
+      "Pacemaker implanted",
+      "Resume after device check and rules"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESC Guidelines for diagnosis and management of syncope",
+  "ESC Guidelines on cardiac pacing and cardiac resynchronisation therapy",
+  "NICE CG109 Transient loss of consciousness guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

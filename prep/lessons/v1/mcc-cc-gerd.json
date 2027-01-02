@@ -1,0 +1,196 @@
+{
+ "v": 1,
+ "module": "mcc-cc-gerd",
+ "subject": "mcc-chronic-care",
+ "title": "GERD and Dyspepsia: Reflux, Ulcer and Alarm Features",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Gastro-oesophageal reflux disease** causes heartburn and regurgitation, worse lying flat, bending or after late large meals, sometimes chronic cough, hoarseness, dental erosion or asthma worsening. Obesity, hiatus hernia, pregnancy, smoking, alcohol and medicines relaxing the lower oesophageal sphincter contribute. Typical symptoms without alarm features can be treated empirically.",
+   "say": "Gastro-oesophageal reflux disease causes heartburn and regurgitation, worse lying flat, bending or after late large meals, sometimes chronic cough, hoarseness, dental erosion or asthma worsening. Obesity, hiatus hernia, pregnancy, smoking, alcohol and medicines relaxing the lower oesophageal sphincter contribute. Typical symptoms without alarm features can be treated empirically.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Typical",
+      "Heartburn, regurgitation"
+     ],
+     [
+      "Triggers",
+      "Late meals, lying flat, obesity"
+     ],
+     [
+      "Extra-oesophageal",
+      "Cough, hoarseness, dental erosion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Alarm features** change everything: progressive dysphagia, odynophagia, weight loss, iron-deficiency anaemia, persistent vomiting, haematemesis, melaena or epigastric mass need urgent endoscopy. Dysphagia to solids and liquids from the start suggests motility disorder such as achalasia, while intermittent solid-food impaction with atopy suggests eosinophilic oesophagitis.",
+   "say": "Alarm features change everything: progressive dysphagia, odynophagia, weight loss, iron-deficiency anaemia, persistent vomiting, haematemesis, melaena or epigastric mass need urgent endoscopy. Dysphagia to solids and liquids from the start suggests motility disorder such as achalasia, while intermittent solid-food impaction with atopy suggests eosinophilic oesophagitis.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Alarm feature present",
+     "Urgent endoscopy",
+     "Biopsy and staging",
+     "Treat cause found"
+    ]
+   }
+  },
+  {
+   "tx": "**Lifestyle therapy** includes weight loss, smaller earlier evening meals, head-of-bed elevation for nocturnal symptoms, smoking cessation, alcohol reduction and reviewing NSAIDs, calcium-channel blockers, nitrates and anticholinergics. Trigger foods vary individually; blanket prohibitions harm nutrition and adherence. Alginates after meals and at bedtime help postprandial and nocturnal breakthrough.",
+   "say": "Lifestyle therapy includes weight loss, smaller earlier evening meals, head-of-bed elevation for nocturnal symptoms, smoking cessation, alcohol reduction and reviewing NSAIDs, calcium-channel blockers, nitrates and anticholinergics. Trigger foods vary individually; blanket prohibitions harm nutrition and adherence. Alginates after meals and at bedtime help postprandial and nocturnal breakthrough.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Weight",
+      "Central obesity reduction"
+     ],
+     [
+      "Meals",
+      "Smaller, earlier, upright after"
+     ],
+     [
+      "Review",
+      "NSAIDs and sphincter relaxants"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Proton pump inhibitors** heal erosive oesophagitis and control acid symptoms best taken thirty to sixty minutes before meals. Use time-limited trial, then step down to lowest effective or on-demand dose where no Barrett oesophagus, severe oesophagitis or high bleeding risk mandates maintenance. Long-term review covers magnesium, B12, bone, kidney and infection associations.",
+   "say": "Proton pump inhibitors heal erosive oesophagitis and control acid symptoms best taken thirty to sixty minutes before meals. Use time-limited trial, then step down to lowest effective or on-demand dose where no Barrett oesophagus, severe oesophagitis or high bleeding risk mandates maintenance. Long-term review covers magnesium, B12, bone, kidney and infection associations.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "PPI before meal",
+     "Assess response",
+     "Step down if possible",
+     "Review long-term harms"
+    ]
+   }
+  },
+  {
+   "tx": "**Refractory reflux** first checks adherence, timing, dose, meal pattern, weight and alternative diagnoses: functional heartburn, reflux hypersensitivity, eosinophilic oesophagitis, gastroparesis, biliary or cardiac pain. Ambulatory pH-impedance monitoring distinguishes acid, non-acid and functional mechanisms before antireflux surgery, which needs objective reflux evidence and motility assessment.",
+   "say": "Refractory reflux first checks adherence, timing, dose, meal pattern, weight and alternative diagnoses: functional heartburn, reflux hypersensitivity, eosinophilic oesophagitis, gastroparesis, biliary or cardiac pain. Ambulatory pH-impedance monitoring distinguishes acid, non-acid and functional mechanisms before antireflux surgery, which needs objective reflux evidence and motility assessment.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "True reflux",
+     "points": [
+      "Acid exposure abnormal",
+      "Surgery may help"
+     ]
+    },
+    "right": {
+     "title": "Functional heartburn",
+     "points": [
+      "Normal acid exposure",
+      "Neuromodulator, brain-gut therapy"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Barrett oesophagus** is intestinal metaplasia replacing squamous epithelium after chronic reflux, premalignant for adenocarcinoma. Non-dysplastic disease needs surveillance endoscopy, reflux control, smoking cessation and weight management; dysplasia prompts endoscopic eradication therapy. Absolute annual cancer risk is low but real, so alarm symptoms between surveillance visits need prompt review.",
+   "say": "Barrett oesophagus is intestinal metaplasia replacing squamous epithelium after chronic reflux, premalignant for adenocarcinoma. Non-dysplastic disease needs surveillance endoscopy, reflux control, smoking cessation and weight management; dysplasia prompts endoscopic eradication therapy. Absolute annual cancer risk is low but real, so alarm symptoms between surveillance visits need prompt review.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Barrett",
+      "Intestinal metaplasia"
+     ],
+     [
+      "Surveillance",
+      "Endoscopy with biopsies"
+     ],
+     [
+      "Dysplasia",
+      "Endoscopic eradication pathway"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Dyspepsia** is epigastric pain or burning, postprandial fullness or early satiety. Without alarm features, test and treat Helicobacter pylori, review NSAIDs and alcohol, and trial acid suppression. Eradication regimens follow local resistance and allergy, with confirmation testing after therapy. Functional dyspepsia persists despite normal endoscopy and needs brain-gut explanation and neuromodulator options.",
+   "say": "Dyspepsia is epigastric pain or burning, postprandial fullness or early satiety. Without alarm features, test and treat Helicobacter pylori, review NSAIDs and alcohol, and trial acid suppression. Eradication regimens follow local resistance and allergy, with confirmation testing after therapy. Functional dyspepsia persists despite normal endoscopy and needs brain-gut explanation and neuromodulator options.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Test H. pylori",
+     "Eradicate if positive",
+     "Confirm cure",
+     "Functional care if persistent"
+    ]
+   }
+  },
+  {
+   "tx": "**Peptic ulcer** pain may be epigastric, nocturnal or food-related, but complications define urgency: bleeding with haematemesis or melaena, perforation with peritonism, gastric outlet obstruction with vomiting. Resuscitate, risk stratify, urgent endoscopy for bleeding, high-dose acid suppression after haemostasis, H. pylori eradication and NSAID review prevent recurrence.",
+   "say": "Peptic ulcer pain may be epigastric, nocturnal or food-related, but complications define urgency: bleeding with haematemesis or melaena, perforation with peritonism, gastric outlet obstruction with vomiting. Resuscitate, risk stratify, urgent endoscopy for bleeding, high-dose acid suppression after haemostasis, H. pylori eradication and NSAID review prevent recurrence.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Bleed",
+      "Resuscitate, urgent endoscopy"
+     ],
+     [
+      "Perforation",
+      "Peritonism, surgical emergency"
+     ],
+     [
+      "Prevention",
+      "Eradicate H. pylori, review NSAIDs"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** typical heartburn without alarm features earns lifestyle measures and time-limited acid suppression, while dysphagia, weight loss, anaemia, persistent vomiting or bleeding mandates urgent endoscopy. Barrett oesophagus needs surveillance and dysplasia eradication, refractory symptoms need adherence and timing checks before pH-impedance testing and surgery decisions. Dyspepsia without alarms is test-and-treat Helicobacter pylori, confirm eradication, review NSAIDs, then functional brain-gut care where investigation normal. Ulcer bleeding, perforation and outlet obstruction are emergencies where resuscitation and source control precede long-term prevention with eradication and gastroprotection review.",
+   "say": "Exam synthesis: typical heartburn without alarm features earns lifestyle measures and time-limited acid suppression, while dysphagia, weight loss, anaemia, persistent vomiting or bleeding mandates urgent endoscopy. Barrett oesophagus needs surveillance and dysplasia eradication, refractory symptoms need adherence and timing checks before pH-impedance testing and surgery decisions. Dyspepsia without alarms is test-and-treat Helicobacter pylori, confirm eradication, review NSAIDs, then functional brain-gut care where investigation normal. Ulcer bleeding, perforation and outlet obstruction are emergencies where resuscitation and source control precede long-term prevention with eradication and gastroprotection review.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Alarm check",
+     "Endoscopy if indicated",
+     "Treat reflux or ulcer cause",
+     "Step down and surveil"
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ACG Guideline for the Diagnosis and Management of Gastroesophageal Reflux Disease",
+  "ACG Clinical Guideline: Treatment of Helicobacter pylori Infection",
+  "NICE Guideline NG12: Suspected cancer recognition and referral"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

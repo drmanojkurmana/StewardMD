@@ -1,0 +1,251 @@
+{
+ "v": 1,
+ "module": "pen-pituitary-hypothalamic",
+ "subject": "ss-paediatric-endocrinology",
+ "title": "Pituitary and Hypothalamic Disorders",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Pituitary hormones** include growth hormone, TSH, ACTH, LH, FSH and prolactin from the anterior pituitary, with ADH and oxytocin released from the posterior pituitary after hypothalamic synthesis. Deficit patterns localise disease and predict emergencies: ACTH deficiency threatens circulation and glucose, ADH deficiency threatens sodium and water balance, gonadotropin deficiency affects puberty and fertility.",
+   "say": "Pituitary hormones include growth hormone, TSH, ACTH, LH, FSH and prolactin from the anterior pituitary, with ADH and oxytocin released from the posterior pituitary after hypothalamic synthesis. Deficit patterns localise disease and predict emergencies: ACTH deficiency threatens circulation and glucose, ADH deficiency threatens sodium and water balance, gonadotropin deficiency affects puberty and fertility.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Anterior",
+      "GH, TSH, ACTH, LH, FSH, prolactin"
+     ],
+     [
+      "Posterior",
+      "ADH release, water balance"
+     ],
+     [
+      "Emergency",
+      "ACTH and ADH deficits first"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Replacement order** is safety-critical. Hydrocortisone precedes levothyroxine when ACTH deficiency is possible, because thyroid hormone increases cortisol clearance and can precipitate adrenal crisis. Growth hormone can unmask thyroid or adrenal insufficiency. Stress-dose education, emergency identification and illness plans accompany every diagnosis of ACTH deficiency.",
+   "say": "Replacement order is safety-critical. Hydrocortisone precedes levothyroxine when ACTH deficiency is possible, because thyroid hormone increases cortisol clearance and can precipitate adrenal crisis. Growth hormone can unmask thyroid or adrenal insufficiency. Stress-dose education, emergency identification and illness plans accompany every diagnosis of ACTH deficiency.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "First"
+     },
+     {
+      "id": "b",
+      "label": "Then"
+     },
+     {
+      "id": "c",
+      "label": "Always"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Congenital hypopituitarism** may present with hypoglycaemia, prolonged jaundice, micropenis, central hypothyroidism or septo-optic dysplasia with optic nerve hypoplasia. MRI may show stalk interruption, ectopic posterior pituitary and anterior hypoplasia. Transcription-factor genetics such as PROP1 cause evolving combined deficits, so surveillance continues even when initial testing is incomplete.",
+   "say": "Congenital hypopituitarism may present with hypoglycaemia, prolonged jaundice, micropenis, central hypothyroidism or septo-optic dysplasia with optic nerve hypoplasia. MRI may show stalk interruption, ectopic posterior pituitary and anterior hypoplasia. Transcription-factor genetics such as PROP1 cause evolving combined deficits, so surveillance continues even when initial testing is incomplete.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Newborn clues",
+     "points": [
+      "Hypoglycaemia, micropenis, jaundice",
+      "Stalk interruption triad"
+     ]
+    },
+    "right": {
+     "title": "Genetics",
+     "points": [
+      "PROP1 and evolving deficits"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Craniopharyngioma** is a suprasellar tumour of childhood causing growth failure, visual loss, diabetes insipidus, hypopituitarism and hypothalamic obesity. Treatment balances tumour control against hypothalamic damage from surgery or radiotherapy. Lifelong endocrine, visual, metabolic, sleep and neurocognitive follow-up is required, because deficits and obesity evolve after initial therapy.",
+   "say": "Craniopharyngioma is a suprasellar tumour of childhood causing growth failure, visual loss, diabetes insipidus, hypopituitarism and hypothalamic obesity. Treatment balances tumour control against hypothalamic damage from surgery or radiotherapy. Lifelong endocrine, visual, metabolic, sleep and neurocognitive follow-up is required, because deficits and obesity evolve after initial therapy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Presentation",
+      "Growth failure, vision, DI"
+     ],
+     [
+      "Treatment",
+      "Control tumour, protect hypothalamus"
+     ],
+     [
+      "Follow-up",
+      "Lifelong multidisciplinary care"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Prolactinoma** causes galactorrhoea, amenorrhoea or delayed puberty, hypogonadism and visual compromise when macroadenoma compresses the chiasm. Dopamine agonists usually shrink tumour and restore gonadal function, reserving surgery for resistance, intolerance, apoplexy or urgent visual threat. Drugs, pregnancy, hypothyroidism and macroprolactin are excluded before attributing hyperprolactinaemia to adenoma.",
+   "say": "Prolactinoma causes galactorrhoea, amenorrhoea or delayed puberty, hypogonadism and visual compromise when macroadenoma compresses the chiasm. Dopamine agonists usually shrink tumour and restore gonadal function, reserving surgery for resistance, intolerance, apoplexy or urgent visual threat. Drugs, pregnancy, hypothyroidism and macroprolactin are excluded before attributing hyperprolactinaemia to adenoma.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Symptoms"
+     },
+     {
+      "id": "b",
+      "label": "First-line"
+     },
+     {
+      "id": "c",
+      "label": "Exclude"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cushing disease and TSH adenoma** are functioning pituitary tumours with systemic signatures. Cushing disease gives ACTH-dependent hypercortisolism with growth failure in older children; TSH adenoma gives central hyperthyroidism with high thyroid hormones and non-suppressed TSH. Pituitary hyperplasia from severe primary hypothyroidism mimics adenoma and regresses with levothyroxine.",
+   "say": "Cushing disease and TSH adenoma are functioning pituitary tumours with systemic signatures. Cushing disease gives ACTH-dependent hypercortisolism with growth failure in older children; TSH adenoma gives central hyperthyroidism with high thyroid hormones and non-suppressed TSH. Pituitary hyperplasia from severe primary hypothyroidism mimics adenoma and regresses with levothyroxine.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Cushing disease",
+     "points": [
+      "ACTH excess, growth failure",
+      "Central hyperthyroidism"
+     ]
+    },
+    "right": {
+     "title": "Hyperplasia",
+     "points": [
+      "Severe hypothyroidism mimic"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Stalk thickening and diabetes insipidus** in a child demand aetiology evaluation. Langerhans cell histiocytosis, germinoma, infection, autoimmune hypophysitis and genetic disease can infiltrate the hypothalamic-pituitary axis, sometimes years before a mass is obvious. Tumour markers, systemic staging and biopsy of accessible lesions avoid unnecessary pituitary biopsy where possible.",
+   "say": "Stalk thickening and diabetes insipidus in a child demand aetiology evaluation. Langerhans cell histiocytosis, germinoma, infection, autoimmune hypophysitis and genetic disease can infiltrate the hypothalamic-pituitary axis, sometimes years before a mass is obvious. Tumour markers, systemic staging and biopsy of accessible lesions avoid unnecessary pituitary biopsy where possible.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "DI in child",
+      "Find the cause"
+     ],
+     [
+      "Causes",
+      "LCH, germinoma, infection, autoimmunity"
+     ],
+     [
+      "Assess",
+      "Markers, staging, accessible biopsy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hypothalamic obesity and apoplexy** show hypothalamic-pituitary vulnerability. Satiety-pathway damage causes hyperphagia, low energy expenditure and insulin resistance resistant to lifestyle advice alone. Pituitary apoplexy causes sudden headache, visual loss, ophthalmoplegia and ACTH crisis, needing stress hydrocortisone, urgent MRI and neurosurgical assessment. Specialist multidisciplinary centres improve paediatric pituitary outcomes.",
+   "say": "Hypothalamic obesity and apoplexy show hypothalamic-pituitary vulnerability. Satiety-pathway damage causes hyperphagia, low energy expenditure and insulin resistance resistant to lifestyle advice alone. Pituitary apoplexy causes sudden headache, visual loss, ophthalmoplegia and ACTH crisis, needing stress hydrocortisone, urgent MRI and neurosurgical assessment. Specialist multidisciplinary centres improve paediatric pituitary outcomes.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Hypothalamic obesity"
+     },
+     {
+      "id": "b",
+      "label": "Apoplexy"
+     },
+     {
+      "id": "c",
+      "label": "Care"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** map each deficit to its emergency and replacement order. ACTH deficiency needs hydrocortisone before levothyroxine and stress cover; ADH deficiency needs water and desmopressin balance; prolactin excess needs drug and pregnancy exclusion before adenoma assumptions. Stalk thickening with diabetes insipidus in a child is infiltrative or neoplastic until evaluated, not idiopathic by default. Use growth charts, pubertal staging, targeted investigations and guideline-based referral thresholds together, and revisit the diagnosis if tempo, treatment response or family history does not fit the initial formulation.",
+   "say": "Exam synthesis: map each deficit to its emergency and replacement order. ACTH deficiency needs hydrocortisone before levothyroxine and stress cover; ADH deficiency needs water and desmopressin balance; prolactin excess needs drug and pregnancy exclusion before adenoma assumptions. Stalk thickening with diabetes insipidus in a child is infiltrative or neoplastic until evaluated, not idiopathic by default. Use growth charts, pubertal staging, targeted investigations and guideline-based referral thresholds together, and revisit the diagnosis if tempo, treatment response or family history does not fit the initial formulation.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "ACTH deficit",
+     "points": [
+      "Hydrocortisone first, stress plan",
+      "Exclude drugs and pregnancy"
+     ]
+    },
+    "right": {
+     "title": "Stalk thickening",
+     "points": [
+      "Evaluate LCH and germinoma"
+     ]
+    }
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Endocrine Society hypopituitarism guideline",
+  "ESPE congenital hypopituitarism guidance",
+  "Endocrine Society hyperprolactinaemia guideline"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

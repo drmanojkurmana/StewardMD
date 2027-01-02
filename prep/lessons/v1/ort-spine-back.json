@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "ort-spine-back",
+ "subject": "plab-orthopaedics",
+ "title": "Back pain, disc prolapse, stenosis and cauda equina syndrome",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Red flags first.** Back pain triage excludes **cauda equina syndrome** saddle numbness, bladder or bowel dysfunction, bilateral sciatica or weakness; spinal infection fever, severe pain, IV drug use, diabetes; malignancy night pain, weight loss, cancer history, thoracic pain, weakness; fracture trauma, osteoporosis, steroid use; inflammatory disease young onset, morning stiffness, improvement exercise. Any red flag changes imaging urgency and referral pathway. Remember cauda equina: Saddle, bladder, bilateral weakness.",
+   "say": "Red flags first. Back pain triage excludes cauda equina syndrome saddle numbness, bladder or bowel dysfunction, bilateral sciatica or weakness; spinal infection fever, severe pain, IV drug use, diabetes; malignancy night pain, weight loss, cancer history, thoracic pain, weakness; fracture trauma, osteoporosis, steroid use; inflammatory disease young onset, morning stiffness, improvement exercise. Any red flag changes imaging urgency and referral pathway. Remember cauda equina: Saddle, bladder, bilateral weakness.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Cauda equina",
+      "Saddle, bladder, bilateral weakness"
+     ],
+     [
+      "Infection",
+      "Fever, severe pain, risk factors"
+     ],
+     [
+      "Malignancy",
+      "Night pain, weight loss, weakness"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Non-specific pain stays active.** Most acute back pain without red flags is non-specific, improving with staying active, exercise, heat, NSAID or paracetamol, physiotherapy advice and safety-netting, without routine imaging showing age-related changes. Bed rest, opioids, gabapentinoids and passive therapies worsen disability. Chronic pain needs graded exercise, psychological approach, sleep, work return and deprescribing dependence-forming medicines. Remember imaging: Only red flags, progressive neurology.",
+   "say": "Non-specific pain stays active. Most acute back pain without red flags is non-specific, improving with staying active, exercise, heat, NSAID or paracetamol, physiotherapy advice and safety-netting, without routine imaging showing age-related changes. Bed rest, opioids, gabapentinoids and passive therapies worsen disability. Chronic pain needs graded exercise, psychological approach, sleep, work return and deprescribing dependence-forming medicines. Remember imaging: Only red flags, progressive neurology.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Acute",
+      "Stay active, analgesia, safety-net"
+     ],
+     [
+      "Imaging",
+      "Only red flags, progressive neurology"
+     ],
+     [
+      "Chronic",
+      "Exercise, CBT, work, deprescribe"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Radiculopathy patterns.** L5 root causes dorsum foot numbness, great toe extension weakness; S1 plantarflexion weakness, absent ankle jerk, lateral foot numbness; L4 knee extension weakness, reduced knee jerk. Straight leg raise reproducing pain below knee indicates root tension. Most disc prolapse sciatica improves conservatively; surgery for severe persistent leg pain, progressive deficit or cauda equina emergency. Remember surgery: Persistent severe, deficit, cauda equina.",
+   "say": "Radiculopathy patterns. L5 root causes dorsum foot numbness, great toe extension weakness; S1 plantarflexion weakness, absent ankle jerk, lateral foot numbness; L4 knee extension weakness, reduced knee jerk. Straight leg raise reproducing pain below knee indicates root tension. Most disc prolapse sciatica improves conservatively; surgery for severe persistent leg pain, progressive deficit or cauda equina emergency. Remember surgery: Persistent severe, deficit, cauda equina.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "L5",
+      "Great toe, dorsum foot"
+     ],
+     [
+      "S1",
+      "Plantarflexion, ankle jerk"
+     ],
+     [
+      "Surgery",
+      "Persistent severe, deficit, cauda equina"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Stenosis and spondylolisthesis.** Lumbar stenosis causes neurogenic claudication, leg pain and numbness walking, relieved sitting or leaning forward, pulses normal, distinguishing vascular claudication relieved stopping. Spondylolisthesis forward vertebral slip, degenerative or pars defect, contributes stenosis and radiculopathy. Physiotherapy, injections selectively, decompression with or without fusion for disabling, progressive or unstable disease after imaging correlation.",
+   "say": "Stenosis and spondylolisthesis. Lumbar stenosis causes neurogenic claudication, leg pain and numbness walking, relieved sitting or leaning forward, pulses normal, distinguishing vascular claudication relieved stopping. Spondylolisthesis forward vertebral slip, degenerative or pars defect, contributes stenosis and radiculopathy. Physiotherapy, injections selectively, decompression with or without fusion for disabling, progressive or unstable disease after imaging correlation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Stenosis",
+      "Flexion relief, normal pulses"
+     ],
+     [
+      "Vascular",
+      "Stop relief, absent pulses"
+     ],
+     [
+      "Listhesis",
+      "Forward slip, decompress/fuse selected"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cord compression emergencies.** Metastatic spinal cord compression causes thoracic night pain, radicular pain, weakness, sensory level and sphincter change in cancer patients, needing urgent whole-spine MRI, dexamethasone, lying flat, oncology and surgical or radiotherapy assessment. Cervical myelopathy hand clumsiness, gait disturbance, hyperreflexia and Hoffmann sign similarly needs urgent MRI decompression assessment before irreversible cord damage.",
+   "say": "Cord compression emergencies. Metastatic spinal cord compression causes thoracic night pain, radicular pain, weakness, sensory level and sphincter change in cancer patients, needing urgent whole-spine MRI, dexamethasone, lying flat, oncology and surgical or radiotherapy assessment. Cervical myelopathy hand clumsiness, gait disturbance, hyperreflexia and Hoffmann sign similarly needs urgent MRI decompression assessment before irreversible cord damage.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Metastatic compression",
+      "Cancer, thoracic pain, weakness"
+     ],
+     [
+      "Myelopathy",
+      "Hand, gait, hyperreflexia"
+     ],
+     [
+      "Action",
+      "Urgent MRI, steroids, referral"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Infection and fracture.** Discitis, vertebral osteomyelitis and epidural abscess present fever, severe localised pain, raised CRP and risk factors, needing MRI, cultures, antibiotics and neurosurgical assessment. Osteoporotic vertebral fracture causes acute pain, height loss, kyphosis after minimal trauma, needing analgesia, mobilisation, bone health, falls assessment and malignancy exclusion when atypical or systemic.",
+   "say": "Infection and fracture. Discitis, vertebral osteomyelitis and epidural abscess present fever, severe localised pain, raised CRP and risk factors, needing MRI, cultures, antibiotics and neurosurgical assessment. Osteoporotic vertebral fracture causes acute pain, height loss, kyphosis after minimal trauma, needing analgesia, mobilisation, bone health, falls assessment and malignancy exclusion when atypical or systemic.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Infection",
+      "Fever, pain, CRP, MRI, cultures"
+     ],
+     [
+      "Vertebral fracture",
+      "Height loss, kyphosis, bone health"
+     ],
+     [
+      "Exclude",
+      "Myeloma, metastasis if atypical"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Spinal trauma and shock.** High-energy spinal trauma needs immobilisation, log roll, CT whole spine, MRI cord and ligaments, perfusion support and spinal referral. Neurogenic shock from sympathetic loss causes hypotension, bradycardia, warm peripheries, distinct haemorrhagic shock; fluids, vasopressors, atropine and bleeding exclusion maintain cord perfusion. Secondary survey finds chest, abdomen, pelvis injuries.",
+   "say": "Spinal trauma and shock. High-energy spinal trauma needs immobilisation, log roll, CT whole spine, MRI cord and ligaments, perfusion support and spinal referral. Neurogenic shock from sympathetic loss causes hypotension, bradycardia, warm peripheries, distinct haemorrhagic shock; fluids, vasopressors, atropine and bleeding exclusion maintain cord perfusion. Secondary survey finds chest, abdomen, pelvis injuries.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Trauma",
+      "Immobilise, CT, MRI, referral"
+     ],
+     [
+      "Neurogenic shock",
+      "Hypotension, bradycardia, warm"
+     ],
+     [
+      "Haemorrhagic",
+      "Tachycardia, cold, bleeding"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Deformity and inflammatory disease.** Adolescent idiopathic scoliosis lateral curvature with rotation and rib hump needs Cobb angle, growth assessment, bracing or surgery by severity and progression. Axial spondyloarthritis inflammatory back pain morning stiffness, exercise improvement, night waking, enthesitis, uveitis, psoriasis or bowel disease needs rheumatology, MRI sacroiliitis, physiotherapy, NSAID and biologic assessment. Early recognition prevents deformity and disability.",
+   "say": "Deformity and inflammatory disease. Adolescent idiopathic scoliosis lateral curvature with rotation and rib hump needs Cobb angle, growth assessment, bracing or surgery by severity and progression. Axial spondyloarthritis inflammatory back pain morning stiffness, exercise improvement, night waking, enthesitis, uveitis, psoriasis or bowel disease needs rheumatology, MRI sacroiliitis, physiotherapy, NSAID and biologic assessment. Early recognition prevents deformity and disability.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Scoliosis",
+      "Rib hump, Cobb angle, bracing"
+     ],
+     [
+      "Spondyloarthritis",
+      "Morning stiffness, exercise relief"
+     ],
+     [
+      "Refer",
+      "Orthopaedics, rheumatology early"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG59 Low back pain and sciatica in over 16s",
+  "BOAST: Spinal injury and cauda equina guidance",
+  "Apley and Solomon's System of Orthopaedics and Trauma"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

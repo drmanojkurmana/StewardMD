@@ -4,7 +4,7 @@
  "source": "stewardmd",
  "licence": "StewardMD",
  "citation": "StewardMD PrepNucleus",
- "modifications": "AI-generated, auto-checked (Layer B)",
+ "modifications": "AI-generated, auto-checked (Layer B); expanded topics in overlay set maikgold4",
  "subject": null,
  "branch": "ss-anaesthesiology",
  "title": {
@@ -26,23 +26,23 @@
  "flagLegend": {
   "exp-letter": {
    "en": "The explanation names a different option letter than the key",
-   "hi": "व्याख्या में बताया गया विकल्प-अक्षर उत्तर-कुंजी से अलग है"
+   "hi": "\u0935\u094d\u092f\u093e\u0916\u094d\u092f\u093e \u092e\u0947\u0902 \u092c\u0924\u093e\u092f\u093e \u0917\u092f\u093e \u0935\u093f\u0915\u0932\u094d\u092a-\u0905\u0915\u094d\u0937\u0930 \u0909\u0924\u094d\u0924\u0930-\u0915\u0941\u0902\u091c\u0940 \u0938\u0947 \u0905\u0932\u0917 \u0939\u0948"
   },
   "exp-text": {
    "en": "The explanation restates a different option than the key",
-   "hi": "व्याख्या उत्तर-कुंजी से अलग विकल्प का उल्लेख करती है"
+   "hi": "\u0935\u094d\u092f\u093e\u0916\u094d\u092f\u093e \u0909\u0924\u094d\u0924\u0930-\u0915\u0941\u0902\u091c\u0940 \u0938\u0947 \u0905\u0932\u0917 \u0935\u093f\u0915\u0932\u094d\u092a \u0915\u093e \u0909\u0932\u094d\u0932\u0947\u0916 \u0915\u0930\u0924\u0940 \u0939\u0948"
   },
   "dup-key": {
    "en": "The source holds this question twice with different keys",
-   "hi": "स्रोत में यह प्रश्न दो बार है और उत्तर-कुंजी अलग-अलग हैं"
+   "hi": "\u0938\u094d\u0930\u094b\u0924 \u092e\u0947\u0902 \u092f\u0939 \u092a\u094d\u0930\u0936\u094d\u0928 \u0926\u094b \u092c\u093e\u0930 \u0939\u0948 \u0914\u0930 \u0909\u0924\u094d\u0924\u0930-\u0915\u0941\u0902\u091c\u0940 \u0905\u0932\u0917-\u0905\u0932\u0917 \u0939\u0948\u0902"
   },
   "dup-stem": {
    "en": "The same question stem appears elsewhere with a different key",
-   "hi": "यही प्रश्न-वाक्य कहीं और अलग उत्तर-कुंजी के साथ मिलता है"
+   "hi": "\u092f\u0939\u0940 \u092a\u094d\u0930\u0936\u094d\u0928-\u0935\u093e\u0915\u094d\u092f \u0915\u0939\u0940\u0902 \u0914\u0930 \u0905\u0932\u0917 \u0909\u0924\u094d\u0924\u0930-\u0915\u0941\u0902\u091c\u0940 \u0915\u0947 \u0938\u093e\u0925 \u092e\u093f\u0932\u0924\u093e \u0939\u0948"
   },
   "disputed": {
    "en": "An independent blind solve chose a different answer than the key",
-   "hi": "स्वतंत्र जाँच ने उत्तर-कुंजी से अलग उत्तर चुना"
+   "hi": "\u0938\u094d\u0935\u0924\u0902\u0924\u094d\u0930 \u091c\u093e\u0901\u091a \u0928\u0947 \u0909\u0924\u094d\u0924\u0930-\u0915\u0941\u0902\u091c\u0940 \u0938\u0947 \u0905\u0932\u0917 \u0909\u0924\u094d\u0924\u0930 \u091a\u0941\u0928\u093e"
   }
  },
  "groups": [
@@ -50,6 +50,12 @@
    "id": "ss-transplant-anaesthesia-g",
    "title": {
     "en": "Organ Transplant Anaesthesia and Critical Care"
+   }
+  },
+  {
+   "id": "ss-transplant-anaesthesia-gold5",
+   "title": {
+    "en": "Organ Transplant Anaesthesia and Critical Care \u2014 expanded topics"
    }
   }
  ],
@@ -81,6 +87,156 @@
    "file": "mcq/tan-renal-crit.json",
    "size": "l",
    "target": 80,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "tan-donor-management",
+   "title": {
+    "en": "Brain-Dead Donor Management and Organ Procurement"
+   },
+   "group": "ss-transplant-anaesthesia-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/tan-donor-management.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "tan-heart",
+   "title": {
+    "en": "Heart Transplantation Anaesthesia and Critical Care"
+   },
+   "group": "ss-transplant-anaesthesia-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/tan-heart.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "tan-hla-abo",
+   "title": {
+    "en": "HLA, Crossmatch and ABO-Incompatible Transplantation"
+   },
+   "group": "ss-transplant-anaesthesia-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/tan-hla-abo.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "tan-immunosuppression",
+   "title": {
+    "en": "Immunosuppression and Drug Interactions in Transplantation"
+   },
+   "group": "ss-transplant-anaesthesia-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/tan-immunosuppression.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "tan-infection",
+   "title": {
+    "en": "Transplant Infection, Prophylaxis and Donor-Derived Disease"
+   },
+   "group": "ss-transplant-anaesthesia-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/tan-infection.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "tan-living-donor",
+   "title": {
+    "en": "Living Donor Assessment and Safety"
+   },
+   "group": "ss-transplant-anaesthesia-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/tan-living-donor.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "tan-lung",
+   "title": {
+    "en": "Lung Transplantation Anaesthesia and Critical Care"
+   },
+   "group": "ss-transplant-anaesthesia-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/tan-lung.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "tan-paediatric",
+   "title": {
+    "en": "Paediatric Transplantation Anaesthesia and Critical Care"
+   },
+   "group": "ss-transplant-anaesthesia-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/tan-paediatric.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "tan-pancreas-intestinal",
+   "title": {
+    "en": "Pancreas and Intestinal Transplantation"
+   },
+   "group": "ss-transplant-anaesthesia-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/tan-pancreas-intestinal.json",
+   "size": "m",
+   "target": 20,
+   "lic": null,
+   "cite": null
+  },
+  {
+   "id": "tan-rejection",
+   "title": {
+    "en": "Rejection, Graft Dysfunction and Biopsy"
+   },
+   "group": "ss-transplant-anaesthesia-gold5",
+   "count": 0,
+   "all": 0,
+   "usmle": 0,
+   "file": "mcq/tan-rejection.json",
+   "size": "m",
+   "target": 20,
    "lic": null,
    "cite": null
   }

@@ -1,0 +1,272 @@
+{
+ "v": 1,
+ "module": "ch-gastro",
+ "subject": "child-health",
+ "title": "Child Gastrointestinal Emergencies and Common Disorders",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Dehydration assessment** in gastroenteritis uses sunken eyes, dry mouth, absent tears, capillary refill, consciousness and weight loss. Severe dehydration with shock signs needs intravenous isotonic fluid resuscitation and electrolyte monitoring; oral rehydration suits mild to moderate dehydration in alert children. Antimotility drugs are avoided in young children, and antibiotics only for specific bacterial causes.",
+   "say": "Dehydration assessment in gastroenteritis uses sunken eyes, dry mouth, absent tears, capillary refill, consciousness and weight loss. Severe dehydration with shock signs needs intravenous isotonic fluid resuscitation and electrolyte monitoring; oral rehydration suits mild to moderate dehydration in alert children. Antimotility drugs are avoided in young children, and antibiotics only for specific bacterial causes.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Mild-moderate",
+      "Oral rehydration"
+     ],
+     [
+      "Severe, shocked",
+      "IV isotonic fluids"
+     ],
+     [
+      "Avoid",
+      "Antimotility drugs in children"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Bilious vomiting** in an infant is intestinal obstruction until proven otherwise. Malrotation with midgut volvulus can infarct bowel within hours, causing green vomiting, distension and inconsolable crying. Nil by mouth, nasogastric decompression, resuscitation, urgent paediatric surgery and contrast study if stable, or immediate theatre if peritonitic, are required.",
+   "say": "Bilious vomiting in an infant is intestinal obstruction until proven otherwise. Malrotation with midgut volvulus can infarct bowel within hours, causing green vomiting, distension and inconsolable crying. Nil by mouth, nasogastric decompression, resuscitation, urgent paediatric surgery and contrast study if stable, or immediate theatre if peritonitic, are required.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Green bilious vomiting"
+     },
+     {
+      "id": "b",
+      "label": "Nil by mouth, NG tube"
+     },
+     {
+      "id": "c",
+      "label": "Surgery, contrast study"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Intussusception** peaks in infancy with episodic colic, knees drawn up, vomiting, currant jelly stool, sausage-shaped mass and target sign on ultrasound. Air or hydrostatic enema reduces most cases without peritonitis or perforation, with surgical backup. Resuscitation and nasogastric decompression precede reduction; surgery treats failed reduction, ischaemia or pathological lead point.",
+   "say": "Intussusception peaks in infancy with episodic colic, knees drawn up, vomiting, currant jelly stool, sausage-shaped mass and target sign on ultrasound. Air or hydrostatic enema reduces most cases without peritonitis or perforation, with surgical backup. Resuscitation and nasogastric decompression precede reduction; surgery treats failed reduction, ischaemia or pathological lead point.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Intussusception",
+     "points": [
+      "Currant jelly stool, target sign",
+      "Air enema reduction"
+     ]
+    },
+    "right": {
+     "title": "Appendicitis",
+     "points": [
+      "Migratory RIF pain, guarding",
+      "Surgical referral"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Appendicitis** in children shows migratory pain from umbilicus to right iliac fossa, anorexia, fever, guarding and cough tenderness; children perforate faster than adults. Surgical assessment, nil by mouth, fluids, analgesia and antibiotics precede appendicectomy, with imaging when diagnosis is uncertain. Mesenteric adenitis remains a diagnosis after excluding appendicitis.",
+   "say": "Appendicitis in children shows migratory pain from umbilicus to right iliac fossa, anorexia, fever, guarding and cough tenderness; children perforate faster than adults. Surgical assessment, nil by mouth, fluids, analgesia and antibiotics precede appendicectomy, with imaging when diagnosis is uncertain. Mesenteric adenitis remains a diagnosis after excluding appendicitis.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Migratory pain, guarding"
+     },
+     {
+      "id": "b",
+      "label": "Surgical assessment"
+     },
+     {
+      "id": "c",
+      "label": "Appendicectomy planning"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Coeliac disease** is gluten-triggered immune enteropathy causing chronic diarrhoea, bloating, poor weight gain, irritability and iron deficiency after weaning. Positive tissue transglutaminase IgA with normal total IgA prompts specialist confirmation by biopsy or guideline no-biopsy pathway, then strict lifelong gluten-free diet, dietitian education, nutrient correction and autoimmune surveillance.",
+   "say": "Coeliac disease is gluten-triggered immune enteropathy causing chronic diarrhoea, bloating, poor weight gain, irritability and iron deficiency after weaning. Positive tissue transglutaminase IgA with normal total IgA prompts specialist confirmation by biopsy or guideline no-biopsy pathway, then strict lifelong gluten-free diet, dietitian education, nutrient correction and autoimmune surveillance.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Trigger",
+      "Gluten in wheat, barley, rye"
+     ],
+     [
+      "Test",
+      "tTG-IgA, total IgA"
+     ],
+     [
+      "Treatment",
+      "Lifelong gluten-free diet"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Haemolytic uraemic syndrome** follows Shiga toxin E. coli bloody diarrhoea, with microangiopathic haemolytic anaemia, thrombocytopenia and acute kidney injury causing pallor, oliguria and hypertension. Supportive care, careful fluids, transfusion and dialysis assessment are mainstays; antibiotics and antimotility agents may worsen toxin complications and are generally avoided in suspected STEC infection.",
+   "say": "Haemolytic uraemic syndrome follows Shiga toxin E. coli bloody diarrhoea, with microangiopathic haemolytic anaemia, thrombocytopenia and acute kidney injury causing pallor, oliguria and hypertension. Supportive care, careful fluids, transfusion and dialysis assessment are mainstays; antibiotics and antimotility agents may worsen toxin complications and are generally avoided in suspected STEC infection.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Bloody diarrhoea, STEC"
+     },
+     {
+      "id": "b",
+      "label": "Anaemia, low platelets, AKI"
+     },
+     {
+      "id": "c",
+      "label": "Supportive, renal care"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Functional abdominal pain** is common in school-age children with periumbilical pain, normal growth and examination and no red flags such as weight loss, blood in stool, nocturnal pain or vomiting. Validating symptoms, treating constipation, regular sleep, meals and activity, school attendance and psychological support help, with clear safety netting.",
+   "say": "Functional abdominal pain is common in school-age children with periumbilical pain, normal growth and examination and no red flags such as weight loss, blood in stool, nocturnal pain or vomiting. Validating symptoms, treating constipation, regular sleep, meals and activity, school attendance and psychological support help, with clear safety netting.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Functional pain",
+     "points": [
+      "Normal growth, no red flags",
+      "Explanation, lifestyle, school"
+     ]
+    },
+    "right": {
+     "title": "Red flags present",
+     "points": [
+      "Weight loss, bleeding, night pain",
+      "Investigate urgently"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Cystic fibrosis** gut disease causes pancreatic insufficiency with greasy bulky stools, poor weight gain and fat-soluble vitamin deficiency, alongside recurrent chest infections and salty skin from CFTR dysfunction. Pancreatic enzyme replacement, nutrition, airway clearance, antibiotics and CFTR modulators where genotype eligible are coordinated by specialist centres after newborn screening diagnosis.",
+   "say": "Cystic fibrosis gut disease causes pancreatic insufficiency with greasy bulky stools, poor weight gain and fat-soluble vitamin deficiency, alongside recurrent chest infections and salty skin from CFTR dysfunction. Pancreatic enzyme replacement, nutrition, airway clearance, antibiotics and CFTR modulators where genotype eligible are coordinated by specialist centres after newborn screening diagnosis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Pancreas",
+      "Enzyme replacement"
+     ],
+     [
+      "Lung",
+      "Airway clearance, antibiotics"
+     ],
+     [
+      "Nutrition",
+      "Calories, fat-soluble vitamins"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Key pearls** are severe dehydration needs intravenous resuscitation, bilious vomiting is obstruction until proven otherwise, intussusception shows target sign and currant jelly stool, appendicitis migrates and guards, coeliac disease causes growth failure with positive serology, and Shiga toxin diarrhoea can progress to haemolytic uraemic syndrome. Functional pain needs explanation and safety netting. Patients and families should receive clear written advice, follow-up arrangements and escalation routes, with documentation shared across the treating team.",
+   "say": "Key pearls are severe dehydration needs intravenous resuscitation, bilious vomiting is obstruction until proven otherwise, intussusception shows target sign and currant jelly stool, appendicitis migrates and guards, coeliac disease causes growth failure with positive serology, and Shiga toxin diarrhoea can progress to haemolytic uraemic syndrome. Functional pain needs explanation and safety netting. Patients and families should receive clear written advice, follow-up arrangements and escalation routes, with documentation shared across the treating team.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Assess hydration"
+     },
+     {
+      "id": "b",
+      "label": "Exclude surgical emergency"
+     },
+     {
+      "id": "c",
+      "label": "Treat cause"
+     },
+     {
+      "id": "d",
+      "label": "Safety net"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE guideline NG51 Sepsis in under 16s",
+  "ESPGHAN gastroenteritis guidance",
+  "Nelson Textbook of Pediatrics"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

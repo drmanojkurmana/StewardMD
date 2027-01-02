@@ -1,0 +1,204 @@
+{
+ "v": 1,
+ "module": "mcc-cc-oa",
+ "subject": "mcc-chronic-care",
+ "title": "Osteoarthritis: Core Care and Joint Replacement Decisions",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Osteoarthritis** is whole-joint disease: cartilage loss, subchondral bone change, osteophytes, synovitis, muscle weakness and altered loading, causing activity-related pain, brief morning stiffness, crepitus, reduced function. Radiographs correlate imperfectly symptoms. Inflammatory arthritis, gout, sepsis and referred pain must be distinguished where pattern atypical.",
+   "say": "Osteoarthritis is whole-joint disease: cartilage loss, subchondral bone change, osteophytes, synovitis, muscle weakness and altered loading, causing activity-related pain, brief morning stiffness, crepitus, reduced function. Radiographs correlate imperfectly symptoms. Inflammatory arthritis, gout, sepsis and referred pain must be distinguished where pattern atypical.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Pain",
+      "Activity-related, brief stiffness"
+     ],
+     [
+      "Joint",
+      "Cartilage, bone, muscle, synovium"
+     ],
+     [
+      "Image",
+      "Severity may mismatch symptoms"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Core treatment** for every patient: education that hurt does not equal harm, weight management where relevant, progressive strengthening and aerobic exercise, neuromuscular training, pacing, footwear, walking aids, occupational therapy and self-management plan. Exercise reduces pain and improves function comparably drugs, benefits mood, sleep, diabetes and cardiovascular risk.",
+   "say": "Core treatment for every patient: education that hurt does not equal harm, weight management where relevant, progressive strengthening and aerobic exercise, neuromuscular training, pacing, footwear, walking aids, occupational therapy and self-management plan. Exercise reduces pain and improves function comparably drugs, benefits mood, sleep, diabetes and cardiovascular risk.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Explain and set goals",
+     "Strengthen progressively",
+     "Aerobic activity",
+     "Weight and aids review"
+    ]
+   }
+  },
+  {
+   "tx": "**Topical NSAIDs** suit knee and hand osteoarthritis with low systemic exposure. Oral NSAIDs need lowest effective dose shortest duration, gastroprotection where indicated, and kidney, blood pressure, heart failure, anticoagulant and ulcer review. Paracetamol effect modest; opioids poor long-term balance dependence, falls, constipation and hyperalgesia, avoid routine use.",
+   "say": "Topical NSAIDs suit knee and hand osteoarthritis with low systemic exposure. Oral NSAIDs need lowest effective dose shortest duration, gastroprotection where indicated, and kidney, blood pressure, heart failure, anticoagulant and ulcer review. Paracetamol effect modest; opioids poor long-term balance dependence, falls, constipation and hyperalgesia, avoid routine use.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Prefer",
+     "points": [
+      "Topical NSAID knee or hand",
+      "Exercise and weight care"
+     ]
+    },
+    "right": {
+     "title": "Caution",
+     "points": [
+      "Oral NSAID comorbidity",
+      "Opioids dependence and falls"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Injections and adjuncts**: intra-articular glucocorticoid gives short-term relief inflammatory flare or effusion, repeated frequent injections may harm cartilage. Hyaluronic acid, platelet-rich plasma and stem cell injections lack convincing durable or regenerative evidence and cost patients. Glucosamine, chondroitin and collagen supplements do not regrow cartilage reliably.",
+   "say": "Injections and adjuncts: intra-articular glucocorticoid gives short-term relief inflammatory flare or effusion, repeated frequent injections may harm cartilage. Hyaluronic acid, platelet-rich plasma and stem cell injections lack convincing durable or regenerative evidence and cost patients. Glucosamine, chondroitin and collagen supplements do not regrow cartilage reliably.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Steroid injection",
+      "Short-term flare relief"
+     ],
+     [
+      "Unproven",
+      "PRP, stem cells, supplements"
+     ],
+     [
+      "Rule out sepsis",
+      "Before injecting hot joint"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hand osteoarthritis** causes Heberden and Bouchard nodes, thumb-base pain and weak pinch. Hand therapy, splints, topical NSAID, heat, adaptive tools and joint protection preserve dexterity. Hip osteoarthritis presents groin pain, restricted internal rotation, night pain and walking limitation; lumbar spine referral pattern differs buttock and leg radiation.",
+   "say": "Hand osteoarthritis causes Heberden and Bouchard nodes, thumb-base pain and weak pinch. Hand therapy, splints, topical NSAID, heat, adaptive tools and joint protection preserve dexterity. Hip osteoarthritis presents groin pain, restricted internal rotation, night pain and walking limitation; lumbar spine referral pattern differs buttock and leg radiation.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Hand",
+     "points": [
+      "Nodes, thumb-base pinch pain",
+      "Splint, therapy, topical NSAID"
+     ]
+    },
+    "right": {
+     "title": "Hip",
+     "points": [
+      "Groin pain, restricted rotation",
+      "Arthroplasty when function fails"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Hot swollen joint** with fever, inability bear weight or severe pain is septic arthritis until proven otherwise, even known osteoarthritis or gout. Aspirate before steroid injection, send crystals, Gram stain, culture, blood cultures, involve orthopaedics and rheumatology. Delay destroys cartilage and risks sepsis death within days.",
+   "say": "Hot swollen joint with fever, inability bear weight or severe pain is septic arthritis until proven otherwise, even known osteoarthritis or gout. Aspirate before steroid injection, send crystals, Gram stain, culture, blood cultures, involve orthopaedics and rheumatology. Delay destroys cartilage and risks sepsis death within days.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Hot joint plus fever",
+     "Aspirate urgently",
+     "Cultures and crystals",
+     "No steroid until sepsis excluded"
+    ]
+   }
+  },
+  {
+   "tx": "**Arthroplasty referral** suits severe pain, night disturbance, deformity, instability and functional limitation despite core care, where patient goals align expected benefit. Assessment covers frailty, cognition, cardiopulmonary risk, diabetes, skin, bone health, anaemia, smoking, home support and rehabilitation. Age alone neither mandates nor bars surgery; expectations kneeling, activity and prosthesis longevity discussed.",
+   "say": "Arthroplasty referral suits severe pain, night disturbance, deformity, instability and functional limitation despite core care, where patient goals align expected benefit. Assessment covers frailty, cognition, cardiopulmonary risk, diabetes, skin, bone health, anaemia, smoking, home support and rehabilitation. Age alone neither mandates nor bars surgery; expectations kneeling, activity and prosthesis longevity discussed.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Threshold",
+      "Pain plus function failure"
+     ],
+     [
+      "Assess",
+      "Frailty, comorbidity, support"
+     ],
+     [
+      "Consent",
+      "Infection, dislocation, revision"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Comorbidity and mood** amplify osteoarthritis disability: obesity, depression, fibromyalgia central sensitisation, sleep apnoea, diabetes and deconditioning. Treat sleep, mood, widespread pain with graded exercise, pain education, CBT and selected duloxetine where appropriate. Success is walking further, climbing stairs, working and sleeping better, not radiograph normalisation.",
+   "say": "Comorbidity and mood amplify osteoarthritis disability: obesity, depression, fibromyalgia central sensitisation, sleep apnoea, diabetes and deconditioning. Treat sleep, mood, widespread pain with graded exercise, pain education, CBT and selected duloxetine where appropriate. Success is walking further, climbing stairs, working and sleeping better, not radiograph normalisation.",
+   "vis": {
+    "kind": "flow",
+    "steps": [
+     "Screen mood and sleep",
+     "Graded activity pacing",
+     "Treat comorbidity",
+     "Measure function goals"
+    ]
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** osteoarthritis pain is activity-related with brief stiffness, whole-joint failure of cartilage, bone, synovium and muscle, radiographs imperfectly matching symptoms. Core care never changes: education, weight management, progressive strengthening and aerobic exercise, topical NSAID knee and hand, aids and pacing. Oral NSAIDs need kidney, gut, cardiac and anticoagulant caution; opioids, supplements, platelet-rich plasma and stem cells lack favourable long-term balance. Hot joint with fever is sepsis until aspirated. Arthroplasty follows pain and function failure despite core care, assessed by frailty, comorbidity, support and patient goals.",
+   "say": "Exam synthesis: osteoarthritis pain is activity-related with brief stiffness, whole-joint failure of cartilage, bone, synovium and muscle, radiographs imperfectly matching symptoms. Core care never changes: education, weight management, progressive strengthening and aerobic exercise, topical NSAID knee and hand, aids and pacing. Oral NSAIDs need kidney, gut, cardiac and anticoagulant caution; opioids, supplements, platelet-rich plasma and stem cells lack favourable long-term balance. Hot joint with fever is sepsis until aspirated. Arthroplasty follows pain and function failure despite core care, assessed by frailty, comorbidity, support and patient goals.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core",
+      "Exercise, weight, education"
+     ],
+     [
+      "Drugs",
+      "Topical first, oral caution"
+     ],
+     [
+      "Refer",
+      "Function failure, hot joint emergency"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ACR/AF Guideline for the Management of Osteoarthritis",
+  "NICE Guideline NG226: Osteoarthritis in over 16s",
+  "OARSI guidelines for non-surgical management of knee osteoarthritis"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

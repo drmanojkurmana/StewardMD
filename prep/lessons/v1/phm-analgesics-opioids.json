@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "phm-analgesics-opioids",
+ "subject": "plab-pharmacology",
+ "title": "Analgesics, opioids and NSAIDs",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Paracetamol.** Duplicate paracetamol in combination analgesics and cold remedies causes unintentional overdose and liver failure, especially with low weight, alcohol use, malnutrition or enzyme-inducing drugs. Aspirin-exacerbated respiratory disease combines asthma, chronic rhinosinusitis with nasal polyps and respiratory reactions to COX-1 inhibitors. Check total daily dose, timing, paracetamol level, liver function and N-acetylcysteine criteria urgently. Avoid NSAIDs unless specialist desensitisation, use paracetamol, topical agents, physiotherapy and cautious opioid or neuropathic options according to pain type.",
+   "say": "Paracetamol. Duplicate paracetamol in combination analgesics and cold remedies causes unintentional overdose and liver failure, especially with low weight, alcohol use, malnutrition or enzyme-inducing drugs. Aspirin-exacerbated respiratory disease combines asthma, chronic rhinosinusitis with nasal polyps and respiratory reactions to COX-1 inhibitors. Check total daily dose, timing, paracetamol level, liver function and N-acetylcysteine criteria urgently. Avoid NSAIDs unless specialist desensitisation, use paracetamol, topical agents, physiotherapy and cautious opioid or neuropathic options according to pain type.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Paracetamol duplicate overdose hepatotoxicity",
+      "Paracetamol overdose from duplicate preparations causing hepatotoxicity"
+     ],
+     [
+      "NSAID aspirin-exacerbated respiratory disease",
+      "Avoid NSAIDs due aspirin-exacerbated respiratory disease risk; use paracetamol and alternatives"
+     ],
+     [
+      "Watch for",
+      "Ketamine infusion analgesia monitoring"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**NSAID harms.** NSAIDs inhibit prostaglandins protecting gastric mucosa and renal perfusion, causing ulcer bleeding, acute kidney injury, sodium retention, hypertension and heart failure exacerbation. Long-term opioids for chronic non-cancer pain often show tolerance, constipation, sedation, endocrine effects and limited functional benefit. Risk rises with age, anticoagulants, corticosteroids, SSRIs, ACE inhibitors and diuretics, requiring gastroprotection or avoidance.",
+   "say": "NSAID harms. NSAIDs inhibit prostaglandins protecting gastric mucosa and renal perfusion, causing ulcer bleeding, acute kidney injury, sodium retention, hypertension and heart failure exacerbation. Long-term opioids for chronic non-cancer pain often show tolerance, constipation, sedation, endocrine effects and limited functional benefit. Risk rises with age, anticoagulants, corticosteroids, SSRIs, ACE inhibitors and diuretics, requiring gastroprotection or avoidance.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "NSAID bleeding renal fluid retention harms",
+      "Gastrointestinal bleeding, renal impairment and fluid retention with interacting medicines"
+     ],
+     [
+      "Chronic opioid review tolerance constipation",
+      "Assess pain mechanism, function, opioid benefit and harm, laxatives, taper or rotation and non-drug therapies"
+     ],
+     [
+      "Watch for",
+      "Cauda equina red flags analgesia delay"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Weak opioids.** Opioid-induced ventilatory impairment presents with sedation, slow shallow breathing, hypoxaemia and pinpoint pupils, requiring airway support, oxygen, stopping opioid and titrated naloxone. Tricyclic antidepressants treat neuropathic pain through descending noradrenergic and serotonergic modulation, with anticholinergic and sedative adverse effects and cardiac toxicity in overdose. Monitor for renarcotisation with long-acting opioids, review dose, renal function and interacting sedatives.",
+   "say": "Weak opioids. Opioid-induced ventilatory impairment presents with sedation, slow shallow breathing, hypoxaemia and pinpoint pupils, requiring airway support, oxygen, stopping opioid and titrated naloxone. Tricyclic antidepressants treat neuropathic pain through descending noradrenergic and serotonergic modulation, with anticholinergic and sedative adverse effects and cardiac toxicity in overdose. Monitor for renarcotisation with long-acting opioids, review dose, renal function and interacting sedatives.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Opioid respiratory depression naloxone PCA",
+      "Stop opioid, support airway and ventilation, give naloxone titrated and monitor recurrence"
+     ],
+     [
+      "Amitriptyline neuropathic pain cautions",
+      "Dry mouth, sedation, constipation, urinary retention"
+     ],
+     [
+      "Watch for",
+      "Paracetamol duplicate overdose hepatotoxicity"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Strong opioids.** Gabapentinoids treat neuropathic pain but cause sedation, dizziness, weight gain, oedema, respiratory depression with opioids and dependence or misuse, leading to controlled drug status. Triptans are serotonin 1B/1D agonists causing cranial vasoconstriction and inhibiting trigeminal neuropeptide release, effective early in migraine attack. Prescribe lowest effective dose, adjust renal function, taper gradually and review benefit, function and diversion risk.",
+   "say": "Strong opioids. Gabapentinoids treat neuropathic pain but cause sedation, dizziness, weight gain, oedema, respiratory depression with opioids and dependence or misuse, leading to controlled drug status. Triptans are serotonin 1B/1D agonists causing cranial vasoconstriction and inhibiting trigeminal neuropeptide release, effective early in migraine attack. Prescribe lowest effective dose, adjust renal function, taper gradually and review benefit, function and diversion risk.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Pregabalin dependence safeguards prescribing",
+      "Renal dose adjustment, taper rather than abrupt stop, controlled drug storage"
+     ],
+     [
+      "Triptan migraine contraindications overuse",
+      "Avoid triptans in ischaemic heart disease, stroke or uncontrolled hypertension"
+     ],
+     [
+      "Watch for",
+      "NSAID bleeding renal fluid retention harms"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Opioid toxicity.** Frequent acute headache medication use can transform episodic migraine or tension headache into daily medication-overuse headache. Oral morphine bioavailability is lower than parenteral, so subcutaneous dose is approximately half oral dose, and diamorphine conversion differs again. Management involves explanation, withdrawal of overused drug, bridging strategies, migraine prevention, headache diary and follow-up, avoiding opioids and combination analgesics.",
+   "say": "Opioid toxicity. Frequent acute headache medication use can transform episodic migraine or tension headache into daily medication-overuse headache. Oral morphine bioavailability is lower than parenteral, so subcutaneous dose is approximately half oral dose, and diamorphine conversion differs again. Management involves explanation, withdrawal of overused drug, bridging strategies, migraine prevention, headache diary and follow-up, avoiding opioids and combination analgesics.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Medication-overuse headache withdrawal management",
+      "Medication-overuse headache; withdraw overused analgesic"
+     ],
+     [
+      "Morphine oral subcutaneous conversion ratio",
+      "Subcutaneous dose is about half oral dose due bioavailability"
+     ],
+     [
+      "Watch for",
+      "Opioid respiratory depression naloxone PCA"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Neuropathic pain drugs.** Tramadol inhibits serotonin reuptake and combined with SSRI can cause serotonin syndrome with mental state change, autonomic hyperactivity and neuromuscular clonus or hyperreflexia. Codeine is prodrug converted by CYP2D6 to morphine with variable effect, and active metabolites accumulate in renal impairment causing sedation and respiratory depression. Stop serotonergic agents, support airway and cooling, benzodiazepines and critical care or toxicology advice for severe cases.",
+   "say": "Neuropathic pain drugs. Tramadol inhibits serotonin reuptake and combined with SSRI can cause serotonin syndrome with mental state change, autonomic hyperactivity and neuromuscular clonus or hyperreflexia. Codeine is prodrug converted by CYP2D6 to morphine with variable effect, and active metabolites accumulate in renal impairment causing sedation and respiratory depression. Stop serotonergic agents, support airway and cooling, benzodiazepines and critical care or toxicology advice for severe cases.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Tramadol serotonin syndrome SSRI",
+      "Serotonin syndrome from combined serotonergic drugs"
+     ],
+     [
+      "Codeine renal impairment metabolite sedation",
+      "Variable CYP2D6 metabolism and accumulation of active metabolites in renal impairment"
+     ],
+     [
+      "Watch for",
+      "Pregabalin dependence safeguards prescribing"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Migraine treatments.** Topical NSAIDs provide local analgesia for knee and hand osteoarthritis with much lower systemic concentrations than oral therapy, reducing gastrointestinal and renal risk. Colchicine inhibits microtubule polymerisation and neutrophil inflammation in acute gout, with narrow therapeutic index and gastrointestinal toxicity at higher doses. Local skin irritation, allergy and use on broken skin remain cautions, and benefit is modest alongside exercise and weight management.",
+   "say": "Migraine treatments. Topical NSAIDs provide local analgesia for knee and hand osteoarthritis with much lower systemic concentrations than oral therapy, reducing gastrointestinal and renal risk. Colchicine inhibits microtubule polymerisation and neutrophil inflammation in acute gout, with narrow therapeutic index and gastrointestinal toxicity at higher doses. Local skin irritation, allergy and use on broken skin remain cautions, and benefit is modest alongside exercise and weight management.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Topical NSAID systemic risk advantage",
+      "Lower systemic exposure with local analgesia, still caution"
+     ],
+     [
+      "Colchicine gout toxicity interactions",
+      "Low-dose regimen, stop or seek advice for gastrointestinal toxicity, interactions"
+     ],
+     [
+      "Watch for",
+      "Medication-overuse headache withdrawal management"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Local anaesthetic toxicity.** Fibromyalgia involves central sensitisation, sleep disturbance and fatigue, responding better to graded exercise, cognitive behavioural therapy, sleep management and selected medicines such as duloxetine, amitriptyline or pregabalin. Local anaesthetic systemic toxicity progresses from perioral tingling and tinnitus to seizures, arrhythmia and cardiovascular collapse. Strong opioids lack long-term benefit and worsen hyperalgesia, sedation and dependence.",
+   "say": "Local anaesthetic toxicity. Fibromyalgia involves central sensitisation, sleep disturbance and fatigue, responding better to graded exercise, cognitive behavioural therapy, sleep management and selected medicines such as duloxetine, amitriptyline or pregabalin. Local anaesthetic systemic toxicity progresses from perioral tingling and tinnitus to seizures, arrhythmia and cardiovascular collapse. Strong opioids lack long-term benefit and worsen hyperalgesia, sedation and dependence.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Fibromyalgia opioid avoidance management",
+      "Exercise, sleep, psychological therapy, duloxetine"
+     ],
+     [
+      "Local anaesthetic systemic toxicity lipid",
+      "Stop injection, airway support, benzodiazepine, lipid emulsion"
+     ],
+     [
+      "Watch for",
+      "Tramadol serotonin syndrome SSRI"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "British National Formulary",
+  "NICE NG193 chronic pain"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

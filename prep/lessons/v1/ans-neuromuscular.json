@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "ans-neuromuscular",
+ "subject": "plab-anaesthesia",
+ "title": "Neuromuscular blockade, monitoring and reversal",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Depolarising versus non-depolarising.** **Suxamethonium** depolarises endplate causing fasciculations, rapid paralysis in 60 seconds and recovery in minutes via plasma cholinesterase, ideal for rapid sequence induction. Non-depolarising agents such as rocuronium, vecuronium and cisatracurium competitively antagonise nicotinic receptors without fasciculations, with train-of-four fade. Relaxants give no unconsciousness, analgesia or amnesia, so anaesthesia and ventilation must accompany paralysis. Remember suxamethonium: Rapid, fasciculations, brief.",
+   "say": "Depolarising versus non-depolarising. Suxamethonium depolarises endplate causing fasciculations, rapid paralysis in 60 seconds and recovery in minutes via plasma cholinesterase, ideal for rapid sequence induction. Non-depolarising agents such as rocuronium, vecuronium and cisatracurium competitively antagonise nicotinic receptors without fasciculations, with train-of-four fade. Relaxants give no unconsciousness, analgesia or amnesia, so anaesthesia and ventilation must accompany paralysis. Remember suxamethonium: Rapid, fasciculations, brief.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Suxamethonium",
+      "Rapid, fasciculations, brief"
+     ],
+     [
+      "Rocuronium",
+      "Competitive antagonism, fade"
+     ],
+     [
+      "Remember",
+      "No analgesia or amnesia"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Suxamethonium hazards.** Hyperkalaemia from extrajunctional receptor upregulation after burns, cord injury or immobility can arrest heart; bradycardia, masseter spasm, myalgia, raised intraocular and intracranial pressure, malignant hyperthermia triggering and prolonged apnoea from pseudocholinesterase deficiency are recognised. Rocuronium high dose with sugammadex reversal avoids many hazards while achieving rapid intubating conditions for full-stomach patients. Remember children: Bradycardia, masseter spasm.",
+   "say": "Suxamethonium hazards. Hyperkalaemia from extrajunctional receptor upregulation after burns, cord injury or immobility can arrest heart; bradycardia, masseter spasm, myalgia, raised intraocular and intracranial pressure, malignant hyperthermia triggering and prolonged apnoea from pseudocholinesterase deficiency are recognised. Rocuronium high dose with sugammadex reversal avoids many hazards while achieving rapid intubating conditions for full-stomach patients. Remember children: Bradycardia, masseter spasm.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Burns/cord injury",
+      "Hyperkalaemia risk"
+     ],
+     [
+      "Children",
+      "Bradycardia, masseter spasm"
+     ],
+     [
+      "Deficiency",
+      "Prolonged apnoea"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Choosing non-depolarising agent.** Rocuronium has rapid onset for intubation and sugammadex reversal; vecuronium is cardiovascularly stable; cisatracurium undergoes Hofmann elimination suiting organ failure with little histamine release; atracurium releases histamine causing flushing and bronchospasm; pancuronium is long-acting vagolytic and rarely used now. Asthma, organ failure, haemodynamics and reversal plan guide choice. Remember atracurium: Histamine release.",
+   "say": "Choosing non-depolarising agent. Rocuronium has rapid onset for intubation and sugammadex reversal; vecuronium is cardiovascularly stable; cisatracurium undergoes Hofmann elimination suiting organ failure with little histamine release; atracurium releases histamine causing flushing and bronchospasm; pancuronium is long-acting vagolytic and rarely used now. Asthma, organ failure, haemodynamics and reversal plan guide choice. Remember atracurium: Histamine release.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Rocuronium",
+      "Fast, sugammadex reversal"
+     ],
+     [
+      "Cisatracurium",
+      "Hofmann, organ failure"
+     ],
+     [
+      "Atracurium",
+      "Histamine release"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Monitoring residual blockade.** Clinical signs such as head lift miss residual paralysis impairing pharyngeal function and aspiration protection. **Quantitative train-of-four monitoring** guides dosing, reversal and extubation, targeting ratio above 0.9. Hypothermia, acidosis, magnesium, aminoglycosides and volatiles potentiate blockade; burns and chronic anticonvulsants cause resistance. Monitoring individualises care rather than timing from last dose. Remember target: Train-of-four ratio >0.9.",
+   "say": "Monitoring residual blockade. Clinical signs such as head lift miss residual paralysis impairing pharyngeal function and aspiration protection. Quantitative train-of-four monitoring guides dosing, reversal and extubation, targeting ratio above 0.9. Hypothermia, acidosis, magnesium, aminoglycosides and volatiles potentiate blockade; burns and chronic anticonvulsants cause resistance. Monitoring individualises care rather than timing from last dose. Remember target: Train-of-four ratio above 0.9.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Target",
+      "Train-of-four ratio >0.9"
+     ],
+     [
+      "Clinical signs",
+      "Insensitive to residual block"
+     ],
+     [
+      "Potentiate",
+      "Cold, acidosis, magnesium"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Reversal mechanisms.** Neostigmine inhibits acetylcholinesterase increasing acetylcholine to compete with relaxant, needing spontaneous recovery twitches, ceiling effect, and antimuscarinic cover for bradycardia and secretions. **Sugammadex** encapsulates rocuronium and vecuronium, rapidly reversing even deep blockade including cannot-intubate rescue, but does not reverse suxamethonium, cisatracurium or anaphylaxis. Confirm recovery quantitatively after either reversal.",
+   "say": "Reversal mechanisms. Neostigmine inhibits acetylcholinesterase increasing acetylcholine to compete with relaxant, needing spontaneous recovery twitches, ceiling effect, and antimuscarinic cover for bradycardia and secretions. Sugammadex encapsulates rocuronium and vecuronium, rapidly reversing even deep blockade including cannot-intubate rescue, but does not reverse suxamethonium, cisatracurium or anaphylaxis. Confirm recovery quantitatively after either reversal.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Neostigmine",
+      "Needs twitches, antimuscarinic cover"
+     ],
+     [
+      "Sugammadex",
+      "Encapsulates rocuronium/vecuronium"
+     ],
+     [
+      "Confirm",
+      "Quantitative recovery"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Vulnerable patients.** Myasthenia gravis causes sensitivity to non-depolarising agents and resistance to suxamethonium, needing reduced doses, monitoring and volatile-based relaxation. Renal or hepatic failure prolongs vecuronium, rocuronium and pancuronium, favouring cisatracurium. Elderly, hypothermic, acidotic or magnesium-treated patients recover slowly. Allergy to relaxants needs referral and cross-reactivity testing before future anaesthesia.",
+   "say": "Vulnerable patients. Myasthenia gravis causes sensitivity to non-depolarising agents and resistance to suxamethonium, needing reduced doses, monitoring and volatile-based relaxation. Renal or hepatic failure prolongs vecuronium, rocuronium and pancuronium, favouring cisatracurium. Elderly, hypothermic, acidotic or magnesium-treated patients recover slowly. Allergy to relaxants needs referral and cross-reactivity testing before future anaesthesia.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Myasthenia",
+      "Sensitive to non-depolarising"
+     ],
+     [
+      "Organ failure",
+      "Cisatracurium preferred"
+     ],
+     [
+      "Allergy",
+      "Refer, test cross-reactivity"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Phase II and prolonged block.** Prolonged suxamethonium causes phase II desensitisation block with fade, recovering slowly with ventilation and sedation; neostigmine reversal is unpredictable. Pseudocholinesterase deficiency similarly needs supportive ventilation until recovery, family screening and alert documentation. Distinguishing residual blockade, opioid sedation, hypothermia and neurological injury prevents premature extubation and reintubation.",
+   "say": "Phase II and prolonged block. Prolonged suxamethonium causes phase II desensitisation block with fade, recovering slowly with ventilation and sedation; neostigmine reversal is unpredictable. Pseudocholinesterase deficiency similarly needs supportive ventilation until recovery, family screening and alert documentation. Distinguishing residual blockade, opioid sedation, hypothermia and neurological injury prevents premature extubation and reintubation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Phase II",
+      "Fade after prolonged suxamethonium"
+     ],
+     [
+      "Support",
+      "Ventilate, sedate, monitor"
+     ],
+     [
+      "Alert",
+      "Family screening, documentation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Safe extubation.** Extubation requires quantitative recovery, adequate consciousness, airway reflexes, ventilation, oxygenation, haemodynamics, temperature and analgesia, with suction, positioning and reintubation equipment ready. Residual blockade increases aspiration, obstruction, hypoxia and pulmonary complications, especially in elderly, obese, sleep apnoea and emergency patients. Recovery monitoring continues until airway and breathing are reliably self-maintained. Recovery staff should know which relaxant and reversal were given, quantitative ratio at extubation, temperature, acid-base status and interacting drugs such as magnesium or aminoglycosides when weakness persists.",
+   "say": "Safe extubation. Extubation requires quantitative recovery, adequate consciousness, airway reflexes, ventilation, oxygenation, haemodynamics, temperature and analgesia, with suction, positioning and reintubation equipment ready. Residual blockade increases aspiration, obstruction, hypoxia and pulmonary complications, especially in elderly, obese, sleep apnoea and emergency patients. Recovery monitoring continues until airway and breathing are reliably self-maintained. Recovery staff should know which relaxant and reversal were given, quantitative ratio at extubation, temperature, acid-base status and interacting drugs such as magnesium or aminoglycosides when weakness persists.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Criteria",
+      "Ratio, consciousness, reflexes"
+     ],
+     [
+      "Risks",
+      "Aspiration, obstruction, hypoxia"
+     ],
+     [
+      "Ready",
+      "Suction, reintubation equipment"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "BNF: Neuromuscular blocking drugs",
+  "Association of Anaesthetists: Monitoring of neuromuscular blockade",
+  "NICE guidance on general anaesthesia"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

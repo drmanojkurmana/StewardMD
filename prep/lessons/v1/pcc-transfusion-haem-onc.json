@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "pcc-transfusion-haem-onc",
+ "subject": "ss-paediatric-critical-care",
+ "title": "Transfusion, DIC and oncologic emergencies in PICU",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Transfusion threshold shock.** Restrictive transfusion thresholds around 7 g/dL apply to stable critically ill children, but unstable shock, severe hypoxaemia or cardiac disease may need higher targets. Decision integrates perfusion, lactate, venous oxygen saturation and ongoing losses. Iron does not acutely restore oxygen carriage. Key discriminator: unstable shock with anaemia needs red cells for oxygen delivery. Contrast: restrictive thresholds assume haemodynamic stability and adequate perfusion.",
+   "say": "Transfusion threshold shock. Restrictive transfusion thresholds around 7 g/dL apply to stable critically ill children, but unstable shock, severe hypoxaemia or cardiac disease may need higher targets. Decision integrates perfusion, lactate, venous oxygen saturation and ongoing losses. Iron does not acutely restore oxygen carriage. Key discriminator: unstable shock with anaemia needs red cells for oxygen delivery. Contrast: restrictive thresholds assume haemodynamic stability and adequate perfusion.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Transfusion threshold shock",
+      "Transfuse red cells to improve oxygen delivery in unstable shock, using restrictive thresholds once stabilised"
+     ],
+     [
+      "Why it fits",
+      "unstable shock with anaemia needs red cells for oxygen delivery."
+     ],
+     [
+      "Common confusion",
+      "Withhold transfusion until haemoglobin below five because restrictive strategy applies even in unstable septic shock with hypoperfusion \u2014 restrictive thresholds assume haemodynamic stability and adequate perfusion."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hyperleukocytosis leukostasis.** Hyperleukocytosis with leukostasis causes pulmonary and CNS microvascular sludging. Management includes hydration, tumour lysis prevention, correction of electrolytes, avoidance of unnecessary red cell transfusion increasing viscosity, and urgent cytoreduction by chemotherapy, hydroxyurea or leukapheresis depending on type and symptoms. Key discriminator: leukostasis needs viscosity reduction and urgent cytoreduction planning. Contrast: red cell transfusion raises viscosity and worsens leukostasis sludging.",
+   "say": "Hyperleukocytosis leukostasis. Hyperleukocytosis with leukostasis causes pulmonary and CNS microvascular sludging. Management includes hydration, tumour lysis prevention, correction of electrolytes, avoidance of unnecessary red cell transfusion increasing viscosity, and urgent cytoreduction by chemotherapy, hydroxyurea or leukapheresis depending on type and symptoms. Key discriminator: leukostasis needs viscosity reduction and urgent cytoreduction planning. Contrast: red cell transfusion raises viscosity and worsens leukostasis sludging.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Hyperleukocytosis leukostasis",
+      "Hyperleukocytosis with leukostasis; hydration, tumour lysis prophylaxis"
+     ],
+     [
+      "Why it fits",
+      "leukostasis needs viscosity reduction and urgent cytoreduction planning."
+     ],
+     [
+      "Common confusion",
+      "Anaemia alone; transfuse red cells rapidly to normal haemoglobin because viscosity falls as haematocrit rises \u2014 red cell transfusion raises viscosity and worsens leukostasis sludging."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**TACO recognition.** TACO is hydrostatic pulmonary oedema from transfusion volume, especially in cardiac or renal dysfunction, presenting with hypertension, raised venous pressure and gallop. Stopping transfusion, upright positioning, oxygen and diuresis help. TRALI is non-cardiogenic with hypotension and no overload signs. Key discriminator: hypertension and overload signs distinguish TACO from TRALI. Contrast: fluid bolus worsens hydrostatic pulmonary oedema in TACO.",
+   "say": "TACO recognition. TACO is hydrostatic pulmonary oedema from transfusion volume, especially in cardiac or renal dysfunction, presenting with hypertension, raised venous pressure and gallop. Stopping transfusion, upright positioning, oxygen and diuresis help. TRALI is non-cardiogenic with hypotension and no overload signs. Key discriminator: hypertension and overload signs distinguish TACO from TRALI. Contrast: fluid bolus worsens hydrostatic pulmonary oedema in TACO.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "TACO recognition",
+      "Transfusion-associated circulatory overload; stop or slow transfusion, sit up, oxygen, diuretic"
+     ],
+     [
+      "Why it fits",
+      "hypertension and overload signs distinguish TACO from TRALI."
+     ],
+     [
+      "Common confusion",
+      "TRALI; large fluid bolus because hypotension is required and hypertension excludes transfusion lung complications \u2014 fluid bolus worsens hydrostatic pulmonary oedema in TACO."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Splenic sequestration crisis.** Splenic sequestration traps red cells in enlarging spleen causing acute anaemia and hypovolaemic shock, mainly in young children before autosplenectomy but possible later. Careful transfusion avoids hyperviscosity as sequestered cells remobilise. Aplastic crisis shows reticulocytopenia, often parvovirus related. Key discriminator: acute anaemia with enlarging spleen and reticulocytosis fits sequestration. Contrast: aplastic crisis has low reticulocytes from marrow suppression.",
+   "say": "Splenic sequestration crisis. Splenic sequestration traps red cells in enlarging spleen causing acute anaemia and hypovolaemic shock, mainly in young children before autosplenectomy but possible later. Careful transfusion avoids hyperviscosity as sequestered cells remobilise. Aplastic crisis shows reticulocytopenia, often parvovirus related. Key discriminator: acute anaemia with enlarging spleen and reticulocytosis fits sequestration. Contrast: aplastic crisis has low reticulocytes from marrow suppression.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Splenic sequestration crisis",
+      "Splenic sequestration crisis; urgent transfusion cautiously, fluids, haematology input and splenectomy discussion after recovery if recurrent"
+     ],
+     [
+      "Why it fits",
+      "acute anaemia with enlarging spleen and reticulocytosis fits sequestration."
+     ],
+     [
+      "Common confusion",
+      "Aplastic crisis; reticulocytosis proves marrow recovery so transfusion is rarely needed despite shock signs \u2014 aplastic crisis has low reticulocytes from marrow suppression."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**ITP bleeding-guided therapy.** Childhood ITP often follows viral illness and remits spontaneously; treatment is guided by bleeding, not platelet number alone. IVIG or corticosteroids raise count faster for significant bleeding, procedures or high risk. Platelet transfusion is reserved for life-threatening bleeding because transfused platelets are rapidly destroyed. Key discriminator: bleeding severity guides ITP therapy more than platelet count alone. Contrast: transfused platelets are consumed quickly and reserved for severe bleeding.",
+   "say": "ITP bleeding-guided therapy. Childhood ITP often follows viral illness and remits spontaneously; treatment is guided by bleeding, not platelet number alone. IVIG or corticosteroids raise count faster for significant bleeding, procedures or high risk. Platelet transfusion is reserved for life-threatening bleeding because transfused platelets are rapidly destroyed. Key discriminator: bleeding severity guides ITP therapy more than platelet count alone. Contrast: transfused platelets are consumed quickly and reserved for severe bleeding.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "ITP bleeding-guided therapy",
+      "Assess bleeding severity, avoid IM injections and NSAIDs, IVIG or steroids if significant bleeding or procedure need"
+     ],
+     [
+      "Why it fits",
+      "bleeding severity guides ITP therapy more than platelet count alone."
+     ],
+     [
+      "Common confusion",
+      "Platelet transfusion routinely to normalise count in well child with mucosal bleeding but no life-threatening haemorrhage \u2014 transfused platelets are consumed quickly and reserved for severe bleeding."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Aplastic anaemia pathway.** Severe aplastic anaemia needs urgent haematology care, infection treatment, transfusion support with irradiated products to reduce alloimmunisation, HLA typing of patient and siblings, and haematopoietic stem cell transplant or immunosuppressive therapy with eltrombopag per protocol. Splenectomy does not treat marrow failure. Key discriminator: transplant or immunosuppression addresses immune marrow failure definitively. Contrast: hypocellular marrow indicates production failure, not splenic pooling alone.",
+   "say": "Aplastic anaemia pathway. Severe aplastic anaemia needs urgent haematology care, infection treatment, transfusion support with irradiated products to reduce alloimmunisation, HLA typing of patient and siblings, and haematopoietic stem cell transplant or immunosuppressive therapy with eltrombopag per protocol. Splenectomy does not treat marrow failure. Key discriminator: transplant or immunosuppression addresses immune marrow failure definitively. Contrast: hypocellular marrow indicates production failure, not splenic pooling alone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Aplastic anaemia pathway",
+      "Infection and bleeding support, irradiated leucodepleted blood products, HLA typing and transplant referral"
+     ],
+     [
+      "Why it fits",
+      "transplant or immunosuppression addresses immune marrow failure definitively."
+     ],
+     [
+      "Common confusion",
+      "Splenectomy as curative therapy because pancytopenia with hypocellular marrow indicates splenic sequestration primarily \u2014 hypocellular marrow indicates production failure, not splenic pooling alone."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Haemolytic anaemia spherocytes.** Spherocytes with splenomegaly, jaundice and reticulocytosis suggest hereditary spherocytosis or autoimmune haemolytic anaemia; Coombs test, family history and membrane studies distinguish. Support includes folate, transfusion for symptomatic anaemia, gallstone surveillance and elective splenectomy discussion balancing infection risk. Key discriminator: spherocytes, splenomegaly and reticulocytosis indicate haemolytic anaemia process. Contrast: iron deficiency causes microcytosis, not spherocytic jaundice with splenomegaly.",
+   "say": "Haemolytic anaemia spherocytes. Spherocytes with splenomegaly, jaundice and reticulocytosis suggest hereditary spherocytosis or autoimmune haemolytic anaemia; Coombs test, family history and membrane studies distinguish. Support includes folate, transfusion for symptomatic anaemia, gallstone surveillance and elective splenectomy discussion balancing infection risk. Key discriminator: spherocytes, splenomegaly and reticulocytosis indicate haemolytic anaemia process. Contrast: iron deficiency causes microcytosis, not spherocytic jaundice with splenomegaly.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Haemolytic anaemia spherocytes",
+      "Hereditary spherocytosis haemolytic crisis or autoimmune haemolysis differential; folate, transfusion if symptomatic, splenectomy only elective specialist decision after vaccination planning"
+     ],
+     [
+      "Why it fits",
+      "spherocytes, splenomegaly and reticulocytosis indicate haemolytic anaemia process."
+     ],
+     [
+      "Common confusion",
+      "Iron deficiency crisis; oral iron alone because spherocytes and jaundice indicate nutritional anaemia in children \u2014 iron deficiency causes microcytosis, not spherocytic jaundice with splenomegaly."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Purpura fulminans care.** Meningococcal purpura fulminans combines septic shock, DIC, microvascular thrombosis and skin or limb necrosis. Early antibiotics, fluids and vasoactives, blood component support, wound and limb perfusion assessment and surgical input after stabilisation are essential. Waterhouse-Friderichsen adrenal haemorrhage can coexist but does not replace sepsis care. Key discriminator: sepsis, DIC and limb ischaemia need parallel resuscitation and specialist review. Contrast: anticoagulation without source control misses meningococcal septic shock.",
+   "say": "Purpura fulminans care. Meningococcal purpura fulminans combines septic shock, DIC, microvascular thrombosis and skin or limb necrosis. Early antibiotics, fluids and vasoactives, blood component support, wound and limb perfusion assessment and surgical input after stabilisation are essential. Waterhouse-Friderichsen adrenal haemorrhage can coexist but does not replace sepsis care. Key discriminator: sepsis, DIC and limb ischaemia need parallel resuscitation and specialist review. Contrast: anticoagulation without source control misses meningococcal septic shock.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Purpura fulminans care",
+      "Sepsis resuscitation and antibiotics, component replacement for bleeding or procedures, perfusion support"
+     ],
+     [
+      "Why it fits",
+      "sepsis, DIC and limb ischaemia need parallel resuscitation and specialist review."
+     ],
+     [
+      "Common confusion",
+      "Heparin alone without antibiotics or resuscitation because purpura fulminans is purely thrombotic skin disease \u2014 anticoagulation without source control misses meningococcal septic shock."
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESPNIC Clinical Recommendations on Nutrition in Critically Ill Children",
+  "ASPEN Guidelines for Nutrition Support in Pediatric Critical Care"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

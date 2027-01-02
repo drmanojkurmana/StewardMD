@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "phm-antimicrobials",
+ "subject": "plab-pharmacology",
+ "title": "Antibacterial, antiviral and antifungal drugs",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Beta-lactams.** True penicillin anaphylaxis requires avoidance of penicillins and caution with cephalosporins or carbapenems depending on reaction and side chains, with microbiology advice. Aminoglycosides cause dose-related nephrotoxicity and irreversible ototoxicity, increased by dehydration, loop diuretics, vancomycin and prolonged courses. Clarithromycin or respiratory fluoroquinolone may treat community pneumonia, balancing QT prolongation, interactions and resistance. Once-daily dosing, level monitoring, renal function, audiology symptoms and shortest effective course reduce harm, with microbiology review.",
+   "say": "Beta-lactams. True penicillin anaphylaxis requires avoidance of penicillins and caution with cephalosporins or carbapenems depending on reaction and side chains, with microbiology advice. Aminoglycosides cause dose-related nephrotoxicity and irreversible ototoxicity, increased by dehydration, loop diuretics, vancomycin and prolonged courses. Clarithromycin or respiratory fluoroquinolone may treat community pneumonia, balancing QT prolongation, interactions and resistance. Once-daily dosing, level monitoring, renal function, audiology symptoms and shortest effective course reduce harm, with microbiology review.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Penicillin anaphylaxis pneumonia antibiotic choice",
+      "Levofloxacin or clarithromycin per local guidance, avoiding beta-lactams until allergy clarified"
+     ],
+     [
+      "Gentamicin nephrotoxicity ototoxicity monitoring",
+      "Nephrotoxicity and ototoxicity; check levels, renal function, dose interval and interacting drugs"
+     ],
+     [
+      "Watch for",
+      "Penicillin allergy delabelling stewardship"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Aminoglycosides and glycopeptides.** Rifampicin is a potent inducer of cytochrome P450 and other enzymes, reducing exposure to contraceptives, anticoagulants, antiretrovirals and many drugs. Fluoroquinolones carry warnings for tendon rupture, QT prolongation, central nervous system effects, dysglycaemia, aortic aneurysm and resistance, so use is restricted when alternatives exist. Non-hormonal or additional contraception and medication review are needed during treatment and for weeks after stopping.",
+   "say": "Aminoglycosides and glycopeptides. Rifampicin is a potent inducer of cytochrome P450 and other enzymes, reducing exposure to contraceptives, anticoagulants, antiretrovirals and many drugs. Fluoroquinolones carry warnings for tendon rupture, QT prolongation, central nervous system effects, dysglycaemia, aortic aneurysm and resistance, so use is restricted when alternatives exist. Non-hormonal or additional contraception and medication review are needed during treatment and for weeks after stopping.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Rifampicin enzyme induction contraception",
+      "Hepatic enzyme induction increasing contraceptive hormone metabolism"
+     ],
+     [
+      "Fluoroquinolone tendon QT adverse effects",
+      "Tendinopathy, QT prolongation, seizures and aortic aneurysm"
+     ],
+     [
+      "Watch for",
+      "Oseltamivir influenza early benefit limits"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Macrolides and tetracyclines.** Rapid vancomycin infusion causes non-IgE histamine release with flushing, erythema and hypotension known as red man syndrome. Tetracyclines chelate calcium in developing teeth and bone, causing permanent dental discolouration and enamel hypoplasia, so they are generally avoided under eight years except specific indications such as rickettsial disease. Slowing infusion, premedication where appropriate and monitoring levels and renal function distinguish this from true anaphylaxis and reduce nephrotoxicity risk.",
+   "say": "Macrolides and tetracyclines. Rapid vancomycin infusion causes non-IgE histamine release with flushing, erythema and hypotension known as red man syndrome. Tetracyclines chelate calcium in developing teeth and bone, causing permanent dental discolouration and enamel hypoplasia, so they are generally avoided under eight years except specific indications such as rickettsial disease. Slowing infusion, premedication where appropriate and monitoring levels and renal function distinguish this from true anaphylaxis and reduce nephrotoxicity risk.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Vancomycin red man syndrome infusion",
+      "Red man syndrome from histamine release; slow infusion"
+     ],
+     [
+      "Tetracycline children teeth contraindication",
+      "Tetracyclines deposit in developing teeth and bone causing discolouration and growth effects"
+     ],
+     [
+      "Watch for",
+      "Penicillin anaphylaxis pneumonia antibiotic choice"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Fluoroquinolones.** Clarithromycin and erythromycin inhibit CYP3A4, increasing simvastatin exposure and risk of myopathy and rhabdomyolysis. Herpes simplex encephalitis has high mortality and disability, so empirical intravenous aciclovir starts immediately on suspicion, adjusted for weight and renal function with hydration to prevent crystal nephropathy. Suspend simvastatin during interacting macrolide course or choose non-interacting antibiotic or statin, counsel muscle symptoms and check creatine kinase and renal function.",
+   "say": "Fluoroquinolones. Clarithromycin and erythromycin inhibit CYP3A4, increasing simvastatin exposure and risk of myopathy and rhabdomyolysis. Herpes simplex encephalitis has high mortality and disability, so empirical intravenous aciclovir starts immediately on suspicion, adjusted for weight and renal function with hydration to prevent crystal nephropathy. Suspend simvastatin during interacting macrolide course or choose non-interacting antibiotic or statin, counsel muscle symptoms and check creatine kinase and renal function.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Clarithromycin simvastatin CYP3A4 interaction",
+      "CYP3A4 inhibition raising statin levels causing myopathy"
+     ],
+     [
+      "Aciclovir herpes encephalitis urgency",
+      "Intravenous aciclovir dosed by weight and renal function"
+     ],
+     [
+      "Watch for",
+      "Rifampicin enzyme induction contraception"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Antituberculous drugs.** Voriconazole has variable metabolism, hepatotoxicity, visual disturbance, photosensitivity, QT prolongation and many CYP interactions requiring therapeutic drug monitoring. Standard tuberculosis therapy adverse effects include rifampicin orange body fluids and enzyme induction, isoniazid hepatitis and peripheral neuropathy prevented by pyridoxine, pyrazinamide hepatitis and hyperuricaemia, and ethambutol dose-related optic neuritis requiring visual monitoring. Dose adjustment by levels, liver function, ECG and interacting medicines improves efficacy and safety in invasive fungal disease.",
+   "say": "Antituberculous drugs. Voriconazole has variable metabolism, hepatotoxicity, visual disturbance, photosensitivity, QT prolongation and many CYP interactions requiring therapeutic drug monitoring. Standard tuberculosis therapy adverse effects include rifampicin orange body fluids and enzyme induction, isoniazid hepatitis and peripheral neuropathy prevented by pyridoxine, pyrazinamide hepatitis and hyperuricaemia, and ethambutol dose-related optic neuritis requiring visual monitoring. Dose adjustment by levels, liver function, ECG and interacting medicines improves efficacy and safety in invasive fungal disease.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Voriconazole monitoring toxicity interactions",
+      "Drug levels, liver function, QT interval"
+     ],
+     [
+      "Antituberculous drug adverse effects matching",
+      "Rifampicin orange discoloration, isoniazid or pyrazinamide hepatitis"
+     ],
+     [
+      "Watch for",
+      "Vancomycin red man syndrome infusion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Antivirals.** Oral vancomycin is poorly absorbed and achieves high colonic concentrations against C. Trimethoprim inhibits folate synthesis and is generally avoided in first trimester when alternatives exist because folate is critical for neural tube development. difficile, while intravenous vancomycin does not reliably treat luminal infection. Nitrofurantoin, cefalexin or fosfomycin choices depend on culture, gestation and local guidance, with folate supplementation considerations.",
+   "say": "Antivirals. Oral vancomycin is poorly absorbed and achieves high colonic concentrations against C. Trimethoprim inhibits folate synthesis and is generally avoided in first trimester when alternatives exist because folate is critical for neural tube development. difficile, while intravenous vancomycin does not reliably treat luminal infection. Nitrofurantoin, cefalexin or fosfomycin choices depend on culture, gestation and local guidance, with folate supplementation considerations.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Oral vancomycin C difficile rationale",
+      "Vancomycin acts locally in gut lumen with minimal"
+     ],
+     [
+      "Trimethoprim pregnancy folate caution",
+      "Folate antagonism may increase neural tube defect risk"
+     ],
+     [
+      "Watch for",
+      "Clarithromycin simvastatin CYP3A4 interaction"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Antifungals.** Immune reconstitution inflammatory syndrome occurs when recovering immunity mounts inflammatory response to existing opportunistic infections, paradoxically worsening symptoms weeks after antiretroviral initiation. Trimethoprim acts like amiloride on renal sodium channels causing hyperkalaemia and inhibits tubular creatinine secretion raising creatinine without true GFR fall, while sulfonamide component can cause hypersensitivity, marrow suppression and severe skin reactions.",
+   "say": "Antifungals. Immune reconstitution inflammatory syndrome occurs when recovering immunity mounts inflammatory response to existing opportunistic infections, paradoxically worsening symptoms weeks after antiretroviral initiation. Trimethoprim acts like amiloride on renal sodium channels causing hyperkalaemia and inhibits tubular creatinine secretion raising creatinine without true GFR fall, while sulfonamide component can cause hypersensitivity, marrow suppression and severe skin reactions.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "IRIS antiretroviral therapy mechanism",
+      "Restored immune response causing inflammation against"
+     ],
+     [
+      "Co-trimoxazole hyperkalaemia creatinine rash",
+      "Trimethoprim blocks epithelial sodium channels and creatinine secretion"
+     ],
+     [
+      "Watch for",
+      "Voriconazole monitoring toxicity interactions"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Resistance and stewardship.** Azole antifungals inhibit cytochrome P450 enzymes involved in warfarin metabolism, increasing INR and bleeding risk. Aminopenicillins during Epstein-Barr virus infectious mononucleosis commonly cause delayed morbilliform rash that does not reliably indicate lifelong penicillin allergy. Monitor INR closely when starting or stopping azoles, adjust warfarin dose and review other interacting medicines such as statins and sulfonylureas.",
+   "say": "Resistance and stewardship. Azole antifungals inhibit cytochrome P450 enzymes involved in warfarin metabolism, increasing INR and bleeding risk. Aminopenicillins during Epstein-Barr virus infectious mononucleosis commonly cause delayed morbilliform rash that does not reliably indicate lifelong penicillin allergy. Monitor INR closely when starting or stopping azoles, adjust warfarin dose and review other interacting medicines such as statins and sulfonylureas.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Fluconazole warfarin INR interaction",
+      "CYP inhibition reducing warfarin metabolism"
+     ],
+     [
+      "Amoxicillin rash glandular fever allergy",
+      "Aminopenicillin rash during infectious mononucleosis"
+     ],
+     [
+      "Watch for",
+      "Oral vancomycin C difficile rationale"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "British National Formulary",
+  "NICE NG15 antimicrobial stewardship"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

@@ -1,0 +1,246 @@
+{
+ "v": 1,
+ "module": "mresp-pe",
+ "subject": "mrcp-respiratory",
+ "title": "Pulmonary Embolism and Pulmonary Hypertension",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Pulmonary embolism** usually arises from deep vein thrombosis embolising to pulmonary arteries, causing dyspnoea, pleuritic pain, tachycardia, hypoxia and sometimes haemoptysis or syncope. Risk factors include surgery, immobility, cancer, pregnancy, oestrogens and previous venous thromboembolism. Clinical probability scores such as Wells or PERC structure testing and prevent both missed embolism and unnecessary imaging. Haemodynamic stability, oxygen requirement and bleeding risk should be recorded at presentation because they determine imaging urgency and treatment choices.",
+   "say": "Pulmonary embolism usually arises from deep vein thrombosis embolising to pulmonary arteries, causing dyspnoea, pleuritic pain, tachycardia, hypoxia and sometimes haemoptysis or syncope. Risk factors include surgery, immobility, cancer, pregnancy, oestrogens and previous venous thromboembolism. Clinical probability scores such as Wells or PERC structure testing and prevent both missed embolism and unnecessary imaging. Haemodynamic stability, oxygen requirement and bleeding risk should be recorded at presentation because they determine imaging urgency and treatment choices.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Presentation",
+     "Clues"
+    ],
+    "rows": [
+     [
+      "Dyspnoea",
+      "Sudden onset"
+     ],
+     [
+      "Pain",
+      "Pleuritic"
+     ],
+     [
+      "Leg",
+      "Swelling, DVT signs"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**D-dimer** is useful to exclude pulmonary embolism in low or intermediate probability patients when negative with a sensitive assay, but positive results are non-specific after surgery, infection, cancer or pregnancy. CT pulmonary angiography is the usual definitive test, showing filling defects and right ventricular size. Ventilation-perfusion scanning suits selected patients, particularly when chest imaging is normal.",
+   "say": "D-dimer is useful to exclude pulmonary embolism in low or intermediate probability patients when negative with a sensitive assay, but positive results are non-specific after surgery, infection, cancer or pregnancy. CT pulmonary angiography is the usual definitive test, showing filling defects and right ventricular size. Ventilation-perfusion scanning suits selected patients, particularly when chest imaging is normal.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "D-dimer",
+     "points": [
+      "Negative excludes in low probability",
+      "Positive is non-specific"
+     ]
+    },
+    "right": {
+     "title": "CTPA",
+     "points": [
+      "Filling defect confirms",
+      "Shows right ventricle"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Risk stratification** separates high-risk embolism with hypotension or shock from normotensive disease. Right ventricular dilatation on imaging, raised troponin or natriuretic peptides and clinical scores identify intermediate-high risk patients needing monitored care. Echocardiography also excludes tamponade or left ventricular failure mimicking embolism and estimates pulmonary pressures for later comparison.",
+   "say": "Risk stratification separates high-risk embolism with hypotension or shock from normotensive disease. Right ventricular dilatation on imaging, raised troponin or natriuretic peptides and clinical scores identify intermediate-high risk patients needing monitored care. Echocardiography also excludes tamponade or left ventricular failure mimicking embolism and estimates pulmonary pressures for later comparison.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Risk",
+     "Features"
+    ],
+    "rows": [
+     [
+      "High",
+      "Hypotension or shock"
+     ],
+     [
+      "Intermediate-high",
+      "RV strain, troponin raised"
+     ],
+     [
+      "Low",
+      "No RV strain, stable"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Anticoagulation** should start promptly when suspicion is high and bleeding risk allows, without waiting for imaging in unstable or high-probability patients. Direct oral anticoagulants suit most stable patients; low-molecular-weight heparin is preferred in pregnancy and many cancer or severe renal impairment settings. Thrombolysis is reserved for high-risk embolism with haemodynamic instability, balancing major bleeding risk.",
+   "say": "Anticoagulation should start promptly when suspicion is high and bleeding risk allows, without waiting for imaging in unstable or high-probability patients. Direct oral anticoagulants suit most stable patients; low-molecular-weight heparin is preferred in pregnancy and many cancer or severe renal impairment settings. Thrombolysis is reserved for high-risk embolism with haemodynamic instability, balancing major bleeding risk.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Assess probability"
+     },
+     {
+      "id": "b",
+      "label": "Start anticoagulation"
+     },
+     {
+      "id": "c",
+      "label": "Image to confirm"
+     },
+     {
+      "id": "d",
+      "label": "Stratify and monitor"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Duration of anticoagulation** depends on provoking factors: three months for embolism provoked by major transient risk, while unprovoked or persistent-risk disease often warrants extended therapy after shared decision-making. Recurrence risk is weighed against bleeding, renal function, drug interactions and patient preference, with reduced-dose regimens an option for extended prevention in selected patients.",
+   "say": "Duration of anticoagulation depends on provoking factors: three months for embolism provoked by major transient risk, while unprovoked or persistent-risk disease often warrants extended therapy after shared decision-making. Recurrence risk is weighed against bleeding, renal function, drug interactions and patient preference, with reduced-dose regimens an option for extended prevention in selected patients.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Provoked",
+     "points": [
+      "Major transient factor",
+      "Three months usually"
+     ]
+    },
+    "right": {
+     "title": "Unprovoked",
+     "points": [
+      "Higher recurrence risk",
+      "Consider extended therapy"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Pulmonary hypertension** is raised mean pulmonary artery pressure on right heart catheterisation, classified into five groups: pulmonary arterial hypertension, left heart disease, lung disease or hypoxia, chronic thromboembolic disease and multifactorial causes. Echocardiography screens and estimates pressure, but catheterisation confirms haemodynamics, wedge pressure and pulmonary vascular resistance before targeted therapy begins.",
+   "say": "Pulmonary hypertension is raised mean pulmonary artery pressure on right heart catheterisation, classified into five groups: pulmonary arterial hypertension, left heart disease, lung disease or hypoxia, chronic thromboembolic disease and multifactorial causes. Echocardiography screens and estimates pressure, but catheterisation confirms haemodynamics, wedge pressure and pulmonary vascular resistance before targeted therapy begins.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Group",
+     "Cause"
+    ],
+    "rows": [
+     [
+      "1",
+      "Pulmonary arterial hypertension"
+     ],
+     [
+      "2",
+      "Left heart disease"
+     ],
+     [
+      "3",
+      "Lung disease, hypoxia"
+     ],
+     [
+      "4",
+      "Chronic thromboembolic"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Chronic thromboembolic pulmonary hypertension** follows unresolved organised thrombus and should be sought with ventilation-perfusion scanning in unexplained pulmonary hypertension or persistent dyspnoea after embolism. Pulmonary endarterectomy at a specialist centre can be curative in operable disease. Balloon pulmonary angioplasty and riociguat help inoperable or residual disease alongside lifelong anticoagulation.",
+   "say": "Chronic thromboembolic pulmonary hypertension follows unresolved organised thrombus and should be sought with ventilation-perfusion scanning in unexplained pulmonary hypertension or persistent dyspnoea after embolism. Pulmonary endarterectomy at a specialist centre can be curative in operable disease. Balloon pulmonary angioplasty and riociguat help inoperable or residual disease alongside lifelong anticoagulation.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Persistent dyspnoea"
+     },
+     {
+      "id": "b",
+      "label": "V/Q scan"
+     },
+     {
+      "id": "c",
+      "label": "Catheter assessment"
+     },
+     {
+      "id": "d",
+      "label": "Endarterectomy evaluation"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pulmonary arterial hypertension** therapy targets endothelin, nitric oxide and prostacyclin pathways, usually with upfront combination treatment guided by risk status in specialist centres. Diuretics, oxygen, vaccination, supervised exercise and avoidance of pregnancy where advised support care. Progressive right heart failure despite therapy should prompt transplant referral before irreversible multiorgan dysfunction develops. Long-term follow-up should check breathlessness recovery, anticoagulation tolerance and signs of chronic thromboembolic disease after the acute episode.",
+   "say": "Pulmonary arterial hypertension therapy targets endothelin, nitric oxide and prostacyclin pathways, usually with upfront combination treatment guided by risk status in specialist centres. Diuretics, oxygen, vaccination, supervised exercise and avoidance of pregnancy where advised support care. Progressive right heart failure despite therapy should prompt transplant referral before irreversible multiorgan dysfunction develops. Long-term follow-up should check breathlessness recovery, anticoagulation tolerance and signs of chronic thromboembolic disease after the acute episode.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Pathway",
+     "Therapy class"
+    ],
+    "rows": [
+     [
+      "Endothelin",
+      "Receptor antagonist"
+     ],
+     [
+      "Nitric oxide",
+      "PDE5 inhibitor"
+     ],
+     [
+      "Prostacyclin",
+      "Prostanoid therapy"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESC Guidelines on pulmonary embolism",
+  "ESC/ERS Guidelines on pulmonary hypertension"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

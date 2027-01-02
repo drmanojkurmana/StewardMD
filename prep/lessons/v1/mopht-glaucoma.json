@@ -1,0 +1,258 @@
+{
+ "v": 1,
+ "module": "mopht-glaucoma",
+ "subject": "mrcp-ophthalmology",
+ "title": "Glaucoma and Cataract",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Glaucoma** is progressive optic neuropathy with characteristic disc cupping and visual field loss, usually associated with raised intraocular pressure. It is a leading cause of irreversible blindness worldwide. Most chronic disease is painless and peripheral field is lost first, so patients present late unless pressure, discs and fields are checked during routine eye examinations. Understanding pressure, disc, field and angle together, rather than any single test, is the key skill in glaucoma assessment.",
+   "say": "Glaucoma is progressive optic neuropathy with characteristic disc cupping and visual field loss, usually associated with raised intraocular pressure. It is a leading cause of irreversible blindness worldwide. Most chronic disease is painless and peripheral field is lost first, so patients present late unless pressure, discs and fields are checked during routine eye examinations. Understanding pressure, disc, field and angle together, rather than any single test, is the key skill in glaucoma assessment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Feature",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Damage",
+      "Optic nerve cupping"
+     ],
+     [
+      "Field loss",
+      "Peripheral first"
+     ],
+     [
+      "Symptoms",
+      "Usually none early"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Primary open-angle glaucoma** develops when aqueous outflow through the trabecular meshwork is impaired despite an open drainage angle. Pressure rises slowly, damaging retinal ganglion cell axons at the optic disc. Risk increases with age, family history, African ancestry, myopia and steroid exposure. Treatment lowers pressure to slow, never reverse, field loss. This lesson works through recognition, investigation, treatment and follow-up in the order they arise in real clinical practice.",
+   "say": "Primary open-angle glaucoma develops when aqueous outflow through the trabecular meshwork is impaired despite an open drainage angle. Pressure rises slowly, damaging retinal ganglion cell axons at the optic disc. Risk increases with age, family history, African ancestry, myopia and steroid exposure. Treatment lowers pressure to slow, never reverse, field loss. This lesson works through recognition, investigation, treatment and follow-up in the order they arise in real clinical practice.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Outflow impaired"
+     },
+     {
+      "id": "b",
+      "label": "Pressure rises slowly"
+     },
+     {
+      "id": "c",
+      "label": "Axons damaged at disc"
+     },
+     {
+      "id": "d",
+      "label": "Peripheral field constricts"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Assessment** combines intraocular pressure, gonioscopy of the angle, optic disc examination, visual field testing and OCT nerve fibre measurement. No single number diagnoses glaucoma: ocular hypertension has raised pressure without damage, while normal-tension glaucoma damages discs at statistically normal pressures. Structure and function together define disease and progression over time.",
+   "say": "Assessment combines intraocular pressure, gonioscopy of the angle, optic disc examination, visual field testing and OCT nerve fibre measurement. No single number diagnoses glaucoma: ocular hypertension has raised pressure without damage, while normal-tension glaucoma damages discs at statistically normal pressures. Structure and function together define disease and progression over time.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Test",
+     "What it shows"
+    ],
+    "rows": [
+     [
+      "Tonometry",
+      "Intraocular pressure"
+     ],
+     [
+      "Gonioscopy",
+      "Open or closed angle"
+     ],
+     [
+      "Fields and OCT",
+      "Function and structure"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pressure-lowering treatment** starts with prostaglandin analogue drops, selective laser trabeculoplasty, or both, escalating to additional drops, laser or filtration surgery by target pressure and progression. Adherence is difficult in an asymptomatic disease, so explaining that drops prevent blindness rather than improve vision, and checking instillation technique, are essential parts of every review.",
+   "say": "Pressure-lowering treatment starts with prostaglandin analogue drops, selective laser trabeculoplasty, or both, escalating to additional drops, laser or filtration surgery by target pressure and progression. Adherence is difficult in an asymptomatic disease, so explaining that drops prevent blindness rather than improve vision, and checking instillation technique, are essential parts of every review.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Treatment does",
+     "points": [
+      "Lower pressure",
+      "Slow field loss"
+     ]
+    },
+    "right": {
+     "title": "Treatment does not",
+     "points": [
+      "Restore lost field",
+      "Improve vision noticeably"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Acute angle-closure glaucoma** is the emergency opposite: pupillary block seals the angle, pressure spikes, and the eye becomes painful, red, with haloes, corneal oedema and a fixed mid-dilated pupil. Blindness can follow within hours. Treatment lowers pressure urgently, then laser peripheral iridotomy creates an alternative aqueous pathway, with prophylactic iridotomy for the fellow eye.",
+   "say": "Acute angle-closure glaucoma is the emergency opposite: pupillary block seals the angle, pressure spikes, and the eye becomes painful, red, with haloes, corneal oedema and a fixed mid-dilated pupil. Blindness can follow within hours. Treatment lowers pressure urgently, then laser peripheral iridotomy creates an alternative aqueous pathway, with prophylactic iridotomy for the fellow eye.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Pupillary block"
+     },
+     {
+      "id": "b",
+      "label": "Angle seals, pressure spikes"
+     },
+     {
+      "id": "c",
+      "label": "Painful red eye, haloes"
+     },
+     {
+      "id": "d",
+      "label": "Lower pressure, then iridotomy"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cataract** is lens opacification causing gradual blur, glare, faded colours and difficulty reading or driving at night, without pain, redness or field constriction. Ageing, diabetes, steroids, trauma and ultraviolet exposure contribute. Surgery removing the cloudy lens and implanting an artificial lens is definitive and highly effective when symptoms justify operative risks.",
+   "say": "Cataract is lens opacification causing gradual blur, glare, faded colours and difficulty reading or driving at night, without pain, redness or field constriction. Ageing, diabetes, steroids, trauma and ultraviolet exposure contribute. Surgery removing the cloudy lens and implanting an artificial lens is definitive and highly effective when symptoms justify operative risks.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Cataract feature",
+     "Typical finding"
+    ],
+    "rows": [
+     [
+      "Onset",
+      "Gradual, painless"
+     ],
+     [
+      "Symptoms",
+      "Blur, glare, faded colour"
+     ],
+     [
+      "Treatment",
+      "Lens extraction and implant"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Distinguishing the two** prevents dangerous delay. Painless peripheral field loss with cupped discs is glaucoma until proven otherwise. Painful red eye with haloes and fixed pupil is angle closure until proven otherwise. Gradual glare and haze with normal pressure and fields is cataract. Each demands a different urgency: emergency, chronic surveillance, or elective surgery respectively.",
+   "say": "Distinguishing the two prevents dangerous delay. Painless peripheral field loss with cupped discs is glaucoma until proven otherwise. Painful red eye with haloes and fixed pupil is angle closure until proven otherwise. Gradual glare and haze with normal pressure and fields is cataract. Each demands a different urgency: emergency, chronic surveillance, or elective surgery respectively.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Emergency",
+     "points": [
+      "Painful red eye",
+      "Haloes, fixed pupil",
+      "Angle closure"
+     ]
+    },
+    "right": {
+     "title": "Elective",
+     "points": [
+      "Gradual glare and haze",
+      "Normal pressure",
+      "Cataract"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Counselling** ties management together. Glaucoma patients need lifelong follow-up, driving field standards explained, and family members advised to have eye checks. Cataract patients need biometry, consent about refractive outcome and posterior capsule opacification. In both, the goal is preserving useful vision and independence, with urgency dictated by pain, pressure and rate of field loss.",
+   "say": "Counselling ties management together. Glaucoma patients need lifelong follow-up, driving field standards explained, and family members advised to have eye checks. Cataract patients need biometry, consent about refractive outcome and posterior capsule opacification. In both, the goal is preserving useful vision and independence, with urgency dictated by pain, pressure and rate of field loss.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Explain lifelong follow-up"
+     },
+     {
+      "id": "b",
+      "label": "Check driving fields"
+     },
+     {
+      "id": "c",
+      "label": "Advise family screening"
+     },
+     {
+      "id": "d",
+      "label": "Preserve independence"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE guideline on glaucoma diagnosis and management",
+  "Royal College of Ophthalmologists glaucoma guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

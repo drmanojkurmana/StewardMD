@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "pcc-trauma-burns",
+ "subject": "ss-paediatric-critical-care",
+ "title": "Major trauma, burns and drowning in PICU",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Damage control resuscitation.** Hypotensive trauma with positive FAST and pelvic injury suggests major haemorrhage. Damage-control resuscitation limits crystalloid, uses balanced blood products, calcium, tranexamic acid within three hours, pelvic binding, warming and rapid operative or interventional haemorrhage control. Unstable patients should not delay source control for prolonged imaging. Key discriminator: blood, binder, tranexamic acid and source control treat traumatic haemorrhage. Contrast: excess crystalloid dilutes clotting factors and worsens hypothermia and acidosis.",
+   "say": "Damage control resuscitation. Hypotensive trauma with positive FAST and pelvic injury suggests major haemorrhage. Damage-control resuscitation limits crystalloid, uses balanced blood products, calcium, tranexamic acid within three hours, pelvic binding, warming and rapid operative or interventional haemorrhage control. Unstable patients should not delay source control for prolonged imaging. Key discriminator: blood, binder, tranexamic acid and source control treat traumatic haemorrhage. Contrast: excess crystalloid dilutes clotting factors and worsens hypothermia and acidosis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Damage control resuscitation",
+      "Haemorrhage control, blood products in balanced ratio, pelvic binder, tranexamic acid within window"
+     ],
+     [
+      "Why it fits",
+      "blood, binder, tranexamic acid and source control treat traumatic haemorrhage."
+     ],
+     [
+      "Common confusion",
+      "Large crystalloid boluses repeatedly to normalise blood pressure before blood products or haemorrhage control measures \u2014 excess crystalloid dilutes clotting factors and worsens hypothermia and acidosis."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Tension pneumothorax trauma.** Tension pneumothorax causes obstructive shock with hyperresonance, absent breath sounds and mediastinal shift. Immediate decompression followed by tube thoracostomy is life-saving. Haemothorax is dull to percussion, flail chest shows paradoxical movement, and tamponade presents with distended neck veins and muffled sounds. Key discriminator: hyperresonance with shock and shift is tension pneumothorax needing decompression. Contrast: blood in pleura is dull, not hyperresonant, to percussion.",
+   "say": "Tension pneumothorax trauma. Tension pneumothorax causes obstructive shock with hyperresonance, absent breath sounds and mediastinal shift. Immediate decompression followed by tube thoracostomy is life-saving. Haemothorax is dull to percussion, flail chest shows paradoxical movement, and tamponade presents with distended neck veins and muffled sounds. Key discriminator: hyperresonance with shock and shift is tension pneumothorax needing decompression. Contrast: blood in pleura is dull, not hyperresonant, to percussion.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Tension pneumothorax trauma",
+      "Tension pneumothorax; immediate finger or needle thoracostomy followed by chest drain, without waiting"
+     ],
+     [
+      "Why it fits",
+      "hyperresonance with shock and shift is tension pneumothorax needing decompression."
+     ],
+     [
+      "Common confusion",
+      "Haemothorax; large fluid bolus and chest physiotherapy because hyperresonance indicates blood in pleural space \u2014 blood in pleura is dull, not hyperresonant, to percussion."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Electrical burn complications.** Electrical injury causes deep muscle necrosis disproportionate to skin wounds, arrhythmias, rhabdomyolysis, AKI and compartment syndrome. Cardiac monitoring, aggressive fluids guided by urine output, electrolyte and CK monitoring, surgical assessment for fasciotomy and burn centre care are essential. Tourniquets worsen ischaemia. Key discriminator: deep injury, arrhythmia and rhabdomyolysis define electrical burn risk. Contrast: skin appearance underestimates internal electrical tissue damage.",
+   "say": "Electrical burn complications. Electrical injury causes deep muscle necrosis disproportionate to skin wounds, arrhythmias, rhabdomyolysis, AKI and compartment syndrome. Cardiac monitoring, aggressive fluids guided by urine output, electrolyte and CK monitoring, surgical assessment for fasciotomy and burn centre care are essential. Tourniquets worsen ischaemia. Key discriminator: deep injury, arrhythmia and rhabdomyolysis define electrical burn risk. Contrast: skin appearance underestimates internal electrical tissue damage.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Electrical burn complications",
+      "Cardiac monitoring, rhabdomyolysis fluids, compartment syndrome assessment, deep tissue injury evaluation"
+     ],
+     [
+      "Why it fits",
+      "deep injury, arrhythmia and rhabdomyolysis define electrical burn risk."
+     ],
+     [
+      "Common confusion",
+      "Superficial wound care only because skin wound size reliably indicates total electrical injury depth \u2014 skin appearance underestimates internal electrical tissue damage."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Lethal triad trauma.** Trauma lethal triad of hypothermia, acidosis and coagulopathy perpetuates bleeding; hypocalcaemia from citrate and shock further impairs clotting and contractility. Active warming, balanced transfusion, calcium replacement, perfusion restoration and haemorrhage control interrupt the cycle. Cushing triad is a separate raised ICP pattern. Key discriminator: cold, acidotic, coagulopathic bleeding is worsened by low calcium. Contrast: bleeding trauma causes hypothermia and acidosis, not hyperthermia alkalosis.",
+   "say": "Lethal triad trauma. Trauma lethal triad of hypothermia, acidosis and coagulopathy perpetuates bleeding; hypocalcaemia from citrate and shock further impairs clotting and contractility. Active warming, balanced transfusion, calcium replacement, perfusion restoration and haemorrhage control interrupt the cycle. Cushing triad is a separate raised ICP pattern. Key discriminator: cold, acidotic, coagulopathic bleeding is worsened by low calcium. Contrast: bleeding trauma causes hypothermia and acidosis, not hyperthermia alkalosis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Lethal triad trauma",
+      "Hypothermia, acidosis and coagulopathy lethal triad, worsened by hypocalcaemia from citrate in blood products"
+     ],
+     [
+      "Why it fits",
+      "cold, acidotic, coagulopathic bleeding is worsened by low calcium."
+     ],
+     [
+      "Common confusion",
+      "Hyperthermia, alkalosis and thrombocytosis causing surgical bleeding through platelet dysfunction alone \u2014 bleeding trauma causes hypothermia and acidosis, not hyperthermia alkalosis."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Paediatric burn specifics.** Young children have limited glycogen stores and high surface area to mass ratio, risking hypoglycaemia and hypothermia during burn resuscitation. Resuscitation fluids are combined with maintenance containing dextrose, active warming, frequent glucose and electrolytes, and urine output targets adjusted for age and weight. Key discriminator: dextrose maintenance and warming prevent hypoglycaemia and hypothermia in small burned children. Contrast: adult formulas omit maintenance needs and glucose in toddlers.",
+   "say": "Paediatric burn specifics. Young children have limited glycogen stores and high surface area to mass ratio, risking hypoglycaemia and hypothermia during burn resuscitation. Resuscitation fluids are combined with maintenance containing dextrose, active warming, frequent glucose and electrolytes, and urine output targets adjusted for age and weight. Key discriminator: dextrose maintenance and warming prevent hypoglycaemia and hypothermia in small burned children. Contrast: adult formulas omit maintenance needs and glucose in toddlers.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Paediatric burn specifics",
+      "Maintenance fluids with dextrose in small children, warming, electrolyte and glucose monitoring, analgesia"
+     ],
+     [
+      "Why it fits",
+      "dextrose maintenance and warming prevent hypoglycaemia and hypothermia in small burned children."
+     ],
+     [
+      "Common confusion",
+      "Adult burn formula alone without maintenance or glucose because children tolerate hypoglycaemia during burn shock \u2014 adult formulas omit maintenance needs and glucose in toddlers."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Drowning ARDS complication.** Drowning causes surfactant washout, aspiration and alveolar-capillary injury leading to pulmonary oedema and ARDS over hours to days. Fever may reflect inflammation or secondary infection; cultures, imaging, respiratory support and antibiotics when infection is suspected guide care. Cardiac function is assessed but not assumed. Key discriminator: delayed hypoxia with infiltrates fits drowning ARDS or aspiration injury. Contrast: echo and fluid status are needed before labelling oedema cardiogenic.",
+   "say": "Drowning ARDS complication. Drowning causes surfactant washout, aspiration and alveolar-capillary injury leading to pulmonary oedema and ARDS over hours to days. Fever may reflect inflammation or secondary infection; cultures, imaging, respiratory support and antibiotics when infection is suspected guide care. Cardiac function is assessed but not assumed. Key discriminator: delayed hypoxia with infiltrates fits drowning ARDS or aspiration injury. Contrast: echo and fluid status are needed before labelling oedema cardiogenic.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Drowning ARDS complication",
+      "Aspiration pneumonitis or ARDS secondary to drowning lung injury, with bacterial superinfection considered if fever"
+     ],
+     [
+      "Why it fits",
+      "delayed hypoxia with infiltrates fits drowning ARDS or aspiration injury."
+     ],
+     [
+      "Common confusion",
+      "Cardiogenic pulmonary oedema proven by bilateral infiltrates after drowning regardless of cardiac function assessment \u2014 echo and fluid status are needed before labelling oedema cardiogenic."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Traumatic amputation care.** Traumatic amputation needs haemorrhage control, damage-control resuscitation, analgesia, antibiotics, tetanus prophylaxis and rapid microsurgical centre referral. The part is wrapped in moist sterile gauze, sealed in bag and cooled on ice without direct freezing. Tourniquet time is documented and release coordinated with surgery. Key discriminator: cooling without freezing plus resuscitation preserves replantation options. Contrast: direct ice freezing destroys tissue viability for replantation.",
+   "say": "Traumatic amputation care. Traumatic amputation needs haemorrhage control, damage-control resuscitation, analgesia, antibiotics, tetanus prophylaxis and rapid microsurgical centre referral. The part is wrapped in moist sterile gauze, sealed in bag and cooled on ice without direct freezing. Tourniquet time is documented and release coordinated with surgery. Key discriminator: cooling without freezing plus resuscitation preserves replantation options. Contrast: direct ice freezing destroys tissue viability for replantation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Traumatic amputation care",
+      "Haemorrhage control, resuscitation and transfusion, analgesia, antibiotics, tetanus review, part wrapped moist gauze in bag on ice not direct contact, urgent replantation centre referral"
+     ],
+     [
+      "Why it fits",
+      "cooling without freezing plus resuscitation preserves replantation options."
+     ],
+     [
+      "Common confusion",
+      "Place amputated part directly on ice and freeze tissue to preserve it for replantation surgery later \u2014 direct ice freezing destroys tissue viability for replantation."
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Burn wound sepsis.** Burn patients are immunosuppressed with loss of skin barrier; wound infection can progress to invasive sepsis with shock and organ dysfunction. Cultures, empiric antibiotics per burn centre microbiology, resuscitation, wound excision assessment and source control are urgent. Hypermetabolism causes fever and tachycardia but not hypotension with rising lactate. Key discriminator: shock with wound change and cytopenia signals invasive burn sepsis. Contrast: hypotension and lactate rise exceed expected hypermetabolic response.",
+   "say": "Burn wound sepsis. Burn patients are immunosuppressed with loss of skin barrier; wound infection can progress to invasive sepsis with shock and organ dysfunction. Cultures, empiric antibiotics per burn centre microbiology, resuscitation, wound excision assessment and source control are urgent. Hypermetabolism causes fever and tachycardia but not hypotension with rising lactate. Key discriminator: shock with wound change and cytopenia signals invasive burn sepsis. Contrast: hypotension and lactate rise exceed expected hypermetabolic response.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Burn wound sepsis",
+      "Burn wound sepsis with septic shock; cultures, broad-spectrum antibiotics, resuscitation, wound inspection"
+     ],
+     [
+      "Why it fits",
+      "shock with wound change and cytopenia signals invasive burn sepsis."
+     ],
+     [
+      "Common confusion",
+      "Normal burn hypermetabolism only; observe without cultures because fever and hypotension are expected after major burns \u2014 hypotension and lactate rise exceed expected hypermetabolic response."
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Advanced Trauma Life Support Student Course Manual",
+  "European Resuscitation Council Guidelines: Cardiac Arrest in Special Circumstances"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

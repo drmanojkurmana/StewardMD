@@ -1,0 +1,295 @@
+{
+ "v": 1,
+ "module": "mcc-ac-pyelonephritis",
+ "subject": "mcc-acute-care",
+ "title": "Pyelonephritis and Urosepsis",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Upper versus lower urinary infection** fever flank pain vomiting costovertebral tenderness systemic upset indicates kidney involvement; dysuria frequency suprapubic pain alone cystitis. Urine culture before antibiotics, blood cultures sepsis, creatinine electrolytes, pregnancy test, obstruction risk assessment. Dipstick supports symptoms, asymptomatic bacteriuria usually untreated except pregnancy procedures. Male urinary infection, recurrent episodes, stones, prostate symptoms, diabetes and immune suppression prompt anatomical functional evaluation.",
+   "say": "Upper versus lower urinary infection fever flank pain vomiting costovertebral tenderness systemic upset indicates kidney involvement; dysuria frequency suprapubic pain alone cystitis. Urine culture before antibiotics, blood cultures sepsis, creatinine electrolytes, pregnancy test, obstruction risk assessment. Dipstick supports symptoms, asymptomatic bacteriuria usually untreated except pregnancy procedures. Male urinary infection, recurrent episodes, stones, prostate symptoms, diabetes and immune suppression prompt anatomical functional evaluation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Pyelonephritis",
+      "Fever, flank pain, vomiting"
+     ],
+     [
+      "Cystitis",
+      "Dysuria, frequency, suprapubic"
+     ],
+     [
+      "Culture",
+      "Before antibiotics if possible"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Antibiotics** tissue-penetrating beta-lactam, ciprofloxacin or trimethoprim by local resistance allergy culture severity; nitrofurantoin and fosfomycin urine concentration inadequate renal parenchyma. Sepsis bundle within hour hypotension lactate, fluids oxygen source assessment. Step down oral culture susceptibilities, duration usually seven to fourteen days complicated host anatomy.",
+   "say": "Antibiotics tissue-penetrating beta-lactam, ciprofloxacin or trimethoprim by local resistance allergy culture severity; nitrofurantoin and fosfomycin urine concentration inadequate renal parenchyma. Sepsis bundle within hour hypotension lactate, fluids oxygen source assessment. Step down oral culture susceptibilities, duration usually seven to fourteen days complicated host anatomy.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Cultures taken"
+     },
+     {
+      "id": "b",
+      "label": "Tissue-penetrating antibiotic"
+     },
+     {
+      "id": "c",
+      "label": "Sepsis resuscitation"
+     },
+     {
+      "id": "d",
+      "label": "Culture-directed step-down"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pregnancy pyelonephritis** risks maternal sepsis preterm labour anaemia respiratory complications, admission intravenous antibiotics hydration obstetric fetal assessment. Asymptomatic bacteriuria pregnancy treated screening cultures because progression pyelonephritis preterm birth. Drug choices fetal safety local guidance, avoid trimethoprim first trimester folate, nitrofurantoin near term haemolysis concerns specialist.",
+   "say": "Pregnancy pyelonephritis risks maternal sepsis preterm labour anaemia respiratory complications, admission intravenous antibiotics hydration obstetric fetal assessment. Asymptomatic bacteriuria pregnancy treated screening cultures because progression pyelonephritis preterm birth. Drug choices fetal safety local guidance, avoid trimethoprim first trimester folate, nitrofurantoin near term haemolysis concerns specialist.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Pregnancy",
+     "points": [
+      "Admit, IV antibiotics",
+      "Obstetric assessment"
+     ]
+    },
+    "right": {
+     "title": "Bacteriuria",
+     "points": [
+      "Screen and treat",
+      "Prevent pyelonephritis"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Obstruction and abscess** persistent fever beyond seventy-two hours, worsening pain CRP, AKI hydronephrosis stone collection suggests infected obstruction renal abscess resistant organism. CT imaging, urology decompression stent nephrostomy, drainage larger abscess, diabetes immune suppression assessment. Definitive stone treatment after sepsis resolves urine sterile. Analgesia antipyretics hydration oral intake vomiting, antiemetics and observation urine output protect kidney perfusion during sepsis.",
+   "say": "Obstruction and abscess persistent fever beyond seventy-two hours, worsening pain CRP, AKI hydronephrosis stone collection suggests infected obstruction renal abscess resistant organism. CT imaging, urology decompression stent nephrostomy, drainage larger abscess, diabetes immune suppression assessment. Definitive stone treatment after sepsis resolves urine sterile. Analgesia antipyretics hydration oral intake vomiting, antiemetics and observation urine output protect kidney perfusion during sepsis.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Fever persists"
+     },
+     {
+      "id": "b",
+      "label": "Image kidneys"
+     },
+     {
+      "id": "c",
+      "label": "Drain obstruction abscess"
+     },
+     {
+      "id": "d",
+      "label": "Definitive treatment later"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Emphysematous pyelonephritis** necrotising gas-forming infection diabetic patients gas renal parenchyma shock high mortality needs critical care broad antibiotics glycaemic control urgent urology percutaneous drainage or nephrectomy assessment. Gas collecting system only pyelitis better prognosis. Early recognition imaging deteriorating diabetic urinary sepsis.",
+   "say": "Emphysematous pyelonephritis necrotising gas-forming infection diabetic patients gas renal parenchyma shock high mortality needs critical care broad antibiotics glycaemic control urgent urology percutaneous drainage or nephrectomy assessment. Gas collecting system only pyelitis better prognosis. Early recognition imaging deteriorating diabetic urinary sepsis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Host",
+      "Diabetes, immunosuppression"
+     ],
+     [
+      "Imaging",
+      "Gas renal parenchyma"
+     ],
+     [
+      "Action",
+      "Critical care, drainage surgery"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Catheter urosepsis** fever rigors hypotension matching blood urine organisms establishes invasive infection despite colonisation common. Sepsis bundle, catheter review replacement after antibiotics if still required, exclude obstruction stones abscess prostatitis, trial without catheter long-term plan, urology continence assessment recurrence prevention.",
+   "say": "Catheter urosepsis fever rigors hypotension matching blood urine organisms establishes invasive infection despite colonisation common. Sepsis bundle, catheter review replacement after antibiotics if still required, exclude obstruction stones abscess prostatitis, trial without catheter long-term plan, urology continence assessment recurrence prevention.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Source control",
+     "points": [
+      "Catheter review replace",
+      "Exclude obstruction prostate"
+     ]
+    },
+    "right": {
+     "title": "Not colonisation",
+     "points": [
+      "Rigors, hypotension",
+      "Matching bacteraemia"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Recurrent infection scarring** reflux stones obstruction diabetes incomplete emptying prostate enlargement need renal function blood pressure proteinuria imaging bladder assessment specialist follow-up. Prophylactic antibiotics selected frequent recurrence resistance review, vaginal oestrogen postmenopausal recurrent cystitis, hydration voiding habits, cranberry or methenamine selected cystitis prevention evidence. Discharge safety-netting fever flank pain vomiting rigors reduced urine, culture result follow-up antibiotic change contact route.",
+   "say": "Recurrent infection scarring reflux stones obstruction diabetes incomplete emptying prostate enlargement need renal function blood pressure proteinuria imaging bladder assessment specialist follow-up. Prophylactic antibiotics selected frequent recurrence resistance review, vaginal oestrogen postmenopausal recurrent cystitis, hydration voiding habits, cranberry or methenamine selected cystitis prevention evidence. Discharge safety-netting fever flank pain vomiting rigors reduced urine, culture result follow-up antibiotic change contact route.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Recurrence pattern"
+     },
+     {
+      "id": "b",
+      "label": "Anatomy bladder assessed"
+     },
+     {
+      "id": "c",
+      "label": "Kidney function monitored"
+     },
+     {
+      "id": "d",
+      "label": "Prevention individualised"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Resistance** ESBL organisms, penicillin anaphylaxis, pregnancy, renal impairment need microbiology choice carbapenem aminoglycoside susceptibility severity tissue penetration. Allergy clarification later widens options, never delay sepsis antibiotics. Review intravenous to oral switch, source control, duration, adverse effects Clostridioides difficile risk and discharge safety-netting. Escalation thresholds, senior review timing and clear documentation of response to treatment keep deteriorating patients visible to the whole team.",
+   "say": "Resistance ESBL organisms, penicillin anaphylaxis, pregnancy, renal impairment need microbiology choice carbapenem aminoglycoside susceptibility severity tissue penetration. Allergy clarification later widens options, never delay sepsis antibiotics. Review intravenous to oral switch, source control, duration, adverse effects Clostridioides difficile risk and discharge safety-netting. Escalation thresholds, senior review timing and clear documentation of response to treatment keep deteriorating patients visible to the whole team.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "ESBL",
+      "Carbapenem or aminoglycoside advice"
+     ],
+     [
+      "Allergy",
+      "Anaphylaxis history respected"
+     ],
+     [
+      "Review",
+      "Switch, duration, source"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Imaging indications** obstruction suspected male recurrent, diabetes severe, AKI, sepsis, persistent fever, stones history, pregnancy complications, immunocompromised. Ultrasound hydronephrosis collection, CT stone abscess emphysematous change contrast renal balance. Urology nephrology diabetes obstetric teams selected, source control timing antibiotics alone failing physiology. Source control, culture follow-up and renal recovery blood tests after discharge prevent relapse, scarring and unrecognised obstruction complications.",
+   "say": "Imaging indications obstruction suspected male recurrent, diabetes severe, AKI, sepsis, persistent fever, stones history, pregnancy complications, immunocompromised. Ultrasound hydronephrosis collection, CT stone abscess emphysematous change contrast renal balance. Urology nephrology diabetes obstetric teams selected, source control timing antibiotics alone failing physiology. Source control, culture follow-up and renal recovery blood tests after discharge prevent relapse, scarring and unrecognised obstruction complications.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Severe or persistent"
+     },
+     {
+      "id": "b",
+      "label": "Ultrasound kidneys"
+     },
+     {
+      "id": "c",
+      "label": "CT if stone abscess suspected"
+     },
+     {
+      "id": "d",
+      "label": "Drain source"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE guideline NG111 Pyelonephritis antimicrobial prescribing",
+  "EAU Guidelines on Urological Infections"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

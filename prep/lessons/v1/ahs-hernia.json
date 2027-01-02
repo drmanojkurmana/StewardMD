@@ -1,0 +1,263 @@
+{
+ "v": 1,
+ "module": "ahs-hernia",
+ "subject": "adult-health-surgery",
+ "title": "Hernias: Diagnosis and Repair",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Groin anatomy** separates inguinal from femoral hernia: inguinal lumps lie above and medial to the pubic tubercle, femoral below and lateral. A cough impulse, reducibility and descent into scrotum support hernia; inability to get above a scrotal swelling means it extends into the inguinal canal. Saphena varix is venous and compressible with a fluid thrill.",
+   "say": "Groin anatomy separates inguinal from femoral hernia: inguinal lumps lie above and medial to the pubic tubercle, femoral below and lateral. A cough impulse, reducibility and descent into scrotum support hernia; inability to get above a scrotal swelling means it extends into the inguinal canal. Saphena varix is venous and compressible with a fluid thrill.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Inguinal",
+      "Above, medial to tubercle"
+     ],
+     [
+      "Femoral",
+      "Below, lateral to tubercle"
+     ],
+     [
+      "Saphena varix",
+      "Venous, fluid thrill"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Symptomatic inguinal hernias** are repaired electively with tension-free mesh, open Lichtenstein or laparoscopic TEP or TAPP depending on bilaterality, recurrence, patient factors and expertise. Mesh substantially lowers recurrence versus tissue repair. Bilateral hernias suit laparoscopy through the same ports; chronic cough, prostatism, obesity and smoking raise recurrence and should be optimised.",
+   "say": "Symptomatic inguinal hernias are repaired electively with tension-free mesh, open Lichtenstein or laparoscopic TEP or TAPP depending on bilaterality, recurrence, patient factors and expertise. Mesh substantially lowers recurrence versus tissue repair. Bilateral hernias suit laparoscopy through the same ports; chronic cough, prostatism, obesity and smoking raise recurrence and should be optimised.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Symptomatic inguinal hernia"
+     },
+     {
+      "id": "b",
+      "label": "Mesh repair planned"
+     },
+     {
+      "id": "c",
+      "label": "Optimise cough, prostate, weight"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Femoral hernias** pass through a narrow rigid canal and strangulate readily, especially in older women. A painful irreducible lump below the ligament with vomiting and distension needs resuscitation, nasogastric decompression and urgent operation to inspect bowel viability. Forceful taxis risks reducing gangrenous bowel into the abdomen and hiding perforation.",
+   "say": "Femoral hernias pass through a narrow rigid canal and strangulate readily, especially in older women. A painful irreducible lump below the ligament with vomiting and distension needs resuscitation, nasogastric decompression and urgent operation to inspect bowel viability. Forceful taxis risks reducing gangrenous bowel into the abdomen and hiding perforation.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Femoral",
+     "points": [
+      "Narrow canal, high strangulation",
+      "Urgent repair"
+     ]
+    },
+    "right": {
+     "title": "Inguinal reducible",
+     "points": [
+      "Elective mesh repair",
+      "Watchful waiting selected"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Strangulation** is suggested by irreducible painful hernia, erythematous skin, tachycardia, lactate rise and obstruction. Emergency surgery after resuscitation and antibiotics allows resection of non-viable bowel and hernia repair, with mesh judged by contamination. Imaging is only for diagnostic uncertainty in stable patients and must not delay theatre when ischaemia is clinically evident.",
+   "say": "Strangulation is suggested by irreducible painful hernia, erythematous skin, tachycardia, lactate rise and obstruction. Emergency surgery after resuscitation and antibiotics allows resection of non-viable bowel and hernia repair, with mesh judged by contamination. Imaging is only for diagnostic uncertainty in stable patients and must not delay theatre when ischaemia is clinically evident.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Irreducible + pain",
+      "Incarceration"
+     ],
+     [
+      "Erythema, lactate, tachycardia",
+      "Strangulation"
+     ],
+     [
+      "Action",
+      "Resuscitate, emergency surgery"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Umbilical hernias** enlarge in pregnancy and ascites from raised intra-abdominal pressure. Uncomplicated reducible hernias in pregnancy are managed conservatively until after delivery. With cirrhosis and tense ascites, thinned shiny skin leaking fluid warns of rupture and peritonitis, needing urgent surgical and hepatology assessment, ascites control and planned repair in selected patients.",
+   "say": "Umbilical hernias enlarge in pregnancy and ascites from raised intra-abdominal pressure. Uncomplicated reducible hernias in pregnancy are managed conservatively until after delivery. With cirrhosis and tense ascites, thinned shiny skin leaking fluid warns of rupture and peritonitis, needing urgent surgical and hepatology assessment, ascites control and planned repair in selected patients.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Raised abdominal pressure"
+     },
+     {
+      "id": "b",
+      "label": "Assess skin and ascites"
+     },
+     {
+      "id": "c",
+      "label": "Conservative or planned repair"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Incisional hernias** after laparotomy, especially large defects with loss of domain, need planned abdominal wall reconstruction rather than tension suture closure, which predictably recurs. Obesity, diabetes and smoking increase wound and mesh infection; prehabilitation, weight management, glycaemic control and CT planning for retrorectus mesh or component separation improve durable repair.",
+   "say": "Incisional hernias after laparotomy, especially large defects with loss of domain, need planned abdominal wall reconstruction rather than tension suture closure, which predictably recurs. Obesity, diabetes and smoking increase wound and mesh infection; prehabilitation, weight management, glycaemic control and CT planning for retrorectus mesh or component separation improve durable repair.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Planned reconstruction",
+     "points": [
+      "Optimise, mesh, component separation",
+      "Durable repair"
+     ]
+    },
+    "right": {
+     "title": "Tension suture",
+     "points": [
+      "Wide defect pulled together",
+      "High recurrence"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Chronic groin pain** after mesh repair may arise from ilioinguinal, iliohypogastric or genitofemoral nerve entrapment in mesh or scar, causing burning groin, scrotal or medial thigh pain. Exclude recurrence, infection and hip pathology, then use neuropathic agents, physiotherapy, diagnostic blocks and specialist pain or hernia centre review; neurectomy or mesh removal is selective last resort.",
+   "say": "Chronic groin pain after mesh repair may arise from ilioinguinal, iliohypogastric or genitofemoral nerve entrapment in mesh or scar, causing burning groin, scrotal or medial thigh pain. Exclude recurrence, infection and hip pathology, then use neuropathic agents, physiotherapy, diagnostic blocks and specialist pain or hernia centre review; neurectomy or mesh removal is selective last resort.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Burning groin/scrotal pain",
+      "Nerve entrapment"
+     ],
+     [
+      "First steps",
+      "Exclude recurrence, neuropathic agents"
+     ],
+     [
+      "Last resort",
+      "Blocks, neurectomy, mesh removal"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Children** with incarcerated inguinal hernia, pain, irreducibility and vomiting need resuscitation and emergency operation to inspect bowel and perform herniotomy, because strangulation and testicular ischaemia progress quickly. Gentle taxis is only for selected recent incarceration without ischaemic signs by experienced clinicians. Elective repair prevents incarceration, especially in infants.",
+   "say": "Children with incarcerated inguinal hernia, pain, irreducibility and vomiting need resuscitation and emergency operation to inspect bowel and perform herniotomy, because strangulation and testicular ischaemia progress quickly. Gentle taxis is only for selected recent incarceration without ischaemic signs by experienced clinicians. Elective repair prevents incarceration, especially in infants.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Painful irreducible groin lump"
+     },
+     {
+      "id": "b",
+      "label": "Resuscitate"
+     },
+     {
+      "id": "c",
+      "label": "Emergency herniotomy"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Key pearls** are groin anatomy separates inguinal from femoral hernia, mesh repair prevents recurrence in symptomatic inguinal disease, femoral and strangulated hernias need urgent operation, and large incisional defects need optimisation and planned reconstruction. Chronic pain, ascites, pregnancy and childhood incarceration each modify timing, technique and consent discussions.",
+   "say": "Key pearls are groin anatomy separates inguinal from femoral hernia, mesh repair prevents recurrence in symptomatic inguinal disease, femoral and strangulated hernias need urgent operation, and large incisional defects need optimisation and planned reconstruction. Chronic pain, ascites, pregnancy and childhood incarceration each modify timing, technique and consent discussions.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Locate lump anatomically"
+     },
+     {
+      "id": "b",
+      "label": "Reducible or strangulated"
+     },
+     {
+      "id": "c",
+      "label": "Mesh elective or emergency surgery"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "European Hernia Society groin hernia guidelines",
+  "Bailey and Love's Short Practice of Surgery"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

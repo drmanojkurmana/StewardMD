@@ -1,0 +1,271 @@
+{
+ "v": 1,
+ "module": "mcc-hp-mental-screen",
+ "subject": "mcc-health-promotion",
+ "title": "Depression and Anxiety Screening",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Screening is case-finding, not diagnosis.** In Canadian primary care, ask about mood and anxiety when symptoms, chronic disease, pain, insomnia, substance use, bereavement or functional decline raise concern. Questionnaires quantify severity and track change, but diagnosis still needs duration, impairment, differential causes and safety assessment in a clinical interview. Document function at work, home and relationships, because impairment separates disorder from transient distress and guides urgency of referral.",
+   "say": "Screening is case-finding, not diagnosis. In Canadian primary care, ask about mood and anxiety when symptoms, chronic disease, pain, insomnia, substance use, bereavement or functional decline raise concern. Questionnaires quantify severity and track change, but diagnosis still needs duration, impairment, differential causes and safety assessment in a clinical interview. Document function at work, home and relationships, because impairment separates disorder from transient distress and guides urgency of referral.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Tool",
+     "Use"
+    ],
+    "rows": [
+     [
+      "PHQ-2",
+      "Brief depression case-finding"
+     ],
+     [
+      "PHQ-9",
+      "Severity and follow-up"
+     ],
+     [
+      "GAD-7",
+      "Anxiety severity"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Depression core pattern:** low mood or anhedonia for at least two weeks, plus sleep, appetite, energy, concentration, guilt, psychomotor and suicidal symptoms causing impairment. PHQ-9 scores guide severity bands, yet a high score from pain, hypothyroidism, grief or substance withdrawal must not be treated as automatic major depression.",
+   "say": "Depression core pattern: low mood or anhedonia for at least two weeks, plus sleep, appetite, energy, concentration, guilt, psychomotor and suicidal symptoms causing impairment. PHQ-9 scores guide severity bands, yet a high score from pain, hypothyroidism, grief or substance withdrawal must not be treated as automatic major depression.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Domain",
+     "Ask about"
+    ],
+    "rows": [
+     [
+      "Core",
+      "Mood, anhedonia"
+     ],
+     [
+      "Body",
+      "Sleep, appetite, energy"
+     ],
+     [
+      "Mind",
+      "Guilt, concentration, suicide"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Always assess safety directly.** Ask about suicidal thoughts, intent, plan, access to means, prior attempts, protective factors, psychosis, mania, trauma and substance use. Passive thoughts still need safety planning, close follow-up, crisis contacts and securing lethal means where possible, with urgent care for intent or inability to stay safe.",
+   "say": "Always assess safety directly. Ask about suicidal thoughts, intent, plan, access to means, prior attempts, protective factors, psychosis, mania, trauma and substance use. Passive thoughts still need safety planning, close follow-up, crisis contacts and securing lethal means where possible, with urgent care for intent or inability to stay safe.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Ask directly"
+     },
+     {
+      "id": "b",
+      "label": "Assess intent and means"
+     },
+     {
+      "id": "c",
+      "label": "Safety plan"
+     },
+     {
+      "id": "d",
+      "label": "Close follow-up"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Anxiety pattern:** generalised anxiety is excessive, hard-to-control worry with tension, restlessness, fatigue, poor concentration, irritability and sleep disturbance. GAD-7 tracks severity. Separate panic attacks, social anxiety, phobias, obsessive-compulsive symptoms, trauma responses, hyperthyroidism, caffeine, alcohol withdrawal and medication effects before settling on one label.",
+   "say": "Anxiety pattern: generalised anxiety is excessive, hard-to-control worry with tension, restlessness, fatigue, poor concentration, irritability and sleep disturbance. GAD-7 tracks severity. Separate panic attacks, social anxiety, phobias, obsessive-compulsive symptoms, trauma responses, hyperthyroidism, caffeine, alcohol withdrawal and medication effects before settling on one label.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Generalised anxiety",
+     "points": [
+      "Persistent worry",
+      "Muscle tension",
+      "Poor sleep"
+     ]
+    },
+    "right": {
+     "title": "Panic disorder",
+     "points": [
+      "Sudden attacks",
+      "Fear of dying",
+      "Avoidance"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Special populations change presentation.** Older adults may show weight loss, somatic pain and cognitive slowing; adolescents show irritability, school decline and withdrawal; perinatal patients show insomnia, intrusive thoughts and bonding difficulty. Use age-appropriate tools such as Geriatric Depression Scale or Edinburgh Postnatal Depression Scale, plus collateral and function. Ask privately, use professional interpreters, and involve family only with consent unless safety requires otherwise.",
+   "say": "Special populations change presentation. Older adults may show weight loss, somatic pain and cognitive slowing; adolescents show irritability, school decline and withdrawal; perinatal patients show insomnia, intrusive thoughts and bonding difficulty. Use age-appropriate tools such as Geriatric Depression Scale or Edinburgh Postnatal Depression Scale, plus collateral and function. Ask privately, use professional interpreters, and involve family only with consent unless safety requires otherwise.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Group",
+     "Clue"
+    ],
+    "rows": [
+     [
+      "Older adult",
+      "Somatic symptoms, suicide risk"
+     ],
+     [
+      "Adolescent",
+      "Irritability, grades, substances"
+     ],
+     [
+      "Perinatal",
+      "Insomnia, intrusive thoughts"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Treatment starts with explanation and activation.** Behavioural activation, exercise, sleep regularity, alcohol reduction, problem-solving and psychotherapy help mild to moderate illness and augment medication. Cognitive behavioural therapy with exposure is central for panic and phobias; trauma-focused therapy is first-line for post-traumatic stress disorder rather than benzodiazepines.",
+   "say": "Treatment starts with explanation and activation. Behavioural activation, exercise, sleep regularity, alcohol reduction, problem-solving and psychotherapy help mild to moderate illness and augment medication. Cognitive behavioural therapy with exposure is central for panic and phobias; trauma-focused therapy is first-line for post-traumatic stress disorder rather than benzodiazepines.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Explain"
+     },
+     {
+      "id": "b",
+      "label": "Activate"
+     },
+     {
+      "id": "c",
+      "label": "Psychotherapy"
+     },
+     {
+      "id": "d",
+      "label": "Review response"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Medication needs measurement and follow-up.** SSRIs or SNRIs suit moderate to severe depression or anxiety, prior response, or inadequate psychotherapy response. Counsel delayed benefit, nausea, sexual dysfunction, weight change, discontinuation symptoms, interactions and pregnancy considerations. Review early for activation or suicidal thoughts, then track PHQ-9 or GAD-7 toward remission.",
+   "say": "Medication needs measurement and follow-up. SSRIs or SNRIs suit moderate to severe depression or anxiety, prior response, or inadequate psychotherapy response. Counsel delayed benefit, nausea, sexual dysfunction, weight change, discontinuation symptoms, interactions and pregnancy considerations. Review early for activation or suicidal thoughts, then track PHQ-9 or GAD-7 toward remission.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Review",
+     "Check"
+    ],
+    "rows": [
+     [
+      "Early",
+      "Tolerance, safety"
+     ],
+     [
+      "6 weeks",
+      "Response by score"
+     ],
+     [
+      "Ongoing",
+      "Relapse, adverse effects"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Comorbidity is the rule.** Depression worsens diabetes, cardiac disease, pain and adherence; anxiety amplifies breathlessness and chest symptoms. Collaborative care with care manager, registry, measurement-based follow-up and psychiatric consultation improves outcomes more than isolated screening. Screen for bipolar history before antidepressants to avoid precipitating mania.",
+   "say": "Comorbidity is the rule. Depression worsens diabetes, cardiac disease, pain and adherence; anxiety amplifies breathlessness and chest symptoms. Collaborative care with care manager, registry, measurement-based follow-up and psychiatric consultation improves outcomes more than isolated screening. Screen for bipolar history before antidepressants to avoid precipitating mania.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Screen alone",
+     "points": [
+      "Score recorded",
+      "No follow-up system"
+     ]
+    },
+    "right": {
+     "title": "Collaborative care",
+     "points": [
+      "Registry and follow-up",
+      "Treatment adjustment",
+      "Consultation"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Exam synthesis:** questionnaire plus interview, safety every time, medical and substance differentials, then stepped treatment with measured follow-up. Red flags are suicidal intent, psychosis, mania, severe weight loss, postpartum psychosis symptoms, catatonia or inability to care for self or baby, each needing urgent specialist or emergency assessment. Revisit diagnosis when course, treatment response or new symptoms suggest bipolar disorder, trauma, substance use or medical disease.",
+   "say": "Exam synthesis: questionnaire plus interview, safety every time, medical and substance differentials, then stepped treatment with measured follow-up. Red flags are suicidal intent, psychosis, mania, severe weight loss, postpartum psychosis symptoms, catatonia or inability to care for self or baby, each needing urgent specialist or emergency assessment. Revisit diagnosis when course, treatment response or new symptoms suggest bipolar disorder, trauma, substance use or medical disease.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Red flag",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Suicidal intent",
+      "Urgent safety assessment"
+     ],
+     [
+      "Psychosis or mania",
+      "Specialist referral"
+     ],
+     [
+      "Postpartum psychosis",
+      "Emergency care"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Canadian Task Force on Preventive Health Care depression screening guidance",
+  "CANMAT depression and anxiety guidelines",
+  "Public Health Agency of Canada mental health resources"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

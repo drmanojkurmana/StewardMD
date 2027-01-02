@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "nan-postop-neuro-complications",
+ "subject": "ss-neuroanaesthesia",
+ "title": "Postoperative neurosurgical complications and emergence",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Emergence** is a haemodynamic procedure: coughing, straining, vomiting and hypertension raise intracranial pressure and risk haematoma. Smooth emergence combines analgesia, antiemetics, head elevation, pressure control and gentle airway handling while preserving protective reflexes. Delayed emergence differential spans opioids, residual anaesthesia, hypothermia, metabolic disturbance, seizure, haematoma and hydrocephalus; pinpoint pupils suggest opioid effect, but failure to wake demands imaging.",
+   "say": "Emergence is a haemodynamic procedure: coughing, straining, vomiting and hypertension raise intracranial pressure and risk haematoma. Smooth emergence combines analgesia, antiemetics, head elevation, pressure control and gentle airway handling while preserving protective reflexes. Delayed emergence differential spans opioids, residual anaesthesia, hypothermia, metabolic disturbance, seizure, haematoma and hydrocephalus; pinpoint pupils suggest opioid effect, but failure to wake demands imaging.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Smooth",
+      "Analgesia, antiemetic, pressure"
+     ],
+     [
+      "Avoid",
+      "Cough, strain, vomit"
+     ],
+     [
+      "Delayed",
+      "Drugs versus haematoma"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Deterioration after waking well** means haematoma, oedema or hydrocephalus until proven otherwise. Unequal pupils, hypertension, drowsiness, new aphasia or weakness need airway and pressure management, urgent CT and neurosurgical review. Postoperative seizure similarly signals haematoma, ischaemia or metabolic disturbance after airway stabilisation and benzodiazepine termination. Attributing focal deficit to anaesthesia or scalp block delays rescue of reversible compression.",
+   "say": "Deterioration after waking well means haematoma, oedema or hydrocephalus until proven otherwise. Unequal pupils, hypertension, drowsiness, new aphasia or weakness need airway and pressure management, urgent CT and neurosurgical review. Postoperative seizure similarly signals haematoma, ischaemia or metabolic disturbance after airway stabilisation and benzodiazepine termination. Attributing focal deficit to anaesthesia or scalp block delays rescue of reversible compression.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Red flags",
+      "Pupils, deficit, drowsiness"
+     ],
+     [
+      "Action",
+      "CT, neurosurgery"
+     ],
+     [
+      "Seizure",
+      "Stabilise, image"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Sodium disorders** split by volume and urine: SIADH is euvolaemic hyponatraemia with concentrated urine needing hypotonic-fluid avoidance; diabetes insipidus is dilute polyuria with hypernatraemia needing desmopressin and measured water; cerebral salt wasting is hypovolaemic hyponatraemia needing isotonic replacement; adrenal insufficiency adds hypotension and hypoglycaemia needing hydrocortisone. Desmopressin plus unrestricted drinking overshoots into hyponatraemia, so hourly balance and frequent sodium are mandatory.",
+   "say": "Sodium disorders split by volume and urine: SIADH is euvolaemic hyponatraemia with concentrated urine needing hypotonic-fluid avoidance; diabetes insipidus is dilute polyuria with hypernatraemia needing desmopressin and measured water; cerebral salt wasting is hypovolaemic hyponatraemia needing isotonic replacement; adrenal insufficiency adds hypotension and hypoglycaemia needing hydrocortisone. Desmopressin plus unrestricted drinking overshoots into hyponatraemia, so hourly balance and frequent sodium are mandatory.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "SIADH",
+      "Euvolaemic, concentrated"
+     ],
+     [
+      "DI",
+      "Dilute, hypernatraemic"
+     ],
+     [
+      "Adrenal",
+      "Hypotension, hypoglycaemia"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Infection** after craniotomy presents as meningitis, wound discharge, cerebrospinal fluid leak, abscess or systemic sepsis. Fever with meningism needs cultures, empiric antibiotics, imaging and neurosurgical source control, with lumbar puncture only after mass effect excluded. Tension pneumocephalus mimics deterioration with trapped air under pressure, treated by oxygen, nitrous oxide avoidance and drainage rather than antibiotics alone.",
+   "say": "Infection after craniotomy presents as meningitis, wound discharge, cerebrospinal fluid leak, abscess or systemic sepsis. Fever with meningism needs cultures, empiric antibiotics, imaging and neurosurgical source control, with lumbar puncture only after mass effect excluded. Tension pneumocephalus mimics deterioration with trapped air under pressure, treated by oxygen, nitrous oxide avoidance and drainage rather than antibiotics alone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Meningitis",
+      "Cultures, antibiotics, imaging"
+     ],
+     [
+      "Leak",
+      "Source control"
+     ],
+     [
+      "Pneumocephalus",
+      "Oxygen, drainage"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Phase-specific perfusion** reverses by diagnosis: delayed cerebral ischaemia after secured aneurysm needs induced hypertension, cerebral hyperperfusion after carotid reperfusion needs controlled lowering, and undifferentiated new deficit needs imaging before pressure manipulation. Headache with seizure and hypertension on day two after endarterectomy is hyperperfusion; weakness on day eight after subarachnoid haemorrhage is delayed ischaemia. Timing and operation name the treatment.",
+   "say": "Phase-specific perfusion reverses by diagnosis: delayed cerebral ischaemia after secured aneurysm needs induced hypertension, cerebral hyperperfusion after carotid reperfusion needs controlled lowering, and undifferentiated new deficit needs imaging before pressure manipulation. Headache with seizure and hypertension on day two after endarterectomy is hyperperfusion; weakness on day eight after subarachnoid haemorrhage is delayed ischaemia. Timing and operation name the treatment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "DCI",
+      "Raise pressure"
+     ],
+     [
+      "Hyperperfusion",
+      "Lower pressure"
+     ],
+     [
+      "Undifferentiated",
+      "Image first"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Spinal and posterior fossa complications** threaten cord and airway respectively. Epidural haematoma after spinal surgery causes weakness, severe pain and retention needing urgent MRI and decompression. Lower cranial nerve injury after posterior fossa surgery abolishes gag and swallow, needing nil by mouth, speech therapy and airway planning. Both are time-critical functional emergencies where routine ward observation loses cord or lung.",
+   "say": "Spinal and posterior fossa complications threaten cord and airway respectively. Epidural haematoma after spinal surgery causes weakness, severe pain and retention needing urgent MRI and decompression. Lower cranial nerve injury after posterior fossa surgery abolishes gag and swallow, needing nil by mouth, speech therapy and airway planning. Both are time-critical functional emergencies where routine ward observation loses cord or lung.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Spinal haematoma",
+      "Weakness, retention, MRI"
+     ],
+     [
+      "Swallow failure",
+      "Nil by mouth, assess"
+     ],
+     [
+      "Both",
+      "Time-critical"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Delirium and metabolic care** determine recovery quality. Treat hypoxaemia, pain, retention, infection, electrolytes and culprit drugs before sedation or restraint; benzodiazepines worsen delirium and mask deterioration. Moderate glucose control, isotonic fluids, fever treatment and staged thromboprophylaxis balance brain injury against systemic complications. Neuroleptic malignant syndrome from haloperidol mimics infection with fever and rigidity and needs culprit withdrawal and cooling.",
+   "say": "Delirium and metabolic care determine recovery quality. Treat hypoxaemia, pain, retention, infection, electrolytes and culprit drugs before sedation or restraint; benzodiazepines worsen delirium and mask deterioration. Moderate glucose control, isotonic fluids, fever treatment and staged thromboprophylaxis balance brain injury against systemic complications. Neuroleptic malignant syndrome from haloperidol mimics infection with fever and rigidity and needs culprit withdrawal and cooling.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Delirium",
+      "Treat causes first"
+     ],
+     [
+      "Metabolic",
+      "Glucose, sodium, fever"
+     ],
+     [
+      "NMS",
+      "Stop antagonist, cool"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Discharge planning** covers rehabilitation, antiseizure medicine adherence, driving restrictions, wound and leak vigilance and red-flag return advice. Sellar haematoma with adrenal insufficiency, meningitis, haematoma and hyperperfusion all declare after initially reassuring recovery, so families need explicit escalation instructions. Neurosurgical success is measured by neurological function, seizure control, safe swallowing and return to life, not wound appearance alone.",
+   "say": "Discharge planning covers rehabilitation, antiseizure medicine adherence, driving restrictions, wound and leak vigilance and red-flag return advice. Sellar haematoma with adrenal insufficiency, meningitis, haematoma and hyperperfusion all declare after initially reassuring recovery, so families need explicit escalation instructions. Neurosurgical success is measured by neurological function, seizure control, safe swallowing and return to life, not wound appearance alone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Rehabilitation",
+      "Weakness, speech, cognition"
+     ],
+     [
+      "Medicines",
+      "Adherence, driving law"
+     ],
+     [
+      "Red flags",
+      "Headache, fever, deficit"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Cottrell and Patel's Neuroanesthesia",
+  "NICE NG232 Head injury"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

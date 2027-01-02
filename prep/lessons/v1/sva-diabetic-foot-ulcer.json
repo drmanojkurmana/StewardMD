@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "sva-diabetic-foot-ulcer",
+ "subject": "ss-vascular-surgery",
+ "title": "Diabetic foot, ulcer healing and minor amputation",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Ulcer type drives treatment.** Neuropathic ulcers occur at plantar pressure points with callus, deformity, loss of sensation and palpable pulses; offloading and debridement are central. Ischaemic or neuroischaemic ulcers have absent pulses, low toe pressure, rest pain or necrosis and need urgent vascular assessment. Venous compression is dangerous without prior arterial evaluation and specialist input. Remember neuropathic: Pressure, callus, pulses present. Remember neuroischaemic: Both, high amputation risk.",
+   "say": "Ulcer type drives treatment. Neuropathic ulcers occur at plantar pressure points with callus, deformity, loss of sensation and palpable pulses; offloading and debridement are central. Ischaemic or neuroischaemic ulcers have absent pulses, low toe pressure, rest pain or necrosis and need urgent vascular assessment. Venous compression is dangerous without prior arterial evaluation and specialist input. Remember neuropathic: Pressure, callus, pulses present. Remember neuroischaemic: Both, high amputation risk.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Neuropathic",
+      "Pressure, callus, pulses present"
+     ],
+     [
+      "Ischaemic",
+      "Low toe pressure, rest pain"
+     ],
+     [
+      "Neuroischaemic",
+      "Both, high amputation risk"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Infection classification guides urgency.** Erythema extent, depth, purulence, systemic fever, ischaemia and probe-to-bone determine antibiotics, imaging, debridement or minor amputation. Deep tissue cultures, MRI for osteomyelitis, broad-spectrum therapy by severity and resistance, source control, revascularisation and offloading proceed together. Colonisation without clinical infection does not need antibiotics. Remember moderate-severe: Deep, spreading, systemic.",
+   "say": "Infection classification guides urgency. Erythema extent, depth, purulence, systemic fever, ischaemia and probe-to-bone determine antibiotics, imaging, debridement or minor amputation. Deep tissue cultures, MRI for osteomyelitis, broad-spectrum therapy by severity and resistance, source control, revascularisation and offloading proceed together. Colonisation without clinical infection does not need antibiotics. Remember moderate-severe: Deep, spreading, systemic.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Mild",
+      "Local, no systemic signs"
+     ],
+     [
+      "Moderate-severe",
+      "Deep, spreading, systemic"
+     ],
+     [
+      "Bone",
+      "Probe positive, MRI, culture"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Offloading is treatment, not advice.** Total contact cast, removable boot rendered irremovable, therapeutic footwear, custom insoles, callus care and activity modification redistribute plantar pressure. Barefoot walking, self-trimming callus, tight shoes and continued weight-bearing through ulcer prevent healing. Visual impairment, frailty and carer support shape inspection, nail care and rapid access plans. Remember support: Carer, podiatry, inspection aids.",
+   "say": "Offloading is treatment, not advice. Total contact cast, removable boot rendered irremovable, therapeutic footwear, custom insoles, callus care and activity modification redistribute plantar pressure. Barefoot walking, self-trimming callus, tight shoes and continued weight-bearing through ulcer prevent healing. Visual impairment, frailty and carer support shape inspection, nail care and rapid access plans. Remember support: Carer, podiatry, inspection aids.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Offload",
+      "Cast, boot, insoles, shoes"
+     ],
+     [
+      "Avoid",
+      "Barefoot, self-surgery, tight shoes"
+     ],
+     [
+      "Support",
+      "Carer, podiatry, inspection aids"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Charcot foot mimics infection.** Acute Charcot neuroarthropathy is warm, swollen, neuropathic midfoot with bounding pulses, fragmentation or collapse, often after minor trauma and without ulcer. Immediate offloading and immobilisation, temperature monitoring, imaging, infection exclusion and long-term footwear prevent deformity and ulceration. Continued walking worsens collapse. Remember charcot: Warm, swollen, bounding pulses.",
+   "say": "Charcot foot mimics infection. Acute Charcot neuroarthropathy is warm, swollen, neuropathic midfoot with bounding pulses, fragmentation or collapse, often after minor trauma and without ulcer. Immediate offloading and immobilisation, temperature monitoring, imaging, infection exclusion and long-term footwear prevent deformity and ulceration. Continued walking worsens collapse. Remember charcot: Warm, swollen, bounding pulses.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Charcot",
+      "Warm, swollen, bounding pulses"
+     ],
+     [
+      "Act",
+      "Offload, immobilise, image"
+     ],
+     [
+      "Exclude",
+      "Cellulitis, osteomyelitis, gout"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Minor amputation preserves function when planned.** Toe, ray or transmetatarsal amputation suits localised gangrene or infection with adequate perfusion and controlled sepsis. Level selection considers tissue loss, biomechanics, transfer pressure, footwear, rehabilitation and recurrence. Postoperative offloading, prosthetic fillers, orthotics, gait training and surveillance prevent adjacent ulceration and equinus contracture. Remember transmetatarsal: Biomechanics, equinus risk.",
+   "say": "Minor amputation preserves function when planned. Toe, ray or transmetatarsal amputation suits localised gangrene or infection with adequate perfusion and controlled sepsis. Level selection considers tissue loss, biomechanics, transfer pressure, footwear, rehabilitation and recurrence. Postoperative offloading, prosthetic fillers, orthotics, gait training and surveillance prevent adjacent ulceration and equinus contracture. Remember transmetatarsal: Biomechanics, equinus risk.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Toe or ray",
+      "Localised disease, good perfusion"
+     ],
+     [
+      "Transmetatarsal",
+      "Biomechanics, equinus risk"
+     ],
+     [
+      "After",
+      "Orthotics, footwear, surveillance"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Systemic factors impair healing.** Hyperglycaemia, renal failure, anaemia, malnutrition, hypoalbuminaemia, oedema, smoking, heart failure and immunosuppression reduce immunity and tissue repair. Multidisciplinary optimisation includes diabetes, nephrology, dietetics, anaemia correction, cardiovascular therapy, smoking cessation, nutrition, glycaemic control and realistic goals in advanced comorbidity or palliative wound care. Remember palliate: Pain, odour, exudate, dignity.",
+   "say": "Systemic factors impair healing. Hyperglycaemia, renal failure, anaemia, malnutrition, hypoalbuminaemia, oedema, smoking, heart failure and immunosuppression reduce immunity and tissue repair. Multidisciplinary optimisation includes diabetes, nephrology, dietetics, anaemia correction, cardiovascular therapy, smoking cessation, nutrition, glycaemic control and realistic goals in advanced comorbidity or palliative wound care. Remember palliate: Pain, odour, exudate, dignity.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Impair",
+      "Renal, anaemia, malnutrition, smoking"
+     ],
+     [
+      "Optimise",
+      "Diabetes, diet, heart, kidney"
+     ],
+     [
+      "Palliate",
+      "Pain, odour, exudate, dignity"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Recurrence prevention is lifelong.** Previous ulcer or amputation, deformity, Charcot change, neuropathy, PAD and renal failure define high-risk foot. Therapeutic footwear, insoles, callus care, daily inspection, education, frequent podiatry, smoking cessation, cardiovascular control and rapid access for redness, pain, swelling or new ulcer reduce recurrence and major amputation. Remember high risk: Prior ulcer, deformity, PAD.",
+   "say": "Recurrence prevention is lifelong. Previous ulcer or amputation, deformity, Charcot change, neuropathy, PAD and renal failure define high-risk foot. Therapeutic footwear, insoles, callus care, daily inspection, education, frequent podiatry, smoking cessation, cardiovascular control and rapid access for redness, pain, swelling or new ulcer reduce recurrence and major amputation. Remember high risk: Prior ulcer, deformity, PAD.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "High risk",
+      "Prior ulcer, deformity, PAD"
+     ],
+     [
+      "Prevent",
+      "Footwear, insoles, inspection"
+     ],
+     [
+      "Access",
+      "Rapid multidisciplinary pathway"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Adjuncts do not replace fundamentals.** Hyperbaric oxygen, growth factors, skin substitutes, negative pressure and cell therapies have selective or uncertain evidence. They must not delay perfusion restoration, offloading, debridement, infection control, nutrition and cardiovascular optimisation. Strong answers state ulcer type, perfusion, infection, pressure, systemic factors, patient goals and review thresholds. Examination traps include antibiotics for colonisation, compression without arterial assessment, and walking through neuropathic ulcer because pain is absent. Remember adjuncts: Selective, specialist, trial.",
+   "say": "Adjuncts do not replace fundamentals. Hyperbaric oxygen, growth factors, skin substitutes, negative pressure and cell therapies have selective or uncertain evidence. They must not delay perfusion restoration, offloading, debridement, infection control, nutrition and cardiovascular optimisation. Strong answers state ulcer type, perfusion, infection, pressure, systemic factors, patient goals and review thresholds. Examination traps include antibiotics for colonisation, compression without arterial assessment, and walking through neuropathic ulcer because pain is absent. Remember adjuncts: Selective, specialist, trial.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Fundamentals",
+      "Perfusion, pressure, infection, wound"
+     ],
+     [
+      "Adjuncts",
+      "Selective, specialist, trial"
+     ],
+     [
+      "Review",
+      "Healing trajectory, escalation"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "IWGDF diabetes-related foot disease guidelines",
+  "NICE NG19 Diabetic foot problems",
+  "Global Vascular Guidelines on CLTI"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

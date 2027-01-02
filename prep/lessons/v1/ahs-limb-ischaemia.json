@@ -1,0 +1,271 @@
+{
+ "v": 1,
+ "module": "ahs-limb-ischaemia",
+ "subject": "adult-health-surgery",
+ "title": "Limb Ischaemia: Acute and Chronic",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Acute limb ischaemia** presents with pain, pallor, pulselessness, paraesthesia, perishing cold and paralysis, often embolic from atrial fibrillation or thrombotic on atherosclerosis. Immediate heparin prevents propagation while vascular assessment and imaging plan embolectomy, bypass or thrombolysis. Sensory loss with motor weakness marks an immediately threatened limb needing fastest reperfusion.",
+   "say": "Acute limb ischaemia presents with pain, pallor, pulselessness, paraesthesia, perishing cold and paralysis, often embolic from atrial fibrillation or thrombotic on atherosclerosis. Immediate heparin prevents propagation while vascular assessment and imaging plan embolectomy, bypass or thrombolysis. Sensory loss with motor weakness marks an immediately threatened limb needing fastest reperfusion.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Sudden painful pale leg"
+     },
+     {
+      "id": "b",
+      "label": "Heparin, vascular referral"
+     },
+     {
+      "id": "c",
+      "label": "Embolectomy or thrombolysis"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Viability assessment** separates viable, marginally threatened, immediately threatened and irreversible limbs. Irreversible ischaemia shows profound paralysis, fixed staining, rigor and absent arterial and venous Doppler signals, where amputation may be needed. Viable or marginally threatened limbs allow imaging and thrombolysis; immediately threatened limbs need emergency surgery without prolonged delay.",
+   "say": "Viability assessment separates viable, marginally threatened, immediately threatened and irreversible limbs. Irreversible ischaemia shows profound paralysis, fixed staining, rigor and absent arterial and venous Doppler signals, where amputation may be needed. Viable or marginally threatened limbs allow imaging and thrombolysis; immediately threatened limbs need emergency surgery without prolonged delay.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Viable",
+      "No sensory or motor loss"
+     ],
+     [
+      "Immediately threatened",
+      "Sensory loss, mild weakness"
+     ],
+     [
+      "Irreversible",
+      "Rigor, fixed staining, paralysis"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Chronic peripheral arterial disease** causes claudication: exertional calf pain relieved by rest, absent pulses and reduced ankle-brachial pressure index. Secondary prevention is antiplatelet, high-intensity statin, smoking cessation, diabetes and blood pressure control, supervised exercise and foot care. Exercise improves collateral flow, muscle metabolism and walking efficiency even without reopening the main stenosis.",
+   "say": "Chronic peripheral arterial disease causes claudication: exertional calf pain relieved by rest, absent pulses and reduced ankle-brachial pressure index. Secondary prevention is antiplatelet, high-intensity statin, smoking cessation, diabetes and blood pressure control, supervised exercise and foot care. Exercise improves collateral flow, muscle metabolism and walking efficiency even without reopening the main stenosis.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Claudication",
+     "points": [
+      "Pain on walking, rest relief",
+      "Exercise, risk-factor therapy"
+     ]
+    },
+    "right": {
+     "title": "Limb-threatening",
+     "points": [
+      "Rest pain, ulcer, gangrene",
+      "Urgent revascularisation assessment"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Chronic limb-threatening ischaemia** shows rest pain relieved by dependency, dependent rubor, pallor on elevation, ulceration or gangrene. It carries high amputation and cardiovascular risk and needs urgent vascular imaging, wound and infection control, analgesia and revascularisation by endovascular or bypass surgery. Exercise alone is for claudication without tissue loss, not gangrene.",
+   "say": "Chronic limb-threatening ischaemia shows rest pain relieved by dependency, dependent rubor, pallor on elevation, ulceration or gangrene. It carries high amputation and cardiovascular risk and needs urgent vascular imaging, wound and infection control, analgesia and revascularisation by endovascular or bypass surgery. Exercise alone is for claudication without tissue loss, not gangrene.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Rest pain or tissue loss"
+     },
+     {
+      "id": "b",
+      "label": "Urgent vascular imaging"
+     },
+     {
+      "id": "c",
+      "label": "Revascularise if feasible"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Diabetes distorts assessment** because medial calcification makes ankle arteries incompressible, falsely normalising ankle-brachial index despite distal ischaemia. Toe pressures, toe-brachial index, duplex waveforms and clinical perfusion judge healing potential. Infected ischaemic diabetic foot with probe-to-bone ulcer needs antibiotics, debridement, offloading and revascularisation assessment together, not offloading alone.",
+   "say": "Diabetes distorts assessment because medial calcification makes ankle arteries incompressible, falsely normalising ankle-brachial index despite distal ischaemia. Toe pressures, toe-brachial index, duplex waveforms and clinical perfusion judge healing potential. Infected ischaemic diabetic foot with probe-to-bone ulcer needs antibiotics, debridement, offloading and revascularisation assessment together, not offloading alone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Calcified vessels",
+      "ABPI falsely high"
+     ],
+     [
+      "Toe pressure",
+      "Better distal assessment"
+     ],
+     [
+      "Infected ischaemic foot",
+      "Debride, antibiotics, revascularise"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Reperfusion injury** after prolonged ischaemia causes muscle swelling within fascial compartments; tense calf and pain on passive stretch indicate compartment syndrome threatening remaining muscle and nerve. Urgent fasciotomy, fluids, potassium and renal monitoring for rhabdomyolysis and acidosis correction are needed. Waiting for pulse loss is late because arterial pulse may persist while muscle dies.",
+   "say": "Reperfusion injury after prolonged ischaemia causes muscle swelling within fascial compartments; tense calf and pain on passive stretch indicate compartment syndrome threatening remaining muscle and nerve. Urgent fasciotomy, fluids, potassium and renal monitoring for rhabdomyolysis and acidosis correction are needed. Waiting for pulse loss is late because arterial pulse may persist while muscle dies.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Compartment syndrome",
+     "points": [
+      "Tense calf, stretch pain",
+      "Urgent fasciotomy"
+     ]
+    },
+    "right": {
+     "title": "Simple oedema",
+     "points": [
+      "Soft swelling, mild ache",
+      "Elevate, observe"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Cholesterol embolisation** after arterial catheterisation causes blue toe with palpable pulses, livedo reticularis, rising creatinine and eosinophilia, from crystals occluding small vessels despite patent large arteries. Management is supportive, statin and antiplatelet therapy, avoiding further aortic instrumentation and anticoagulation unless another indication exists, while monitoring renal and gut involvement.",
+   "say": "Cholesterol embolisation after arterial catheterisation causes blue toe with palpable pulses, livedo reticularis, rising creatinine and eosinophilia, from crystals occluding small vessels despite patent large arteries. Management is supportive, statin and antiplatelet therapy, avoiding further aortic instrumentation and anticoagulation unless another indication exists, while monitoring renal and gut involvement.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Catheter procedure"
+     },
+     {
+      "id": "b",
+      "label": "Blue toe, pulses present"
+     },
+     {
+      "id": "c",
+      "label": "Supportive care, statin"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Revascularisation choices** balance lesion anatomy, durability and patient risk. Focal superficial femoral stenosis may suit angioplasty with or without stent or drug-coated balloon, accepting restenosis and repeat procedures; long occlusions in fit patients with good vein conduit may suit bypass. Risk-factor therapy remains essential to protect heart, brain and limb whatever local procedure is chosen.",
+   "say": "Revascularisation choices balance lesion anatomy, durability and patient risk. Focal superficial femoral stenosis may suit angioplasty with or without stent or drug-coated balloon, accepting restenosis and repeat procedures; long occlusions in fit patients with good vein conduit may suit bypass. Risk-factor therapy remains essential to protect heart, brain and limb whatever local procedure is chosen.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Focal lesion",
+      "Angioplasty, possible stent"
+     ],
+     [
+      "Long occlusion, good vein",
+      "Bypass may be durable"
+     ],
+     [
+      "All patients",
+      "Statin, antiplatelet, no smoking"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Key pearls** are sudden painful pale pulseless leg needs heparin and urgent vascular reperfusion, rest pain or tissue loss is limb-threatening rather than simple claudication, diabetes falsifies ankle pressures, and reperfusion can cause compartment syndrome. Secondary prevention with statin, antiplatelet therapy, smoking cessation and exercise protects limb, heart and brain.",
+   "say": "Key pearls are sudden painful pale pulseless leg needs heparin and urgent vascular reperfusion, rest pain or tissue loss is limb-threatening rather than simple claudication, diabetes falsifies ankle pressures, and reperfusion can cause compartment syndrome. Secondary prevention with statin, antiplatelet therapy, smoking cessation and exercise protects limb, heart and brain.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Acute or chronic"
+     },
+     {
+      "id": "b",
+      "label": "Viability assessment"
+     },
+     {
+      "id": "c",
+      "label": "Reperfuse or revascularise"
+     },
+     {
+      "id": "d",
+      "label": "Secondary prevention"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESVS peripheral arterial disease guidelines",
+  "NICE guideline NG147 Peripheral arterial disease"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

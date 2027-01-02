@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "phm-diabetes-drugs",
+ "subject": "plab-pharmacology",
+ "title": "Drugs for diabetes and obesity",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Metformin.** Metformin rarely causes lactic acidosis, risk increased by acute kidney injury, dehydration, sepsis, contrast procedures and hepatic impairment. Sulfonylureas close pancreatic beta-cell potassium channels stimulating insulin release even when meals are missed, causing hypoglycaemia and weight gain, especially in older people and renal impairment. Sick-day guidance advises temporary withholding during dehydrating illness, hydration, renal monitoring and restarting when eating, drinking and kidney function recover.",
+   "say": "Metformin. Metformin rarely causes lactic acidosis, risk increased by acute kidney injury, dehydration, sepsis, contrast procedures and hepatic impairment. Sulfonylureas close pancreatic beta-cell potassium channels stimulating insulin release even when meals are missed, causing hypoglycaemia and weight gain, especially in older people and renal impairment. Sick-day guidance advises temporary withholding during dehydrating illness, hydration, renal monitoring and restarting when eating, drinking and kidney function recover.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Metformin sick day lactic acidosis",
+      "Lactic acidosis risk; withhold metformin during acute illness and seek medical review"
+     ],
+     [
+      "Gliclazide hypoglycaemia mechanism counselling",
+      "Sulfonylurea stimulates insulin secretion regardless of glucose; eat regularly, carry glucose, review dose"
+     ],
+     [
+      "Watch for",
+      "Tirzepatide dual GIP GLP-1 mechanism"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Sulfonylureas.** Basal-bolus therapy combines long-acting background insulin with rapid-acting meal and correction doses, allowing carbohydrate counting and flexible eating. GLP-1 receptor agonists enhance glucose-dependent insulin secretion, suppress glucagon, slow gastric emptying and reduce appetite, causing nausea and weight loss. Education covers hypoglycaemia, ketone testing, sick-day rules, injection sites and driving regulations for insulin users. Counsel dose titration, smaller meals, pancreatitis symptoms, gallbladder disease, pregnancy avoidance and perioperative aspiration considerations with anaesthetic guidance.",
+   "say": "Sulfonylureas. Basal-bolus therapy combines long-acting background insulin with rapid-acting meal and correction doses, allowing carbohydrate counting and flexible eating. GLP-1 receptor agonists enhance glucose-dependent insulin secretion, suppress glucagon, slow gastric emptying and reduce appetite, causing nausea and weight loss. Education covers hypoglycaemia, ketone testing, sick-day rules, injection sites and driving regulations for insulin users. Counsel dose titration, smaller meals, pancreatitis symptoms, gallbladder disease, pregnancy avoidance and perioperative aspiration considerations with anaesthetic guidance.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Basal bolus insulin regimen flexibility",
+      "Basal-bolus regimen mimicking physiological insulin with meal dose adjustment"
+     ],
+     [
+      "GLP-1 agonist nausea weight counselling",
+      "Eat smaller meals, stop when full, report severe abdominal pain"
+     ],
+     [
+      "Watch for",
+      "Diabetic foot infection urgent referral"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Insulins.** SGLT2 inhibitors lower glucose by urinary excretion, improving glycaemia, weight, blood pressure and cardiorenal outcomes, but glycosuria predisposes to genital thrush and urinary infections. SGLT2 inhibitors reduce heart failure hospitalisation, cardiovascular death in some groups and chronic kidney disease progression independent of glucose lowering. Hygiene, hydration, sick-day withholding and foot care advice accompany prescribing, especially with diuretics and renal impairment.",
+   "say": "Insulins. SGLT2 inhibitors lower glucose by urinary excretion, improving glycaemia, weight, blood pressure and cardiorenal outcomes, but glycosuria predisposes to genital thrush and urinary infections. SGLT2 inhibitors reduce heart failure hospitalisation, cardiovascular death in some groups and chronic kidney disease progression independent of glucose lowering. Hygiene, hydration, sick-day withholding and foot care advice accompany prescribing, especially with diuretics and renal impairment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "SGLT2 inhibitor genital infection mechanism",
+      "SGLT2 inhibition causes glycosuria increasing genital mycotic and urinary infection risk"
+     ],
+     [
+      "SGLT2 cardiorenal protection indication",
+      "Cardiorenal protection reduces heart failure hospitalisation"
+     ],
+     [
+      "Watch for",
+      "Metformin sick day lactic acidosis"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**GLP-1 receptor agonists.** Repeated insulin injection into same sites causes lipohypertrophy with unpredictable absorption, hypoglycaemia and hyperglycaemia. Hypoglycaemia treatment uses 15 grams fast-acting carbohydrate, recheck after 15 minutes, repeat if still low, then long-acting carbohydrate once recovered if next meal is distant. Site rotation, single-use needles, correct technique, examination of sites and dose adjustment when moving to healthy tissue improve control and reduce variability.",
+   "say": "GLP-1 receptor agonists. Repeated insulin injection into same sites causes lipohypertrophy with unpredictable absorption, hypoglycaemia and hyperglycaemia. Hypoglycaemia treatment uses 15 grams fast-acting carbohydrate, recheck after 15 minutes, repeat if still low, then long-acting carbohydrate once recovered if next meal is distant. Site rotation, single-use needles, correct technique, examination of sites and dose adjustment when moving to healthy tissue improve control and reduce variability.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Insulin lipohypertrophy site rotation",
+      "Rotate injection sites, avoid lumpy areas, review needle length and technique"
+     ],
+     [
+      "Hypoglycaemia treatment conscious patient",
+      "Fast-acting carbohydrate such as glucose tablets or juice"
+     ],
+     [
+      "Watch for",
+      "Basal bolus insulin regimen flexibility"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**SGLT2 inhibitors.** Severe hypoglycaemia with unconsciousness requires airway protection, intramuscular glucagon if intravenous glucose unavailable, emergency assistance and monitoring for recurrence especially with long-acting insulin or sulfonylureas. NICE type 2 diabetes management individualises drug choice by cardiovascular and renal disease, weight, hypoglycaemia risk, frailty, preferences and cost. Nothing should be given orally to an unconscious patient due aspiration risk.",
+   "say": "SGLT2 inhibitors. Severe hypoglycaemia with unconsciousness requires airway protection, intramuscular glucagon if intravenous glucose unavailable, emergency assistance and monitoring for recurrence especially with long-acting insulin or sulfonylureas. NICE type 2 diabetes management individualises drug choice by cardiovascular and renal disease, weight, hypoglycaemia risk, frailty, preferences and cost. Nothing should be given orally to an unconscious patient due aspiration risk.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Severe hypoglycaemia glucagon unconscious",
+      "Intramuscular glucagon and recovery position, call"
+     ],
+     [
+      "Type 2 diabetes intensification NICE profile",
+      "Add drug based on cardiovascular, renal, weight and hypoglycaemia profile, considering GLP-1 or SGLT2 therapy"
+     ],
+     [
+      "Watch for",
+      "SGLT2 inhibitor genital infection mechanism"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**DPP-4 inhibitors.** Insulin therapy can cause weight gain and hypoglycaemia, requiring structured education, dose titration, glucose or continuous monitoring, injection technique, sick-day rules and driving notification. GLP-1 receptor agonists slow gastric emptying, which can exacerbate gastroparesis, nausea, vomiting, malnutrition and aspiration risk. Continuing metformin where tolerated may limit weight gain and insulin dose in type 2 diabetes.",
+   "say": "DPP-4 inhibitors. Insulin therapy can cause weight gain and hypoglycaemia, requiring structured education, dose titration, glucose or continuous monitoring, injection technique, sick-day rules and driving notification. GLP-1 receptor agonists slow gastric emptying, which can exacerbate gastroparesis, nausea, vomiting, malnutrition and aspiration risk. Continuing metformin where tolerated may limit weight gain and insulin dose in type 2 diabetes.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Insulin initiation counselling monitoring",
+      "Dose titration, glucose monitoring, hypoglycaemia treatment, driving rules"
+     ],
+     [
+      "GLP-1 gastroparesis worsening risk",
+      "Delayed gastric emptying from drug worsens gastroparesis symptoms"
+     ],
+     [
+      "Watch for",
+      "Insulin lipohypertrophy site rotation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hypoglycaemia treatment.** Thiazolidinediones improve insulin sensitivity but cause fluid retention, weight gain, heart failure exacerbation, bone fractures and possible bladder cancer risk. DPP-4 inhibitors prevent incretin degradation, increasing glucose-dependent insulin and suppressing glucagon with weight neutrality and low hypoglycaemia risk. Avoid in heart failure, assess oedema and breathlessness, monitor liver function and review benefit against alternatives.",
+   "say": "Hypoglycaemia treatment. Thiazolidinediones improve insulin sensitivity but cause fluid retention, weight gain, heart failure exacerbation, bone fractures and possible bladder cancer risk. DPP-4 inhibitors prevent incretin degradation, increasing glucose-dependent insulin and suppressing glucagon with weight neutrality and low hypoglycaemia risk. Avoid in heart failure, assess oedema and breathlessness, monitor liver function and review benefit against alternatives.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Pioglitazone fluid retention heart failure",
+      "Fluid retention worsening heart failure; pioglitazone"
+     ],
+     [
+      "DPP-4 inhibitor mechanism profile",
+      "Inhibits breakdown of incretin hormones, enhancing"
+     ],
+     [
+      "Watch for",
+      "Severe hypoglycaemia glucagon unconscious"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Sick-day rules.** Frail older people benefit less from tight glycaemic control and face immediate hypoglycaemia, falls and cognitive harm from sulfonylureas or insulin. Insulin omission during illness precipitates diabetic ketoacidosis with hyperglycaemia, ketonaemia, acidosis, dehydration and electrolyte shifts. Individualised relaxed targets, deprescribing, simplified regimens and monitoring symptoms rather than intensive HbA1c pursuit align with NICE frailty guidance.",
+   "say": "Sick-day rules. Frail older people benefit less from tight glycaemic control and face immediate hypoglycaemia, falls and cognitive harm from sulfonylureas or insulin. Insulin omission during illness precipitates diabetic ketoacidosis with hyperglycaemia, ketonaemia, acidosis, dehydration and electrolyte shifts. Individualised relaxed targets, deprescribing, simplified regimens and monitoring symptoms rather than intensive HbA1c pursuit align with NICE frailty guidance.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Frail diabetes deprescribing hypoglycaemia",
+      "Relax HbA1c target, deprescribe hypoglycaemia-causing drugs, prioritise safety"
+     ],
+     [
+      "Diabetic ketoacidosis insulin omission illness",
+      "Diabetic ketoacidosis requiring fluids, insulin infusion, potassium"
+     ],
+     [
+      "Watch for",
+      "Insulin initiation counselling monitoring"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG28 type 2 diabetes",
+  "British National Formulary"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

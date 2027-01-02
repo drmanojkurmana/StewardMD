@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "onc-breast-pathology",
+ "subject": "ss-onco-pathology",
+ "title": "Breast cancer pathology, grading and biomarkers",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Nottingham grading**. Nottingham grade sums tubule formation, nuclear pleomorphism and mitotic count, each scored 1 to 3. A total of 3-5 is grade 1, 6-7 grade 2 and 8-9 grade 3, so 2+3+2=7 is grade 2. Grade contributes prognostic information independent of size and nodal status and should be reported with type, size, margins and lymphovascular invasion.",
+   "say": "Nottingham grading. Nottingham grade sums tubule formation, nuclear pleomorphism and mitotic count, each scored 1 to 3. A total of 3-5 is grade 1, 6-7 grade 2 and 8-9 grade 3, so 2+3+2=7 is grade 2. Grade contributes prognostic information independent of size and nodal status and should be reported with type, size, margins and lymphovascular invasion.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Nottingham grading"
+     ],
+     [
+      "Key discriminator",
+      "Grade 2, total score 7"
+     ],
+     [
+      "Common confusion",
+      "Grade 1, total score 5 overall"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**PD-L1 CPS in TNBC**. In metastatic triple-negative breast cancer, pembrolizumab benefit with chemotherapy is established in PD-L1-positive tumours defined by combined positive score at least 10 using the validated assay. CPS counts PD-L1-staining tumour cells, lymphocytes and macrophages relative to viable tumour cells. Ki-67 and androgen receptor do not select checkpoint therapy, while HER2-low status instead opens trastuzumab deruxtecan eligibility in appropriate pretreated metastatic disease.",
+   "say": "PD-L1 CPS in TNBC. In metastatic triple-negative breast cancer, pembrolizumab benefit with chemotherapy is established in PD-L1-positive tumours defined by combined positive score at least 10 using the validated assay. CPS counts PD-L1-staining tumour cells, lymphocytes and macrophages relative to viable tumour cells. Ki-67 and androgen receptor do not select checkpoint therapy, while HER2-low status instead opens trastuzumab deruxtecan eligibility in appropriate pretreated metastatic disease.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "PD-L1 CPS in TNBC"
+     ],
+     [
+      "Key discriminator",
+      "PD-L1 CPS of 10 or higher"
+     ],
+     [
+      "Common confusion",
+      "Ki-67 proliferation index above 30%"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Medullary pattern carcinoma**. Medullary-pattern carcinoma shows syncytial high-grade tumour, pushing margins, necrosis and prominent lymphoplasmacytic infiltrate, often triple-negative and associated with BRCA1-related biology despite paradoxically better prognosis than ordinary high-grade TNBC. Lobular carcinoma is discohesive and E-cadherin negative, tubular carcinoma is low grade with open tubules, and pure mucinous carcinoma has tumour clusters floating in extracellular mucin with usually ER-positive low-grade cells.",
+   "say": "Medullary pattern carcinoma. Medullary-pattern carcinoma shows syncytial high-grade tumour, pushing margins, necrosis and prominent lymphoplasmacytic infiltrate, often triple-negative and associated with BRCA1-related biology despite paradoxically better prognosis than ordinary high-grade TNBC. Lobular carcinoma is discohesive and E-cadherin negative, tubular carcinoma is low grade with open tubules, and pure mucinous carcinoma has tumour clusters floating in extracellular mucin with usually ER-positive low-grade cells.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Medullary pattern carcinoma"
+     ],
+     [
+      "Key discriminator",
+      "Invasive carcinoma with medullary"
+     ],
+     [
+      "Common confusion",
+      "Classic invasive lobular carcinoma type"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**DCIS recurrence risk factors**. Local recurrence risk after breast-conserving surgery for DCIS rises with large extent, high grade, comedo necrosis, close margins and younger age. A 1 mm margin is close, and 45 mm of high-grade disease makes omission of radiotherapy hazardous despite modern de-escalation trials in selected low-risk DCIS. ER negativity and necrosis contribute, but the combination of extent and margin proximity is the dominant practical concern requiring re-excision discussion and radiation planning.",
+   "say": "DCIS recurrence risk factors. Local recurrence risk after breast-conserving surgery for DCIS rises with large extent, high grade, comedo necrosis, close margins and younger age. A 1 mm margin is close, and 45 mm of high-grade disease makes omission of radiotherapy hazardous despite modern de-escalation trials in selected low-risk DCIS. ER negativity and necrosis contribute, but the combination of extent and margin proximity is the dominant practical concern requiring re-excision discussion and radiation planning.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "DCIS recurrence risk factors"
+     ],
+     [
+      "Key discriminator",
+      "Close margin with extensive high-grade DCIS"
+     ],
+     [
+      "Common confusion",
+      "ER-negative status considered in isolation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Phyllodes tumour grading**. Phyllodes tumours are biphasic fibroepithelial neoplasms graded by stromal cellularity, atypia, mitotic activity, borders and overgrowth. Marked hypercellularity, atypia, mitoses at least 10 per 10 high-power fields and stromal overgrowth define malignant phyllodes tumour, which metastasises haematogenously and needs wide margins.",
+   "say": "Phyllodes tumour grading. Phyllodes tumours are biphasic fibroepithelial neoplasms graded by stromal cellularity, atypia, mitotic activity, borders and overgrowth. Marked hypercellularity, atypia, mitoses at least 10 per 10 high-power fields and stromal overgrowth define malignant phyllodes tumour, which metastasises haematogenously and needs wide margins.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Phyllodes tumour grading"
+     ],
+     [
+      "Key discriminator",
+      "Malignant phyllodes tumour"
+     ],
+     [
+      "Common confusion",
+      "Benign phyllodes tumour lesion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Male breast cancer phenotype**. Male breast cancer is usually invasive carcinoma of no special type, strongly ER and PR positive, HER2 negative, arising subareolarly, with germline BRCA2 variants an important risk factor. Lobular carcinoma is rare because male breast lacks developed lobules unless gynaecomastia or Klinefelter syndrome is present. Triple-negative and HER2-positive phenotypes occur but are minorities.",
+   "say": "Male breast cancer phenotype. Male breast cancer is usually invasive carcinoma of no special type, strongly ER and PR positive, HER2 negative, arising subareolarly, with germline BRCA2 variants an important risk factor. Lobular carcinoma is rare because male breast lacks developed lobules unless gynaecomastia or Klinefelter syndrome is present. Triple-negative and HER2-positive phenotypes occur but are minorities.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Male breast cancer phenotype"
+     ],
+     [
+      "Key discriminator",
+      "Most are ER-positive invasive carcinoma of no special type"
+     ],
+     [
+      "Common confusion",
+      "Most are triple-negative basal-like carcinomas in men"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Solid papillary carcinoma**. Solid papillary carcinoma shows solid nodules with delicate fibrovascular cores, streaming and reverse polarity nuclei, often neuroendocrine differentiation and mucin production, and may have invasive mucinous component. Pure mucinous carcinoma lacks fibrovascular papillary architecture and consists of clusters floating in mucin. Neuroendocrine marker expression and low grade occur in both, so architecture discriminates.",
+   "say": "Solid papillary carcinoma. Solid papillary carcinoma shows solid nodules with delicate fibrovascular cores, streaming and reverse polarity nuclei, often neuroendocrine differentiation and mucin production, and may have invasive mucinous component. Pure mucinous carcinoma lacks fibrovascular papillary architecture and consists of clusters floating in mucin. Neuroendocrine marker expression and low grade occur in both, so architecture discriminates.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Solid papillary carcinoma"
+     ],
+     [
+      "Key discriminator",
+      "Fibrovascular cores with reverse polarity nuclei"
+     ],
+     [
+      "Common confusion",
+      "Extracellular mucin pools with floating clusters"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**ESR1 mutation resistance**. ESR1 ligand-binding domain mutations such as Y537S and D538G emerge under aromatase inhibitor pressure and constitutively activate the oestrogen receptor without ligand, causing endocrine resistance while ER expression persists. They support switching to a selective oestrogen receptor degrader such as elacestrant in appropriate ER-positive HER2-negative metastatic disease.",
+   "say": "ESR1 mutation resistance. ESR1 ligand-binding domain mutations such as Y537S and D538G emerge under aromatase inhibitor pressure and constitutively activate the oestrogen receptor without ligand, causing endocrine resistance while ER expression persists. They support switching to a selective oestrogen receptor degrader such as elacestrant in appropriate ER-positive HER2-negative metastatic disease.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "ESR1 mutation resistance"
+     ],
+     [
+      "Key discriminator",
+      "Ligand-independent oestrogen receptor activation"
+     ],
+     [
+      "Common confusion",
+      "Loss of oestrogen receptor expression entirely"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ASCO/CAP biomarker testing guidelines and WHO Classification of Tumours: Breast Tumours",
+  "WHO Classification of Tumours, IARC",
+  "NCCN Clinical Practice Guidelines in Oncology"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

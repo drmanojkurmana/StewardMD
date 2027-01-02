@@ -1,0 +1,222 @@
+{
+ "v": 1,
+ "module": "ans-mrcs-analgesia",
+ "subject": "mrcs-anaesthesia",
+ "title": "Perioperative analgesia and opioid pharmacology",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Multimodal analgesia.** Patient-controlled analgesia safety relies on patient demand feedback, where sedation reduces button pressing and opioid delivery. Epidural analgesia blocks sympathetic fibres causing vasodilation and hypotension, motor block depending concentration, urinary retention, pruritus or nausea from opioid component and rare haematoma or abscess. Background infusions in opioid-naive patients increase respiratory depression, nausea and ileus without consistent analgesic benefit, reserved for opioid-tolerant or specialist settings with monitoring.",
+   "say": "Multimodal analgesia. Patient-controlled analgesia safety relies on patient demand feedback, where sedation reduces button pressing and opioid delivery. Epidural analgesia blocks sympathetic fibres causing vasodilation and hypotension, motor block depending concentration, urinary retention, pruritus or nausea from opioid component and rare haematoma or abscess. Background infusions in opioid-naive patients increase respiratory depression, nausea and ileus without consistent analgesic benefit, reserved for opioid-tolerant or specialist settings with monitoring.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "PCA background infusion respiratory depression",
+      "Continuous opioid delivery during sleep increases respiratory depression without demand feedback"
+     ],
+     [
+      "Epidural analgesia hypotension retention effects",
+      "Sympathetic blockade causing vasodilation and sacral blockade impairing bladder function"
+     ],
+     [
+      "Watch for",
+      "Benzodiazepine opioid combination respiratory risk"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Paracetamol and NSAIDs.** Morphine is glucuronidated to active morphine-6-glucuronide excreted renally, accumulating in kidney impairment causing prolonged sedation and respiratory depression, while morphine-3-glucuronide may contribute neuroexcitation. Transdermal fentanyl absorption rises with fever, external heat, increased skin perfusion and damaged skin, risking opioid toxicity, while cachexia or poor adhesion reduces delivery. Dose reduction, longer intervals or alternative opioids such as fentanyl or alfentanil with specialist advice are safer.",
+   "say": "Paracetamol and NSAIDs. Morphine is glucuronidated to active morphine-6-glucuronide excreted renally, accumulating in kidney impairment causing prolonged sedation and respiratory depression, while morphine-3-glucuronide may contribute neuroexcitation. Transdermal fentanyl absorption rises with fever, external heat, increased skin perfusion and damaged skin, risking opioid toxicity, while cachexia or poor adhesion reduces delivery. Dose reduction, longer intervals or alternative opioids such as fentanyl or alfentanil with specialist advice are safer.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Morphine metabolite renal impairment sedation",
+      "Morphine-6-glucuronide active metabolite accumulating in renal failure"
+     ],
+     [
+      "Fentanyl patch fever absorption toxicity",
+      "Increased skin temperature and blood flow increase fentanyl absorption from transdermal patch"
+     ],
+     [
+      "Watch for",
+      "Severe postoperative pain assessment complications"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Opioid receptors.** Perioperative NSAIDs improve analgesia and opioid sparing but risk renal impairment with hypovolaemia or ACE inhibitors, surgical bleeding, bronchospasm in aspirin-sensitive asthma, gastrointestinal ulceration and cardiovascular events. Opioid rotation for toxicity, tolerance or organ impairment uses equianalgesic tables with dose reduction for incomplete cross-tolerance, age, frailty and incomplete pain control. Assessment of renal function, bleeding risk, asthma, age and interacting drugs determines suitability and gastroprotection.",
+   "say": "Opioid receptors. Perioperative NSAIDs improve analgesia and opioid sparing but risk renal impairment with hypovolaemia or ACE inhibitors, surgical bleeding, bronchospasm in aspirin-sensitive asthma, gastrointestinal ulceration and cardiovascular events. Opioid rotation for toxicity, tolerance or organ impairment uses equianalgesic tables with dose reduction for incomplete cross-tolerance, age, frailty and incomplete pain control. Assessment of renal function, bleeding risk, asthma, age and interacting drugs determines suitability and gastroprotection.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Perioperative NSAID risks assessment",
+      "Bronchospasm, acute kidney injury, bleeding"
+     ],
+     [
+      "Opioid rotation incomplete cross-tolerance dose",
+      "Incomplete cross-tolerance requires dose reduction from equianalgesic"
+     ],
+     [
+      "Watch for",
+      "PCA background infusion respiratory depression"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Patient-controlled analgesia.** Paracetamol dosing requires weight adjustment below 50 kg, caution in liver disease, malnutrition, alcohol use and enzyme induction, and accounting for oral or combination sources. Opioids act on gut mu receptors reducing peristalsis and increasing sphincter tone causing constipation and ileus, while central effects cause nausea, vomiting, sedation, miosis, urinary retention and pruritus. Intravenous route does not remove hepatotoxicity risk and offers convenience when oral absorption is unreliable rather than superior analgesia.",
+   "say": "Patient-controlled analgesia. Paracetamol dosing requires weight adjustment below 50 kg, caution in liver disease, malnutrition, alcohol use and enzyme induction, and accounting for oral or combination sources. Opioids act on gut mu receptors reducing peristalsis and increasing sphincter tone causing constipation and ileus, while central effects cause nausea, vomiting, sedation, miosis, urinary retention and pruritus. Intravenous route does not remove hepatotoxicity risk and offers convenience when oral absorption is unreliable rather than superior analgesia.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Intravenous paracetamol weight liver dosing",
+      "Reduce dose by weight and hepatic risk, check other paracetamol sources and maximum daily limit"
+     ],
+     [
+      "Opioid constipation nausea adverse effects",
+      "Reduced gut motility causing constipation and ileus"
+     ],
+     [
+      "Watch for",
+      "Morphine metabolite renal impairment sedation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Epidural analgesia.** Ketamine analgesia or procedural sedation requires monitoring airway, ventilation, circulation and emergence phenomena despite relative preservation of reflexes. Thoracic paravertebral block deposits local anaesthetic beside vertebral bodies where spinal nerves emerge, producing unilateral somatic and sympathetic blockade for thoracotomy, breast or rib fracture pain. Benzodiazepines may reduce agitation, atropine or glycopyrrolate treats hypersalivation, and caution applies in psychosis, raised intracranial pressure or severe hypertension.",
+   "say": "Epidural analgesia. Ketamine analgesia or procedural sedation requires monitoring airway, ventilation, circulation and emergence phenomena despite relative preservation of reflexes. Thoracic paravertebral block deposits local anaesthetic beside vertebral bodies where spinal nerves emerge, producing unilateral somatic and sympathetic blockade for thoracotomy, breast or rib fracture pain. Benzodiazepines may reduce agitation, atropine or glycopyrrolate treats hypersalivation, and caution applies in psychosis, raised intracranial pressure or severe hypertension.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Ketamine analgesia monitoring emergence effects",
+      "Airway, breathing, circulation, sedation, benzodiazepine"
+     ],
+     [
+      "Paravertebral catheter unilateral analgesia advantage",
+      "Local anaesthetic spreads in paravertebral space blocking spinal"
+     ],
+     [
+      "Watch for",
+      "Perioperative NSAID risks assessment"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Ketamine and adjuncts.** Rib fracture pain impairs ventilation and cough causing atelectasis and pneumonia, especially in older patients. Codeine requires CYP2D6 conversion to morphine, so poor metabolisers gain little analgesia while ultra-rapid metabolisers risk opioid toxicity, especially children and breastfeeding infants. Multimodal analgesia, regional fascial plane or paravertebral techniques, physiotherapy, early mobilisation, oxygen and incentive spirometry improve pulmonary outcomes while monitoring for flail chest or haemothorax.",
+   "say": "Ketamine and adjuncts. Rib fracture pain impairs ventilation and cough causing atelectasis and pneumonia, especially in older patients. Codeine requires CYP2D6 conversion to morphine, so poor metabolisers gain little analgesia while ultra-rapid metabolisers risk opioid toxicity, especially children and breastfeeding infants. Multimodal analgesia, regional fascial plane or paravertebral techniques, physiotherapy, early mobilisation, oxygen and incentive spirometry improve pulmonary outcomes while monitoring for flail chest or haemothorax.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Rib fracture regional analgesia ventilation",
+      "Serratus anterior or paravertebral block, physiotherapy, oxygen, mobilisation"
+     ],
+     [
+      "Codeine CYP2D6 poor metaboliser analgesia",
+      "CYP2D6 poor metaboliser status reducing conversion of codeine"
+     ],
+     [
+      "Watch for",
+      "Intravenous paracetamol weight liver dosing"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Opioid adverse effects.** Patients on opioid agonist therapy need maintenance dose continued to prevent withdrawal, plus multimodal analgesia and additional short-acting opioids for acute pain with higher requirements due tolerance. Intrathecal morphine provides prolonged analgesia but hydrophilic spread to brainstem can cause delayed respiratory depression up to 24 hours, with pruritus, nausea and urinary retention. Methadone QT prolongation, CYP interactions, sedation and discharge planning require addiction, anaesthetic and pain team coordination.",
+   "say": "Opioid adverse effects. Patients on opioid agonist therapy need maintenance dose continued to prevent withdrawal, plus multimodal analgesia and additional short-acting opioids for acute pain with higher requirements due tolerance. Intrathecal morphine provides prolonged analgesia but hydrophilic spread to brainstem can cause delayed respiratory depression up to 24 hours, with pruritus, nausea and urinary retention. Methadone QT prolongation, CYP interactions, sedation and discharge planning require addiction, anaesthetic and pain team coordination.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Methadone maintenance perioperative pain management",
+      "Continue maintenance methadone, add multimodal and short-acting opioid analgesia, monitor QT and interactions"
+     ],
+     [
+      "Intrathecal morphine delayed respiratory depression",
+      "Hydrophilic morphine spreads rostrally in cerebrospinal fluid causing"
+     ],
+     [
+      "Watch for",
+      "Ketamine analgesia monitoring emergence effects"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Chronic pain transition.** Incident pain is transient severe pain triggered by movement, coughing or procedures, requiring anticipatory breakthrough opioid, treatment of cause such as bone metastases, adjuvant analgesics, radiotherapy, orthopaedic stabilisation assessment and rehabilitation. Adductor canal block targets saphenous nerve with less quadriceps weakness than femoral nerve block, supporting early mobilisation, physiotherapy and discharge after knee arthroplasty within enhanced recovery pathways.",
+   "say": "Chronic pain transition. Incident pain is transient severe pain triggered by movement, coughing or procedures, requiring anticipatory breakthrough opioid, treatment of cause such as bone metastases, adjuvant analgesics, radiotherapy, orthopaedic stabilisation assessment and rehabilitation. Adductor canal block targets saphenous nerve with less quadriceps weakness than femoral nerve block, supporting early mobilisation, physiotherapy and discharge after knee arthroplasty within enhanced recovery pathways.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Detail"
+    ],
+    "rows": [
+     [
+      "Incident cancer pain breakthrough strategy",
+      "Breakthrough dose before movement, adjuvants, radiotherapy or bone-targeted therapy assessment"
+     ],
+     [
+      "Adductor canal block motor sparing mobilisation",
+      "Preserved quadriceps strength aids physiotherapy and reduces falls compared"
+     ],
+     [
+      "Watch for",
+      "Rib fracture regional analgesia ventilation"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Association of Anaesthetists guidelines",
+  "British National Formulary"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

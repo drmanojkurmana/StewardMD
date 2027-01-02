@@ -1,0 +1,280 @@
+{
+ "v": 1,
+ "module": "mcc-ac-poisoning",
+ "subject": "mcc-acute-care",
+ "title": "Poisoning and Overdose: Toxidromes and Antidotes",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Resuscitation before antidote** airway breathing circulation, glucose, temperature, ECG, seizures and acid-base status guide every poisoning. History substance, amount, timing, co-ingestants, intent, regular medicines, allergies and examination toxidrome signs. Contact toxicology early, preserve samples, assess capacity and self-harm risk after medical stabilisation, never delay ventilation for charcoal. Blood gas lactate anion gap osmolal gap ketones salicylate paracetamol levels selected unexplained coma acidosis presentations.",
+   "say": "Resuscitation before antidote airway breathing circulation, glucose, temperature, ECG, seizures and acid-base status guide every poisoning. History substance, amount, timing, co-ingestants, intent, regular medicines, allergies and examination toxidrome signs. Contact toxicology early, preserve samples, assess capacity and self-harm risk after medical stabilisation, never delay ventilation for charcoal. Blood gas lactate anion gap osmolal gap ketones salicylate paracetamol levels selected unexplained coma acidosis presentations.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "ABCDE",
+      "Airway, glucose, ECG"
+     ],
+     [
+      "History",
+      "Substance, dose, timing"
+     ],
+     [
+      "Help",
+      "Toxicology early"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Paracetamol** hepatotoxicity NAPQI glutathione depletion is prevented acetylcysteine most effective within eight hours, level plotted time ingestion, staggered overdose thresholds lower. Normal early enzymes do not exclude injury. Charcoal only within one hour selected protected airway. Late presentation still benefits acetylcysteine specialist advice transplant centre criteria.",
+   "say": "Paracetamol hepatotoxicity NAPQI glutathione depletion is prevented acetylcysteine most effective within eight hours, level plotted time ingestion, staggered overdose thresholds lower. Normal early enzymes do not exclude injury. Charcoal only within one hour selected protected airway. Late presentation still benefits acetylcysteine specialist advice transplant centre criteria.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Ingestion timed"
+     },
+     {
+      "id": "b",
+      "label": "Level plotted"
+     },
+     {
+      "id": "c",
+      "label": "Acetylcysteine"
+     },
+     {
+      "id": "d",
+      "label": "Monitor liver, INR, acidosis"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cardiotoxic drugs** tricyclic sodium channel blockade wide QRS hypotension seizures responds sodium bicarbonate, benzodiazepine seizures, vasopressors; physostigmine and flumazenil dangerous. Beta-blocker bradycardia hypotension hypoglycaemia may need glucagon, high-dose insulin euglycaemia, pacing or lipid emulsion refractory under toxicology critical care guidance.",
+   "say": "Cardiotoxic drugs tricyclic sodium channel blockade wide QRS hypotension seizures responds sodium bicarbonate, benzodiazepine seizures, vasopressors; physostigmine and flumazenil dangerous. Beta-blocker bradycardia hypotension hypoglycaemia may need glucagon, high-dose insulin euglycaemia, pacing or lipid emulsion refractory under toxicology critical care guidance.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Tricyclic",
+     "points": [
+      "Wide QRS, bicarbonate",
+      "Avoid physostigmine"
+     ]
+    },
+    "right": {
+     "title": "Beta-blocker",
+     "points": [
+      "Bradycardia, hypotension",
+      "Insulin euglycaemia therapy"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Opioid and sedative overdose** hypoventilation miosis responds ventilation then naloxone titrated respiratory effort, observation infusion long-acting renarcotisation. Benzodiazepine overdose supportive observation; flumazenil risks seizures dependence tricyclic co-ingestion resedation. Alcohol withdrawal, aspiration, hypothermia, rhabdomyolysis pressure injury are parallel complications to seek. Activated charcoal aspiration pneumonitis, antidote adverse effects, withdrawal co-dependence and delayed organ injury observation planning matter.",
+   "say": "Opioid and sedative overdose hypoventilation miosis responds ventilation then naloxone titrated respiratory effort, observation infusion long-acting renarcotisation. Benzodiazepine overdose supportive observation; flumazenil risks seizures dependence tricyclic co-ingestion resedation. Alcohol withdrawal, aspiration, hypothermia, rhabdomyolysis pressure injury are parallel complications to seek. Activated charcoal aspiration pneumonitis, antidote adverse effects, withdrawal co-dependence and delayed organ injury observation planning matter.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Ventilate first"
+     },
+     {
+      "id": "b",
+      "label": "Naloxone titrated"
+     },
+     {
+      "id": "c",
+      "label": "Observe renarcotisation"
+     },
+     {
+      "id": "d",
+      "label": "Assess intent safely"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Lithium and salicylate** narrow index organ toxicity: lithium dehydration AKI NSAID tremor ataxia confusion seizures, stop drug fluids dialysis severe; salicylate tinnitus hyperventilation mixed acid-base uncoupling, urinary alkalinisation potassium correction dialysis severe acidosis renal cerebral pulmonary oedema. Levels trend symptoms organs together.",
+   "say": "Lithium and salicylate narrow index organ toxicity: lithium dehydration AKI NSAID tremor ataxia confusion seizures, stop drug fluids dialysis severe; salicylate tinnitus hyperventilation mixed acid-base uncoupling, urinary alkalinisation potassium correction dialysis severe acidosis renal cerebral pulmonary oedema. Levels trend symptoms organs together.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Lithium",
+      "Ataxia, confusion, AKI"
+     ],
+     [
+      "Salicylate",
+      "Tinnitus, mixed acid-base"
+     ],
+     [
+      "Both",
+      "Dialysis severe features"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Carbon monoxide** binds haemoglobin, shifts dissociation, pulse oximetry overreads because carboxyhaemoglobin mimics oxyhaemoglobin. Co-oximetry blood gas, high-flow oxygen, ECG troponin pregnancy neurological assessment, hyperbaric consideration toxicology severe features. Remove source, assess household contacts, delayed neuropsychiatric sequelae counselling and follow-up.",
+   "say": "Carbon monoxide binds haemoglobin, shifts dissociation, pulse oximetry overreads because carboxyhaemoglobin mimics oxyhaemoglobin. Co-oximetry blood gas, high-flow oxygen, ECG troponin pregnancy neurological assessment, hyperbaric consideration toxicology severe features. Remove source, assess household contacts, delayed neuropsychiatric sequelae counselling and follow-up.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Trap",
+     "points": [
+      "Saturation reads normal",
+      "Co-oximetry needed"
+     ]
+    },
+    "right": {
+     "title": "Treat",
+     "points": [
+      "High-flow oxygen",
+      "Source and contacts assessed"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Cholinergic crisis** organophosphate SLUDGE secretions miosis bronchorrhoea diarrhoea bradycardia fasciculations weakness needs decontamination staff protection, atropine muscarinic effects, pralidoxime early enzyme reactivation, benzodiazepine seizures, airway ventilation. Physostigmine worsens cholinesterase inhibition; beta-blockade aggravates bradycardia bronchospasm. Collateral packets pharmacy GP ambulance family, substance purity adulterants, occupation access pesticides medicines inform toxicology risk.",
+   "say": "Cholinergic crisis organophosphate SLUDGE secretions miosis bronchorrhoea diarrhoea bradycardia fasciculations weakness needs decontamination staff protection, atropine muscarinic effects, pralidoxime early enzyme reactivation, benzodiazepine seizures, airway ventilation. Physostigmine worsens cholinesterase inhibition; beta-blockade aggravates bradycardia bronchospasm. Collateral packets pharmacy GP ambulance family, substance purity adulterants, occupation access pesticides medicines inform toxicology risk.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Decontaminate"
+     },
+     {
+      "id": "b",
+      "label": "Atropine secretions"
+     },
+     {
+      "id": "c",
+      "label": "Oxime early"
+     },
+     {
+      "id": "d",
+      "label": "Ventilation support"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Decontamination decisions** charcoal within one hour selected substances protected airway, whole bowel irrigation sustained-release iron lithium packets specialist, multidose charcoal carbamazepine theophylline quinine dapsone phenobarbital. Enhanced elimination dialysis lithium salicylate methanol ethylene glycol severe. Antidotes never replace supportive care, observation duration substance half-life formulation. Escalation thresholds, senior review timing and clear documentation of response to treatment keep deteriorating patients visible to the whole team.",
+   "say": "Decontamination decisions charcoal within one hour selected substances protected airway, whole bowel irrigation sustained-release iron lithium packets specialist, multidose charcoal carbamazepine theophylline quinine dapsone phenobarbital. Enhanced elimination dialysis lithium salicylate methanol ethylene glycol severe. Antidotes never replace supportive care, observation duration substance half-life formulation. Escalation thresholds, senior review timing and clear documentation of response to treatment keep deteriorating patients visible to the whole team.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Charcoal",
+      "Early, airway protected"
+     ],
+     [
+      "Dialysis",
+      "Lithium, salicylate, toxic alcohols"
+     ],
+     [
+      "Observation",
+      "Half-life, formulation, intent"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Safe discharge** observation period substance formulation, repeat ECG electrolytes acid-base, mental health assessment capacity safeguarding children access means, GP crisis team follow-up, harm reduction naloxone take-home opioid risk, drug alcohol services, driving advice sedatives seizures. Documentation collateral pharmacy ambulance packets blister counts improves risk assessment accuracy. Poison centre advice, antidote stock location, dialysis centre transfer thresholds and observation charts should be documented before deterioration occurs.",
+   "say": "Safe discharge observation period substance formulation, repeat ECG electrolytes acid-base, mental health assessment capacity safeguarding children access means, GP crisis team follow-up, harm reduction naloxone take-home opioid risk, drug alcohol services, driving advice sedatives seizures. Documentation collateral pharmacy ambulance packets blister counts improves risk assessment accuracy. Poison centre advice, antidote stock location, dialysis centre transfer thresholds and observation charts should be documented before deterioration occurs.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Observe",
+      "Half-life, formulation, ECG"
+     ],
+     [
+      "Assess",
+      "Intent, capacity, safeguarding"
+     ],
+     [
+      "Follow-up",
+      "Crisis, GP, harm reduction"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "TOXBASE and National Poisons Information Service guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

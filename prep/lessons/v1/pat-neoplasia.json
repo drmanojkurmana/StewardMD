@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "pat-neoplasia",
+ "subject": "mrcs-pathology",
+ "title": "Neoplasia: carcinogenesis, hallmarks, grading and staging",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Benign versus malignant.** Benign circumscribed expansile no invasion metastasis hormone compression obstruction morbidity insulinoma phaeochromocytoma pituitary. Malignant invasion basement membrane surrounding tissue metastasis discontinuous spread, cytology pleomorphism hyperchromasia mitoses necrosis grade differentiation. Carcinoma epithelial adenocarcinoma glands squamous keratin, sarcoma mesenchymal leiomyosarcoma fascicles, lymphoma leukocyte, melanoma melanocytic, neuroendocrine synaptophysin chromogranin. Remember malignant: Invasion, metastasis.",
+   "say": "Benign versus malignant. Benign circumscribed expansile no invasion metastasis hormone compression obstruction morbidity insulinoma phaeochromocytoma pituitary. Malignant invasion basement membrane surrounding tissue metastasis discontinuous spread, cytology pleomorphism hyperchromasia mitoses necrosis grade differentiation. Carcinoma epithelial adenocarcinoma glands squamous keratin, sarcoma mesenchymal leiomyosarcoma fascicles, lymphoma leukocyte, melanoma melanocytic, neuroendocrine synaptophysin chromogranin. Remember malignant: Invasion, metastasis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Malignant",
+      "Invasion, metastasis"
+     ],
+     [
+      "Benign",
+      "Circumscribed, hormone/compression harm"
+     ],
+     [
+      "Lineage",
+      "Carcinoma, sarcoma, lymphoma, melanoma"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Dysplasia and in situ.** Dysplasia disordered growth maturation nuclear stratification polarity precancerous grading, carcinoma in situ full-thickness malignant cytology basement membrane intact cannot metastasise excision prevention. Metaplasia reversible mature replacement Barrett goblet adenocarcinoma risk, hyperplasia increased cells stimulus. Screening HPV cytology colposcopy CIN excision vaccination, colorectal FIT adenoma polypectomy, breast mammography lung CT smokers. Remember dysplasia: Disordered maturation precancer.",
+   "say": "Dysplasia and in situ. Dysplasia disordered growth maturation nuclear stratification polarity precancerous grading, carcinoma in situ full-thickness malignant cytology basement membrane intact cannot metastasise excision prevention. Metaplasia reversible mature replacement Barrett goblet adenocarcinoma risk, hyperplasia increased cells stimulus. Screening HPV cytology colposcopy CIN excision vaccination, colorectal FIT adenoma polypectomy, breast mammography lung CT smokers. Remember dysplasia: Disordered maturation precancer.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "In situ",
+      "Intact basement membrane"
+     ],
+     [
+      "Dysplasia",
+      "Disordered maturation precancer"
+     ],
+     [
+      "Screening",
+      "HPV, FIT, mammography, lung CT"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Oncogenes suppressors.** Oncogene gain KRAS GTPase colon pancreas lung, EGFR HER2 amplification, MYC Burkitt translocation, BCR-ABL kinase, BRAF melanoma targeted addiction resistance heterogeneity. Suppressors TP53 genome apoptosis, RB1 E2F G1 checkpoint Knudson two-hit retinoblastoma germline bilateral osteosarcoma, APC Wnt beta-catenin FAP, BRCA homologous repair, PTEN PI3K, mismatch repair Lynch MSI immunotherapy. Remember knudson: Germline plus somatic hit.",
+   "say": "Oncogenes suppressors. Oncogene gain KRAS GTPase colon pancreas lung, EGFR HER2 amplification, MYC Burkitt translocation, BCR-ABL kinase, BRAF melanoma targeted addiction resistance heterogeneity. Suppressors TP53 genome apoptosis, RB1 E2F G1 checkpoint Knudson two-hit retinoblastoma germline bilateral osteosarcoma, APC Wnt beta-catenin FAP, BRCA homologous repair, PTEN PI3K, mismatch repair Lynch MSI immunotherapy. Remember knudson: Germline plus somatic hit.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Oncogene",
+      "KRAS, MYC, BCR-ABL gain"
+     ],
+     [
+      "Suppressor",
+      "TP53, RB1, APC, BRCA loss"
+     ],
+     [
+      "Knudson",
+      "Germline plus somatic hit"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hallmarks.** Sustained proliferation, evade suppressors, resist apoptosis BCL2, replicative immortality telomerase, angiogenesis VEGF HIF anti-VEGF hypertension proteinuria bleeding perforation, invasion metastasis EMT metalloproteinases, Warburg aerobic glycolysis FDG PET biosynthesis acid immune suppression, immune evasion PD-L1 checkpoint, inflammation genome instability epigenetic silencing clonal selection driver passenger mutations. Remember angiogenesis: VEGF, anti-VEGF toxicity.",
+   "say": "Hallmarks. Sustained proliferation, evade suppressors, resist apoptosis BCL2, replicative immortality telomerase, angiogenesis VEGF HIF anti-VEGF hypertension proteinuria bleeding perforation, invasion metastasis EMT metalloproteinases, Warburg aerobic glycolysis FDG PET biosynthesis acid immune suppression, immune evasion PD-L1 checkpoint, inflammation genome instability epigenetic silencing clonal selection driver passenger mutations. Remember angiogenesis: VEGF, anti-VEGF toxicity.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Angiogenesis",
+      "VEGF, anti-VEGF toxicity"
+     ],
+     [
+      "Warburg",
+      "Aerobic glycolysis, FDG avid"
+     ],
+     [
+      "Immune evasion",
+      "PD-L1 checkpoint"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Carcinogenesis and viruses.** Multistep initiation promotion progression tobacco UV chemicals radiation inflammation field cancerisation second primaries latency screening precursor excision smoking vaccination. HPV E6 p53 E7 Rb cervix oropharynx, EBV Burkitt Hodgkin nasopharyngeal gastric, HBV HCV hepatocellular, HTLV adult T-cell, HHV8 Kaposi, Merkel polyomavirus, H pylori gastric MALT adenocarcinoma eradication lymphoma regression. Remember hpv: E6 p53, E7 Rb.",
+   "say": "Carcinogenesis and viruses. Multistep initiation promotion progression tobacco UV chemicals radiation inflammation field cancerisation second primaries latency screening precursor excision smoking vaccination. HPV E6 p53 E7 Rb cervix oropharynx, EBV Burkitt Hodgkin nasopharyngeal gastric, HBV HCV hepatocellular, HTLV adult T-cell, HHV8 Kaposi, Merkel polyomavirus, H pylori gastric MALT adenocarcinoma eradication lymphoma regression. Remember hpv: E6 p53, E7 Rb.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Multistep",
+      "Initiation promotion progression"
+     ],
+     [
+      "HPV",
+      "E6 p53, E7 Rb"
+     ],
+     [
+      "EBV/HBV",
+      "Lymphoma, hepatocellular"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Grade stage biomarkers.** Grade differentiation architecture cytology mitoses necrosis aggressiveness, stage TNM size invasion nodes metastasis anatomical extent prognosis treatment imaging pathology stage migration. Performance ECOG, biomarkers hormone HER2 EGFR ALK PD-L1 MSI BRCA predictive targeted immunotherapy, immunohistochemistry cytokeratin epithelial TTF1 lung CDX2 intestinal GATA3 breast urothelial PSA prostate PAX8 renal Mullerian unknown primary. Remember biomarkers: HER2, EGFR, PD-L1, MSI, BRCA.",
+   "say": "Grade stage biomarkers. Grade differentiation architecture cytology mitoses necrosis aggressiveness, stage TNM size invasion nodes metastasis anatomical extent prognosis treatment imaging pathology stage migration. Performance ECOG, biomarkers hormone HER2 EGFR ALK PD-L1 MSI BRCA predictive targeted immunotherapy, immunohistochemistry cytokeratin epithelial TTF1 lung CDX2 intestinal GATA3 breast urothelial PSA prostate PAX8 renal Mullerian unknown primary. Remember biomarkers: HER2, EGFR, PD-L1, MSI, BRCA.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Grade",
+      "Differentiation, mitoses, necrosis"
+     ],
+     [
+      "Stage",
+      "TNM anatomical extent"
+     ],
+     [
+      "Biomarkers",
+      "HER2, EGFR, PD-L1, MSI, BRCA"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Metastasis routes.** Carcinoma lymphatic sentinel regional nodes, sarcoma haematogenous lungs liver bone, renal venous IVC follicular thyroid haematogenous prostate osteoblastic Batson exceptions. Transcoelomic peritoneal ovarian gastric, perineural pancreatic prostate adenoid cystic pain. Cascade invasion intravasation circulation extravasation colonisation dormancy organ tropism seed soil exosomes immune evasion circulating tumour DNA monitoring. Remember carcinoma: Lymphatic nodes first.",
+   "say": "Metastasis routes. Carcinoma lymphatic sentinel regional nodes, sarcoma haematogenous lungs liver bone, renal venous IVC follicular thyroid haematogenous prostate osteoblastic Batson exceptions. Transcoelomic peritoneal ovarian gastric, perineural pancreatic prostate adenoid cystic pain. Cascade invasion intravasation circulation extravasation colonisation dormancy organ tropism seed soil exosomes immune evasion circulating tumour DNA monitoring. Remember carcinoma: Lymphatic nodes first.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Carcinoma",
+      "Lymphatic nodes first"
+     ],
+     [
+      "Sarcoma",
+      "Haematogenous lungs"
+     ],
+     [
+      "Peritoneal",
+      "Ovarian, gastric seeding"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Paraneoplastic and childhood.** Small cell ACTH Cushing hypokalaemic alkalosis pigmentation, ADH SIADH, Lambert-Eaton VGCC proximal autonomic, anti-Hu neuronopathy; squamous PTHrP hypercalcaemia, renal EPO polycythaemia, thymoma myasthenia red cell aplasia. Neuroblastoma adrenal Homer Wright catecholamine VMA HVA MYCN opsoclonus regression 4S, Wilms triphasic WT1, retinoblastoma RB1, Ewing EWSR1 CD99 small round blue differential molecular. Invasion and metastasis define malignancy, grade describes differentiation, stage describes anatomical extent, and biomarkers predict therapy.",
+   "say": "Paraneoplastic and childhood. Small cell ACTH Cushing hypokalaemic alkalosis pigmentation, ADH SIADH, Lambert-Eaton VGCC proximal autonomic, anti-Hu neuronopathy; squamous PTHrP hypercalcaemia, renal EPO polycythaemia, thymoma myasthenia red cell aplasia. Neuroblastoma adrenal Homer Wright catecholamine VMA HVA MYCN opsoclonus regression 4S, Wilms triphasic WT1, retinoblastoma RB1, Ewing EWSR1 CD99 small round blue differential molecular. Invasion and metastasis define malignancy, grade describes differentiation, stage describes anatomical extent, and biomarkers predict therapy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Small cell",
+      "ACTH, SIADH, Lambert-Eaton"
+     ],
+     [
+      "Neuroblastoma",
+      "Adrenal, VMA/HVA, MYCN"
+     ],
+     [
+      "Small round blue",
+      "Molecular classification essential"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Robbins and Cotran Pathologic Basis of Disease",
+  "WHO Classification of Tumours",
+  "ESC cardiovascular prevention guideline"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

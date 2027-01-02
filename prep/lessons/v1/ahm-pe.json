@@ -1,0 +1,230 @@
+{
+ "v": 1,
+ "module": "ahm-pe",
+ "subject": "adult-health-medicine",
+ "title": "Pulmonary Embolism",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Pulmonary embolism** presents pleuritic pain, dyspnoea, tachycardia, hypoxia, haemoptysis, syncope or leg DVT signs, provoked surgery, immobility, cancer, pregnancy, oestrogen, prior VTE. Clinical probability Wells/PERC selected, D-dimer low/intermediate exclusion, CTPA high probability or positive D-dimer. Anticoagulate before imaging high suspicion bleeding risk allows. In examinations, link pulmonary embolism to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Pulmonary embolism presents pleuritic pain, dyspnoea, tachycardia, hypoxia, haemoptysis, syncope or leg DVT signs, provoked surgery, immobility, cancer, pregnancy, oestrogen, prior VTE. Clinical probability Wells/PERC selected, D-dimer low/intermediate exclusion, CTPA high probability or positive D-dimer. Anticoagulate before imaging high suspicion bleeding risk allows. In examinations, link pulmonary embolism to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Features",
+      "Pleuritic, dyspnoea, tachycardia"
+     ],
+     [
+      "Stratify",
+      "Wells, D-dimer selected"
+     ],
+     [
+      "Image",
+      "CTPA, anticoagulate first high risk"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Risk stratification** hypotension/shock high-risk, normotensive RV dysfunction/biomarkers intermediate-high, no RV/biomarker low-risk. Echo/CT RV strain, troponin, BNP, lactate, PESI guide monitoring, discharge, rescue reperfusion. Troponin PE reflects RV strain, not only myocardial infarction; syncope/hypoxia severity clues. Clinically, risk stratification should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Risk stratification hypotension/shock high-risk, normotensive RV dysfunction/biomarkers intermediate-high, no RV/biomarker low-risk. Echo/CT RV strain, troponin, BNP, lactate, PESI guide monitoring, discharge, rescue reperfusion. Troponin PE reflects RV strain, not only myocardial infarction; syncope/hypoxia severity clues. Clinically, risk stratification should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "High"
+     },
+     {
+      "id": "b",
+      "label": "Intermediate"
+     },
+     {
+      "id": "c",
+      "label": "Low"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Anticoagulation** DOAC apixaban/rivaroxaban standard most, LMWH pregnancy/cancer selected/GI bleeding, warfarin APS/mechanical valve/severe renal selected. Dose renal, weight, interactions, platelets, bleeding. Duration provoked transient three months, unprovoked/cancer extended discussion recurrence/bleeding/preference, reduced-dose DOAC selected after initial phase. Remember that anticoagulation decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Anticoagulation DOAC apixaban/rivaroxaban standard most, LMWH pregnancy/cancer selected/GI bleeding, warfarin APS/mechanical valve/severe renal selected. Dose renal, weight, interactions, platelets, bleeding. Duration provoked transient three months, unprovoked/cancer extended discussion recurrence/bleeding/preference, reduced-dose DOAC selected after initial phase. Remember that anticoagulation decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Standard",
+     "points": [
+      "DOAC most patients",
+      "LMWH pregnancy, warfarin APS"
+     ]
+    },
+    "right": {
+     "title": "Duration",
+     "points": [
+      "Provoked 3 months, unprovoked extended"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**High-risk PE** sustained hypotension/shock thrombolysis unless contraindicated, resuscitation, noradrenaline, critical care, catheter/surgical embolectomy thrombolysis failure/contraindication. Intermediate-high monitored rescue reperfusion deterioration, routine thrombolysis stable increases bleeding/stroke. IVC filter does not treat existing clot/shock, selected prevention contraindication. The practical pearl is recognising high-risk pe early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "High-risk PE sustained hypotension/shock thrombolysis unless contraindicated, resuscitation, noradrenaline, critical care, catheter/surgical embolectomy thrombolysis failure/contraindication. Intermediate-high monitored rescue reperfusion deterioration, routine thrombolysis stable increases bleeding/stroke. IVC filter does not treat existing clot/shock, selected prevention contraindication. The practical pearl is recognising high-risk pe early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Shock",
+      "Thrombolysis, ICU"
+     ],
+     [
+      "Contraindicated",
+      "Catheter/surgical embolectomy"
+     ],
+     [
+      "Stable",
+      "Monitor, rescue plan"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pregnancy PE** leading maternal death cause, LMWH anticoagulation, CTPA or perfusion scintigraphy pathway radiation discussion, leg ultrasound symptoms. DOAC/warfarin avoid, D-dimer pathways specialist pregnancy-adapted. Delivery neuraxial timing LMWH intervals, postpartum duration at least six weeks/total three months, future prophylaxis planning. In examinations, link pregnancy pe to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "say": "Pregnancy PE leading maternal death cause, LMWH anticoagulation, CTPA or perfusion scintigraphy pathway radiation discussion, leg ultrasound symptoms. DOAC/warfarin avoid, D-dimer pathways specialist pregnancy-adapted. Delivery neuraxial timing LMWH intervals, postpartum duration at least six weeks/total three months, future prophylaxis planning. In examinations, link pregnancy pe to mechanism, discriminating features and immediate management priorities, likely complications, monitoring requirements and the safest next step in care.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Treat"
+     },
+     {
+      "id": "b",
+      "label": "Image"
+     },
+     {
+      "id": "c",
+      "label": "Delivery"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cancer-associated PE** LMWH/DOAC choice GI/GU bleeding, drug interactions, renal, platelets, patient preference. Incidental/subsegmental PE confirm significance, DVT, symptoms, cancer, recurrence/bleeding specialist decision surveillance selected single subsegmental no DVT. Breakthrough clot adherence, absorption, APS, cancer progression, HIT assessment switch strategy. Clinically, cancer-associated pe should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "say": "Cancer-associated PE LMWH/DOAC choice GI/GU bleeding, drug interactions, renal, platelets, patient preference. Incidental/subsegmental PE confirm significance, DVT, symptoms, cancer, recurrence/bleeding specialist decision surveillance selected single subsegmental no DVT. Breakthrough clot adherence, absorption, APS, cancer progression, HIT assessment switch strategy. Clinically, cancer-associated pe should trigger a structured assessment, targeted investigations and early escalation when danger signs appear, while communicating uncertainty, expected trajectory and follow-up arrangements clearly.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Choose",
+     "points": [
+      "Bleeding, interactions, renal",
+      "Confirm, DVT, specialist"
+     ]
+    },
+    "right": {
+     "title": "Breakthrough",
+     "points": [
+      "Adherence, APS, cancer, HIT"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Bleeding on anticoagulation** resuscitate, stop drug, transfusion, source control, reversal DOAC/warfarin/heparin specific pathways, restart timing rebleed versus recurrence specialists. Major bleeding history, anaemia, hypertension, alcohol, NSAID/antiplatelet, renal/liver dysfunction modify agent/dose/duration. Gastroprotection high GI risk, falls alone rarely justify withholding anticoagulation. Remember that bleeding on anticoagulation decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "say": "Bleeding on anticoagulation resuscitate, stop drug, transfusion, source control, reversal DOAC/warfarin/heparin specific pathways, restart timing rebleed versus recurrence specialists. Major bleeding history, anaemia, hypertension, alcohol, NSAID/antiplatelet, renal/liver dysfunction modify agent/dose/duration. Gastroprotection high GI risk, falls alone rarely justify withholding anticoagulation. Remember that bleeding on anticoagulation decisions balance benefit, harm, comorbidity and patient preference, with review as circumstances change, documenting decisions and safety-netting advice for deterioration or new symptoms.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Act",
+      "Resuscitate, stop, source control"
+     ],
+     [
+      "Reverse",
+      "Agent-specific pathway"
+     ],
+     [
+      "Restart",
+      "Rebleed versus recurrence"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Long-term sequelae** post-PE syndrome dyspnoea, exercise limitation, chronic thromboembolic pulmonary hypertension rare breathlessness, RV failure, mismatched perfusion. Follow-up symptoms, anticoagulant adherence/bleeding, cancer screening age-appropriate/unprovoked clues, thrombophilia testing only changes management selected. Rehabilitation, anxiety, return work/exercise, recurrence education and future prophylaxis high-risk situations. The practical pearl is recognising long-term sequelae early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "say": "Long-term sequelae post-PE syndrome dyspnoea, exercise limitation, chronic thromboembolic pulmonary hypertension rare breathlessness, RV failure, mismatched perfusion. Follow-up symptoms, anticoagulant adherence/bleeding, cancer screening age-appropriate/unprovoked clues, thrombophilia testing only changes management selected. Rehabilitation, anxiety, return work/exercise, recurrence education and future prophylaxis high-risk situations. The practical pearl is recognising long-term sequelae early, treating reversible drivers and arranging appropriate specialist follow-up, preventive measures and clear escalation advice if recovery does not follow the expected course.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Follow"
+     },
+     {
+      "id": "b",
+      "label": "CTEPH"
+     },
+     {
+      "id": "c",
+      "label": "Educate"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESC pulmonary embolism guideline",
+  "NICE NG158 venous thromboembolism"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

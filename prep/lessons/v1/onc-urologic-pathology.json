@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "onc-urologic-pathology",
+ "subject": "ss-onco-pathology",
+ "title": "Prostate, renal and bladder tumour pathology",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Grade Group assignment**. Gleason score sums primary and secondary patterns; predominant pattern 4 with secondary pattern 3 is 4+3=7, Grade Group 3, with worse prognosis than 3+4=7 Grade Group 2. Cribriform pattern 4 and intraductal carcinoma are adverse features to report. Grade Group 4 is Gleason 8, and Grade Group 1 is Gleason 6 with virtually no metastatic potential when pure. Percentage pattern 4, cribriform morphology and perineural invasion refine risk beyond Grade Group alone.",
+   "say": "Grade Group assignment. Gleason score sums primary and secondary patterns; predominant pattern 4 with secondary pattern 3 is 4+3=7, Grade Group 3, with worse prognosis than 3+4=7 Grade Group 2. Cribriform pattern 4 and intraductal carcinoma are adverse features to report. Grade Group 4 is Gleason 8, and Grade Group 1 is Gleason 6 with virtually no metastatic potential when pure. Percentage pattern 4, cribriform morphology and perineural invasion refine risk beyond Grade Group alone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Grade Group assignment"
+     ],
+     [
+      "Key discriminator",
+      "Grade Group 3, Gleason 4+3=7"
+     ],
+     [
+      "Common confusion",
+      "Grade Group 2, Gleason 3+4=7"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Clear cell RCC VHL**. Clear cell renal cell carcinoma shows clear cytoplasm from glycogen/lipid, delicate vasculature, diffuse CAIX staining from HIF stabilisation after VHL loss on chromosome 3p, and is the tumour of von Hippel-Lindau syndrome when bilateral/multifocal in young patients. WHO/ISUP nucleolar grade prognosticates clear cell and papillary RCC.",
+   "say": "Clear cell RCC VHL. Clear cell renal cell carcinoma shows clear cytoplasm from glycogen/lipid, delicate vasculature, diffuse CAIX staining from HIF stabilisation after VHL loss on chromosome 3p, and is the tumour of von Hippel-Lindau syndrome when bilateral/multifocal in young patients. WHO/ISUP nucleolar grade prognosticates clear cell and papillary RCC.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Clear cell RCC VHL"
+     ],
+     [
+      "Key discriminator",
+      "Clear cell renal cell carcinoma"
+     ],
+     [
+      "Common confusion",
+      "Papillary renal cell carcinoma, MET mutation pathway"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**EV pembrolizumab urothelial**. Enfortumab vedotin, a nectin-4 antibody-drug conjugate, plus pembrolizumab improved survival over platinum chemotherapy in first-line metastatic urothelial carcinoma in EV-302 and is a new standard for eligible patients. Platinum chemotherapy with avelumab maintenance remains an alternative. BCG is for non-muscle-invasive bladder cancer, not metastases. Squamous differentiation does not remove urothelial carcinoma systemic therapy eligibility, but pure squamous carcinoma is managed differently.",
+   "say": "EV pembrolizumab urothelial. Enfortumab vedotin, a nectin-4 antibody-drug conjugate, plus pembrolizumab improved survival over platinum chemotherapy in first-line metastatic urothelial carcinoma in EV-302 and is a new standard for eligible patients. Platinum chemotherapy with avelumab maintenance remains an alternative. BCG is for non-muscle-invasive bladder cancer, not metastases. Squamous differentiation does not remove urothelial carcinoma systemic therapy eligibility, but pure squamous carcinoma is managed differently.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "EV pembrolizumab urothelial"
+     ],
+     [
+      "Key discriminator",
+      "Enfortumab vedotin plus pembrolizumab combination"
+     ],
+     [
+      "Common confusion",
+      "Gemcitabine-cisplatin alone without immunotherapy option"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Prostate pT3a category**. Extraprostatic extension, tumour beyond prostate capsule into periprostatic fat, is pT3a, while seminal vesicle invasion is pT3b and invasion of bladder, rectum or pelvic wall is pT4. Organ-confined disease is pT2 regardless of laterality in AJCC 8th pathological staging. Margin status, Grade Group, PSA and nodal status combine for adjuvant/salvage radiotherapy decisions.",
+   "say": "Prostate pT3a category. Extraprostatic extension, tumour beyond prostate capsule into periprostatic fat, is pT3a, while seminal vesicle invasion is pT3b and invasion of bladder, rectum or pelvic wall is pT4. Organ-confined disease is pT2 regardless of laterality in AJCC 8th pathological staging. Margin status, Grade Group, PSA and nodal status combine for adjuvant/salvage radiotherapy decisions.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Prostate pT3a category"
+     ],
+     [
+      "Key discriminator",
+      "pT3a extraprostatic extension present"
+     ],
+     [
+      "Common confusion",
+      "pT2 organ-confined prostate carcinoma"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Oncocytoma versus chromophobe**. Oncocytoma and chromophobe renal cell carcinoma overlap as oncocytic tumours; oncocytoma shows nested architecture, central scar, CD117 positivity and CK7 only in scattered single cells, while chromophobe shows plant-cell borders, raisinoid nuclei, perinuclear halos, diffuse CK7 and Hale colloidal iron reticular positivity. Hybrid oncocytic tumours occur in Birt-Hogg-Dube.",
+   "say": "Oncocytoma versus chromophobe. Oncocytoma and chromophobe renal cell carcinoma overlap as oncocytic tumours; oncocytoma shows nested architecture, central scar, CD117 positivity and CK7 only in scattered single cells, while chromophobe shows plant-cell borders, raisinoid nuclei, perinuclear halos, diffuse CK7 and Hale colloidal iron reticular positivity. Hybrid oncocytic tumours occur in Birt-Hogg-Dube.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Oncocytoma versus chromophobe"
+     ],
+     [
+      "Key discriminator",
+      "Chromophobe RCC, diffuse CK7 and Hale colloidal iron positivity"
+     ],
+     [
+      "Common confusion",
+      "Clear cell RCC, diffuse CAIX box-like staining pattern"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Intraductal carcinoma prostate**. Intraductal carcinoma of the prostate is malignant epithelial proliferation within pre-existing ducts with retained basal cells, dense cribriform or solid pattern, associated with high-grade invasive carcinoma, extraprostatic extension, metastasis and poor response, and should be reported separately without incorporating into Gleason grade. It differs from high-grade PIN by marked atypia, necrosis or dense architecture.",
+   "say": "Intraductal carcinoma prostate. Intraductal carcinoma of the prostate is malignant epithelial proliferation within pre-existing ducts with retained basal cells, dense cribriform or solid pattern, associated with high-grade invasive carcinoma, extraprostatic extension, metastasis and poor response, and should be reported separately without incorporating into Gleason grade. It differs from high-grade PIN by marked atypia, necrosis or dense architecture.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Intraductal carcinoma prostate"
+     ],
+     [
+      "Key discriminator",
+      "Adverse prognostic feature associated with high-grade cancer"
+     ],
+     [
+      "Common confusion",
+      "Benign prostatic hyperplasia with basal cell hyperplasia"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Penile cancer nodal prognosis**. In penile squamous carcinoma, nodal status is dominant prognostic factor, and extranodal extension, number of positive nodes and pelvic node involvement upstage to pN3 with poor survival requiring multimodal therapy. HPV-associated basaloid/warty carcinomas generally have better prognosis than HPV-independent keratinising carcinomas arising on lichen sclerosus with TP53 mutation.",
+   "say": "Penile cancer nodal prognosis. In penile squamous carcinoma, nodal status is dominant prognostic factor, and extranodal extension, number of positive nodes and pelvic node involvement upstage to pN3 with poor survival requiring multimodal therapy. HPV-associated basaloid/warty carcinomas generally have better prognosis than HPV-independent keratinising carcinomas arising on lichen sclerosus with TP53 mutation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Penile cancer nodal prognosis"
+     ],
+     [
+      "Key discriminator",
+      "Extranodal extension in inguinal lymph node metastasis"
+     ],
+     [
+      "Common confusion",
+      "HPV association conferring worse prognosis than HPV-independent"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Erdafitinib FGFR3 urothelial**. FGFR3 mutations or fusions occur in a subset of urothelial carcinoma, especially luminal papillary subtype, and erdafitinib FGFR inhibitor is approved after prior therapy in FGFR3-altered metastatic urothelial carcinoma. Enfortumab vedotin is also an option but does not exploit FGFR3 alteration specifically. PARP inhibitors need BRCA/HRD context not established in urothelial cancer, and selpercatinib targets RET fusions.",
+   "say": "Erdafitinib FGFR3 urothelial. FGFR3 mutations or fusions occur in a subset of urothelial carcinoma, especially luminal papillary subtype, and erdafitinib FGFR inhibitor is approved after prior therapy in FGFR3-altered metastatic urothelial carcinoma. Enfortumab vedotin is also an option but does not exploit FGFR3 alteration specifically. PARP inhibitors need BRCA/HRD context not established in urothelial cancer, and selpercatinib targets RET fusions.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Erdafitinib FGFR3 urothelial"
+     ],
+     [
+      "Key discriminator",
+      "Erdafitinib FGFR inhibitor"
+     ],
+     [
+      "Common confusion",
+      "Enfortumab vedotin nectin-4 conjugate only"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "WHO Classification of Tumours: Urinary and Male Genital Tumours and EAU prostate, renal and bladder cancer guidance",
+  "WHO Classification of Tumours, IARC",
+  "NCCN Clinical Practice Guidelines in Oncology"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

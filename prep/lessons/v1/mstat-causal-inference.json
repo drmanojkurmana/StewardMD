@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "mstat-causal-inference",
+ "subject": "mrcp-statistics",
+ "title": "Causal inference, propensity methods and Mendelian randomisation",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**DAG confounder mediator collider adjustment**. Directed acyclic graph DAG causal assumptions exposure outcome common causes confounders smoking socioeconomic age diet activity adjust backdoor paths, mediators blood pressure lipids on causal pathway not total effect, colliders hospital admission participation common effect conditioning opens spurious association. Minimal sufficient adjustment set, avoid instruments amplify unmeasured bias, M-bias collider pre-exposure, measurement error residual confounding.",
+   "say": "DAG confounder mediator collider adjustment. Directed acyclic graph DAG causal assumptions exposure outcome common causes confounders smoking socioeconomic age diet activity adjust backdoor paths, mediators blood pressure lipids on causal pathway not total effect, colliders hospital admission participation common effect conditioning opens spurious association. Minimal sufficient adjustment set, avoid instruments amplify unmeasured bias, M-bias collider pre-exposure, measurement error residual confounding.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "DAG confounder mediator collider adjustment"
+     ],
+     [
+      "Key discriminator",
+      "Adjust common causes smoking socioeconomic lifestyle pre-exposure"
+     ],
+     [
+      "Common confusion",
+      "Adjust every measured variable regression maximise R squared causal effect estimate"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Instrumental variable LATE assumptions**. Instrumental variable randomisation-like encouragement prescriber preference, genetic variant, distance facility, policy lottery; assumptions relevance instrument-treatment association strong F, independence no common causes instrument outcome, exclusion instrument affects outcome only treatment, monotonicity no defiers estimate local average treatment effect compliers. Weak instrument bias toward observational confounding finite sample wide CI Anderson-Rubin. Mendelian randomisation genetic instruments pleiotropy exclusion violation.",
+   "say": "Instrumental variable LATE assumptions. Instrumental variable randomisation-like encouragement prescriber preference, genetic variant, distance facility, policy lottery; assumptions relevance instrument-treatment association strong F, independence no common causes instrument outcome, exclusion instrument affects outcome only treatment, monotonicity no defiers estimate local average treatment effect compliers. Weak instrument bias toward observational confounding finite sample wide CI Anderson-Rubin. Mendelian randomisation genetic instruments pleiotropy exclusion violation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Instrumental variable LATE assumptions"
+     ],
+     [
+      "Key discriminator",
+      "Local average treatment effect compliers whose treatment influenced instrument"
+     ],
+     [
+      "Common confusion",
+      "Average treatment effect whole population regardless compliance treatment uptake"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Regression discontinuity local effect manipulation**. Regression discontinuity assignment deterministic threshold running variable risk score age birth date, compare just above/below cutoff local randomisation continuity potential outcomes, estimate local effect threshold policy relevant expansion margin, bandwidth bias variance local linear triangular kernel, manipulation sorting density McCrary test donut RD, covariate continuity placebo cutoffs outcomes, fuzzy RD eligibility uptake instrument Wald scaling.",
+   "say": "Regression discontinuity local effect manipulation. Regression discontinuity assignment deterministic threshold running variable risk score age birth date, compare just above/below cutoff local randomisation continuity potential outcomes, estimate local effect threshold policy relevant expansion margin, bandwidth bias variance local linear triangular kernel, manipulation sorting density McCrary test donut RD, covariate continuity placebo cutoffs outcomes, fuzzy RD eligibility uptake instrument Wald scaling.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Regression discontinuity local effect manipulation"
+     ],
+     [
+      "Key discriminator",
+      "Local average treatment effect near threshold continuity potential outcomes"
+     ],
+     [
+      "Common confusion",
+      "Global average treatment effect all risk scores extrapolation linear model"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Collider Berkson selection bias hospital controls**. Berkson collider selection bias hospital-based case-control controls admitted diseases related exposure coffee GI ulcer avoidance, cases pancreatic cancer admission, conditioning admission common effect exposure/disease or causes opens noncausal path distorting odds ratio protective coffee historical. Source population controls, incident cases catchment, selection probabilities inverse weights, DAG selection node boxed.",
+   "say": "Collider Berkson selection bias hospital controls. Berkson collider selection bias hospital-based case-control controls admitted diseases related exposure coffee GI ulcer avoidance, cases pancreatic cancer admission, conditioning admission common effect exposure/disease or causes opens noncausal path distorting odds ratio protective coffee historical. Source population controls, incident cases catchment, selection probabilities inverse weights, DAG selection node boxed.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Collider Berkson selection bias hospital controls"
+     ],
+     [
+      "Key discriminator",
+      "Conditioning hospital admission common effect exposure disease induces association source\u2026"
+     ],
+     [
+      "Common confusion",
+      "Confounding smoking common cause coffee pancreatic cancer adjustment stratification"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**E-value unmeasured confounding sensitivity**. E-value minimum strength association unmeasured confounder exposure and outcome conditional measured covariates explain away observed effect, HR0.70 invert1.43 E=1.43+sqrt(1.43x0.43)=2.21, CI limit nearest null E-value robustness significance/clinical threshold. Weaker joint confounding cannot fully explain, stronger possible smoking frailty socioeconomic plausible benchmark measured confounder strengths. Assumptions no selection measurement bias model correctness, risk ratio approximation outcome common conversion, multiple weak confounders composite.",
+   "say": "E-value unmeasured confounding sensitivity. E-value minimum strength association unmeasured confounder exposure and outcome conditional measured covariates explain away observed effect, HR0.70 invert1.43 E=1.43+sqrt(1.43x0.43)=2.21, CI limit nearest null E-value robustness significance/clinical threshold. Weaker joint confounding cannot fully explain, stronger possible smoking frailty socioeconomic plausible benchmark measured confounder strengths. Assumptions no selection measurement bias model correctness, risk ratio approximation outcome common conversion, multiple weak confounders composite.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "E-value unmeasured confounding sensitivity"
+     ],
+     [
+      "Key discriminator",
+      "Unmeasured confounder associated exposure outcome risk ratio2.21 each beyond measured could\u2026"
+     ],
+     [
+      "Common confusion",
+      "E-value probability73% association causal unmeasured confounding absent"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Principal stratification post-randomisation selection**. Principal stratification subgroups defined potential post-randomisation intercurrent event under both treatments always infected, protected vaccine only, always uninfected, harmed; vaccine effect severity always infected latent membership identification monotonicity no harmed, baseline predictors principal score sensitivity exclusion restrictions. Observed infected vaccine breakthrough selected immune frailty exposure behaviour versus placebo infected broader risk selection bias severity comparison.",
+   "say": "Principal stratification post-randomisation selection. Principal stratification subgroups defined potential post-randomisation intercurrent event under both treatments always infected, protected vaccine only, always uninfected, harmed; vaccine effect severity always infected latent membership identification monotonicity no harmed, baseline predictors principal score sensitivity exclusion restrictions. Observed infected vaccine breakthrough selected immune frailty exposure behaviour versus placebo infected broader risk selection bias severity comparison.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Principal stratification post-randomisation selection"
+     ],
+     [
+      "Key discriminator",
+      "Post-randomisation infection affected treatment selection"
+     ],
+     [
+      "Common confusion",
+      "Subgroup infected observed randomised comparison preserves baseline balance treatment arms"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Interrupted time series segmented regression threats**. Interrupted time series repeated measures pre/post intervention segmented regression immediate level change slope trend change, counterfactual extrapolated pretrend, threats history concurrent infection control antibiotic stewardship outbreaks, seasonality Fourier/month indicators, autocorrelation ARIMA/Newey-West errors, case mix device utilisation denominator patient-days, coding surveillance testing changes, implementation lag gradual effect, regression mean outbreak-triggered campaign. Controlled ITS comparator hospital difference level/slope, DiD parallel trends, synthetic control.",
+   "say": "Interrupted time series segmented regression threats. Interrupted time series repeated measures pre/post intervention segmented regression immediate level change slope trend change, counterfactual extrapolated pretrend, threats history concurrent infection control antibiotic stewardship outbreaks, seasonality Fourier/month indicators, autocorrelation ARIMA/Newey-West errors, case mix device utilisation denominator patient-days, coding surveillance testing changes, implementation lag gradual effect, regression mean outbreak-triggered campaign. Controlled ITS comparator hospital difference level/slope, DiD parallel trends, synthetic control.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Interrupted time series segmented regression threats"
+     ],
+     [
+      "Key discriminator",
+      "Segmented regression level/trend change"
+     ],
+     [
+      "Common confusion",
+      "Simple before-after mean comparison causal effect campaign proven seasonality ignored"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Proximal causal inference proxies assumptions**. Proximal causal inference two proxies unmeasured confounder: treatment-inducing proxy associated confounder/treatment not outcome given confounder/treatment, outcome-inducing proxy associated confounder/outcome not treatment given confounder, completeness bridge functions identify outcome regression/treatment effect despite unmeasured confounding, assumptions strong untestable data requirements sensitivity. Negative controls special proxies detect/calibrate bias, not simply adjust covariate. Propensity measured covariates only, IV instrument causes treatment exclusion independence complier effect.",
+   "say": "Proximal causal inference proxies assumptions. Proximal causal inference two proxies unmeasured confounder: treatment-inducing proxy associated confounder/treatment not outcome given confounder/treatment, outcome-inducing proxy associated confounder/outcome not treatment given confounder, completeness bridge functions identify outcome regression/treatment effect despite unmeasured confounding, assumptions strong untestable data requirements sensitivity. Negative controls special proxies detect/calibrate bias, not simply adjust covariate. Propensity measured covariates only, IV instrument causes treatment exclusion independence complier effect.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Core concept",
+      "Proximal causal inference proxies assumptions"
+     ],
+     [
+      "Key discriminator",
+      "Use proxies unmeasured confounder identify effect under completeness treatment/outcome\u2026"
+     ],
+     [
+      "Common confusion",
+      "Propensity score measured covariates balances unmeasured frailty automatically"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "Modern epidemiology causal inference, target trial emulation and Mendelian randomisation guidance",
+  "CONSORT statement for randomised trials",
+  "Gordis Epidemiology"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

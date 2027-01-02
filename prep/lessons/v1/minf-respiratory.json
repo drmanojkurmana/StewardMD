@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "minf-respiratory",
+ "subject": "mrcp-infectious-diseases",
+ "title": "Respiratory infections: pneumonia, influenza and viral disease",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Community-acquired pneumonia** severity by CURB-65, oxygen, lactate, multilobar disease, pleural effusion and comorbidity guides site of care, IV or oral antibiotics, atypical cover, cultures, viral testing, Legionella and pneumococcal antigen where indicated, VTE prophylaxis and critical care referral. Follow-up chest imaging excludes obstructing tumour where consolidation persists or recurs same lobe. Remember confusion, urea high, tachypnoea, hypotension: Hospital IV antibiotics, sepsis care.",
+   "say": "Community-acquired pneumonia severity by CURB-65, oxygen, lactate, multilobar disease, pleural effusion and comorbidity guides site of care, IV or oral antibiotics, atypical cover, cultures, viral testing, Legionella and pneumococcal antigen where indicated, VTE prophylaxis and critical care referral. Follow-up chest imaging excludes obstructing tumour where consolidation persists or recurs same lobe. Remember confusion, urea high, tachypnoea, hypotension: Hospital IV antibiotics, sepsis care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Severity clue",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Confusion, urea high, tachypnoea, hypotension",
+      "Hospital IV antibiotics, sepsis care"
+     ],
+     [
+      "Multilobar, hypoxaemia, shock",
+      "Critical care, ARDS assessment"
+     ],
+     [
+      "Same-lobe recurrence",
+      "CT, bronchoscopy obstruction evaluation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Influenza and viral pneumonia** cause fever, myalgia, cough, hypoxaemia and secondary bacterial pneumonia from Staphylococcus aureus, pneumococcus or Streptococcus pyogenes. Early oseltamivir in severe, pregnant, immunocompromised or hospitalised influenza, oxygen, droplet precautions, vaccination and recrudescent deterioration vigilance for bacterial superinfection improve outcomes. Remember improvement then purulent deterioration: Secondary bacterial pneumonia cultures, anti-staphylococcal cover.",
+   "say": "Influenza and viral pneumonia cause fever, myalgia, cough, hypoxaemia and secondary bacterial pneumonia from Staphylococcus aureus, pneumococcus or Streptococcus pyogenes. Early oseltamivir in severe, pregnant, immunocompromised or hospitalised influenza, oxygen, droplet precautions, vaccination and recrudescent deterioration vigilance for bacterial superinfection improve outcomes. Remember improvement then purulent deterioration: Secondary bacterial pneumonia cultures, anti-staphylococcal cover.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Pattern",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Influenza hypoxaemia, pregnancy",
+      "Oseltamivir, hospital oxygen assessment"
+     ],
+     [
+      "Improvement then purulent deterioration",
+      "Secondary bacterial pneumonia cultures, anti-staphylococcal cover"
+     ],
+     [
+      "COVID oxygen requirement",
+      "Dexamethasone, anticoagulation, immunomodulator assessment"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Atypical and opportunistic pneumonia** Legionella travel water exposure hyponatraemia diarrhoea confusion, Mycoplasma younger patients extrapulmonary features, Pneumocystis HIV ground glass exertional desaturation, Aspergillus immunocompromise cavitation or angioinvasion and mucormycosis diabetic ketoacidosis black eschar each need organism-specific testing, therapy and public health or specialist input. Remember mucormycosis: DKA, black eschar, orbital swelling, vision loss.",
+   "say": "Atypical and opportunistic pneumonia Legionella travel water exposure hyponatraemia diarrhoea confusion, Mycoplasma younger patients extrapulmonary features, Pneumocystis HIV ground glass exertional desaturation, Aspergillus immunocompromise cavitation or angioinvasion and mucormycosis diabetic ketoacidosis black eschar each need organism-specific testing, therapy and public health or specialist input. Remember mucormycosis: DKA, black eschar, orbital swelling, vision loss.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Organism",
+     "Clue"
+    ],
+    "rows": [
+     [
+      "Legionella",
+      "Hotel water, hyponatraemia, diarrhoea, urinary antigen"
+     ],
+     [
+      "Pneumocystis",
+      "HIV, dry cough, ground glass, exertional desaturation"
+     ],
+     [
+      "Mucormycosis",
+      "DKA, black eschar, orbital swelling, vision loss"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**COPD, bronchiectasis and aspiration** infective exacerbations need controlled oxygen, bronchodilators, steroids in COPD, airway clearance, sputum cultures, antibiotics by purulence and prior Pseudomonas, swallow and oral hygiene assessment, vaccination, rehabilitation and NIV for hypercapnic acidosis. Frailty, dementia and goals of care shape aspiration pneumonia investigation, tube feeding and hospitalisation decisions. Remember copd hypercapnic exacerbation: Oxygen 88-92%, steroids, bronchodilators, NIV assessment.",
+   "say": "COPD, bronchiectasis and aspiration infective exacerbations need controlled oxygen, bronchodilators, steroids in COPD, airway clearance, sputum cultures, antibiotics by purulence and prior Pseudomonas, swallow and oral hygiene assessment, vaccination, rehabilitation and NIV for hypercapnic acidosis. Frailty, dementia and goals of care shape aspiration pneumonia investigation, tube feeding and hospitalisation decisions. Remember copd hypercapnic exacerbation: Oxygen 88-92%, steroids, bronchodilators, NIV assessment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Condition",
+     "Core care"
+    ],
+    "rows": [
+     [
+      "COPD hypercapnic exacerbation",
+      "Oxygen 88-92%, steroids, bronchodilators, NIV assessment"
+     ],
+     [
+      "Bronchiectasis Pseudomonas",
+      "Airway clearance, culture-guided antibiotics, inhaled therapy assessment"
+     ],
+     [
+      "Aspiration frailty",
+      "Swallow, oral hygiene, positioning, goals discussion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pleural infection** empyema with fever, pleuritic pain, effusion pH below 7.2, low glucose, high LDH, pus or organisms needs chest drain, IV antibiotics, imaging and fibrinolytic or surgical assessment for loculation. Simple parapneumonic effusion, heart failure transudate and malignant effusion differ by fluid chemistry, microbiology, cytology and systemic features. Remember transudate, bilateral, heart failure: Diuresis, cardiac treatment.",
+   "say": "Pleural infection empyema with fever, pleuritic pain, effusion pH below 7.2, low glucose, high LDH, pus or organisms needs chest drain, IV antibiotics, imaging and fibrinolytic or surgical assessment for loculation. Simple parapneumonic effusion, heart failure transudate and malignant effusion differ by fluid chemistry, microbiology, cytology and systemic features. Remember transudate, bilateral, heart failure: Diuresis, cardiac treatment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Fluid finding",
+     "Diagnosis"
+    ],
+    "rows": [
+     [
+      "pH <7.2, pus, organisms",
+      "Empyema, drain and IV antibiotics"
+     ],
+     [
+      "Transudate, bilateral, heart failure",
+      "Diuresis, cardiac treatment"
+     ],
+     [
+      "Bloody exudate, weight loss",
+      "Malignancy cytology, pleural pathway"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Tuberculosis respiratory disease** cavitary smear-positive pulmonary TB, miliary dissemination in HIV and chronic pulmonary aspergillosis after TB cavities need airborne isolation, molecular resistance testing, RIPE therapy, HIV and diabetes assessment, contact tracing, notification, adherence support and haemoptysis planning. Steroids benefit TB meningitis and pericarditis, not routine pulmonary TB without indication. Remember aspergilloma haemoptysis: Antifungal, embolisation or surgery assessment.",
+   "say": "Tuberculosis respiratory disease cavitary smear-positive pulmonary TB, miliary dissemination in HIV and chronic pulmonary aspergillosis after TB cavities need airborne isolation, molecular resistance testing, RIPE therapy, HIV and diabetes assessment, contact tracing, notification, adherence support and haemoptysis planning. Steroids benefit TB meningitis and pericarditis, not routine pulmonary TB without indication. Remember aspergilloma haemoptysis: Antifungal, embolisation or surgery assessment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Pattern",
+     "Action"
+    ],
+    "rows": [
+     [
+      "Cavitary smear-positive TB",
+      "Isolation, RIPE, contact tracing"
+     ],
+     [
+      "Miliary TB HIV",
+      "TB therapy, ART timing, isolation"
+     ],
+     [
+      "Aspergilloma haemoptysis",
+      "Antifungal, embolisation or surgery assessment"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Upper airway infection emergencies** epiglottitis drooling stridor tripod posture, peritonsillar abscess trismus drooling, bacterial tracheitis and croup stridor need airway-first anaesthetics ENT critical care assessment, avoiding throat inspection in epiglottitis, IV antibiotics, steroids or adrenaline by diagnosis and vaccination review. Streptococcal pharyngitis treatment prevents rheumatic fever and suppurative complications.",
+   "say": "Upper airway infection emergencies epiglottitis drooling stridor tripod posture, peritonsillar abscess trismus drooling, bacterial tracheitis and croup stridor need airway-first anaesthetics ENT critical care assessment, avoiding throat inspection in epiglottitis, IV antibiotics, steroids or adrenaline by diagnosis and vaccination review. Streptococcal pharyngitis treatment prevents rheumatic fever and suppurative complications.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Emergency",
+     "Clue"
+    ],
+    "rows": [
+     [
+      "Epiglottitis",
+      "Drooling, stridor, tripod, thumbprint epiglottis"
+     ],
+     [
+      "Peritonsillar abscess",
+      "Trismus, uvula deviation, drooling"
+     ],
+     [
+      "Group A strep pharyngitis",
+      "Exudate, tender nodes, no cough, positive antigen"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Prevention and follow-up** pneumococcal, influenza, COVID and RSV vaccination by risk, smoking cessation, COPD and bronchiectasis rehabilitation, immunodeficiency evaluation after recurrent sinopulmonary infection, dental and swallow care, chest imaging resolution, lung function, oxygen assessment and pulmonary rehabilitation reduce recurrence, hospitalisation and long-term lung damage after severe respiratory infection. Respiratory infection follow-up reviews chest imaging resolution, spirometry, oxygen, inhaler technique, vaccination, smoking, pulmonary rehabilitation, bronchiectasis airway clearance, immunodeficiency or aspiration causes and recurrent same-lobe consolidation.",
+   "say": "Prevention and follow-up pneumococcal, influenza, COVID and RSV vaccination by risk, smoking cessation, COPD and bronchiectasis rehabilitation, immunodeficiency evaluation after recurrent sinopulmonary infection, dental and swallow care, chest imaging resolution, lung function, oxygen assessment and pulmonary rehabilitation reduce recurrence, hospitalisation and long-term lung damage after severe respiratory infection. Respiratory infection follow-up reviews chest imaging resolution, spirometry, oxygen, inhaler technique, vaccination, smoking, pulmonary rehabilitation, bronchiectasis airway clearance, immunodeficiency or aspiration causes and recurrent same-lobe consolidation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Prevention",
+     "Target"
+    ],
+    "rows": [
+     [
+      "Vaccination",
+      "Pneumococcus, influenza, COVID, RSV by eligibility"
+     ],
+     [
+      "Smoking cessation",
+      "COPD, pneumonia, lung cancer risk"
+     ],
+     [
+      "Recurrent sinopulmonary infection",
+      "Immunoglobulins, vaccine responses, bronchiectasis care"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE NG191 Pneumonia (community-acquired): antimicrobial prescribing",
+  "British Thoracic Society community acquired pneumonia guidance",
+  "ESC and ERS respiratory infection guidance"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

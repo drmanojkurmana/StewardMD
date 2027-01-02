@@ -1,0 +1,207 @@
+{
+ "v": 1,
+ "module": "php-drug-induced-liver-injury",
+ "subject": "ss-paediatric-hepatology",
+ "title": "Drug-induced liver injury in children",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Paracetamol and antidotes.** Paracetamol hepatotoxicity from repeated supratherapeutic ingestion can cause centrilobular necrosis, coagulopathy, renal failure and encephalopathy even when serum level is low late. N-acetylcysteine is indicated based on dose history, ALT and clinical risk, not level alone in staggered overdose, alongside glucose, acid-base, renal monitoring and early transplant centre contact. Remember isoniazid hepatitis: stop and reassess. Remember r value classifies DILI pattern.",
+   "say": "Paracetamol and antidotes. Paracetamol hepatotoxicity from repeated supratherapeutic ingestion can cause centrilobular necrosis, coagulopathy, renal failure and encephalopathy even when serum level is low late. N-acetylcysteine is indicated based on dose history, ALT and clinical risk, not level alone in staggered overdose, alongside glucose, acid-base, renal monitoring and early transplant centre contact. Remember isoniazid hepatitis: stop and reassess. Remember r value classifies DILI pattern.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Key point",
+     "Answer in practice"
+    ],
+    "rows": [
+     [
+      "Staggered paracetamol overdose: NAC still indicated",
+      "N-acetylcysteine infusion and transplant centre discussion"
+     ],
+     [
+      "Isoniazid hepatitis: stop and reassess",
+      "Stop isoniazid, assess severity"
+     ],
+     [
+      "R value classifies DILI pattern",
+      "Hepatocellular injury pattern"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Anti-TB and anticonvulsant injury.** Methotrexate can cause transaminase elevation and, with long-term exposure and metabolic risk factors, hepatic fibrosis. Monitoring integrates dose and duration, obesity, diabetes, alcohol in adolescents, viral hepatitis, concomitant NSAIDs or trimethoprim, folate supplementation and ALT trends, with elastography or biopsy selectively. Temporary interruption is often needed for significant or persistent elevation. Remember valproate failure: think POLG mitochondrial disease. Remember hy's law predicts serious DILI risk.",
+   "say": "Anti-TB and anticonvulsant injury. Methotrexate can cause transaminase elevation and, with long-term exposure and metabolic risk factors, hepatic fibrosis. Monitoring integrates dose and duration, obesity, diabetes, alcohol in adolescents, viral hepatitis, concomitant NSAIDs or trimethoprim, folate supplementation and ALT trends, with elastography or biopsy selectively. Temporary interruption is often needed for significant or persistent elevation. Remember valproate failure: think POLG mitochondrial disease. Remember hy's law predicts serious DILI risk.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Key point",
+     "Answer in practice"
+    ],
+    "rows": [
+     [
+      "Methotrexate liver monitoring is trend-based",
+      "Review dose, alcohol, obesity, folate, interactions and trend ALT"
+     ],
+     [
+      "Valproate failure: think POLG mitochondrial disease",
+      "Mitochondrial POLG-related disease predisposing"
+     ],
+     [
+      "Hy's law predicts serious DILI risk",
+      "Hy's law: hepatocellular injury with jaundice predicts serious outcome risk"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Autoimmune-like DILI.** Minocycline and nitrofurantoin are classic causes of drug-induced autoimmune-like hepatitis with ANA positivity, raised IgG and interface hepatitis, usually improving after drug withdrawal, sometimes needing temporary corticosteroids. Distinguishing from idiopathic autoimmune hepatitis matters because long-term immunosuppression may be avoidable if remission persists after stopping the culprit and monitoring relapse. Remember co-amoxiclav cholestatic DILI, delayed onset. Remember asparaginase toxicity cluster.",
+   "say": "Autoimmune-like DILI. Minocycline and nitrofurantoin are classic causes of drug-induced autoimmune-like hepatitis with ANA positivity, raised IgG and interface hepatitis, usually improving after drug withdrawal, sometimes needing temporary corticosteroids. Distinguishing from idiopathic autoimmune hepatitis matters because long-term immunosuppression may be avoidable if remission persists after stopping the culprit and monitoring relapse. Remember co-amoxiclav cholestatic DILI, delayed onset. Remember asparaginase toxicity cluster.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Key point",
+     "Answer in practice"
+    ],
+    "rows": [
+     [
+      "Minocycline autoimmune-like hepatitis",
+      "Minocycline-induced autoimmune-like hepatitis"
+     ],
+     [
+      "Co-amoxiclav cholestatic DILI, delayed onset",
+      "Cholestatic or mixed drug-induced liver injury"
+     ],
+     [
+      "Asparaginase toxicity cluster",
+      "Asparaginase hepatotoxicity with dyslipidaemia, coagulopathy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Cholestatic DILI.** Anabolic androgenic steroids and some herbal or bodybuilding supplements cause bland cholestasis with deep jaundice, pruritus and relatively modest transaminases, sometimes prolonged, plus peliosis hepatis or hepatic adenomas with chronic use. Stopping supplements, excluding obstruction, monitoring nutrition and counselling on fertility, cardiovascular and psychiatric effects are essential. Remember sinusoidal obstruction syndrome after HSCT. Remember supplement DILI: dechallenge, no rechallenge.",
+   "say": "Cholestatic DILI. Anabolic androgenic steroids and some herbal or bodybuilding supplements cause bland cholestasis with deep jaundice, pruritus and relatively modest transaminases, sometimes prolonged, plus peliosis hepatis or hepatic adenomas with chronic use. Stopping supplements, excluding obstruction, monitoring nutrition and counselling on fertility, cardiovascular and psychiatric effects are essential. Remember sinusoidal obstruction syndrome after HSCT. Remember supplement DILI: dechallenge, no rechallenge.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Key point",
+     "Answer in practice"
+    ],
+    "rows": [
+     [
+      "Anabolic steroid bland cholestasis",
+      "Bland cholestasis with marked hyperbilirubinaemia"
+     ],
+     [
+      "Sinusoidal obstruction syndrome after HSCT",
+      "Sinusoidal endothelial injury causing hepatic venous outflow obstruction"
+     ],
+     [
+      "Supplement DILI: dechallenge, no rechallenge",
+      "Dechallenge improvement supports DILI; document"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Patterns R value and Hy's law.** Thiopurines including mercaptopurine and azathioprine can cause cholestatic, hepatocellular, vascular and nodular regenerative hyperplasia patterns independent of TPMT marrow toxicity. Management balances leukaemia control against liver injury, checks metabolites, interactions, viral and biliary causes, and may dose-reduce, switch thiopurine or use alternative therapy under oncology-hepatology supervision. Remember dRESS hepatitis: stop culprit, assess organs.",
+   "say": "Patterns R value and Hy's law. Thiopurines including mercaptopurine and azathioprine can cause cholestatic, hepatocellular, vascular and nodular regenerative hyperplasia patterns independent of TPMT marrow toxicity. Management balances leukaemia control against liver injury, checks metabolites, interactions, viral and biliary causes, and may dose-reduce, switch thiopurine or use alternative therapy under oncology-hepatology supervision. Remember dRESS hepatitis: stop culprit, assess organs.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Key point",
+     "Answer in practice"
+    ],
+    "rows": [
+     [
+      "Thiopurine hepatotoxicity despite normal TPMT",
+      "Hold or dose-adjust thiopurine"
+     ],
+     [
+      "DRESS hepatitis: stop culprit, assess organs",
+      "DRESS with hepatic involvement requiring drug stop"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Chemotherapy liver toxicity.** Isotretinoin commonly raises triglycerides and transaminases, requiring baseline and follow-up lipids and liver tests, pregnancy prevention where relevant, mood, musculoskeletal and ocular review. Mild asymptomatic elevation often allows dose adjustment and monitoring, while severe hypertriglyceridaemia, hepatitis symptoms or marked ALT rise needs interruption and specialist advice. Vitamin A excess adds hepatotoxicity. Remember iron poisoning: deferoxamine in severe toxicity.",
+   "say": "Chemotherapy liver toxicity. Isotretinoin commonly raises triglycerides and transaminases, requiring baseline and follow-up lipids and liver tests, pregnancy prevention where relevant, mood, musculoskeletal and ocular review. Mild asymptomatic elevation often allows dose adjustment and monitoring, while severe hypertriglyceridaemia, hepatitis symptoms or marked ALT rise needs interruption and specialist advice. Vitamin A excess adds hepatotoxicity. Remember iron poisoning: deferoxamine in severe toxicity.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Key point",
+     "Answer in practice"
+    ],
+    "rows": [
+     [
+      "Isotretinoin lipids and ALT monitoring",
+      "Review dose, alcohol, lipids, mood and repeat labs"
+     ],
+     [
+      "Iron poisoning: deferoxamine in severe toxicity",
+      "Deferoxamine chelation for severe iron poisoning"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Supplements and steroids.** Tumour necrosis factor inhibitors can induce autoimmune-like hepatitis with ANA, raised IgG and interface hepatitis, as well as hepatitis B reactivation and infection risk. Assessment excludes viral, autoimmune and IBD-related sclerosing cholangitis, reviews drug timing and may stop biologic, give corticosteroids if severe and switch IBD therapy with gastroenterology and hepatology input. Remember nitrofurantoin autoimmune-like hepatitis and fibrosis.",
+   "say": "Supplements and steroids. Tumour necrosis factor inhibitors can induce autoimmune-like hepatitis with ANA, raised IgG and interface hepatitis, as well as hepatitis B reactivation and infection risk. Assessment excludes viral, autoimmune and IBD-related sclerosing cholangitis, reviews drug timing and may stop biologic, give corticosteroids if severe and switch IBD therapy with gastroenterology and hepatology input. Remember nitrofurantoin autoimmune-like hepatitis and fibrosis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Key point",
+     "Answer in practice"
+    ],
+    "rows": [
+     [
+      "Anti-TNF autoimmune-like hepatitis",
+      "Anti-TNF induced autoimmune-like hepatitis"
+     ],
+     [
+      "Nitrofurantoin autoimmune-like hepatitis and fibrosis",
+      "Stop nitrofurantoin and evaluate autoimmune-like hepatitis and fibrosis"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Causality and avoidance.** Intestinal failure-associated liver disease results from parenteral nutrition, lack of enteral feeding, sepsis, prematurity and lipid composition, causing cholestasis, fibrosis and portal hypertension. Prevention and treatment maximise enteral nutrition, cycle parenteral nutrition, use balanced lipid emulsions, prevent catheter sepsis, treat bacterial overgrowth and involve intestinal failure and transplant teams before irreversible cirrhosis. Remember anti-TB hepatitis: stop and redesign.",
+   "say": "Causality and avoidance. Intestinal failure-associated liver disease results from parenteral nutrition, lack of enteral feeding, sepsis, prematurity and lipid composition, causing cholestasis, fibrosis and portal hypertension. Prevention and treatment maximise enteral nutrition, cycle parenteral nutrition, use balanced lipid emulsions, prevent catheter sepsis, treat bacterial overgrowth and involve intestinal failure and transplant teams before irreversible cirrhosis. Remember anti-TB hepatitis: stop and redesign.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Key point",
+     "Answer in practice"
+    ],
+    "rows": [
+     [
+      "Intestinal failure-associated liver disease",
+      "Intestinal failure-associated liver disease"
+     ],
+     [
+      "Anti-TB hepatitis: stop and redesign",
+      "Pyrazinamide is highly hepatotoxic; stop hepatotoxic drugs"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "AASLD guidance on drug-induced liver injury",
+  "Drug-Induced Liver Injury Network guidance",
+  "ESPGHAN guidance on paediatric liver disease"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

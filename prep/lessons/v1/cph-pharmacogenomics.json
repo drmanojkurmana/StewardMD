@@ -1,0 +1,190 @@
+{
+ "v": 1,
+ "module": "cph-pharmacogenomics",
+ "subject": "ss-clinical-pharmacology",
+ "title": "Pharmacogenomics and personalised prescribing",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**HLA-B15:02 carbamazepine.** HLA-B*15:02 strongly predicts carbamazepine-induced Stevens-Johnson syndrome and toxic epidermal necrolysis in Han Chinese and other Southeast Asian ancestries, so testing before starting and avoiding carbamazepine in carriers prevents catastrophic skin reactions. HLA-A*31:01 predicts broader carbamazepine hypersensitivity in other populations. Alternative anticonvulsants need their own cross-reactivity review. HLA-B*57:01 screening before abacavir prevents potentially fatal hypersensitivity with fever, rash, gastrointestinal and respiratory symptoms that worsen on rechallenge.",
+   "say": "HLA-B star 15:02 carbamazepine. HLA-B star 15:02 strongly predicts carbamazepine-induced Stevens-Johnson syndrome and toxic epidermal necrolysis in Han Chinese and other Southeast Asian ancestries, so testing before starting and avoiding carbamazepine in carriers prevents catastrophic skin reactions. HLA-A star 31:01 predicts broader carbamazepine hypersensitivity in other populations. Alternative anticonvulsants need their own cross-reactivity review. HLA-B star 57:01 screening before abacavir prevents potentially fatal hypersensitivity with fever, rash, gastrointestinal and respiratory symptoms that worsen on rechallenge.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "HLA-B*15:02 carbamazepine",
+      "Stevens-Johnson syndrome and toxic epidermal necrolysis"
+     ],
+     [
+      "HLA-B*57:01 abacavir",
+      "Do not prescribe abacavir; hypersensitivity risk is unacceptably high"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**CYP2C19 clopidogrel.** Clopidogrel requires CYP2C19 activation; loss-of-function carriers have less active metabolite, higher platelet reactivity and more cardiovascular events after stenting. Guidelines support genotype-guided selection of prasugrel or ticagrelor in appropriate patients, balanced against bleeding risk, age, stroke history and cost. Adherence, diabetes, stent anatomy and interacting PPIs also contribute. SLCO1B1 encodes OATP1B1, a hepatic uptake transporter; decreased function raises plasma simvastatin acid exposure and myopathy risk, especially at higher doses.",
+   "say": "CYP2C19 clopidogrel. Clopidogrel requires CYP2C19 activation; loss-of-function carriers have less active metabolite, higher platelet reactivity and more cardiovascular events after stenting. Guidelines support genotype-guided selection of prasugrel or ticagrelor in appropriate patients, balanced against bleeding risk, age, stroke history and cost. Adherence, diabetes, stent anatomy and interacting PPIs also contribute. SLCO1B1 encodes OATP1B1, a hepatic uptake transporter; decreased function raises plasma simvastatin acid exposure and myopathy risk, especially at higher doses.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "CYP2C19 clopidogrel",
+      "Reduced clopidogrel activation; consider prasugrel or ticagrelor per cardiology guidance"
+     ],
+     [
+      "SLCO1B1 simvastatin",
+      "Reduced hepatic uptake transporter OATP1B1 raises systemic simvastatin exposure"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**CYP2D6 antidepressant failure.** Pharmacogenetic variation can cause failure as well as toxicity: ultrarapid metabolisers clear some antidepressants and antipsychotics quickly, while poor metabolisers accumulate drug and adverse effects. CPIC guidance for SSRIs, tricyclics and other agents integrates genotype with dose, interactions and phenoconversion, where inhibitors make a genotypic normal metaboliser function as poor. Phenoconversion occurs when interacting drugs, inflammation, pregnancy or organ dysfunction alter enzyme activity so phenotype differs from genotype.",
+   "say": "CYP2D6 antidepressant failure. Pharmacogenetic variation can cause failure as well as toxicity: ultrarapid metabolisers clear some antidepressants and antipsychotics quickly, while poor metabolisers accumulate drug and adverse effects. CPIC guidance for SSRIs, tricyclics and other agents integrates genotype with dose, interactions and phenoconversion, where inhibitors make a genotypic normal metaboliser function as poor. Phenoconversion occurs when interacting drugs, inflammation, pregnancy or organ dysfunction alter enzyme activity so phenotype differs from genotype.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "CYP2D6 antidepressant failure",
+      "Rapid metabolism can cause subtherapeutic exposure and treatment failure for substrate drugs"
+     ],
+     [
+      "Phenoconversion",
+      "Drug inhibition makes phenotype poor metaboliser despite normal genotype"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Warfarin pharmacogenetics.** CYP2C9 metabolises S-warfarin and VKORC1 is warfarin's target; variants explain part of dose variability alongside age, weight, diet, interacting drugs and illness. Pharmacogenetic algorithms can improve initial dose selection in some settings, but INR monitoring remains mandatory because response changes over time. Direct oral anticoagulants avoid this variability for many indications. TPMT deficiency impairs thiopurine inactivation, so mercaptopurine and azathioprine require drastic dose reduction or avoidance depending on indication, with blood count monitoring.",
+   "say": "Warfarin pharmacogenetics. CYP2C9 metabolises S-warfarin and VKORC1 is warfarin's target; variants explain part of dose variability alongside age, weight, diet, interacting drugs and illness. Pharmacogenetic algorithms can improve initial dose selection in some settings, but INR monitoring remains mandatory because response changes over time. Direct oral anticoagulants avoid this variability for many indications. TPMT deficiency impairs thiopurine inactivation, so mercaptopurine and azathioprine require drastic dose reduction or avoidance depending on indication, with blood count monitoring.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Warfarin pharmacogenetics",
+      "Supports lower starting dose and close INR monitoring, not replacement of INR-guided care"
+     ],
+     [
+      "TPMT mercaptopurine dosing",
+      "Major mercaptopurine dose reduction with close blood count monitoring"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**UGT1A1 irinotecan.** Irinotecan is converted to SN-38, then glucuronidated by UGT1A1 for excretion; UGT1A1*28 reduces glucuronidation, raising SN-38 exposure, neutropenia and diarrhoea. Dose reduction in homozygotes and early toxicity action plans reduce harm. The same enzyme deficiency causes unconjugated hyperbilirubinaemia in Gilbert syndrome. Useful pharmacogenetic tests predict serious or efficacy-critical outcomes, have validated interpretation, return in time to act and change management through avoidance, dose change or monitoring.",
+   "say": "UGT1A1 irinotecan. Irinotecan is converted to SN-38, then glucuronidated by UGT1A1 for excretion; UGT1A1 star 28 reduces glucuronidation, raising SN-38 exposure, neutropenia and diarrhoea. Dose reduction in homozygotes and early toxicity action plans reduce harm. The same enzyme deficiency causes unconjugated hyperbilirubinaemia in Gilbert syndrome. Useful pharmacogenetic tests predict serious or efficacy-critical outcomes, have validated interpretation, return in time to act and change management through avoidance, dose change or monitoring.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "UGT1A1 irinotecan",
+      "Glucuronidation of SN-38, the active irinotecan metabolite"
+     ],
+     [
+      "Criteria for PGx testing",
+      "Strong gene-drug association, serious preventable outcome, clear action and available alternatives"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Tamoxifen CYP2D6 interaction.** Tamoxifen is a prodrug converted partly by CYP2D6 to endoxifen, so strong CYP2D6 inhibitors such as paroxetine and fluoxetine may reduce active metabolite, and guidelines often prefer citalopram, escitalopram or venlafaxine when antidepressant therapy is needed. Evidence on recurrence outcomes is mixed, so oncology and psychiatry should balance depression control and cancer therapy. Malignant hyperthermia is a pharmacogenetic disorder of ryanodine receptor calcium release triggered by volatile anaesthetics and suxamethonium, causing hypercapnia, rigidity, hyperthermia and rhabdomyolysis.",
+   "say": "Tamoxifen CYP2D6 interaction. Tamoxifen is a prodrug converted partly by CYP2D6 to endoxifen, so strong CYP2D6 inhibitors such as paroxetine and fluoxetine may reduce active metabolite, and guidelines often prefer citalopram, escitalopram or venlafaxine when antidepressant therapy is needed. Evidence on recurrence outcomes is mixed, so oncology and psychiatry should balance depression control and cancer therapy. Malignant hyperthermia is a pharmacogenetic disorder of ryanodine receptor calcium release triggered by volatile anaesthetics and suxamethonium, causing hypercapnia, rigidity, hyperthermia and rhabdomyolysis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Tamoxifen CYP2D6 interaction",
+      "CYP2D6 converts tamoxifen to endoxifen; prefer antidepressants with less CYP2D6 inhibition"
+     ],
+     [
+      "Malignant hyperthermia genetics",
+      "Volatile inhalational anaesthetics and suxamethonium, triggers of hypermetabolic crisis"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pseudocholinesterase deficiency.** Suxamethonium and mivacurium are hydrolysed by plasma butyrylcholinesterase; inherited variants, pregnancy, liver disease or interacting drugs prolong neuromuscular blockade and apnoea, requiring ventilation and sedation until recovery. Testing dibucaine number and genotype, family screening and anaesthetic alerts prevent recurrence. Neostigmine does not reliably reverse phase I block. Consumer reports may use limited variant panels, ancestry-biased references and non-clinical interpretation, so important findings need confirmation in accredited laboratories and integration with phenotype, interacting drugs and CPIC or local guidance.",
+   "say": "Pseudocholinesterase deficiency. Suxamethonium and mivacurium are hydrolysed by plasma butyrylcholinesterase; inherited variants, pregnancy, liver disease or interacting drugs prolong neuromuscular blockade and apnoea, requiring ventilation and sedation until recovery. Testing dibucaine number and genotype, family screening and anaesthetic alerts prevent recurrence. Neostigmine does not reliably reverse phase I block. Consumer reports may use limited variant panels, ancestry-biased references and non-clinical interpretation, so important findings need confirmation in accredited laboratories and integration with phenotype, interacting drugs and CPIC or local guidance.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "Pseudocholinesterase deficiency",
+      "Butyrylcholinesterase (pseudocholinesterase) deficiency prolonging suxamethonium action"
+     ],
+     [
+      "Consumer PGx reports",
+      "Confirm clinically important results, interpret with current medicines and use validated guidelines"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**CYP2B6 efavirenz.** Efavirenz is metabolised by CYP2B6; slow metabolisers have higher exposure and more central nervous system toxicity, while rapid metabolisers risk subtherapeutic levels. Modern regimens often prefer integrase inhibitors with fewer neuropsychiatric effects and interactions, but genotype, viral resistance, pregnancy, tuberculosis co-treatment and adherence all shape antiretroviral selection. HLA-B*58:01 strongly associates with allopurinol severe cutaneous adverse reactions, with higher allele frequency in Han Chinese, Thai, Korean and African ancestry populations, and guidelines recommend testing in relevant groups before starting.",
+   "say": "CYP2B6 efavirenz. Efavirenz is metabolised by CYP2B6; slow metabolisers have higher exposure and more central nervous system toxicity, while rapid metabolisers risk subtherapeutic levels. Modern regimens often prefer integrase inhibitors with fewer neuropsychiatric effects and interactions, but genotype, viral resistance, pregnancy, tuberculosis co-treatment and adherence all shape antiretroviral selection. HLA-B star 58:01 strongly associates with allopurinol severe cutaneous adverse reactions, with higher allele frequency in Han Chinese, Thai, Korean and African ancestry populations, and guidelines recommend testing in relevant groups before starting.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "Key answer"
+    ],
+    "rows": [
+     [
+      "CYP2B6 efavirenz",
+      "Genetic variation in metabolism alters exposure and toxicity, guiding dose or drug choice"
+     ],
+     [
+      "HLA-B*58:01 allopurinol",
+      "Severe cutaneous adverse reactions including Stevens-Johnson syndrome and DRESS"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "CPIC pharmacogenetic guidelines",
+  "British National Formulary"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

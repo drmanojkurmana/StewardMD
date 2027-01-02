@@ -1,0 +1,281 @@
+{
+ "v": 1,
+ "module": "mcc-ac-aki",
+ "subject": "mcc-acute-care",
+ "title": "Acute Kidney Injury: Causes, Complications and Recovery",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Three compartments** organise AKI causes: pre-renal hypoperfusion, intrinsic tubular, glomerular or interstitial injury, and post-renal obstruction. History, volume examination, drug chart, bladder scan, urinalysis, sediment and ultrasound separate them quickly. Creatinine lags injury, so urine output, potassium, acidosis and fluid status guide urgency while the cause is pinned down. Baseline creatinine from previous records, muscle mass, pregnancy and fluid overload dilution all change interpretation of a single value.",
+   "say": "Three compartments organise AKI causes: pre-renal hypoperfusion, intrinsic tubular, glomerular or interstitial injury, and post-renal obstruction. History, volume examination, drug chart, bladder scan, urinalysis, sediment and ultrasound separate them quickly. Creatinine lags injury, so urine output, potassium, acidosis and fluid status guide urgency while the cause is pinned down. Baseline creatinine from previous records, muscle mass, pregnancy and fluid overload dilution all change interpretation of a single value.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Pre-renal",
+      "Hypovolaemia, hypotension"
+     ],
+     [
+      "Intrinsic",
+      "Tubular, glomerular, interstitial"
+     ],
+     [
+      "Post-renal",
+      "Retention, stones, prostate"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Pre-renal physiology** preserves tubules initially: urea rises disproportionately, urine sodium stays low, sediment is bland and creatinine improves with perfusion. ACE inhibitors, ARBs, NSAIDs and diuretics during acute illness remove glomerular autoregulation, so sick-day withholding with planned restart protects filtration. Persistent hypoperfusion converts pre-renal injury into acute tubular necrosis.",
+   "say": "Pre-renal physiology preserves tubules initially: urea rises disproportionately, urine sodium stays low, sediment is bland and creatinine improves with perfusion. ACE inhibitors, ARBs, NSAIDs and diuretics during acute illness remove glomerular autoregulation, so sick-day withholding with planned restart protects filtration. Persistent hypoperfusion converts pre-renal injury into acute tubular necrosis.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Volume depletion"
+     },
+     {
+      "id": "b",
+      "label": "GFR falls"
+     },
+     {
+      "id": "c",
+      "label": "Fluids and drug review"
+     },
+     {
+      "id": "d",
+      "label": "Recovery or ATN"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Acute tubular necrosis** follows sustained ischaemia or nephrotoxins, with muddy brown granular casts, sodium wasting and recovery over days to weeks. Management is supportive: perfusion, avoid further nephrotoxins, dose-adjust medicines, manage potassium, acidosis and overload, and dialyse for refractory complications rather than creatinine number alone.",
+   "say": "Acute tubular necrosis follows sustained ischaemia or nephrotoxins, with muddy brown granular casts, sodium wasting and recovery over days to weeks. Management is supportive: perfusion, avoid further nephrotoxins, dose-adjust medicines, manage potassium, acidosis and overload, and dialyse for refractory complications rather than creatinine number alone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Sediment",
+      "Muddy brown casts"
+     ],
+     [
+      "Urine sodium",
+      "High, tubules injured"
+     ],
+     [
+      "Course",
+      "Days to weeks recovery"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Obstruction** is the reversible cause never to miss. Anuria, palpable bladder, large residual volume or hydronephrosis demands catheterisation and urology decompression by stent or nephrostomy when upper tract blocked. Post-obstructive diuresis then needs electrolyte and volume surveillance because recovering tubules waste salt and water for days. Daily weights, strict fluid balance, lung examination and oxygen requirement detect overload earlier than creatinine trend alone.",
+   "say": "Obstruction is the reversible cause never to miss. Anuria, palpable bladder, large residual volume or hydronephrosis demands catheterisation and urology decompression by stent or nephrostomy when upper tract blocked. Post-obstructive diuresis then needs electrolyte and volume surveillance because recovering tubules waste salt and water for days. Daily weights, strict fluid balance, lung examination and oxygen requirement detect overload earlier than creatinine trend alone.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Bladder scan"
+     },
+     {
+      "id": "b",
+      "label": "Catheterise"
+     },
+     {
+      "id": "c",
+      "label": "Ultrasound kidneys"
+     },
+     {
+      "id": "d",
+      "label": "Stent or nephrostomy"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Hyperkalaemia** with ECG changes is treated in sequence: calcium stabilises cardiac membrane within minutes, insulin-dextrose and salbutamol shift potassium into cells, and diuresis, binders or dialysis remove it from the body. Recheck potassium and glucose, stop potassium-raising drugs, and review diet, supplements and renal dose adjustments.",
+   "say": "Hyperkalaemia with ECG changes is treated in sequence: calcium stabilises cardiac membrane within minutes, insulin-dextrose and salbutamol shift potassium into cells, and diuresis, binders or dialysis remove it from the body. Recheck potassium and glucose, stop potassium-raising drugs, and review diet, supplements and renal dose adjustments.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Calcium membrane"
+     },
+     {
+      "id": "b",
+      "label": "Insulin shift"
+     },
+     {
+      "id": "c",
+      "label": "Remove potassium"
+     },
+     {
+      "id": "d",
+      "label": "Recheck ECG and levels"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Glomerular and interstitial disease** show active sediment: dysmorphic red cells, red cell casts and proteinuria suggest glomerulonephritis needing immunology and biopsy; fever, rash, eosinophilia, sterile pyuria and white cell casts after a new drug suggest interstitial nephritis needing culprit withdrawal and nephrology advice about steroids.",
+   "say": "Glomerular and interstitial disease show active sediment: dysmorphic red cells, red cell casts and proteinuria suggest glomerulonephritis needing immunology and biopsy; fever, rash, eosinophilia, sterile pyuria and white cell casts after a new drug suggest interstitial nephritis needing culprit withdrawal and nephrology advice about steroids.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Glomerulonephritis",
+     "points": [
+      "Blood, protein, red cell casts",
+      "Serology and biopsy"
+     ]
+    },
+    "right": {
+     "title": "Interstitial nephritis",
+     "points": [
+      "Drug timeline, eosinophilia",
+      "Stop culprit drug"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Renal replacement therapy** is indicated for refractory hyperkalaemia, severe acidosis, fluid overload unresponsive to diuretics, uraemic pericarditis or encephalopathy. Furosemide may produce urine without improving kidney recovery, so response to diuretic never substitutes for assessing dialysis indications with critical care and nephrology teams early. Renal ultrasound also measures kidney size echogenicity chronicity, bladder volume and stones guiding biopsy obstruction decisions.",
+   "say": "Renal replacement therapy is indicated for refractory hyperkalaemia, severe acidosis, fluid overload unresponsive to diuretics, uraemic pericarditis or encephalopathy. Furosemide may produce urine without improving kidney recovery, so response to diuretic never substitutes for assessing dialysis indications with critical care and nephrology teams early. Renal ultrasound also measures kidney size echogenicity chronicity, bladder volume and stones guiding biopsy obstruction decisions.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Potassium",
+      "Refractory hyperkalaemia"
+     ],
+     [
+      "Acid",
+      "Severe metabolic acidosis"
+     ],
+     [
+      "Fluid",
+      "Overload despite diuretics"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Recovery and follow-up** matter because AKI predicts chronic kidney disease, recurrence and drug harm. Recheck creatinine and potassium after discharge, reconcile restarted medicines with clear criteria, counsel sick-day rules, assess proteinuria and cardiovascular risk, and document AKI stage and cause so future prescribers adjust doses and contrast decisions.",
+   "say": "Recovery and follow-up matter because AKI predicts chronic kidney disease, recurrence and drug harm. Recheck creatinine and potassium after discharge, reconcile restarted medicines with clear criteria, counsel sick-day rules, assess proteinuria and cardiovascular risk, and document AKI stage and cause so future prescribers adjust doses and contrast decisions.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Before discharge",
+     "points": [
+      "Repeat bloods arranged",
+      "Medicines reconciled"
+     ]
+    },
+    "right": {
+     "title": "Counsel",
+     "points": [
+      "Sick-day rules",
+      "Return if urine falls"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Contrast and prescribing** decisions after AKI need creatinine trend, volume status and medicine review rather than blanket bans. Nephrotoxic antibiotics aminoglycosides vancomycin levels, renally cleared drugs dose adjusted, gadolinium and iodinated contrast risk balanced diagnostic benefit hydration specialist advice. Document baseline creatinine so recovery and chronic disease staging are interpretable later.",
+   "say": "Contrast and prescribing decisions after AKI need creatinine trend, volume status and medicine review rather than blanket bans. Nephrotoxic antibiotics aminoglycosides vancomycin levels, renally cleared drugs dose adjusted, gadolinium and iodinated contrast risk balanced diagnostic benefit hydration specialist advice. Document baseline creatinine so recovery and chronic disease staging are interpretable later.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Prescribe",
+      "Renal dose adjustment"
+     ],
+     [
+      "Contrast",
+      "Risk benefit, hydration"
+     ],
+     [
+      "Document",
+      "Baseline and recovery creatinine"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "KDIGO Clinical Practice Guideline for Acute Kidney Injury",
+  "NICE guideline NG148 Acute kidney injury"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

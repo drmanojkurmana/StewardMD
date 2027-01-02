@@ -1,0 +1,295 @@
+{
+ "v": 1,
+ "module": "mcc-ac-pancreatitis",
+ "subject": "mcc-acute-care",
+ "title": "Acute Pancreatitis: Fluids, Causes and Complications",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Diagnosis** needs two of three: characteristic epigastric pain radiating to back, amylase or lipase over three times normal, imaging inflammation. Gallstones and alcohol lead causes; triglycerides, calcium, drugs, ERCP, trauma and autoimmune disease complete screen. Ultrasound finds gallstones and biliary dilatation; early CT reserved uncertainty or deterioration. Pain control multimodal opioid sparing, antiemetics, venous thromboembolism prophylaxis and early mobilisation reduce pulmonary and thrombotic complications.",
+   "say": "Diagnosis needs two of three: characteristic epigastric pain radiating to back, amylase or lipase over three times normal, imaging inflammation. Gallstones and alcohol lead causes; triglycerides, calcium, drugs, ERCP, trauma and autoimmune disease complete screen. Ultrasound finds gallstones and biliary dilatation; early CT reserved uncertainty or deterioration. Pain control multimodal opioid sparing, antiemetics, venous thromboembolism prophylaxis and early mobilisation reduce pulmonary and thrombotic complications.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Pain",
+      "Epigastric to back"
+     ],
+     [
+      "Enzymes",
+      "Over three times normal"
+     ],
+     [
+      "Imaging",
+      "Inflammation, gallstones"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Early fluids** goal-directed balanced crystalloid titrated perfusion, urine output, haematocrit and urea prevents pancreatic necrosis and organ failure from third-space losses. Over-resuscitation causes pulmonary oedema and abdominal compartment syndrome, so frequent reassessment matters more than fixed volume. Analgesia, antiemetics, oxygen, thromboprophylaxis and electrolyte correction accompany.",
+   "say": "Early fluids goal-directed balanced crystalloid titrated perfusion, urine output, haematocrit and urea prevents pancreatic necrosis and organ failure from third-space losses. Over-resuscitation causes pulmonary oedema and abdominal compartment syndrome, so frequent reassessment matters more than fixed volume. Analgesia, antiemetics, oxygen, thromboprophylaxis and electrolyte correction accompany.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Assess perfusion"
+     },
+     {
+      "id": "b",
+      "label": "Balanced crystalloid"
+     },
+     {
+      "id": "c",
+      "label": "Reassess endpoints"
+     },
+     {
+      "id": "d",
+      "label": "Avoid overload"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Nutrition** early oral low-fat diet as tolerated, enteral tube feeding if unable, maintains gut barrier and reduces infected necrosis compared prolonged starvation or parenteral nutrition. Ileus, vomiting and pain guide rate; dietitian, glucose monitoring and alcohol withdrawal prophylaxis where relevant support recovery during admission.",
+   "say": "Nutrition early oral low-fat diet as tolerated, enteral tube feeding if unable, maintains gut barrier and reduces infected necrosis compared prolonged starvation or parenteral nutrition. Ileus, vomiting and pain guide rate; dietitian, glucose monitoring and alcohol withdrawal prophylaxis where relevant support recovery during admission.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Feed gut",
+     "points": [
+      "Early oral or enteral",
+      "Gut barrier protected"
+     ]
+    },
+    "right": {
+     "title": "Avoid",
+     "points": [
+      "Prolonged nil by mouth",
+      "Parenteral first line"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Cholangitis** complicating gallstone pancreatitis fever jaundice rigors hypotension dilated duct needs resuscitation antibiotics and urgent ERCP sphincterotomy draining infected bile. ERCP without cholangitis or persistent obstruction risks worsening pancreatitis and is not routine. Cholecystectomy timing follows severity: same admission mild disease prevents recurrence. Glucose monitoring pancreatic endocrine dysfunction stress hyperglycaemia insulin needs, calcium magnesium phosphate refeeding nutrition support.",
+   "say": "Cholangitis complicating gallstone pancreatitis fever jaundice rigors hypotension dilated duct needs resuscitation antibiotics and urgent ERCP sphincterotomy draining infected bile. ERCP without cholangitis or persistent obstruction risks worsening pancreatitis and is not routine. Cholecystectomy timing follows severity: same admission mild disease prevents recurrence. Glucose monitoring pancreatic endocrine dysfunction stress hyperglycaemia insulin needs, calcium magnesium phosphate refeeding nutrition support.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Gallstone pancreatitis"
+     },
+     {
+      "id": "b",
+      "label": "Fever jaundice shock"
+     },
+     {
+      "id": "c",
+      "label": "Urgent ERCP drainage"
+     },
+     {
+      "id": "d",
+      "label": "Later cholecystectomy"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Severity prediction** persistent organ failure beyond forty-eight hours defines severe disease; SIRS, urea, haematocrit, CRP, age and comorbidity stratify monitoring level. Local complications fluid collections, necrosis, pseudocyst and walled-off necrosis evolve weeks, classified by timing, content and wall on contrast CT when indicated.",
+   "say": "Severity prediction persistent organ failure beyond forty-eight hours defines severe disease; SIRS, urea, haematocrit, CRP, age and comorbidity stratify monitoring level. Local complications fluid collections, necrosis, pseudocyst and walled-off necrosis evolve weeks, classified by timing, content and wall on contrast CT when indicated.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Mild",
+      "No organ failure"
+     ],
+     [
+      "Moderately severe",
+      "Transient failure, local complications"
+     ],
+     [
+      "Severe",
+      "Persistent organ failure"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Infected necrosis** after first week fever rising CRP gas in collection deterioration needs broad antibiotics penetrating pancreas, critical care, step-up drainage endoscopic or radiological, necrosectomy only if needed minimally invasive. Prophylactic antibiotics sterile necrosis breed resistance without benefit. Early open surgery worsens mortality.",
+   "say": "Infected necrosis after first week fever rising CRP gas in collection deterioration needs broad antibiotics penetrating pancreas, critical care, step-up drainage endoscopic or radiological, necrosectomy only if needed minimally invasive. Prophylactic antibiotics sterile necrosis breed resistance without benefit. Early open surgery worsens mortality.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Necrosis week two"
+     },
+     {
+      "id": "b",
+      "label": "Fever, gas, deterioration"
+     },
+     {
+      "id": "c",
+      "label": "Antibiotics, drainage"
+     },
+     {
+      "id": "d",
+      "label": "Step-up necrosectomy"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Metabolic causes** hypertriglyceridaemia lipaemic serum eruptive xanthomata responds insulin infusion activating lipoprotein lipase, specialist lipid management and stopping precipitants. Hypercalcaemia is cause to treat; hypocalcaemia from fat saponification marks severity, treat symptomatic severe or ECG changes, correct magnesium and monitor ionised calcium. Recurrent idiopathic episodes need medication review, microlithiasis, sphincter, anatomical pancreas divisum, autoimmune IgG4 and genetic assessment.",
+   "say": "Metabolic causes hypertriglyceridaemia lipaemic serum eruptive xanthomata responds insulin infusion activating lipoprotein lipase, specialist lipid management and stopping precipitants. Hypercalcaemia is cause to treat; hypocalcaemia from fat saponification marks severity, treat symptomatic severe or ECG changes, correct magnesium and monitor ionised calcium. Recurrent idiopathic episodes need medication review, microlithiasis, sphincter, anatomical pancreas divisum, autoimmune IgG4 and genetic assessment.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Triglycerides high",
+     "points": [
+      "Insulin infusion",
+      "Lipid specialist"
+     ]
+    },
+    "right": {
+     "title": "Calcium low",
+     "points": [
+      "Severity marker",
+      "Treat if symptomatic"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "**Long-term care** alcohol abstinence support, smoking cessation, diabetes screening, pancreatic enzyme replacement if exocrine insufficiency steatorrhoea, fat-soluble vitamins, bone health and recurrence prevention gallbladder removal or lipid control. Chronic pancreatitis calcification pain malabsorption diabetes needs multidisciplinary pain, nutrition, endoscopy and surgery assessment.",
+   "say": "Long-term care alcohol abstinence support, smoking cessation, diabetes screening, pancreatic enzyme replacement if exocrine insufficiency steatorrhoea, fat-soluble vitamins, bone health and recurrence prevention gallbladder removal or lipid control. Chronic pancreatitis calcification pain malabsorption diabetes needs multidisciplinary pain, nutrition, endoscopy and surgery assessment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Prevent recurrence",
+      "Gallbladder, alcohol, lipids"
+     ],
+     [
+      "Function",
+      "Enzymes, diabetes screening"
+     ],
+     [
+      "Support",
+      "Dietitian, pain, psychology"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Imaging timing** contrast CT seventy-two to ninety-six hours necrosis demarcation when deterioration diagnostic uncertainty local complication suspected; MRI MRCP duct stone anatomy collections intervention planning; endoscopic ultrasound microlithiasis tumour autoimmune features recurrent idiopathic episodes. Radiation contrast renal function pregnancy considerations balance diagnostic yield management change. Specialist pancreatic centre referral necrotising disease, organ failure, infected collections, bleeding pseudoaneurysm or disconnected duct syndrome improves intervention timing outcomes.",
+   "say": "Imaging timing contrast CT seventy-two to ninety-six hours necrosis demarcation when deterioration diagnostic uncertainty local complication suspected; MRI MRCP duct stone anatomy collections intervention planning; endoscopic ultrasound microlithiasis tumour autoimmune features recurrent idiopathic episodes. Radiation contrast renal function pregnancy considerations balance diagnostic yield management change. Specialist pancreatic centre referral necrotising disease, organ failure, infected collections, bleeding pseudoaneurysm or disconnected duct syndrome improves intervention timing outcomes.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Early ultrasound gallstones"
+     },
+     {
+      "id": "b",
+      "label": "CT if deterioration"
+     },
+     {
+      "id": "c",
+      "label": "MRCP duct anatomy"
+     },
+     {
+      "id": "d",
+      "label": "EUS recurrent idiopathic"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "NICE guideline NG104 Pancreatitis in over 16s",
+  "Revised Atlanta Classification of acute pancreatitis"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}

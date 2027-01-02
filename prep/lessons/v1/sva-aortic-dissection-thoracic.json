@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "module": "sva-aortic-dissection-thoracic",
+ "subject": "ss-vascular-surgery",
+ "title": "Aortic dissection and thoracic aortic disease",
+ "minutes": 8,
+ "steps": [
+  {
+   "tx": "**Type A dissection is surgical emergency.** Tearing chest or back pain, pulse or blood pressure differential, widened mediastinum, aortic regurgitation, tamponade, coronary or cerebral malperfusion and ascending flap need immediate cardiothoracic surgery. Control pain, heart rate and blood pressure with beta-blockade before vasodilator, avoid thrombolysis or anticoagulation, and transfer to aortic centre. Remember type a: Ascending aorta, emergency surgery.",
+   "say": "Type A dissection is surgical emergency. Tearing chest or back pain, pulse or blood pressure differential, widened mediastinum, aortic regurgitation, tamponade, coronary or cerebral malperfusion and ascending flap need immediate cardiothoracic surgery. Control pain, heart rate and blood pressure with beta-blockade before vasodilator, avoid thrombolysis or anticoagulation, and transfer to aortic centre. Remember type a: Ascending aorta, emergency surgery.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Type A",
+      "Ascending aorta, emergency surgery"
+     ],
+     [
+      "Impulse control",
+      "Beta-blocker before vasodilator"
+     ],
+     [
+      "Avoid",
+      "Thrombolysis, anticoagulation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Uncomplicated type B dissection is medical.** Descending dissection without rupture, malperfusion, refractory pain or hypertension, or rapid expansion is treated with intensive monitoring, analgesia, heart rate and blood pressure control, serial imaging and long-term antihypertensive therapy. TEVAR is for complications, ideally subacute when feasible, with spinal cord protection planning. Remember complicated: Rupture, malperfusion, pain.",
+   "say": "Uncomplicated type B dissection is medical. Descending dissection without rupture, malperfusion, refractory pain or hypertension, or rapid expansion is treated with intensive monitoring, analgesia, heart rate and blood pressure control, serial imaging and long-term antihypertensive therapy. TEVAR is for complications, ideally subacute when feasible, with spinal cord protection planning. Remember complicated: Rupture, malperfusion, pain.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Type B uncomplicated",
+      "Medical, monitor, image"
+     ],
+     [
+      "Complicated",
+      "Rupture, malperfusion, pain"
+     ],
+     [
+      "TEVAR",
+      "Cover entry, restore true lumen"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Malperfusion changes urgency.** Leg ischaemia, renal failure, abdominal pain, lactate rise, spinal cord deficit or stroke in type B dissection indicates complicated disease needing urgent TEVAR, visceral stenting, fenestration or bypass. True lumen collapse and branch vessel involvement are defined by CT angiography; restoring aortic flow often salvages viscera and limbs. Remember adjuncts: Visceral stent, fenestration, bypass.",
+   "say": "Malperfusion changes urgency. Leg ischaemia, renal failure, abdominal pain, lactate rise, spinal cord deficit or stroke in type B dissection indicates complicated disease needing urgent TEVAR, visceral stenting, fenestration or bypass. True lumen collapse and branch vessel involvement are defined by CT angiography; restoring aortic flow often salvages viscera and limbs. Remember adjuncts: Visceral stent, fenestration, bypass.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Malperfusion",
+      "Gut, kidney, cord, limb, brain"
+     ],
+     [
+      "TEVAR",
+      "Expand true lumen"
+     ],
+     [
+      "Adjuncts",
+      "Visceral stent, fenestration, bypass"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Acute aortic syndromes overlap.** Intramural haematoma and penetrating aortic ulcer can progress to dissection or rupture, especially with pain, pleural effusion, expansion, ulcer depth or ascending involvement. Impulse control, analgesia, serial imaging and aortic centre assessment guide TEVAR for descending lesions or surgery for ascending disease, after excluding infection or malignancy. Remember intramural haematoma: Wall bleed, progression risk.",
+   "say": "Acute aortic syndromes overlap. Intramural haematoma and penetrating aortic ulcer can progress to dissection or rupture, especially with pain, pleural effusion, expansion, ulcer depth or ascending involvement. Impulse control, analgesia, serial imaging and aortic centre assessment guide TEVAR for descending lesions or surgery for ascending disease, after excluding infection or malignancy. Remember intramural haematoma: Wall bleed, progression risk.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Intramural haematoma",
+      "Wall bleed, progression risk"
+     ],
+     [
+      "Penetrating ulcer",
+      "Plaque ulceration, rupture risk"
+     ],
+     [
+      "Ascending",
+      "Surgery usually"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Heritable aortopathy lowers thresholds.** Marfan, Loeys-Dietz, vascular Ehlers-Danlos and bicuspid aortopathy cause aneurysm or dissection younger and at smaller diameters, throughout arterial tree. Genetics, whole-aorta imaging, echocardiography, family cascade screening, activity advice, blood pressure control and specialist root or arch repair planning are essential. Endografts are cautioned in connective tissue disease. Remember loeys-dietz: Earlier, widespread arterial disease.",
+   "say": "Heritable aortopathy lowers thresholds. Marfan, Loeys-Dietz, vascular Ehlers-Danlos and bicuspid aortopathy cause aneurysm or dissection younger and at smaller diameters, throughout arterial tree. Genetics, whole-aorta imaging, echocardiography, family cascade screening, activity advice, blood pressure control and specialist root or arch repair planning are essential. Endografts are cautioned in connective tissue disease. Remember loeys-dietz: Earlier, widespread arterial disease.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Marfan",
+      "Root repair around 5 cm"
+     ],
+     [
+      "Loeys-Dietz",
+      "Earlier, widespread arterial disease"
+     ],
+     [
+      "Vascular EDS",
+      "Fragile, avoid instrumentation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**TEVAR risks include cord, stroke and endoleak.** Thoracic stent grafting can cause spinal cord ischaemia, stroke, retrograde type A dissection, access injury, renal failure, left subclavian coverage effects and endoleak. Planning covers landing zones, branch preservation, staging, cerebrospinal fluid drainage in high risk, mean arterial pressure augmentation and lifelong surveillance imaging. Remember endoleak: Type I or III urgent.",
+   "say": "TEVAR risks include cord, stroke and endoleak. Thoracic stent grafting can cause spinal cord ischaemia, stroke, retrograde type A dissection, access injury, renal failure, left subclavian coverage effects and endoleak. Planning covers landing zones, branch preservation, staging, cerebrospinal fluid drainage in high risk, mean arterial pressure augmentation and lifelong surveillance imaging. Remember endoleak: Type I or III urgent.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Cord",
+      "Paraparesis rescue, MAP, drainage"
+     ],
+     [
+      "Stroke",
+      "Arch manipulation, embolisation"
+     ],
+     [
+      "Endoleak",
+      "Type I or III urgent"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Thoracoabdominal and arch repair are centre-based.** Crawford extent, visceral and renal involvement, pulmonary function, previous aortic surgery, spinal cord risk and patient goals guide open repair versus fenestrated or branched endovascular repair. Arch aneurysm needs cerebral protection, debranching or branched graft planning. Mycotic thoracic aneurysm needs antibiotics, TEVAR bridge or open debridement.",
+   "say": "Thoracoabdominal and arch repair are centre-based. Crawford extent, visceral and renal involvement, pulmonary function, previous aortic surgery, spinal cord risk and patient goals guide open repair versus fenestrated or branched endovascular repair. Arch aneurysm needs cerebral protection, debranching or branched graft planning. Mycotic thoracic aneurysm needs antibiotics, TEVAR bridge or open debridement.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Thoracoabdominal",
+      "Open versus branched EVAR"
+     ],
+     [
+      "Arch",
+      "Cerebral protection, debranching"
+     ],
+     [
+      "Mycotic",
+      "Antibiotics, bridge or debride"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Long-term surveillance prevents late catastrophe.** After dissection or TEVAR, strict blood pressure and heart rate control, smoking cessation, lipid management, serial CT or MRI, activity modification avoiding maximal isometric strain and rapid access for recurrent tearing pain detect false lumen expansion, endoleak, migration, fistula or new dissection before rupture. Examination traps include thrombolysing dissection mimicking myocardial infarction, vasodilator before beta-blockade, and discharging uncomplicated type B dissection without imaging surveillance.",
+   "say": "Long-term surveillance prevents late catastrophe. After dissection or TEVAR, strict blood pressure and heart rate control, smoking cessation, lipid management, serial CT or MRI, activity modification avoiding maximal isometric strain and rapid access for recurrent tearing pain detect false lumen expansion, endoleak, migration, fistula or new dissection before rupture. Examination traps include thrombolysing dissection mimicking myocardial infarction, vasodilator before beta-blockade, and discharging uncomplicated type B dissection without imaging surveillance.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Focus",
+     "Key point"
+    ],
+    "rows": [
+     [
+      "Control",
+      "BP, heart rate, smoking, lipids"
+     ],
+     [
+      "Image",
+      "False lumen, sac, endoleak"
+     ],
+     [
+      "Educate",
+      "Tearing pain means emergency"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [],
+ "src": [],
+ "refs": [
+  "ESC Guidelines on Aortic Diseases",
+  "ESVS thoracic aortic diseases guideline",
+  "AHA/ACC aortic disease guideline"
+ ],
+ "gen": "AI",
+ "checks": {
+  "shape": true,
+  "numbers": true,
+  "drugs": true,
+  "verbatim": true
+ }
+}
