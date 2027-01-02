@@ -611,8 +611,8 @@
   }
   function padSeq(n) { n = String(n); while (n.length < 3) n = "0" + n; return n; }
   // Resolve the active clinic store for no-MRN cases: { store, source, map, needUnlock }.
-  function opdClinic() {
-    if (opdStorageMode() === "shared") {
+  function opdClinic(phoneOnly) {   // phoneOnly: a connected hospital's patient never goes into a shared clinic
+    if (!phoneOnly && opdStorageMode() === "shared") {
       var app = (G.SMD_SHARED && G.SMD_SHARED.app && G.SMD_SHARED.app()) || null;
       if (app) return { store: app, source: "shared", map: "stewardmd.opd.sharedmap" };
       return { store: null, source: "shared", needUnlock: true, map: "stewardmd.opd.sharedmap" };
@@ -1113,20 +1113,19 @@
       orgId: st.orgId || (st.session && (st.session.orgId || st.session.hospitalId)) || "" };   // MaikOS: triage vitals prefill + unified catalog scope ride into the EMR
     if (t.phone) o.phone = t.phone;
     if (tab) o.tab = tab;
-    // Hospital workplace (GHIS / Connect / WardSynQ) with a real hospital id -> the hospital record.
-    if (t.ghisPatientId && !inClinicWorkplace()) {
+    var src = (!inClinicWorkplace() && st.openOpts && st.openOpts.source) || "";
+    // Hospital workplace (GHIS / WardSynQ) -> the hospital record. WardSynQ goes here even without a
+    // hospital number: its save then says so, where the clinic branch would quietly keep it on the phone.
+    if (src === "wardsynq" || (src !== "connect" && t.ghisPatientId && !inClinicWorkplace())) {
       o.patientId = t.ghisPatientId || t.mrn || "";
       o.episodeId = t.ghisEpisodeId || t.visitId || "";
       o.visitId = t.visitId || t.ghisEpisodeId || "";
-      // WardSynQ-native hospital: the ONLY case where opd-emr.js must not default to "ghis". Every
-      // other hospital workplace (GHIS, Connect) is unaffected - o.source stays unset for them, exactly
-      // as before.
-      if (st.openOpts && st.openOpts.source === "wardsynq") o.source = "wardsynq";
+      if (src === "wardsynq") o.source = "wardsynq";   // GHIS leaves source unset: opd-emr.js defaults to it
       G.OPDEMR.openProfile(o);
       return;
     }
     // Personal / shared clinic -> the on-device record. Never touches GHIS.
-    var oc = opdClinic();
+    var oc = opdClinic(src === "connect");
     if (oc.needUnlock) {
       if (oc.source === "shared") {
         try { G.toast && G.toast("Unlock your Shared Clinic to save this case."); } catch (e) {}
@@ -1149,6 +1148,17 @@
         cs.open({ afterUnlock: function () { openTicketEmr(ticketId, tab); }, closeOnUnlock: true });
         return;
       }
+    }
+    // Connected hospital (Connect EMR): its feed is read-only and its patient numbers mean nothing to
+    // GHIS, so it must never take the GHIS branch above. The consult is kept on this phone, per hospital
+    // and visit. Not added to the My Clinic list: that list is what backs up to the doctor's own Drive.
+    if (src === "connect" && oc.store) {
+      o.source = "local"; o.localStore = oc.store.localStore; o.displayId = t.ghisPatientId || "";
+      o.patientId = ["cx", st.openOpts.hospitalId || "", t.ghisPatientId || t.id, t.visitId || t.ghisEpisodeId || t.id].join(":");
+      o.emrLabel = "StewardMD"; o.saveNote = "Not sent to the hospital EMR.";
+      o.author = (st.session && st.session.doctorName) || (st.me && st.me.name) || "Doctor";
+      G.OPDEMR.openProfile(o);
+      return;
     }
     var store = oc.store;
     if (store && store.addPatient && store.localStore) {

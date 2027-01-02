@@ -471,3 +471,16 @@ Updated weights on the same 19-part WebGPU engine (`mai-voice-v2-live.js`, displ
   - `q4s` (`278 MB`): EN `13.59` (`12.93` ITN) | HI `14.81` | TE `28.59` | TA `31.05` | KN `33.77` | avg `24.360` | numbers `93/130` | bleed `0`.
 - **All modules:** `SMD_VOICE.listen()` and `SMD_AMBIENT.start()` already route MaiK Ask, MaiK Scribe sheet, OPD EMR, Ward, Discharge, CliniX, Code Blue, PG Log, Prescription, Clinical Reasoning, Specialty Kits, and Settings. `endoreport-voice.js` now also checks `SMD_VOICE.livePick()` first when a live model is picked and installed, with silent fallback to Whisper or Apple live if startup fails.
 - **Same safety guards:** off until picked, 8 GB iPhone WebGPU guard unchanged, automatic shutoff if iOS closes the app for memory. Doctors must still check every dose.
+
+## 2027-01-02: after the scribe
+- **Evidence badges were wrong.** The server names evidence by scribe key (`cc`), the review panel by form field
+  (`Chief_complaints_duration`), so with grounding on every correct line read "Not found in the recording".
+  `_groundByField` translates once, in `_applyRefine`.
+- **Telugu / Hindi evidence works.** `sanitizeScribeOutput` stripped native script from `sources` too, which emptied
+  the quotes and switched the check off. Quotes now keep their script; EMR fields are still English only.
+- The English translation is capped at 16000 characters, not 6000, so a vital spoken late is still extracted.
+- Every form field now has a line in the WardSynQ note (`migrate-assessment.js FIELDS`); only 12 did.
+- WardSynQ: each dictated medicine has **Order**, which opens Medications (tab id `meds`) searched and prefilled.
+  The doctor still picks the product, sees the safety check and prescribes.
+- NOT on wardsynq.com: a browser has no on-device Whisper and consult audio must not leave the device. Owner decision.
+- Still no accuracy figure on real consults, and no physical-phone run of this change.

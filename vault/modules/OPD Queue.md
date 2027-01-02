@@ -293,3 +293,23 @@ declared twice in `opd-emr.js` and the later, DOM-reading one wins everywhere; s
 
 ## Expenses and the clinic's books (2026-12-25)
 Desk > Revenue > Expenses (owner/admin) is a plain form over the EXISTING books (`_accounts_store.js`, `/accounts/*`): an expense is `POST /accounts/entry`, a mistake is `/accounts/reverse`. `GET /accounts/income-expense` (staff.admin) sums any range. The starter chart gained 5300 to 5390; a hospital that already saved its own chart adds expense accounts on the Accounts page. Clinic refunds now reach the books (refund + credit note), a split payment is posted as cash and bank separately, and a failed save is no longer reported as "already posted". Refunds made before this date are not in the books.
+
+## Where a consult is saved, per workplace (2027-01-02)
+| Workplace | Opens from | Save, Authorise, Send to ER go to |
+|---|---|---|
+| GIMSR (GHIS) | GHIS | GHIS, mirrored to the visit timeline |
+| WardSynQ hospital | `GET /api/queue/assessment` | `POST /api/queue/timeline` -> the WardSynQ record |
+| Connected hospital (Connect EMR) | this phone | this phone only, key `cx:<hospital>:<patient>:<visit>`; every save says "Not sent to the hospital EMR." |
+| Personal / shared clinic | the clinic store | the clinic store |
+
+- **A connected hospital must never default to `ghis`.** It used to: its patient number was looked up in GIMSR.
+  The old `queue-clinic-emr-route` test pinned that. The phone copy is NOT in the My Clinic list, so it is not in
+  the doctor's Google Drive backup. There is still no write-back to a connected hospital (the feed is read-only).
+- **WardSynQ reopen** loads the saved note. An unreadable note is an error, never a blank form, and cannot be saved
+  over. Saves carry `baseVersion`; the server answers 409 `version_conflict` to a save built on an older version.
+  Deploy the server before the app build that needs the new GET.
+- **Send to ER** tells the queue first and once, then saves to the workplace's own record, and closes only when saved.
+- **`postWrite` / `postWardsynqTimeline` capture the patient at the tap.** A slow save used to be mirrored under
+  whichever patient was open when it landed.
+- Signing puts each provisional-diagnosis line on the WardSynQ problem list (provisional, free text). Drafts do not.
+- Tests: `test/opd-scribe-to-record.test.mjs`, `test/wardsynq-assessment-record.test.mjs`, `test/wardsynq-opd-route-flow.test.mjs`.

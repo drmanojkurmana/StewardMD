@@ -59,7 +59,7 @@ import { verifyStaffSession, verifySecret, pinLocked, nextPinState, passLocked, 
 // handler below dual-writes, timeline first in "shadow", record first in "authoritative".
 import { vitalsMigration, recordVitals, patientIdForTicket } from "../../_wardsynq/migrate-vitals.js";
 import { registrationMigration, registerPatientRecord } from "../../_wardsynq/migrate-registration.js";
-import { assessmentMigration, recordAssessment, recordAssessmentSignOff } from "../../_wardsynq/migrate-assessment.js";
+import { assessmentMigration, recordAssessment, recordAssessmentSignOff, readAssessment, recordDiagnosesFromAssessment } from "../../_wardsynq/migrate-assessment.js";
 import { invOrderMigration, recordInvestigationOrder } from "../../_wardsynq/migrate-inv-order.js";
 import { prescriptionMigration, recordPrescription } from "../../_wardsynq/migrate-prescription.js";
 import { resultsMigration, recordResult } from "../../_wardsynq/migrate-results.js";
@@ -7077,6 +7077,18 @@ export async function onRequest(context) {
       return json({ ok: true, staff: await Q.listStaff(env, url.searchParams.get("hospitalId") || "") }, 200, request);
     }
 
+    // This visit's saved assessment, so the phone can refill the form (WardSynQ hospitals; GHIS has its own read).
+    if (method === "GET" && seg === "assessment") {
+      const { s, err } = await loadSessionFor(env, url.searchParams.get("sessionId"), actor, request); if (err) return err;
+      await requireSessionCap(env, actor, s, CAPS.EMR_TREAT);
+      const t = await Q.getTicket(env, url.searchParams.get("ticketId") || "");
+      if (!t || t.sessionId !== s.id) return json({ ok: false, error: "not_found" }, 404, request);
+      const aMig = await wsqForcedMigration(env, await ORG.getOrg(env, s.orgId || s.hospitalId));
+      if (!aMig || aMig.error) return json({ ok: false, error: (aMig && aMig.error) || "not_wardsynq" }, 409, request);
+      const note = await readAssessment(request, env, { migration: aMig, ticket: t, actorDeps: wsqActorDeps(env), recordDeps: wsqRecordDeps(env, aMig.tenantId) });
+      return json(note, note.ok ? 200 : note.status, request);
+    }
+
     // Encounter timeline, staff/doctor view (decrypted). Needs EMR view rights.
     if (method === "GET" && seg === "timeline") {
       const { s, err } = await loadSessionFor(env, url.searchParams.get("sessionId"), actor, request); if (err) return err;
@@ -7805,7 +7817,7 @@ export async function onRequest(context) {
             ? { migration: mig, session: s, ticket: t, order: body.order, actorDeps: wsqActorDeps(env), recordDeps: wsqRecordDeps(env, mig.tenantId) }
             : isPrescription
             ? { migration: mig, session: s, ticket: t, rx: body.rx, safety: rxSafety, overrideReason: body.overrideReason, actorDeps: wsqActorDeps(env), recordDeps: wsqRecordDeps(env, mig.tenantId) }
-            : { migration: mig, session: s, ticket: t, vals: body.vals, actorDeps: wsqActorDeps(env), recordDeps: wsqRecordDeps(env, mig.tenantId) };
+            : { migration: mig, session: s, ticket: t, vals: body.vals, baseVersion: body.baseVersion, actorDeps: wsqActorDeps(env), recordDeps: wsqRecordDeps(env, mig.tenantId) };
           if (mig.mode === "authoritative") {
             // The record must accept before the timeline copy is made — true for vitals, whose
             // record write and timeline write are peers in this ONE request. For the assessment, the
@@ -7823,6 +7835,10 @@ export async function onRequest(context) {
             // syncEncounter() contract (await, but the result changes nothing about this response).
             if (isAssessment && !isSignOff && wsqMig) {
               try { await recordAllergiesFromAssessment(request, env, { migration: mig, ticket: t, vals: body.vals, actorDeps: wsqActorDeps(env), recordDeps: wsqRecordDeps(env, mig.tenantId), rulePack: getRulePack() }); } catch (e) {}
+            }
+            // Same contract as the allergies: the signature stands whether or not the problem list took it.
+            if (isSignOff && wsqMig) {
+              try { await recordDiagnosesFromAssessment(request, env, ctx); } catch (e) {}
             }
             const legacy = await QT.appendTimeline(env, s, t, body.kind, body.text, actor.id, vitalsData || undefined);
             return json(Object.assign({ ok: true }, legacy, { wardsynq: rec }), 200, request);

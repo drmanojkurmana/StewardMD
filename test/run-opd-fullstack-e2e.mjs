@@ -73,10 +73,11 @@ async function newTab(name, newWindow) {
 }
 
 // ---- the console, signed in the way the page does it: a staff PIN session in localStorage (opd.html LS_TOK/LS_TT/LS_HOSP) ----
+// These scenarios read the Flow Board; the operations dashboard (default since 2026-09-25) sits over it and has its own suite.
 async function consoleTab(name, token) {
   const t = await newTab(name);
   await t.nav(BASE + "/opd.html");
-  await t.ev(`localStorage.setItem("smd_opd_staff_tok", ${JSON.stringify(token)}); localStorage.setItem("smd_opd_toktype","staff"); localStorage.setItem("smd_opd_hospital", ${JSON.stringify(ORG)}); return 1;`);
+  await t.ev(`localStorage.setItem("smd_opd_staff_tok", ${JSON.stringify(token)}); localStorage.setItem("smd_opd_toktype","staff"); localStorage.setItem("smd_opd_dash","0"); localStorage.setItem("smd_opd_hospital", ${JSON.stringify(ORG)}); return 1;`);
   await t.nav(BASE + "/opd.html");
   return t;
 }
@@ -204,6 +205,9 @@ async function scenarios3to9(ctx) {
   await c.call("Page.bringToFront");
   const cover = await newTab("cover");
   await cover.call("Page.bringToFront");
+  // Headless Chrome no longer hides a covered tab, so the page is told what a real one would tell it.
+  const vis = (h) => c.ev(`Object.defineProperty(document,"hidden",{configurable:true,get:function(){return ${h};}}); Object.defineProperty(document,"visibilityState",{configurable:true,get:function(){return "${h ? "hidden" : "visible"}";}}); document.dispatchEvent(new Event("visibilitychange")); return 1;`);
+  await vis(true);
   const hidden = await c.until(`return document.hidden ? 1 : 0`, 3000);
   ok(!!hidden, "the console tab is hidden behind another tab");
   const st4b = await api(doctorTok, "status", { sessionId: asha.sessionId, ticketId: asha.id, status: "at_diagnostics" });
@@ -211,6 +215,7 @@ async function scenarios3to9(ctx) {
   await sleep(2600);   // the change is heard (2 s stream tick) while hidden
   await cover.close(); await c.call("Page.bringToFront");
   const t1 = Date.now();
+  await vis(false);
   const back = await c.until(`var l=document.querySelector('[data-opd-lane="tests"]'); return !document.hidden && l && /Asha Rao/.test(l.innerText) ? 1 : 0`, 5000);
   ok(!!back && Date.now() - t1 < 2500, "shown again, the console catches up at once (" + (Date.now() - t1) + " ms), not at the next change");
   ok(d.errors.length === 0, "no display exceptions: " + d.errors.slice(0, 3).join(" | "));
@@ -304,7 +309,7 @@ async function scenarios3to9(ctx) {
   await c.call("Page.bringToFront");
   await c.click("#dayclose");
   ok(!!(await c.until(`return document.querySelector(".dc .dc-grid") ? 1 : 0`, 8000)), "Close the day opens with its figures");
-  const dcText = await c.ev(`return document.querySelector(".dc").innerText`);
+  const dcText = await c.until(`var x=document.querySelector(".dc").innerText; return / registered/.test(x) ? x : 0`, 4000);   // innerText is empty until the sheet has finished opening
   const pulse = srv.close.pulse;
   const kv = (label) => { const m = new RegExp(label + "\\s*\\n\\s*([^\\n]+)", "i").exec(dcText || ""); return m ? m[1].trim() : null; };
   ok(kv("Patients seen") === String(pulse.seen || 0), "Patients seen matches the server: " + kv("Patients seen") + " = " + pulse.seen);

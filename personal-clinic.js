@@ -238,6 +238,8 @@
     });
   }
   function flush() { return _persistQueue; }
+  // Did everything queued so far reach the phone's storage? Resolves false when it was full.
+  function settled() { return flush().then(function () { var bad = _lastPersistErr; _lastPersistErr = null; return !bad; }); }
 
   function legacyPlaintextPatientKeys() {
     var out = [];
@@ -262,6 +264,14 @@
     return decRecord(key, rawPts, "patients").then(function (pts) {
       if (!Array.isArray(pts)) throw new Error("corrupt_index");
       var byId = {};
+      // Connected-hospital consults (queue.js openTicketEmr, ids "cx:...") are records without a place on the
+      // patient list, so they are found by their own key.
+      var cxPre = KEY_ENC_P("cx:");
+      var cx = lsKeys().filter(function (k) { return k.indexOf(cxPre) === 0; }).map(function (k) {
+        var id = k.slice(KEY_ENC_P("").length);
+        // One unreadable record must not lock the doctor out of the whole clinic.
+        return decRecord(key, lsGet(k), "p:" + id).then(function (rec) { if (rec) byId[id] = rec; }, function () {});
+      });
       var tasks = pts.map(function (p) {
         if (!p || !p.id) return Promise.resolve();
         var rawRec = lsGet(KEY_ENC_P(p.id));
@@ -270,7 +280,7 @@
           byId[p.id] = rec || { patient: p, latest: {}, consults: [] };
         });
       });
-      return Promise.all(tasks).then(function () {
+      return Promise.all(tasks.concat(cx)).then(function () {
         return { pts: pts, byId: byId };
       });
     });
@@ -482,7 +492,7 @@
     out.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
     return out;
   }
-  var localStore = { getConsult: getConsult, saveConsult: saveConsult, startConsult: startConsult, timeline: timeline, addInvestigation: addInvestigation, addPrescription: addPrescription, listInvestigations: listInvestigations, listPrescriptions: listPrescriptions };
+  var localStore = { getConsult: getConsult, saveConsult: saveConsult, settled: settled, startConsult: startConsult, timeline: timeline, addInvestigation: addInvestigation, addPrescription: addPrescription, listInvestigations: listInvestigations, listPrescriptions: listPrescriptions };
 
   /* ------------------------------ backup / Drive ------------------------------ */
   function exportJSON() {
@@ -641,7 +651,7 @@
       pts: lsGet(KEY_ENC_PTS),
       recs: {}
     };
-    _cache.pts.forEach(function (p) { if (p && p.id) snap.recs[p.id] = lsGet(KEY_ENC_P(p.id)); });
+    Object.keys(_cache.byId).forEach(function (id) { snap.recs[id] = lsGet(KEY_ENC_P(id)); });
     return snap;
   }
   function restoreRawEncrypted(snap) {

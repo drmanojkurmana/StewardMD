@@ -21,7 +21,7 @@ import { mintStaffSession, verifyStaffSession } from "../functions/_opd_auth.js"
 import { vitalsMode, patientIdForTicket, vitalsToObservations, vitalsMigration, recordVitals, VITAL_CODES } from "../functions/_wardsynq/migrate-vitals.js";
 import { registrationMigration, patientFromRegistration, sameDemographics, registerPatientRecord } from "../functions/_wardsynq/migrate-registration.js";
 import { patientIdForMrn, encounterIdForTicket, noteIdForTicket, serviceRequestIdForTicket, medicationOrderIdForTicket, diagnosticReportIdForTicket } from "../functions/_wardsynq/opd-identity.js";
-import { assessmentMigration, sectionsFromAssessment, noteFromAssessment, signedNoteFrom, sameNoteContent, recordAssessment, recordAssessmentSignOff } from "../functions/_wardsynq/migrate-assessment.js";
+import { assessmentMigration, sectionsFromAssessment, noteFromAssessment, signedNoteFrom, sameNoteContent, recordAssessment, recordAssessmentSignOff, recordDiagnosesFromAssessment } from "../functions/_wardsynq/migrate-assessment.js";
 import { invOrderMigration, orderFromInvestigation, sameOrder, recordInvestigationOrder } from "../functions/_wardsynq/migrate-inv-order.js";
 import { prescriptionMigration, orderFromPrescription, samePrescription, recordPrescription } from "../functions/_wardsynq/migrate-prescription.js";
 import { resultsMigration, reportFromResult, labReportFromResult, radiologyReportFromResult, sameReport, matchServiceRequest, recordResult } from "../functions/_wardsynq/migrate-results.js";
@@ -1417,7 +1417,7 @@ test("sectionsFromAssessment: SOAP grouping from GHIS's own field names, nothing
     Diabetes_yesNo: "N", immunization_status: "UTD",
   };
   const sec = sectionsFromAssessment(vals);
-  assert.equal(sec.subjective, "Chief complaints: Epigastric pain, 3 days\nPresent history: Worse after meals\nPast history: Nil significant");
+  assert.equal(sec.subjective, "Chief complaints: Epigastric pain, 3 days\nPresent history: Worse after meals\nPast history: Nil significant\nImmunisation status: UTD");
   assert.equal(sec.objective, "Temperature (F): 98.4\nBP: 128/82\nPulse (/min): 78\nRespiratory rate (/min): 16\nSystemic examination: Abdomen soft, mild epigastric tenderness");
   assert.equal(sec.assessment, "Provisional diagnosis: GERD");
   assert.equal(sec.plan, "Management plan: Pantoprazole 40mg OD x 2 weeks");
@@ -1583,6 +1583,23 @@ test("signedNoteFrom: identical content, signedBy set, a fresh recordedAt; nothi
   assert.equal(signed.aiDrafted, false);
   assert.ok(signed.meta && signed.meta.recordedAt, "the moment of signing is its own fact");
   assert.equal(signedNoteFrom(null, "x"), null); assert.equal(signedNoteFrom(current, ""), null);
+});
+
+test("signing an assessment puts its diagnosis on the problem list; an unsigned draft puts nothing there", async () => {
+  const h = opdHospital({ "fb:dr-menon": { role: "doctor" } }, { settings: { wardsynq: { migrations: { assessment: "shadow" } } } });
+  const ticket = { id: "TKT-71", ghisEpisodeId: "EP-71", ghisPatientId: "GH-71" };
+  const actorDeps = { db: h.db, identifyFn: h.deps.identifyFn, claimsFn: h.deps.claimsFn, staffSession: null, orgForTenant: h.deps.orgForTenant, authorizeOrg: h.deps.authorizeOrg };
+  const ctx = { migration: { mode: "authoritative", tenantId: "gimsr" }, ticket, actorDeps, recordDeps: { repository: h.repository, pseudonym: async () => null } };
+  const req = new Request("https://x/api/queue/timeline", { method: "POST", headers: { "X-Test-User": "fb:dr-menon", "X-Test-RegNo": "AP-12345" } });
+  const problems = () => h.repository.byPatient("gimsr", "Condition", "opd-pat-gh-71");
+  await recordAssessment(req, ENV, { ...ctx, vals: { provisional_diagnosis: "GERD" } });
+  await recordDiagnosesFromAssessment(req, ENV, ctx);
+  assert.deepEqual(await problems(), [], "a working draft is not on the problem list");
+  await recordAssessment(req, ENV, { ...ctx, vals: { provisional_diagnosis: "K21.9 - GERD\nHypertension" } });
+  await recordAssessmentSignOff(req, ENV, ctx);
+  await recordDiagnosesFromAssessment(req, ENV, ctx);
+  const got = (await problems()).map((c) => [c.display, c.verificationStatus, c.assertedBy, c.encounterId]).sort();
+  assert.deepEqual(got, [["Hypertension", "provisional", "fb:dr-menon", "opd-enc-ep-71"], ["K21.9 - GERD", "provisional", "fb:dr-menon", "opd-enc-ep-71"]]);
 });
 
 test("THE PROOF, sign-off: the doctor authorises on device A; device B reads the same note now signed by the actual doctor; the content is closed to further saves; a second authorise is a no-op; the pre-sign versions survive", async () => {

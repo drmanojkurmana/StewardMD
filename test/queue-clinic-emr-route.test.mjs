@@ -119,15 +119,20 @@ test("WardSynQ-native hospital: o.source is explicitly 'wardsynq', never left to
   assert.notEqual(opened[0].source, "ghis");
 });
 
-test("regression guard: GHIS and Connect hospital sessions still leave o.source unset (untouched)", () => {
+test("regression guard: a GHIS hospital session still leaves o.source unset (untouched)", () => {
   const ghis = load({ orgId: null, ghisToken: "ghis-token", openOpts: {},
     tickets: [{ id: "t1", name: "Ramesh", ghisPatientId: "MRN-99" }] });
   ghis.Q._openTicketEmr("t1", "assess");
   assert.equal(ghis.opened[0].source, undefined);
+});
+
+// This file used to pin the opposite (source left unset, "unaffected"), which sent a connected hospital's
+// patient number to GHIS: sign-in to the wrong hospital, or the wrong patient. Full flow: opd-scribe-to-record.
+test("a connected hospital never defaults to ghis", () => {
   const connect = load({ orgId: null, ghisToken: null, openOpts: { hospitalId: "org_c1", source: "connect" },
     tickets: [{ id: "t1", name: "Ramesh", ghisPatientId: "MRN-77" }] });
   connect.Q._openTicketEmr("t1", "assess");
-  assert.equal(connect.opened[0].source, undefined, "connect hospitals are unaffected by the wardsynq addition");
+  assert.equal(connect.opened[0].source, "local");
 });
 
 /* The mechanism, asserted against opd-emr.js itself (unchanged by this fix): an openProfile call with no

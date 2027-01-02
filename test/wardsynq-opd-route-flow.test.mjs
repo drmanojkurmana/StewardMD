@@ -275,3 +275,36 @@ test("a native (non-wardsynq) clinic writes nothing to the record", async () => 
   assert.ok(!reg.wardsynq, "but nothing is written to the clinical record");
   assert.equal((await RECORD.changes(TENANT_ROW.id, 0, 500)).records.length, before, "the record is untouched");
 });
+
+/* Reopening a visit. The form used to open blank, and saving that blank form replaced the note. */
+test("through the real route: a saved assessment reads back whole, and a save over a version the doctor never saw is refused", async () => {
+  seedHospital();
+  const reg = await api("/patient/register", "POST", { orgId: ORG, name: "Demo Testcase", mobile: "9876543214", gender: "female", ageYears: 29 });
+  const sid = (await api("/session?hospitalId=" + ORG)).session.id;
+  const tid = (await api("/ticket", "POST", { sessionId: sid, name: "Demo Testcase", mobile: "9876543214", mrn: reg.mrn, visitType: "new" })).ticket.id;
+  const get = () => api(`/assessment?sessionId=${sid}&ticketId=${tid}`);
+  const save = (vals, baseVersion) => api("/timeline", "POST", { sessionId: sid, ticketId: tid, kind: "assessment", text: "Assessment", vals, baseVersion });
+
+  const empty = await get();
+  assert.equal(empty.__status, 200, JSON.stringify(empty)); assert.equal(empty.found, false); assert.equal(empty.version, 0);
+
+  const vals = { Chief_complaints_duration: "Fever 2 days", spo2: "96", Diabetes_yesNo: "Y" };
+  assert.equal((await save(vals, 0)).__status, 200);
+  const back = await get();
+  assert.equal(back.found, true); assert.equal(back.version, 1); assert.deepEqual(back.vals, vals);
+
+  const stale = await save({ Chief_complaints_duration: "" }, 0);
+  assert.equal(stale.__status, 409); assert.equal(stale.wardsynq.error, "version_conflict");
+  assert.deepEqual((await get()).vals, vals, "the note is untouched");
+  assert.equal((await save({ ...vals, spo2: "98" }, 1)).__status, 200, "an edit of the current version is accepted");
+  // An app build from before this carries no baseVersion and keeps working.
+  assert.equal((await save({ ...vals, spo2: "99" }, undefined)).__status, 200);
+  assert.equal((await api(`/assessment?sessionId=${sid}&ticketId=nope`)).__status, 404);
+});
+
+test("the assessment read-back is for WardSynQ hospitals only", async () => {
+  seedHospital("native");
+  const sid = (await api("/session?hospitalId=" + ORG)).session.id;
+  const tid = (await api("/ticket", "POST", { sessionId: sid, name: "Demo Testcase", mobile: "9876543215", mrn: "M1", visitType: "new" })).ticket.id;
+  assert.equal((await api(`/assessment?sessionId=${sid}&ticketId=${tid}`)).__status, 409);
+});

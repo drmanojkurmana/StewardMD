@@ -952,7 +952,7 @@
       return '<div class="oe-vc-orders"><div class="oe-vc-orders-h">' + ms("science") + "<span>Investigations advised</span></div><div class=\"oe-vc-chips\">" +
         list.map(function (nm, i) {
           return '<span class="oe-vc-chip2">' + esc(nm) +
-            (canOrder ? '<button class="oe-vc-chiporder" data-oe-act="ivorder:' + i + '" title="Order in GHIS" aria-label="Order ' + esc(nm) + ' in GHIS">' + ms("send") + "</button>" : "") +
+            (canOrder ? '<button class="oe-vc-chiporder" data-oe-act="ivorder:' + i + '" title="Order in ' + esc(emrLabel()) + '" aria-label="Order ' + esc(nm) + ' in ' + esc(emrLabel()) + '">' + ms("send") + "</button>" : "") +
             '<button class="oe-vc-chipx" data-oe-act="ivx:' + i + '" title="Remove" aria-label="Remove ' + esc(nm) + '">' + ms("close") + "</button></span>";
         }).join("") + "</div></div>";
     }
@@ -1289,12 +1289,12 @@
   // After a GHIS save the assessment IS the consult record; offer the two ways to finish: swipe to
   // close the consult (ends it / advances the queue) or the red button to send the patient to Emergency.
   function postConsultPanel() {
-    return '<div class="oe-postsave"><div class="oe-postsave-msg">' + ms("check_circle") + "Saved to " + emrLabel() + " Initial Assessment. Authorise to sign off and move the queue on." +
+    return '<div class="oe-postsave"><div class="oe-postsave-msg">' + ms("check_circle") + "Saved to " + emrLabel() + " Initial Assessment. " + (usesLocal(st.source) ? esc(st.saveNote || "") + " Finish to move the queue on." : "Authorise to sign off and move the queue on.") +
       (oeDocId() ? ' <span class="oe-postsave-id">Record ' + esc(oeDocId()) + "</span>" : "") + "</div>" +
       // Authorise = the doctor's explicit sign-off. It ends the consult, which advances the OPD queue
       // (queue.js listens for smd:consult-end), so sign-off happens here rather than back in GHIS.
       // The swipe below still works; it was the ONLY way to finish before, which is easy to miss.
-      '<button class="oe-btn primary" data-oe-act="consult-authorise">' + ms("verified") + "Authorise &amp; sign off</button>" +
+      '<button class="oe-btn primary" data-oe-act="consult-authorise">' + ms("verified") + (usesLocal(st.source) ? "Finish consult" : "Authorise &amp; sign off") + "</button>" +
       '<div class="oe-swipe" id="oeSwipe" role="button" tabindex="0" aria-label="Close consult: swipe, or press Enter"><div class="oe-swipe-fill"></div><span class="oe-swipe-txt">Swipe to close consult</span><div class="oe-swipe-knob" id="oeSwipeKnob">' + ms("chevron_right") + "</div></div>" +
       '<button class="oe-btn" data-oe-act="rx-share">' + ms("share") + "Share prescription (WhatsApp / print)</button>" +
       (waShareOn() ? '<button class="oe-btn" data-oe-act="wa-followup">' + ms("chat") + "Send follow-up / diet sheet on WhatsApp</button>" : "") +
@@ -2150,7 +2150,7 @@
   function searchStatus(st, kind) {
     var m = kind === "inv" ? st.invSearchMsg : st.medSearchMsg;
     if (!m) return "";
-    if (m === "searching") return '<div class="oe-search-note">' + ms("hourglass_top") + "Searching GHIS…</div>";
+    if (m === "searching") return '<div class="oe-search-note">' + ms("hourglass_top") + "Searching " + esc((st && st.emrLabel) || "GHIS") + "…</div>";
     if (m === "none") return '<div class="oe-search-note">' + ms("search_off") + "No matches. Try a different term or spelling.</div>";
     if (m === "offghis") return '<div class="oe-search-note">' + ms("info") + "Search looks up hospital (GHIS) services, not available for this record.</div>";
     if (m === "login") return '<div class="oe-search-note err">' + ms("lock") + "Ward Sync (GHIS) session is not active. <button class=\"oe-linkbtn\" data-oe-act=\"ghis-reconnect\">Reconnect</button> to search.</div>";
@@ -2190,7 +2190,8 @@
       }
       return;
     }
-    if (cmd === "med-pick") { var m = st.medResults[+arg]; if (m) { st.medDraft = { drug: m, route: "", form: "", qty: "", frequency: "", duration: "", remarks: "" }; st.medResults = []; st.medQuery = ""; paint(); } return; }
+    if (cmd === "med-pick") return pickDrug(+arg);
+    if (cmd === "scribe-rx-order") return scribeRxOrder(+arg);
     if (cmd === "med-clear") { st.medDraft = {}; paint(); return; }
     if (cmd === "med-rx") return submitPrescribe();
     if (cmd === "ghis-reconnect") {
@@ -2371,7 +2372,7 @@
     if (st._protoInit) return; st._protoInit = true;
     try { if (st.protoBranch === "all" && kitsOn()) { var mk = G.SMD_KITS.kit(G.SMD_KITS.mySpecialty()); if (mk && mk.subject) st.protoBranch = mk.subject; } } catch (e) {}
   }
-  function switchTab(t) { if (t === "protocol") protoDefaultBranch(); st.tab = t; paint(); if (t === "meds" && rx2On()) rx2LoadLangs(); if (t === "assess") { if (!st.assessLoaded) loadAssessment(); maybeLoadOncoProtocols(); } if (t === "kit" && !st.assessLoaded && !st.assessLoading) loadAssessment(); if (t === "note") loadNoteTemplates(); if (t === "immun") loadVaccineCatalogue(); }
+  function switchTab(t) { if (t === "protocol") protoDefaultBranch(); st.tab = t; paint(); if (t === "meds" && rx2On()) rx2LoadLangs(); if (t === "assess") { if (!st.assessLoaded || st.assessErr) loadAssessment(); maybeLoadOncoProtocols(); } if (t === "kit" && !st.assessLoaded && !st.assessLoading) loadAssessment(); if (t === "note") loadNoteTemplates(); if (t === "immun") loadVaccineCatalogue(); }
 
   // Tap a dose-matrix cell: build the drawer PURELY from the plan already in state - no fetch, no
   // write. drugId may itself contain ":" so re-join everything after the cycle number.
@@ -3756,10 +3757,9 @@
     return '<div class="oe-vitals-synced" style="background:#e8f5e9;border:1px solid #a5d6a7;color:#2e7d32;padding:8px 12px;border-radius:8px;margin-bottom:12px;font-size:13px;font-weight:500;">✓ Vitals synced from triage: BP ' + esc(sbp || "?") + '/' + esc(dbp || "?") + ' · Pulse ' + esc(pulse || "?") + ' · Temp ' + esc(temp || "?") + '°F · SpO2 ' + esc(spo2 || "?") + '%</div>';
   }
   function loadAssessment() {
-    // Personal/shared clinic: prefill from the on-device store (no GHIS fetch). WardSynQ-native
-    // hospital: no on-device store either, and no GHIS draft to prefill from - a blank form for this
-    // encounter (the doctor's saved note is still readable afterward, via the visit timeline below).
-    if (usesLocal(st.source) || st.source === "wardsynq") {
+    if (st.source === "wardsynq") { loadWardsynqAssessment(); return; }
+    // Personal/shared clinic: prefill from the on-device store (no GHIS fetch).
+    if (usesLocal(st.source)) {
       st.assessLoaded = true; st.assessLoading = false; st.assessErr = "";
       st.assessVals = (_localStore && _localStore.getConsult) ? (_localStore.getConsult(st.patient.mrn) || {}) : {};
       if (st.ticketVitals) applyTicketVitals(st.ticketVitals); else prefillVitalsFromTimeline();
@@ -3791,6 +3791,31 @@
         paint();
       })
       .catch(function () { if (st !== forPatient) return; st.assessLoading = false; st.assessLoaded = true; st.assessErr = "Could not load the assessment form."; paint(); });
+  }
+
+  // WardSynQ-native hospital: this visit's saved note, back into the form. A note that could not be read is
+  // an error, never a blank form - saving a blank form would replace the note.
+  function loadWardsynqAssessment() {
+    var forPatient = st;
+    function fail() { if (st !== forPatient) return; st.assessLoading = false; st.assessLoaded = true; st.assessErr = "Could not load this patient's assessment. Check your connection, then open this tab again."; paint(); }
+    if (!st.sessionId || !st.ticketId) { st.assessLoaded = true; st.assessVals = {}; paint(); return; }   // not opened from the queue: nothing can be saved either
+    st.assessLoading = true; st.assessErr = ""; paint();
+    fbTok().then(function (t) {
+      if (!t) return fail();
+      return fetch(qBase() + "/api/queue/assessment?sessionId=" + encodeURIComponent(forPatient.sessionId) + "&ticketId=" + encodeURIComponent(forPatient.ticketId), { headers: { Authorization: "Bearer " + t } })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d || {} }; }); })
+        .then(function (res) {
+          if (st !== forPatient) return;
+          if (!res.ok || !res.d.ok) return fail();
+          st.assessLoading = false; st.assessLoaded = true;
+          st.assessVals = Object.assign({}, res.d.vals || {});
+          st.assessVersion = res.d.version || 0;
+          st.savedConsult = !!res.d.found;
+          st.assessAuthorized = res.d.signedBy ? { by: res.d.signedByName || "", on: String(res.d.signedOn || "").slice(0, 10) } : null;
+          if (!st.assessAuthorized) { if (st.ticketVitals) applyTicketVitals(st.ticketVitals); else prefillVitalsFromTimeline(); }
+          paint();
+        });
+    }).catch(fail);
   }
 
   // Read one field out of the GHIS assessment form payload by its (prefix-stripped) name.
@@ -3849,10 +3874,13 @@
   // doctor, never swallowed, and success means the WardSynQ record accepted it - no GHIS involved at
   // all. Firebase-authed (qBase/fbTok, same as addToTimeline), never _localStore.
   function wardsynqSay(d) {
-    var err = d && d.error;
+    var err = d && d.error, why = (d && d.wardsynq && d.wardsynq.error) || "";
+    if (why === "version_conflict") return "This note was changed by someone else since you opened it. Reopen the patient to see the latest, then add your changes.";
+    if (why === "note_signed") return "This assessment is signed and locked. It can no longer be edited.";
+    if (why === "no_encounter") return "This patient has no hospital number yet. Register them at the desk, then save again. Nothing you typed is lost.";
     if (err === "wardsynq_tenant_not_configured") return "WardSynQ is not fully set up for this hospital yet. Contact support.";
     if (err === "record_refused" && d.wardsynq && d.wardsynq.detail && /^safety_/.test(d.wardsynq.error || "")) return d.wardsynq.detail;
-    if (err === "record_refused") return "Could not save to the clinical record - " + ((d.wardsynq && d.wardsynq.error) || "try again") + ".";
+    if (err === "record_refused") return "Could not save to the clinical record - " + (why || "try again") + ".";
     if (err === "not_found") return "This visit could not be found. Reopen the patient from the queue and try again.";
     return "Could not complete the request. Please try again.";
   }
@@ -3875,7 +3903,7 @@
           if (!res.ok || d.ok === false) { fail(wardsynqSay(d)); return; }
           toast(okMsg);
           setTimeout(loadTimeline, 600);
-          if (onOk) try { onOk(was); } catch (e) {}
+          if (onOk) try { onOk(was, d); } catch (e) {}
         })
         .catch(function () { fail("Could not complete the request. Please try again."); });
     }).catch(function () { fail("Could not complete the request. Please try again."); });
@@ -3883,7 +3911,11 @@
   function postWardsynqAssessment(vals, okMsg, signOff, onOk) {
     var extra = {}; if (vals) extra.vals = vals; if (signOff) extra.signOff = true;
     if (followUpLink()) extra.parentEncounterId = followUpLink();
-    postWardsynqTimeline("assessment", assessSummary(st.assessVals), extra, okMsg, onOk);
+    extra.baseVersion = st.assessVersion || 0;   // the version on screen: the server refuses a save over anything newer
+    postWardsynqTimeline("assessment", assessSummary(st.assessVals), extra, okMsg, function (v, d) {
+      if (d && d.wardsynq && d.wardsynq.version) v.assessVersion = d.wardsynq.version;
+      if (onOk) onOk(v);
+    });
   }
   // The order check (functions/_wardsynq/opd-rx-check.js: the ward's own, on dose, route, frequency, allergies, kidney
   // function and current medicines), shown to the doctor BEFORE they confirm. The promise always resolves to a safety
@@ -4017,15 +4049,28 @@
   // Follow-up linkage (Wave 3): the new note carries its parent encounter so the record can
   // reference prior history instead of overwriting it. Absent on a fresh consult.
   function followUpLink() { return (st.isFollowUp && st.parentEncounterId) ? st.parentEncounterId : ""; }
+  // The assessment is on screen and editable. False while it is loading or could not be read: a save then
+  // would write a blank form over the patient's real one.
+  function assessReady() { return !!st.assessLoaded && !st.assessLoading && !st.assessErr; }
+  function saveLocalConsult(okMsg, done) {
+    var was = st, _meta = { author: st.author || "" }, ok = false;
+    if (followUpLink()) _meta.parentEncounterId = followUpLink();
+    try { ok = !!(_localStore && _localStore.saveConsult) && _localStore.saveConsult(st.patient.mrn, buildAssessPayload(st.assessVals || {}), st.assessVals || {}, _meta) !== false; } catch (e) {}
+    // My Clinic encrypts and writes after saveConsult returns, so "saved" waits for the write itself.
+    Promise.resolve(ok && _localStore.settled ? _localStore.settled() : ok).then(function (stored) {
+      if (!stored) { toast("Not saved. This phone's storage may be full. Free some space and save again."); return; }
+      was.savedConsult = true; toast(okMsg + (was.saveNote ? " " + was.saveNote : ""));
+      if (st === was && done) done();
+    });
+  }
   function submitAssessment() {
+    if (!assessReady()) { toast("The assessment is not loaded yet. Open this tab again, then save."); return; }
     // An authorised record is locked in GHIS — a write would be rejected. Say so instead of failing.
     if (st.assessAuthorized) { toast("This assessment is authorised and locked in " + emrLabel() + ". It can no longer be edited."); return; }
     if (usesLocal(st.source)) {   // personal/shared clinic: save the consult on-device (Shared syncs via the store)
-      if (!confirmed("Save this consult to " + emrLabel() + " on this phone?")) return;
-      var _meta = { author: st.author || "" };
-      if (followUpLink()) _meta.parentEncounterId = followUpLink();
-      try { if (_localStore && _localStore.saveConsult) _localStore.saveConsult(st.patient.mrn, buildAssessPayload(st.assessVals || {}), st.assessVals || {}, _meta); } catch (e) {}
-      st.savedConsult = true; loadTimeline(); toast("Saved to " + emrLabel() + " on this device."); paint(); return;
+      if (!confirmed("Save this consult to " + emrLabel() + " on this phone?" + (st.saveNote ? " " + st.saveNote : ""))) return;
+      saveLocalConsult("Saved to " + emrLabel() + " on this device.", function () { loadTimeline(); paint(); });
+      return;
     }
     if (!confirmed("Save this assessment to " + emrLabel() + "?")) return;
     // WardSynQ-native hospital: straight to the WardSynQ record. No GHIS call - a WardSynQ write is
@@ -5219,6 +5264,15 @@
     st.assessVals[name] = cur ? (cur.replace(/\s+$/, "") + "\n" + line) : line;
     st.assessTouched = st.assessTouched || {}; st.assessTouched[name] = true;
   }
+  // PURE: the server names evidence by scribe key ("cc"); the review panel names rows by form field
+  // ("Chief_complaints_duration"). Unmatched, every correct line read "Not found in the recording". Only what
+  // the model itself filled can be unsupported: a vital read from the speech on the phone has no quote to show.
+  function _groundByField(ground, emrFields) {
+    var bad = {}, src = ground.sources;
+    (ground.ungroundedFields || []).forEach(function (k) { bad[k] = 1; });
+    if (src) Object.keys(emrFields || {}).forEach(function (k) { if (emrFields[k] && !src[k]) bad[k] = 1; });
+    return { ungroundedFields: Object.keys(bad).map(function (k) { return VOICE_MAP[k] || k; }) };
+  }
   // PURE-ish: fold a Task-1 opd-scribe extract + Task-2 grounded suggestions into state. emrFields fold
   // via the SAME _voiceMerge manual-override guard as live dictation; suggestions are staged for review
   // only — nothing lands in the EMR/orders until scribeAccept() runs for that specific row. Exposed for
@@ -5240,7 +5294,7 @@
     // so the post-consult review panel can list them even after a later refine didn't touch them again.
     st.scribeFilledFields = st.scribeFilledFields || [];
     m.filled.forEach(function (name) { if (st.scribeFilledFields.indexOf(name) < 0) st.scribeFilledFields.push(name); });
-    if (result.ground && (result.ground.ungroundedFields || result.ground.sources)) st.scribeGround = result.ground;   // keep the latest non-empty snapshot; never erase a prior one with an empty refine
+    if (result.ground && (result.ground.ungroundedFields || result.ground.sources)) st.scribeGround = _groundByField(result.ground, ef);   // keep the latest non-empty snapshot; never erase a prior one with an empty refine
     paint();
     m.filled.forEach(putVoiceDom);
     return { filled: m.filled, dropped: m.dropped, conflicts: m.conflicts };
@@ -5469,13 +5523,30 @@
     if (!(G.SMD_RX && G.SMD_RX.open && G.SMD_SCRIBERX && G.SMD_SCRIBERX.toRegimen)) { toast("The prescription pad is not available on this build."); return; }
     try { G.SMD_RX.open({ regimen: G.SMD_SCRIBERX.toRegimen(rows), topic: "MaiK Scribe" }); } catch (e) { toast("Could not open the prescription pad."); }
   }
+  function pickDrug(i) {
+    var m = (st.medResults || [])[i]; if (!m) return;
+    var p = (st.medDraft && !st.medDraft.drug) ? st.medDraft : {};   // what was dictated, when this came from "Order"
+    st.medDraft = { drug: m, route: p.route || "", form: p.form || "", qty: p.qty || "", frequency: p.frequency || "", duration: p.duration || "", remarks: p.remarks || "" };
+    st.medResults = []; st.medQuery = ""; paint();
+  }
+  // WardSynQ hospital: take one dictated medicine to the Medications tab, searched and with the dictated
+  // route, frequency and duration in place. The doctor picks the product, sees the allergy and interaction
+  // check, and prescribes there. Nothing is ordered from here.
+  function scribeRxOrder(i) {
+    var r = ((st.scribeRx && st.scribeRx.rows) || [])[i]; if (!r) return;
+    var said = [r.strength, r.dose].filter(Boolean).join(", ");
+    st.medDraft = { route: r.route || "", frequency: r.freq || "", duration: r.duration || "", remarks: said ? "Dictated: " + said : "" };
+    st.medQuery = r.generic || r.drug || "";
+    switchTab("meds"); scheduleSearch("med");
+  }
   function scribeRxPanel(st) {
     var rx = st.scribeRx; if (!rx || (!(rx.rows || []).length && !(rx.unparsed || []).length)) return "";
-    var rows = (rx.rows || []).map(function (r) {
+    var rows = (rx.rows || []).map(function (r, i) {
       var bits = [r.strength, r.dose, r.freq, r.duration, r.route].filter(Boolean).join(" · ");
       return '<div class="oe-ai-row"><div class="oe-ai-main"><div class="oe-ai-label">' + esc(r.generic || r.drug) +
         (r.matched ? "" : '<span class="oe-rev-badge">' + ms("help") + "Not in the drug index</span>") + "</div>" +
-        '<div class="oe-ai-why">' + (bits ? esc(bits) : "No dose, frequency or duration was dictated.") + "</div></div></div>";
+        '<div class="oe-ai-why">' + (bits ? esc(bits) : "No dose, frequency or duration was dictated.") + "</div></div>" +
+        (st.source === "wardsynq" ? '<button class="oe-ai-accept" data-oe-act="scribe-rx-order:' + i + '" aria-label="Order ' + esc(r.generic || r.drug) + '">' + ms("send") + "Order</button>" : "") + "</div>";
     }).join("");
     var un = (rx.unparsed || []).length ? '<div class="oe-ai-row"><div class="oe-ai-main"><div class="oe-ai-label">' + ms("warning") +
       'Could not be read as a medicine</div><div class="oe-ai-why">' + (rx.unparsed || []).map(function (l) { return esc(l); }).join("<br>") +
@@ -5483,7 +5554,7 @@
     var send = (rx.rows || []).length ? '<button class="oe-ai-acceptall" data-oe-act="scribe-rx-pad">' + ms("prescriptions") + "Send to prescription pad</button>" : "";
     return '<section class="oe-ai-panel oe-scx-rx"><div class="oe-ai-ghead"><h3 class="oe-h3">' + ms("medication") + "Medicines from your dictation</h3>" + send + "</div>" +
       rows + un +
-      '<div class="oe-ai-disc">' + ms("info") + "<span>Read back from what you dictated. No dose is filled in for you. Nothing is prescribed until you send these to the prescription pad and sign there.</span></div></section>";
+      '<div class="oe-ai-disc">' + ms("info") + "<span>Read back from what you dictated. No dose is filled in for you. Nothing is prescribed until you " + (st.source === "wardsynq" ? "order each one, or send these to the prescription pad and sign there." : "send these to the prescription pad and sign there.") + "</span></div></section>";
   }
 
   // ---- 3. ICD candidates for an accepted diagnosis (scribe-icdsug.js) ----------------------------
@@ -5868,6 +5939,7 @@
     st.source = opts.source || "ghis";                       // "ghis" (hospital) | "local" (personal clinic) | "shared" (shared clinic), on-device | "wardsynq" (WardSynQ-native hospital)
     st.noStore = !!opts.noStore && !usesLocal(st.source);    // no hospital MRN + no local store: Ask MaiK decision-support only, nothing is saved
     _localStore = usesLocal(st.source) ? (opts.localStore || null) : null;   // "wardsynq" never gets a localStore - it writes to the WardSynQ record, not this device
+    st.saveNote = opts.saveNote || "";                                      // said with every on-device save ("Not sent to the hospital EMR.")
     st.author = opts.author || "";                                          // who is documenting this consult (for the timeline footprint)
     if (_localStore && _localStore.startConsult) { try { _localStore.startConsult(st.patient.mrn); } catch (e) {} }   // each open = a new dated entry
     st.emrLabel = opts.emrLabel || (st.source === "shared" ? "Shared Clinic" : (st.source === "local" ? "My Clinic" : (st.source === "wardsynq" ? "WardSynQ" : (opts.source && opts.source !== "ghis" ? "EMR" : "GHIS"))));
@@ -6037,6 +6109,11 @@
       });
       return;
     }
+    if (usesLocal(st.source)) {   // on this phone there is no hospital record to lock: saved means finished
+      if (!st.savedConsult) { toast("Save the consult first."); return; }
+      if (confirmed("Finish this consult and move the queue on?")) endConsult();
+      return;
+    }
     if (!oeDocId()) { toast("Save the assessment first, then authorise it."); return; }
     // Spelled out because it is irreversible: GHIS locks the record on sign-off.
     if (!confirmed("Authorise this assessment?\n\nIt is signed off in " + emrLabel() + " and moves into Clinical notes. The record is then LOCKED - you cannot edit or save it again.")) return;
@@ -6063,14 +6140,20 @@
   }
   function consultToER() {
     if (!confirmed("Send this patient to Emergency (ER)?")) return;
-    // 1) best-effort GHIS referral note (skips silently if EMR write is off)
+    // The queue is told first and once: nothing about saving the note may hold up an emergency.
+    if (!st.erSent) {
+      st.erSent = true;
+      try { document.dispatchEvent(new CustomEvent("smd:consult-emergency", { detail: { ticketId: st.ticketId || "" } })); } catch (e) {}
+    }
+    if (st.noStore || st.assessAuthorized || !assessReady()) { close(); return; }   // nowhere to save, locked, or nothing loaded to save
     st.assessVals = st.assessVals || {}; st.assessTouched = st.assessTouched || {};
-    var cur = st.assessVals.refered_management_plan || "";
+    var cur = st.assessVals.refered_management_plan || "", said = "Referred to Emergency (ER).";
     if (!/emergency/i.test(cur)) { st.assessVals.refered_management_plan = (cur ? cur + " " : "") + "Refer to Emergency (ER)."; st.assessTouched.refered_management_plan = true; }
-    postWrite("/assessment-save", { patientId: st.patient.mrn || "", episodeId: st.episodeId || "", docId: oeDocId(), fields: buildAssessPayload(st.assessVals || {}) }, "Referred to Emergency (ER).", { kind: "assessment", text: "Referred to Emergency (ER)", vals: buildAssessPayload(st.assessVals || {}) });
-    // 2) escalate in the queue + end the consult (works even when the GHIS write is off)
-    try { document.dispatchEvent(new CustomEvent("smd:consult-emergency", { detail: { ticketId: st.ticketId || "" } })); } catch (e) {}
-    close();
+    var was = st, done = function () { if (st === was) close(); };   // a slow save must not shut the next patient's form
+    // Same record the Save button writes to. Closes only once saved, so a failed save keeps the note on screen.
+    if (usesLocal(st.source)) { saveLocalConsult(said, done); return; }
+    if (st.source === "wardsynq") { postWardsynqAssessment(buildAssessPayload(st.assessVals), said, false, done); return; }
+    postWrite("/assessment-save", { patientId: st.patient.mrn || "", episodeId: st.episodeId || "", docId: oeDocId(), fields: buildAssessPayload(st.assessVals) }, said, { kind: "assessment", text: "Referred to Emergency (ER)", vals: buildAssessPayload(st.assessVals) }, done);
   }
   // swipe-to-close: a deliberate drag (0.85 of the track) ends the consult; a short drag snaps back.
   function initCloseSwipe() {
@@ -6101,6 +6184,6 @@
   // support/debug screen) can read or wipe it without reaching into OPDEMR internals.
   G.SMD_SCRIBE_FEEDBACK = { list: scribeFeedbackRead, clear: function () { scribeFeedbackWrite([]); } };
 
-  G.OPDEMR = { openProfile: openProfile, close: close, kitHost: kitHost, _render: _render, _drugPickText: _drugPickText, _drugSuggest: scribeDrugSuggest, _assessPayload: buildAssessPayload, _voiceMerge: _voiceMerge, VOICE_MAP: VOICE_MAP, _applyRefine: _applyRefine, _groundOpts: groundOpts, _differentialFor: differentialFor, _toggleFieldMic: toggleFieldMic, _endConsult: endConsult, _consultToER: consultToER, _askMaik: askMaik, _assessFindingsText: assessFindingsText, _treatmentLines: treatmentLines, _buildMaikSuggestions: buildMaikSuggestions, _rankDifferential: rankDifferential, _clinicalRerank: clinicalRerank, _emrCorrections: emrCorrections, _askMaikPro: askMaikPro, _assessProText: assessProText, _alcoholCalc: alcoholCalc, _detectInvestigations: detectInvestigations, _expandQuery: expandQuery, _mergeNoteIntoHistory: mergeNoteIntoHistory, _buildOncoMatrix: _buildOncoMatrixDelegate, oncoTab: oncoTab, _wardsynqSafetyNote: wardsynqSafetyNote, _submitPrescribe: submitPrescribe, _calcBmiBsa: calcBmiBsa, _checkAllergyConflicts: checkAllergyConflicts, _detectTriageRedFlags: detectTriageRedFlags, _visitSummaryHtml: visitSummaryHtml, _rxSheetHtml: rxSheetHtml, _followUpSheetHtml: followUpSheetHtml, _liveRefineGate: _liveRefineGate, _refineStale: _refineStale, _shouldOfflineFallback: _shouldOfflineFallback, _scribeReviewOn: scribeReviewOn, _scribeBannerOn: scribeBannerOn, _scribeFeedbackOn: scribeFeedbackOn, _visitConsentKey: visitConsentKey, _askScribeConsent: askScribeConsent, _consentCap: SCRIBE_CONSENT_CAP, _doRefine: function (t, isFinal) { _finishPending = !!isFinal; return doRefine(t); }, _setField: setField, _state: function () { return st; }, _buildReviewRows: _buildReviewRows, _feedbackPush: _feedbackPush, _consentReducer: _consentReducer, _consentStatus: _consentStatus, _isUnreachableError: isUnreachableError, _scribeOfflineDraftOn: scribeOfflineDraftOn, _scribeClinicalOn: scribeClinicalOn, _drugFixText: _drugFixText, _drugFixRows: _drugFixRows, _mergeRxRows: _mergeRxRows, _icdCandidateRows: _icdCandidateRows, _safetyRows: _safetyRows, _speakerTurns: _speakerTurns, _specialtyPrompt: _specialtyPrompt, _requiredMissing: _requiredMissing, _specialtyKey: _specialtyKey, _scribeSafetyCtx: _scribeSafetyCtx, _scribeSendPrep: scribeSendPrep, _scribeDeltaOn: scribeDeltaOn, _deltaPlan: _deltaPlan, _enAccum: _enAccum, _draftAccum: _draftAccum, _snapOption: _snapOption, _voiceCoerce: voiceCoerce, _inferHistory: _inferHistory, _dedupeSkip: _dedupeSkip, _applyVoice: applyVoice, _startVoice: startVoice, _stopVoice: stopVoice, _setTranscript: setTranscript, _followUpLink: followUpLink, _rx2On: rx2On, _rx2Paper: rx2Paper, _rx2Lang: rx2Lang, _rx2PreviousVisit: rx2PreviousVisit, _rx2Draft: rx2Draft, _rx2DraftForPatient: rx2DraftForPatient, _rx2CheckLines: rx2CheckLines, _rx2Favs: rx2Favs, _rx2SaveFav: rx2SaveFav, _rx2TrExact: rx2TrExact, _rx2InstrFor: rx2InstrFor, _rx2TranslatedBlock: rx2TranslatedBlock, _rx2PanelHtml: rx2PanelHtml, _rx2SaveTicked: rx2SaveTicked, _rx2LoadRepeat: rx2LoadRepeat, _rx2InsertFav: rx2InsertFav, _rx2InsertTemplate: rx2InsertTemplate, _rx2MakeLine: rx2MakeLine, _rx2ParseDateTime: rx2ParseDateTime, _rx2SetLineText: rx2SetLineText, _rx2PickChoice: rx2PickChoice, _rx2LoadLangs: rx2LoadLangs, _rx2Effective: rx2Effective }
+  G.OPDEMR = { openProfile: openProfile, close: close, kitHost: kitHost, _submitAssessment: submitAssessment, _authoriseConsult: authoriseConsult, _scribeRxOrder: scribeRxOrder, _pickDrug: pickDrug, _render: _render, _drugPickText: _drugPickText, _drugSuggest: scribeDrugSuggest, _assessPayload: buildAssessPayload, _voiceMerge: _voiceMerge, VOICE_MAP: VOICE_MAP, _applyRefine: _applyRefine, _groundOpts: groundOpts, _differentialFor: differentialFor, _toggleFieldMic: toggleFieldMic, _endConsult: endConsult, _consultToER: consultToER, _askMaik: askMaik, _assessFindingsText: assessFindingsText, _treatmentLines: treatmentLines, _buildMaikSuggestions: buildMaikSuggestions, _rankDifferential: rankDifferential, _clinicalRerank: clinicalRerank, _emrCorrections: emrCorrections, _askMaikPro: askMaikPro, _assessProText: assessProText, _alcoholCalc: alcoholCalc, _detectInvestigations: detectInvestigations, _expandQuery: expandQuery, _mergeNoteIntoHistory: mergeNoteIntoHistory, _buildOncoMatrix: _buildOncoMatrixDelegate, oncoTab: oncoTab, _wardsynqSafetyNote: wardsynqSafetyNote, _submitPrescribe: submitPrescribe, _calcBmiBsa: calcBmiBsa, _checkAllergyConflicts: checkAllergyConflicts, _detectTriageRedFlags: detectTriageRedFlags, _visitSummaryHtml: visitSummaryHtml, _rxSheetHtml: rxSheetHtml, _followUpSheetHtml: followUpSheetHtml, _liveRefineGate: _liveRefineGate, _refineStale: _refineStale, _shouldOfflineFallback: _shouldOfflineFallback, _scribeReviewOn: scribeReviewOn, _scribeBannerOn: scribeBannerOn, _scribeFeedbackOn: scribeFeedbackOn, _visitConsentKey: visitConsentKey, _askScribeConsent: askScribeConsent, _consentCap: SCRIBE_CONSENT_CAP, _doRefine: function (t, isFinal) { _finishPending = !!isFinal; return doRefine(t); }, _setField: setField, _state: function () { return st; }, _buildReviewRows: _buildReviewRows, _feedbackPush: _feedbackPush, _consentReducer: _consentReducer, _consentStatus: _consentStatus, _isUnreachableError: isUnreachableError, _scribeOfflineDraftOn: scribeOfflineDraftOn, _scribeClinicalOn: scribeClinicalOn, _drugFixText: _drugFixText, _drugFixRows: _drugFixRows, _mergeRxRows: _mergeRxRows, _icdCandidateRows: _icdCandidateRows, _safetyRows: _safetyRows, _speakerTurns: _speakerTurns, _specialtyPrompt: _specialtyPrompt, _requiredMissing: _requiredMissing, _specialtyKey: _specialtyKey, _scribeSafetyCtx: _scribeSafetyCtx, _scribeSendPrep: scribeSendPrep, _scribeDeltaOn: scribeDeltaOn, _deltaPlan: _deltaPlan, _enAccum: _enAccum, _draftAccum: _draftAccum, _snapOption: _snapOption, _voiceCoerce: voiceCoerce, _inferHistory: _inferHistory, _dedupeSkip: _dedupeSkip, _applyVoice: applyVoice, _startVoice: startVoice, _stopVoice: stopVoice, _setTranscript: setTranscript, _followUpLink: followUpLink, _rx2On: rx2On, _rx2Paper: rx2Paper, _rx2Lang: rx2Lang, _rx2PreviousVisit: rx2PreviousVisit, _rx2Draft: rx2Draft, _rx2DraftForPatient: rx2DraftForPatient, _rx2CheckLines: rx2CheckLines, _rx2Favs: rx2Favs, _rx2SaveFav: rx2SaveFav, _rx2TrExact: rx2TrExact, _rx2InstrFor: rx2InstrFor, _rx2TranslatedBlock: rx2TranslatedBlock, _rx2PanelHtml: rx2PanelHtml, _rx2SaveTicked: rx2SaveTicked, _rx2LoadRepeat: rx2LoadRepeat, _rx2InsertFav: rx2InsertFav, _rx2InsertTemplate: rx2InsertTemplate, _rx2MakeLine: rx2MakeLine, _rx2ParseDateTime: rx2ParseDateTime, _rx2SetLineText: rx2SetLineText, _rx2PickChoice: rx2PickChoice, _rx2LoadLangs: rx2LoadLangs, _rx2Effective: rx2Effective }
   if (typeof module !== "undefined" && module.exports) module.exports = { kitHost: kitHost, _render: _render, _assessPayload: buildAssessPayload, _voiceMerge: _voiceMerge, VOICE_MAP: VOICE_MAP, _applyRefine: _applyRefine, _groundOpts: groundOpts, _differentialFor: differentialFor, _assessFindingsText: assessFindingsText, _treatmentLines: treatmentLines, _buildMaikSuggestions: buildMaikSuggestions, _rankDifferential: rankDifferential, _clinicalRerank: clinicalRerank, _emrCorrections: emrCorrections, _askMaikPro: askMaikPro, _assessProText: assessProText, _alcoholCalc: alcoholCalc, _detectInvestigations: detectInvestigations, _expandQuery: expandQuery, _mergeNoteIntoHistory: mergeNoteIntoHistory, _buildOncoMatrix: _buildOncoMatrixDelegate, oncoTab: oncoTab, _wardsynqSafetyNote: wardsynqSafetyNote, _submitPrescribe: submitPrescribe, _calcBmiBsa: calcBmiBsa, _checkAllergyConflicts: checkAllergyConflicts, _detectTriageRedFlags: detectTriageRedFlags, _visitSummaryHtml: visitSummaryHtml, _rxSheetHtml: rxSheetHtml, _followUpSheetHtml: followUpSheetHtml, _liveRefineGate: _liveRefineGate, _refineStale: _refineStale, _shouldOfflineFallback: _shouldOfflineFallback, _scribeReviewOn: scribeReviewOn, _scribeBannerOn: scribeBannerOn, _scribeFeedbackOn: scribeFeedbackOn, _visitConsentKey: visitConsentKey, _askScribeConsent: askScribeConsent, _consentCap: SCRIBE_CONSENT_CAP, _doRefine: function (t, isFinal) { _finishPending = !!isFinal; return doRefine(t); }, _setField: setField, _state: function () { return st; }, _buildReviewRows: _buildReviewRows, _feedbackPush: _feedbackPush, _consentReducer: _consentReducer, _consentStatus: _consentStatus, _isUnreachableError: isUnreachableError, _scribeOfflineDraftOn: scribeOfflineDraftOn, _scribeClinicalOn: scribeClinicalOn, _drugFixText: _drugFixText, _drugFixRows: _drugFixRows, _mergeRxRows: _mergeRxRows, _icdCandidateRows: _icdCandidateRows, _safetyRows: _safetyRows, _speakerTurns: _speakerTurns, _specialtyPrompt: _specialtyPrompt, _requiredMissing: _requiredMissing, _specialtyKey: _specialtyKey, _scribeSafetyCtx: _scribeSafetyCtx, _scribeSendPrep: scribeSendPrep, _scribeDeltaOn: scribeDeltaOn, _deltaPlan: _deltaPlan, _enAccum: _enAccum, _draftAccum: _draftAccum, _snapOption: _snapOption, _inferHistory: _inferHistory, _voiceCoerce: voiceCoerce, _dedupeSkip: _dedupeSkip, _applyVoice: applyVoice, _startVoice: startVoice, _stopVoice: stopVoice, _setTranscript: setTranscript, _followUpLink: followUpLink, _rx2On: rx2On, _rx2Paper: rx2Paper, _rx2Lang: rx2Lang, _rx2PreviousVisit: rx2PreviousVisit, _rx2Draft: rx2Draft, _rx2DraftForPatient: rx2DraftForPatient, _rx2CheckLines: rx2CheckLines, _rx2Favs: rx2Favs, _rx2SaveFav: rx2SaveFav, _rx2TrExact: rx2TrExact, _rx2InstrFor: rx2InstrFor, _rx2TranslatedBlock: rx2TranslatedBlock, _rx2PanelHtml: rx2PanelHtml, _rx2SaveTicked: rx2SaveTicked, _rx2LoadRepeat: rx2LoadRepeat, _rx2InsertFav: rx2InsertFav, _rx2InsertTemplate: rx2InsertTemplate, _rx2MakeLine: rx2MakeLine }
 })();

@@ -71,25 +71,24 @@ try {
 
   ok(await ev(`return document.querySelector('[data-oe-inp="assess:Chief_complaints_duration"]').value;`) === "fever x3d", "emrFields folded: cc box filled from the refine result");
 
-  ok(await ev(`var h=document.querySelector('.oe-ai-panel .oe-h3'); return !!h && h.textContent.indexOf("AI suggestions")>=0;`) === true, "a labelled 'AI suggestions' panel renders");
-  const panelTxt = await ev(`return document.querySelector('.oe-ai-panel').textContent;`);
-  ok(panelTxt.indexOf("viral fever") >= 0, "panel shows the provisional Dx (viral fever)");
-  ok(panelTxt.indexOf("Dengue") >= 0, "panel shows the differential (Dengue)");
-  ok(panelTxt.indexOf("CBC") >= 0, "panel shows the investigation (CBC)");
-  ok(await ev(`return document.querySelectorAll('.oe-ai-panel .oe-review').length >= 3;`) === true, "each suggestion row (+ the panel header) carries a 'Review' tag");
-
+  // Suggestions appear only when the doctor asks for them, never by themselves after a consult.
+  ok(await ev(`return !document.querySelector('[data-oe-act^="scribe-accept:"]');`) === true, "no suggestion is offered until the doctor taps Ask MaiK");
+  await ev(`window.confirm = function(){ return true; }; window.SMD_AI = { extract: function(){ return Promise.resolve({ provisionalDx:"viral fever", ddx:[{dx:"Dengue",why:"x"}], investigations:["CBC"], treatment:[], redFlags:[] }); } }; window.OPDEMR._askMaikPro(); return 1;`);
+  for (let i = 0; i < 30; i++) { await sleep(100); if (await ev(`return !!document.querySelector('[data-oe-act="scribe-accept:dx:0"]');`) === true) break; }
+  const panelTxt = await ev(`return document.getElementById('smdOpdEmr').textContent;`);
+  ok(/viral fever/i.test(panelTxt), "panel shows the provisional Dx (viral fever)");
+  ok(/dengue/i.test(panelTxt), "panel shows the differential (Dengue)");
+  ok(/CBC/i.test(panelTxt), "panel shows the investigation (CBC)");
   ok(await ev(`return document.querySelector('[data-oe-inp="assess:provisional_diagnosis"]').value;`) === "", "nothing written to the provisional-diagnosis EMR field yet (review-first, pre-accept)");
 
   await ev(`document.querySelector('[data-oe-act="scribe-accept:dx:0"]').click(); return 1;`);
   await sleep(150);
-  ok(await ev(`return document.querySelector('[data-oe-inp="assess:provisional_diagnosis"]').value;`) === "viral fever", "tapping Accept on the Dx writes it into the provisional-diagnosis field");
+  ok(/viral fever/i.test(await ev(`return document.querySelector('[data-oe-inp="assess:provisional_diagnosis"]').value;`)), "tapping Accept on the Dx writes it into the provisional-diagnosis field");
   ok(await ev(`return !document.querySelector('[data-oe-act="scribe-accept:dx:0"]');`) === true, "the accepted Dx row swaps its Accept button for an 'Added' state");
 
   await ev(`document.querySelector('[data-oe-act="scribe-accept:inv:0"]').click(); return 1;`);
   await sleep(150);
-  await ev(`document.querySelector('[data-oe-act="tab:inv"]').click(); return 1;`);
-  await sleep(150);
-  ok(await ev(`var d=document.querySelector('.oe-draft-h b'); return !!d && d.textContent==="CBC";`) === true, "tapping Accept on CBC adds an inv-order draft (visible on the Investigations tab)");
+  ok(/Ix: .*(CBC|blood count)/i.test(await ev(`return document.querySelector('[data-oe-inp="assess:management_plan"]').value;`)), "tapping Accept on CBC adds it to the management plan");
 
   // Manual-edit / override still holds: doctor types over the cc field, then a second refine pass
   // for the SAME field must not stomp the manual edit.
@@ -99,6 +98,39 @@ try {
   await ev(`window.OPDEMR._applyRefine({ emrFields:{cc:"a different AI value"}, suggestions:{ ddx:[], investigations:[] } }); return 1;`);
   await sleep(150);
   ok(await ev(`return document.querySelector('[data-oe-inp="assess:Chief_complaints_duration"]').value;`) === "doctor typed this", "manual edit survives a later refine pass (override still holds, never stomped)");
+
+  // ---- a WardSynQ hospital, in the real page: dictate, save, reopen, order ----
+  await ev(`window.__saved = null; window.__posts = []; window.confirm = function(){ return true; };
+    window.SMD_AUTH = { currentUser: { getIdToken: function(){ return Promise.resolve("t"); } } };
+    window.fetch = function(u, o){ u = String(u); var d = { ok: true };
+      if (/api\\/ghis/.test(u)) window.__ghis = (window.__ghis || 0) + 1;
+      if (o && o.method === "POST") { var b = JSON.parse(o.body); window.__posts.push(b); if (b.kind === "assessment") window.__saved = b.vals; d.wardsynq = { ok: true, version: 1 }; }
+      else if (/queue\\/assessment/.test(u)) d = { ok: true, found: !!window.__saved, version: window.__saved ? 1 : 0, vals: window.__saved || {} };
+      else if (/inv-catalog/.test(u)) d = { rows: [{ id: "D1", name: "Paracetamol 650" }] };
+      return Promise.resolve({ ok: true, status: 200, json: function(){ return Promise.resolve(d); } }); };
+    window.__open = function(){ window.OPDEMR.openProfile({ source:"wardsynq", patientId:"SMD-1", name:"Test Patient", tab:"assess", ticketId:"T1", sessionId:"S1" }); };
+    window.__open(); return 1;`);
+  await sleep(300);
+  await ev(`window.OPDEMR._applyRefine({ emrFields:{ cc:"Fever 3 days", homeMeds:"Metformin" }, suggestions:{}, ground:{ sources:{ cc:"fever for three days" }, ungroundedFields:["homeMeds"] } }); return 1;`);
+  await sleep(150);
+  // What the app page supplies and the bare harness does not: border-box sizing, and icons as wide as an icon.
+  await ev(`var y=document.createElement("style"); y.textContent="*,*::before,*::after{box-sizing:border-box}.material-symbols-outlined{display:inline-block;width:1em;overflow:hidden;white-space:nowrap}"; document.head.appendChild(y); return 1;`);
+  const badged = await ev(`return [].map.call(document.querySelectorAll('.oe-rev-panel .oe-ai-row'), function(r){ return /Not found in the recording/.test(r.textContent) ? r.querySelector('.oe-ai-label').firstChild.textContent : ""; }).filter(Boolean).join("|");`);
+  ok(/^[^|]*home medications$/i.test(badged), "only the line the recording does not support is flagged: " + badged);
+  await ev(`document.querySelector('[data-oe-act="assess-save"]').click(); return 1;`); await sleep(250);
+  await ev(`window.__open(); return 1;`); await sleep(300);
+  ok(await ev(`return document.querySelector('[data-oe-inp="assess:Chief_complaints_duration"]').value;`) === "Fever 3 days", "reopening the visit shows the saved note, not a blank form");
+  await ev(`window.OPDEMR._state().scribeRx = { rows:[{ drug:"Dolo", generic:"Paracetamol", strength:"650 mg", freq:"TDS", duration:"5 days", route:"oral", verbatim:"x" }], unparsed:[] }; document.querySelector('[data-oe-act="tab:profile"]').click(); document.querySelector('[data-oe-act="tab:assess"]').click(); return 1;`);
+  await sleep(200);
+  const box = JSON.parse(await ev(`var b=document.querySelector('[data-oe-act="scribe-rx-order:0"]'); if(!b) return "{}"; b.scrollIntoView({block:"center"}); var r=b.getBoundingClientRect(); return JSON.stringify({ r:r.right, h:r.height, w:window.innerWidth, l:b.getAttribute("aria-label") });`));
+  ok(box.r <= box.w && box.l === "Order Paracetamol", "the Order button is on screen and named: " + JSON.stringify(box));
+  if (process.env.SHOT) { const sh = await call("Page.captureScreenshot", { format: "png" }); (await import("node:fs")).writeFileSync(process.env.SHOT, Buffer.from(sh.result.data, "base64")); }
+  await ev(`document.querySelector('[data-oe-act="scribe-rx-order:0"]').click(); return 1;`); await sleep(900);
+  ok(await ev(`var b=document.querySelector('[data-oe-act="med-pick:0"]'); return !!b && /Paracetamol 650/.test(b.textContent);`) === true, "Order searches the hospital's own medicine list");
+  await ev(`document.querySelector('[data-oe-act="med-pick:0"]').click(); return 1;`); await sleep(150);
+  ok(await ev(`return document.querySelector('[data-oe-inp="med-freq"]').value + "/" + document.querySelector('[data-oe-inp="med-dur"]').value;`) === "TDS/5 days", "the dictated frequency and duration are already filled in");
+  ok(await ev(`return window.__posts.filter(function(p){ return p.kind==="medication"; }).length;`) === 0, "nothing is prescribed until the doctor taps Prescribe");
+  ok(await ev(`return window.__ghis || 0;`) === 0, "no request went to GIMSR");
 
   console.log(fails ? `\n${fails} check(s) failed` : "\nAll scribe-panel checks passed");
 } catch (x) { console.error(x); fails++; }
