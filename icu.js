@@ -1693,7 +1693,7 @@
       '#icuRoot.icu-v2 .icu-v2-empty-t{font:600 17px var(--font);color:var(--ink);margin:14px 0 7px}' +
       '#icuRoot.icu-v2 .icu-v2-empty-p{font:400 13px var(--font);color:var(--muted);line-height:1.65;max-width:320px;margin:0 auto 4px}' +
       '#icuRoot.icu-v2 .icu-v2-empty-cta{width:auto!important;display:inline-block;margin-top:14px;padding:13px 24px}' +
-      '#icuRoot.icu-v2 .icu-v2-empty-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px}#icuRoot.icu-v2 .icu-v2-empty-row .icu-v2-empty-cta{margin:0!important}' +
+      '#icuRoot.icu-v2 .icu-v2-empty-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px}#icuRoot.icu-v2 .icu-v2-empty-row .icu-v2-empty-cta{margin:0!important;min-width:200px!important}' +
       '#icuRoot.icu-v2 .icu-v2-empty2{font:600 13px var(--font);color:var(--muted);text-align:center;padding:24px 0}' +
       // screen header (alerts / team)
       '#icuRoot.icu-v2 .icu-v2-shead{position:sticky;top:0;z-index:6;background:var(--primary2);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 13px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.08)}' +
