@@ -423,11 +423,20 @@
     if (!S || !MEDIA || S.fs || S.mode === "break") return;   // a full-screen video stays put while the reel underneath settles
     var box = H().root() && H().root().querySelector("#pnMgFeed");
     if (!box) return;
+    reelHeight(box);
     var r = box.getBoundingClientRect(), mid = r.top + r.height / 2, on = null;
     [].some.call(box.querySelectorAll(".vf-c"), function (el) { var c = el.getBoundingClientRect(); if (c.top <= mid && c.bottom >= mid) { on = el; return true; } return false; });
     if (on && on.classList.contains("pn-mg-vid")) { var was = MEDIA.current(); playIn(on); if (!was || was !== MEDIA.current()) showCtl(on); } else MEDIA.release();
     if (on && on.classList.contains("pn-mg-les")) lesStart(on); else lesStop();
   }
+  /* The reel's own height, for the video's width in the CSS: full width on a sideways iPad is taller than the card, and
+     the title went under the bar. Not a container unit: that would trap the full-screen layer inside the reel. */
+  function reelHeight(box) { var h = box.clientHeight; if (h > 0) box.style.setProperty("--mgh", h + "px"); }
+  try { G.addEventListener("resize", function () {
+    var box = S && S.host && H().root() && H().root().querySelector("#pnMgFeed");
+    if (!box) return;
+    reelHeight(box); if (MEDIA && MEDIA.fit) MEDIA.fit();
+  }); } catch (e) {}
   function playIn(el) {
     var holder = el && el.querySelector(".pn-mg-frame");
     if (holder) MEDIA.mount(holder, el.getAttribute("data-vid"), el.querySelector(".vf-stem").textContent);
