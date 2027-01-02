@@ -1,0 +1,160 @@
+{
+  "id": "prostatic_calculi",
+  "name": "Prostatic calculi (prostate stones)",
+  "hyTerms": [
+    "Ultrasound through the back passage",
+    "Plain radiograph or CT",
+    "Urine culture",
+    "Prostate cancer",
+    "Bladder stone",
+    "Chronic prostatitis",
+    "No treatment",
+    "Treat prostatitis or enlarged prostate",
+    "Removal through the urethra"
+  ],
+  "aliases": [
+    "prostate stones",
+    "prostatic calcification"
+  ],
+  "class": "non_infective",
+  "system": "Urology",
+  "specialty": "Urology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Hyun JS. Clinical significance of prostatic calculi: a review. World Journal of Men's Health, 2018",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Small stones in the prostate, mostly found by chance on ultrasound",
+      "Common after 50 and with an enlarged or inflamed prostate",
+      "Nearly always cause no symptoms",
+      "With chronic bacterial prostatitis they can shelter bacteria and make antibiotics fail",
+      "No treatment unless they cause trouble"
+    ],
+    "pathophysiology": "Blocked prostate ducts let secretions harden, mostly as calcium phosphate. Urine flowing back into the prostate can form larger stones.",
+    "additionalDifferentials": [
+      "Prostate cancer",
+      "Bladder stone",
+      "Chronic prostatitis"
+    ],
+    "additionalInvestigations": [
+      "Ultrasound through the back passage: Main test",
+      "Plain radiograph or CT: Often shows them by chance",
+      "Urine culture: Symptoms of infection"
+    ],
+    "redFlags": [
+      "Trouble passing urine",
+      "Urine infection that keeps coming back"
+    ],
+    "prognosis": "Harmless in most men.",
+    "pitfalls": [
+      "Blaming pelvic pain on small stones",
+      "Endless antibiotics when stones are the source of infection"
+    ],
+    "management": [
+      "No treatment: No symptoms",
+      "Treat prostatitis or enlarged prostate: If present",
+      "Removal through the urethra: Trouble passing urine, or infection that keeps coming back"
+    ],
+    "references": [
+      "Hyun JS. Clinical significance of prostatic calculi: a review. World Journal of Men's Health, 2018. https://pmc.ncbi.nlm.nih.gov/articles/PMC5756803"
+    ],
+    "crossLinks": [
+      "benign_prostatic_hyperplasia",
+      "prostatitis_chronic_bacterial"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Hyun JS. Clinical significance of prostatic calculi: a review. World Journal of Men's Health, 2018",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5756803"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "prostatic_calculi-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ultrasound through the back passage",
+          "cells": [
+            {
+              "text": "Main test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Plain radiograph or CT",
+          "cells": [
+            {
+              "text": "Often shows them by chance"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urine culture",
+          "cells": [
+            {
+              "text": "Symptoms of infection"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "prostatic_calculi-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "No treatment",
+          "cells": [
+            {
+              "text": "No symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat prostatitis or enlarged prostate",
+          "cells": [
+            {
+              "text": "If present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Removal through the urethra",
+          "cells": [
+            {
+              "text": "Trouble passing urine, or infection that keeps coming back"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

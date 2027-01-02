@@ -1,0 +1,189 @@
+{
+  "id": "solitary_neurofibroma",
+  "name": "Solitary neurofibroma of the skin",
+  "hyTerms": [
+    "Clinical examination",
+    "Full skin check",
+    "Biopsy or removal",
+    "Skin-coloured mole",
+    "Skin tag",
+    "Lipoma",
+    "Neurofibromatosis type 1",
+    "No treatment",
+    "Removal",
+    "Refer for genetic assessment"
+  ],
+  "aliases": [
+    "neurofibroma",
+    "cutaneous neurofibroma"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Elghblawi E, Oakley A. Solitary neurofibroma. DermNet, 2017",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Single soft, skin-coloured lump, 2 to 20 mm, mostly in young adults",
+      "Pushes in like a button when pressed",
+      "Harmless and not inherited when it is the only one",
+      "Many lumps or coffee-coloured patches mean neurofibromatosis",
+      "A bag-like (plexiform) neurofibroma points strongly to neurofibromatosis type 1"
+    ],
+    "pathophysiology": "A mixed growth of cells from the sheath of a small skin nerve. The cause is not known.",
+    "additionalDifferentials": [
+      "Skin-coloured mole: Usually some pigment left",
+      "Skin tag",
+      "Lipoma",
+      "Neurofibromatosis type 1: Many lumps and coffee-coloured patches"
+    ],
+    "additionalInvestigations": [
+      "Clinical examination: Soft lump with button-hole sign",
+      "Full skin check: Other lumps or coffee-coloured patches",
+      "Biopsy or removal: If unsure"
+    ],
+    "redFlags": [
+      "Plexiform neurofibroma",
+      "Many lumps or coffee-coloured patches"
+    ],
+    "prognosis": "Harmless.",
+    "pitfalls": [
+      "Missing neurofibromatosis by not checking the whole skin"
+    ],
+    "management": [
+      "No treatment: Most people",
+      "Removal: Discomfort, doubt or looks",
+      "Refer for genetic assessment: Signs of neurofibromatosis"
+    ],
+    "references": [
+      "Elghblawi E, Oakley A. Solitary neurofibroma. DermNet, 2017. https://dermnetnz.org/topics/solitary-neurofibroma"
+    ],
+    "crossLinks": [
+      "neurofibromatosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Elghblawi E, Oakley A. Solitary neurofibroma. DermNet, 2017",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/solitary-neurofibroma"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "solitary_neurofibroma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Soft lump with button-hole sign"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Full skin check",
+          "cells": [
+            {
+              "text": "Other lumps or coffee-coloured patches"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy or removal",
+          "cells": [
+            {
+              "text": "If unsure"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "solitary_neurofibroma-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Skin-coloured mole",
+          "cells": [
+            {
+              "text": "Usually some pigment left"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Neurofibromatosis type 1",
+          "cells": [
+            {
+              "text": "Many lumps and coffee-coloured patches"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "solitary_neurofibroma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "No treatment",
+          "cells": [
+            {
+              "text": "Most people"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Removal",
+          "cells": [
+            {
+              "text": "Discomfort, doubt or looks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Refer for genetic assessment",
+          "cells": [
+            {
+              "text": "Signs of neurofibromatosis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

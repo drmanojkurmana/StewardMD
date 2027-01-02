@@ -1,0 +1,200 @@
+{
+  "id": "panophthalmitis",
+  "name": "Panophthalmitis",
+  "hyTerms": [
+    "Eye examination",
+    "Cultures from eye, blood and source",
+    "Scan of the abdomen and chest",
+    "Endophthalmitis",
+    "Orbital cellulitis",
+    "Emergency eye hospital",
+    "Antibiotic injections into and round the eye",
+    "Antibiotics into a vein",
+    "Drain the source",
+    "Removal of the eye"
+  ],
+  "aliases": [
+    "infection of the whole eye"
+  ],
+  "class": "infective",
+  "system": "Ophthalmology / Infection",
+  "specialty": "Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Chen KJ, et al. Prevention of evisceration or enucleation in endogenous bacterial panophthalmitis. PLoS One, 2017",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Severe infection of the whole eyeball that spreads into the tissues round it",
+      "Comes on fast, and sight is often lost",
+      "May follow a piercing injury, eye surgery or infection in the blood",
+      "In a Taiwanese series most blood-borne cases were Klebsiella, often from a liver abscess",
+      "Look for the source in the body as well as treating the eye"
+    ],
+    "pathophysiology": "Bacteria fill the eye from outside or through the blood. Pus then breaks through the wall of the eye.",
+    "additionalDifferentials": [
+      "Endophthalmitis: Infection still inside the eye",
+      "Orbital cellulitis"
+    ],
+    "additionalInvestigations": [
+      "Eye examination: Cloudy cornea, pus in the eye, and abscess of the eye wall",
+      "Cultures from eye, blood and source: Find the germ",
+      "Scan of the abdomen and chest: Liver abscess, kidney infection or pneumonia"
+    ],
+    "redFlags": [
+      "Any rapid loss of sight with a painful red eye",
+      "Fever or sepsis",
+      "Ring-shaped white patch on the cornea"
+    ],
+    "prognosis": "Poor for sight. Early treatment can save the eye itself.",
+    "pitfalls": [
+      "Treating the eye and missing a liver abscess"
+    ],
+    "management": [
+      "Emergency eye hospital: At once",
+      "Antibiotic injections into and round the eye: Repeated until controlled",
+      "Antibiotics into a vein: Treat the source",
+      "Drain the source: Abscess elsewhere",
+      "Removal of the eye: Only if infection cannot be controlled"
+    ],
+    "references": [
+      "Chen KJ, et al. Prevention of evisceration or enucleation in endogenous bacterial panophthalmitis. PLoS One, 2017. https://pmc.ncbi.nlm.nih.gov/articles/PMC5215906"
+    ],
+    "crossLinks": [
+      "endophthalmitis",
+      "orbital_cellulitis",
+      "LIVER_ABSCESS"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Chen KJ, et al. Prevention of evisceration or enucleation in endogenous bacterial panophthalmitis. PLoS One, 2017",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215906"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "panophthalmitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Eye examination",
+          "cells": [
+            {
+              "text": "Cloudy cornea, pus in the eye, and abscess of the eye wall"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cultures from eye, blood and source",
+          "cells": [
+            {
+              "text": "Find the germ"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Scan of the abdomen and chest",
+          "cells": [
+            {
+              "text": "Liver abscess, kidney infection or pneumonia"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "panophthalmitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Endophthalmitis",
+          "cells": [
+            {
+              "text": "Infection still inside the eye"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "panophthalmitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Emergency eye hospital",
+          "cells": [
+            {
+              "text": "At once"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotic injections into and round the eye",
+          "cells": [
+            {
+              "text": "Repeated until controlled"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotics into a vein",
+          "cells": [
+            {
+              "text": "Treat the source"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Drain the source",
+          "cells": [
+            {
+              "text": "Abscess elsewhere"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Removal of the eye",
+          "cells": [
+            {
+              "text": "Only if infection cannot be controlled"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

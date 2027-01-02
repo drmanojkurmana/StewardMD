@@ -1,0 +1,187 @@
+{
+  "id": "gingival_recession",
+  "name": "Gingival recession (receding gums)",
+  "hyTerms": [
+    "Measure from the enamel edge to the gum edge",
+    "Look for gum disease and brushing damage",
+    "Periodontitis",
+    "Soft brush and gentle technique",
+    "Treat gum disease and stop smoking",
+    "Treat sensitivity",
+    "Gum graft or flap",
+    "Crown or veneer"
+  ],
+  "aliases": [
+    "receding gums",
+    "gum recession",
+    "long teeth"
+  ],
+  "class": "non_infective",
+  "system": "Dental",
+  "specialty": "Dentistry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Pradeep K, et al. Gingival recession: review and strategies in treatment of recession, 2012",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Gum edge moves down the tooth and uncovers the root, so the tooth looks long",
+      "Seen in about half of adults and most older people",
+      "Hard brushing and gum disease are the main causes",
+      "Causes sensitivity, decay of the root and worry about looks",
+      "Surgery can cover the root with good results"
+    ],
+    "pathophysiology": "The gum wears away or loses its support from rubbing, inflammation, tooth position, a high lip attachment or poorly fitting dental work.",
+    "additionalDifferentials": [
+      "Periodontitis: Loss of attachment; can also cause it"
+    ],
+    "additionalInvestigations": [
+      "Measure from the enamel edge to the gum edge: Amount of recession",
+      "Look for gum disease and brushing damage: Cause"
+    ],
+    "redFlags": [
+      "Decay of the uncovered root",
+      "Bleeding gums"
+    ],
+    "prognosis": "Becomes commoner with age. Surgery to cover the root usually gives predictable results.",
+    "pitfalls": [
+      "Operating before brushing habits change"
+    ],
+    "management": [
+      "Soft brush and gentle technique: First step",
+      "Treat gum disease and stop smoking: If present",
+      "Treat sensitivity: See sensitive teeth",
+      "Gum graft or flap: Looks, sensitivity or worsening",
+      "Crown or veneer: Selected teeth"
+    ],
+    "references": [
+      "Pradeep K, et al. Gingival recession: review and strategies in treatment of recession, 2012. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3467775/"
+    ],
+    "crossLinks": [
+      "dentine_hypersensitivity",
+      "periodontitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Pradeep K, et al. Gingival recession: review and strategies in treatment of recession, 2012",
+      "kind": "web",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3467775/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "gingival_recession-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Measure from the enamel edge to the gum edge",
+          "cells": [
+            {
+              "text": "Amount of recession"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look for gum disease and brushing damage",
+          "cells": [
+            {
+              "text": "Cause"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "gingival_recession-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Periodontitis",
+          "cells": [
+            {
+              "text": "Loss of attachment; can also cause it"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "gingival_recession-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Soft brush and gentle technique",
+          "cells": [
+            {
+              "text": "First step"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat gum disease and stop smoking",
+          "cells": [
+            {
+              "text": "If present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat sensitivity",
+          "cells": [
+            {
+              "text": "See sensitive teeth"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gum graft or flap",
+          "cells": [
+            {
+              "text": "Looks, sensitivity or worsening"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Crown or veneer",
+          "cells": [
+            {
+              "text": "Selected teeth"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
