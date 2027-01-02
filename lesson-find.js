@@ -50,7 +50,7 @@
   var ob = new G.MutationObserver(soon);
   function start() {
     var s = D.createElement("style");
-    s.textContent = ".ln-find{margin:22px 0 4px}.ln-find-in{width:100%;max-width:560px;box-sizing:border-box;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--sp-s3,var(--op-s2,rgba(120,130,140,.35)));background:var(--sp-card,var(--op-s1,transparent));color:var(--sp-text,var(--op-text,inherit));font:400 16px/1.4 inherit;font-family:inherit;-webkit-appearance:none;appearance:none}" +
+    s.textContent = ".ln-find{margin:22px 0 4px}.ln-find-in{width:100%;max-width:560px;box-sizing:border-box;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--sp-s3,var(--op-s2,rgba(120,130,140,.35)));background:var(--sp-card,var(--op-s1,transparent));color:var(--sp-text,var(--op-text,inherit));font-family:inherit;font-weight:400;font-size:16px;line-height:1.4;font-family:inherit;-webkit-appearance:none;appearance:none}" +
       ".ln-find-in::placeholder{color:var(--sp-mut,var(--op-mut,#6b7780));opacity:1}.ln-find-in:focus-visible{outline:2px solid currentColor;outline-offset:2px}.ln-find-n{margin:8px 2px 0;font-size:13px;line-height:1.4;color:var(--sp-mut,var(--op-mut,#6b7780))}.ln-find-n:empty{display:none}" +
       ".ln-home .ln-unit[hidden],.ln-home .ln-lessons>li[hidden],.ln-home h2[hidden]{display:none}";
     D.head.appendChild(s); ob.observe(D.body, { childList: true }); soon();
