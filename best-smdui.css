@@ -4952,3 +4952,87 @@ html body #miOverlay#miOverlay:not(#_):not(#_) :is(.ml-row,.ml-row-grouped,.ml-r
   border-radius:0 !important; outline:0 !important;
 }
 html body #miOverlay#miOverlay .ml-rows{ border-top:1px solid var(--ddi-line) !important; }
+
+/* =====================================================================
+   BATCH 1 (2027-01-02) — Drugs / monograph / Calculators / Antibiogram
+   Premium bar = Drug Interactions v2 (#3452): flat solid, hairlines,
+   ruled lists, one teal, dark pure black. No mesh/frosted/pill slop.
+   Stacking fixes live in the modules (gate/dose/interactions z-scale).
+   ===================================================================== */
+/* Drugs list + monograph: solid paper, one teal accent (was indigo/violet wash) */
+html body #dbOverlay#dbOverlay{ background:var(--paper,#f6f7f5); }
+html body #dbOverlay#dbOverlay .db-liv2{
+  --db-acc:var(--teal,#0e6e63); --db-acc2:var(--teal,#0e6e63);
+  --db-wash1:var(--paper,#f6f7f5); --db-wash2:var(--paper,#f6f7f5);
+  --db-soft:var(--teal-soft,#e3f1ee); --db-amber:var(--teal,#0e6e63);
+}
+html body #dbOverlay#dbOverlay .db-hero{ background:var(--paper,#f6f7f5); animation:none; }
+html body #dbOverlay#dbOverlay .db-liv2.db-searching .db-hero{ background:var(--paper,#f6f7f5); }
+body.dark html body #dbOverlay#dbOverlay .db-hero{ background:#000; }
+html body #dbOverlay#dbOverlay .db-bigt{ font-size:28px; line-height:34px; letter-spacing:-.02em; }
+html body #dbOverlay#dbOverlay .db-lede em{ font-family:inherit; font-style:normal; font-weight:600; }
+html body #dbOverlay#dbOverlay .db-stats div{
+  background:var(--panel,#fff); border:1px solid var(--line,#d7dee3);
+  box-shadow:none; min-height:0;
+}
+html body #dbOverlay#dbOverlay .db-note{
+  background:var(--panel,#fff); border:1px solid var(--line,#d7dee3);
+  border-radius:12px; padding:12px 16px;
+}
+html body #dbOverlay#dbOverlay .db-liv2 .db-btab.on{ box-shadow:none; }
+html body #dbOverlay#dbOverlay .db-comp{
+  background:var(--panel,#fff); border:1px solid var(--line,#d7dee3); box-shadow:none;
+}
+html body #dbOverlay#dbOverlay .db-results.db-browsing .db-comp{ border-left:0; border-right:0; border-top:0; }
+html body #dbOverlay#dbOverlay .db-hero-search .db-search{ box-shadow:none; border:1px solid var(--line,#d7dee3); }
+body.dark #dbOverlay#dbOverlay{ background:#000; }
+body.dark #dbOverlay#dbOverlay .db-body{ background:#000; }
+/* Monograph actions + chrome: every target 48 */
+html body #dbOverlay#dbOverlay .db-renal-btn,
+html body #dbOverlay#dbOverlay .db-dose-btn,
+html body #dbOverlay#dbOverlay .mp-btn{ min-height:48px; border-radius:12px; }
+html body #dbOverlay#dbOverlay .mp-save{ min-width:48px; min-height:48px; }
+html body #dbOverlay#dbOverlay.db-float .db-back{ width:48px; height:48px !important; }
+html body .smd-search-clear{ width:48px; height:48px; min-width:48px; min-height:48px; transform:translateY(-50%); }
+/* Calculators: flat solid, one teal (was navy/blue wash + serif) */
+html body #mcOverlay#mcOverlay{ background:var(--paper,#f6f7f5); }
+body.dark #mcOverlay#mcOverlay{ background:#000; }
+html body #mcOverlay#mcOverlay .mc-cat.on{ background:var(--teal,#0e6e63); border-color:var(--teal,#0e6e63); color:#fff; }
+html body #mcOverlay#mcOverlay .mc-cat{ min-height:48px; }
+html body #mcOverlay#mcOverlay .mc-seg-select{ min-height:48px; min-width:48px; }
+html body #mcOverlay#mcOverlay .mc-switch{ min-height:48px; min-width:48px; }
+html body #mcOverlay#mcOverlay .mc-card{ box-shadow:none; border:1px solid var(--line,#d7dee3); }
+/* Antibiogram: flat, targets 48, dark pure black, no frosted top bar */
+html body #abgOverlay#abgOverlay .abg-top{ backdrop-filter:none; -webkit-backdrop-filter:none; background:var(--panel,#fff); }
+body.dark #abgOverlay#abgOverlay{ --bg:#000000; background:#000; }
+body.dark #abgOverlay#abgOverlay .abg-top{ background:#000; }
+html body #abgOverlay#abgOverlay .abg-back,
+html body #abgOverlay#abgOverlay .abg-reset-btn{ min-width:48px; min-height:48px; }
+html body #abgOverlay#abgOverlay .abg-tab{ min-height:48px; }
+html body #abgOverlay#abgOverlay .abg-ch-btn,
+html body #abgOverlay#abgOverlay .abg-filter-pill{ min-height:48px; }
+html body #abgOverlay#abgOverlay .abg-agent-btn{ min-height:48px; display:flex; align-items:center; }
+html body #abgOverlay#abgOverlay .abg-search-input{ min-height:48px; }
+html body #abgOverlay#abgOverlay .abg-modal-sheet{ backdrop-filter:none; -webkit-backdrop-filter:none; }
+/* Dose calculator segments/inputs 48 */
+html body #doseCalc .dc-x, html body #doseCalc .dc-pick{ min-height:48px; }
+html body #doseCalc button{ min-height:48px; }
+html body #doseCalc input, html body #doseCalc select{ min-height:48px; }
+body.dark #doseCalc{ --dc-bg:#000000; }
+/* iPad: monograph + calc content capped/centred, landscape two-pane already
+   in module (db split / mc split); gate + renal sheets centred form width */
+@media (min-width:700px){
+  html body #drgGate .dg-card{ width:min(560px,100%); border-radius:16px; margin:auto; }
+  html body #drgGate{ align-items:center; padding:24px; box-sizing:border-box; }
+  html body #abgOverlay#abgOverlay .abg-search-box{ max-width:720px; }
+}
+@media (min-width:1000px){
+  html body #dbOverlay#dbOverlay .db-mono{ max-width:840px; }
+  html body #mcOverlay#mcOverlay .mc-body{ max-width:1180px; margin-left:auto; margin-right:auto; }
+}
+html body #dbOverlay#dbOverlay:not(#_){ background:var(--paper,#f6f7f5) !important; }
+html body #dbOverlay#dbOverlay .db-body{ background:var(--paper,#f6f7f5); }
+body.dark #dbOverlay#dbOverlay:not(#_), body.dark #dbOverlay#dbOverlay .db-body{ background:#000 !important; }
+html body #dbOverlay#dbOverlay .db-lively-h{ font-family:var(--sans,system-ui); font-style:normal; font-weight:700; font-size:28px; line-height:34px; }
+html body #dbOverlay#dbOverlay .db-stats{ align-items:start; }
+html body #dbOverlay#dbOverlay:not(#_) .db-back{ width:48px !important; height:48px !important; min-width:48px; min-height:48px; }

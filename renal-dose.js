@@ -162,7 +162,7 @@
   function injectCSS() {
     if (document.getElementById("smd-rd-css")) return;
     var css = [
-      ".db-renal-btn{display:inline-flex;align-items:center;gap:7px;margin:12px 0 2px;border:none;background:var(--teal,#0e6e63);color:#fff;font:800 13px/1 var(--sans,system-ui);letter-spacing:.01em;border-radius:11px;padding:10px 15px;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 2px rgba(14,110,99,.28);animation:rdAttn 2.4s ease-in-out infinite}",
+      ".db-renal-btn{display:inline-flex;align-items:center;gap:7px;margin:12px 0 2px;border:none;background:var(--teal,#0e6e63);color:#fff;font:800 13px/1 var(--sans,system-ui);letter-spacing:.01em;border-radius:12px;padding:10px 16px;min-height:48px;cursor:pointer;-webkit-tap-highlight-color:transparent}",
       ".db-renal-btn:hover{background:var(--teal-dk,#0b5b52)}",
       ".db-renal-btn:active{transform:translateY(1px)}",
       ".db-renal-btn:focus-visible{outline:2px solid var(--teal,#0e6e63);outline-offset:2px}",
@@ -182,10 +182,10 @@
       "@keyframes rdUp{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}",
       ".rd-h{display:flex;align-items:flex-start;gap:10px;margin-bottom:4px}",
       ".rd-h h3{flex:1;font:800 17px var(--sans,system-ui);margin:0;line-height:1.25}",
-      ".rd-x{flex:0 0 auto;border:none;background:transparent;font-size:22px;line-height:1;color:var(--slate-soft,#889);cursor:pointer;padding:0 4px}",
+      ".rd-x{flex:0 0 auto;border:none;background:transparent;font-size:22px;line-height:1;color:var(--slate-soft,#889);cursor:pointer;padding:0 4px;min-width:48px;min-height:48px}",
       ".rd-sub{font:500 12px var(--sans,system-ui);color:var(--slate-soft,#889);margin-bottom:12px}",
       ".rd-tabs{display:flex;gap:6px;margin-bottom:12px}",
-      ".rd-tab{flex:1;border:1px solid var(--line,#d7dee3);background:transparent;border-radius:10px;padding:9px 6px;font:700 12px var(--sans,system-ui);color:var(--slate,#2d4356);cursor:pointer}",
+      ".rd-tab{flex:1;border:1px solid var(--line,#d7dee3);background:transparent;border-radius:12px;padding:9px 6px;min-height:48px;font:700 12px var(--sans,system-ui);color:var(--slate,#2d4356);cursor:pointer}",
       ".rd-tab.on{background:var(--teal,#0e6e63);border-color:var(--teal,#0e6e63);color:#fff}",
       ".rd-body{display:flex;flex-direction:column;gap:10px}",
       // Two filters side by side above the picker; they wrap on a narrow phone rather than squash.

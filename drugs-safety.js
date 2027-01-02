@@ -122,7 +122,7 @@
     var wrap = document.createElement("div"); wrap.id = "drgGate"; wrap.setAttribute("role", "dialog");
     wrap.setAttribute("aria-modal", "true"); wrap.setAttribute("aria-label", "Patient safety check before dosing " + (drug || ""));
     wrap.innerHTML =
-      '<style>#drgGate{position:fixed;inset:0;z-index:900;background:rgba(10,15,20,.45);display:flex;align-items:flex-end;justify-content:center}' +
+      '<style>#drgGate{position:fixed;inset:0;z-index:2147481900;background:rgba(10,15,20,.45);display:flex;align-items:flex-end;justify-content:center}' +
       '#drgGate .dg-card{background:var(--panel,#fff);color:var(--ink,#14202b);width:min(560px,100%);max-height:92dvh;overflow:auto;border-radius:24px 24px 0 0;padding:20px;font-family:var(--sans,system-ui)}' +
       '#drgGate h2{font-size:20px;margin:0 0 4px}#drgGate .dg-sub{font-size:13.5px;color:var(--slate,#43566a);margin-bottom:14px;line-height:1.45}' +
       '#drgGate label{display:block;font-size:13px;font-weight:650;margin:12px 0 5px}' +
@@ -132,7 +132,7 @@
       '#drgGate .dg-caution{background:#fff6dd;border:1px solid #e3cf8f;color:#5c4a08;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5;margin-top:10px}' +
       'body.dark #drgGate .dg-block{background:#3a1717;color:#ffb4b4}body.dark #drgGate .dg-caution{background:#38300f;color:#f2dd9a}' +
       '#drgGate .dg-actions{display:flex;gap:10px;margin-top:18px}#drgGate button{min-height:50px;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer}' +
-      '#drgGate .dg-go{flex:1;background:var(--db-acc,#4338ca);color:#fff;border:0}#drgGate .dg-cancel{padding:0 18px;background:transparent;border:1px solid var(--line,#cfd8df);color:inherit}</style>' +
+      '#drgGate .dg-go{flex:1;background:var(--teal,#0e6e63);color:#fff;border:0}#drgGate .dg-cancel{padding:0 18px;background:transparent;border:1px solid var(--line,#cfd8df);color:inherit}</style>' +
       '<div class="dg-card"><h2>Patient check first</h2><div class="dg-sub">Adult dosing only for <b>' + esc(drug || "this drug") +
       '</b>. Answer these — if the patient is outside validated adult use, dosing stops here.</div>' +
       '<div class="dg-row"><div><label for="dgAge">Age (years)</label><input id="dgAge" type="number" inputmode="numeric" min="0" placeholder="e.g. 54"></div>' +
@@ -144,6 +144,8 @@
       '<div class="dg-actions"><button type="button" class="dg-cancel" id="dgCancel">Cancel</button>' +
       '<button type="button" class="dg-go" id="dgGo">Check and continue</button></div></div>';
     document.body.appendChild(wrap);
+    wrap._dgEsc = function (e) { if (e.key === "Escape") { e.stopPropagation(); closeGate(); } };
+    document.addEventListener("keydown", wrap._dgEsc, true);
     wrap.querySelector("#dgCancel").addEventListener("click", closeGate);
     wrap.addEventListener("click", function (e) { if (e.target === wrap) closeGate(); });
     wrap.querySelector("#dgGo").addEventListener("click", function () {
@@ -157,7 +159,7 @@
     });
     var first = wrap.querySelector("#dgAge"); if (first) first.focus();
   }
-  function closeGate() { var w = typeof document !== "undefined" && document.getElementById("drgGate"); if (w) w.remove(); }
+  function closeGate() { var w = typeof document !== "undefined" && document.getElementById("drgGate"); if (w) { if (w._dgEsc) document.removeEventListener("keydown", w._dgEsc, true); w.remove(); } }
   var api = { esc: esc, gate: gate, coverage: coverage, coverageText: coverageText, freshness: freshness,
     countLabel: countLabel, severityLabel: severityLabel, matchWhy: matchWhy, emphasise: emphasise, openGate: openGate, closeGate: closeGate };
   root.SMD_DRUGS_SAFETY = api;
