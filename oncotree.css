@@ -2696,3 +2696,10 @@ html .ot-overlay .ot-graph-pop::before { display: none; }
 /* Your path: the locate key joins the top row, so nothing floats over the cards */
 html .ot-overlay .ot-graph-focus .ot-graph-ctl { top: 12px; bottom: auto; }
 html .ot-overlay .ot-graph-focus .ot-gctl { width: 40px; height: 40px; }
+
+/* UI audit 2027-01-02: phone truncated disease names ("Gastric / Esophageal
+   C...") because .ot-disease-t b was nowrap+ellipsis beside the NCCN badge
+   (.ot-card-pill). Let the title wrap; never hide part of a cancer name. */
+.ot-disease-t { min-width: 0; }
+.ot-disease-title-row { align-items: flex-start; }
+.ot-disease-t b { white-space: normal; overflow: visible; text-overflow: clip; }

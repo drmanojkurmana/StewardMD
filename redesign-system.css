@@ -1137,9 +1137,10 @@ button:active, [role="button"]:active, .maik-chip:active, .smd-nav-btn:active, .
    is the spec and overrides the generic no-gradient line for this surface only. Hero/banner keep
    their teal-green in both themes; page + tiles flip. Refined Look never scopes here. */
 #homeV2.rnav{--hrf-page:#EBF3F9;--hrf-ink:#13262b;--hrf-mut:#5c7378;--hrf-tile:#F2F9FB;--hrf-line:#ffffff;--hrf-tool1:#e6f7f0;--hrf-tool2:#f7fcfa;--hrf-deep:#0b4f43;--hrf-green:#046856;--hrf-mint:#8ff0d2;--hrf-shadow:0 10px 24px rgba(6,60,50,.12);--rds-bg:#F1F6FB;background:#EBF3F9}
-body.dark #homeV2.rnav{--hrf-page:#071318;--hrf-ink:#e9f4ef;--hrf-mut:#9db8ad;--hrf-tile:#0d1d23;--hrf-line:#1e3a32;--hrf-tool1:#0e2a21;--hrf-tool2:#0d1d23;--hrf-deep:#8fe3c8;--hrf-shadow:0 10px 24px rgba(0,0,0,.35);--rds-bg:#071318;background:#071318}
+/* UI audit 2027-01-02: owner rule dark = pure black (was #071318; tiles keep surface colour). */
+body.dark #homeV2.rnav{--hrf-page:#000;--hrf-ink:#e9f4ef;--hrf-mut:#9db8ad;--hrf-tile:#0d1d23;--hrf-line:#1e3a32;--hrf-tool1:#0e2a21;--hrf-tool2:#0d1d23;--hrf-deep:#8fe3c8;--hrf-shadow:0 10px 24px rgba(0,0,0,.35);--rds-bg:#000;background:#000}
 #homeV2.rnav .rnav-main{background:linear-gradient(180deg,#F1F6FB 0%,#F7FAFD 100%)}
-body.dark #homeV2.rnav .rnav-main{background:#071318}
+body.dark #homeV2.rnav .rnav-main{background:#000}
 #homeV2.rnav .rnav-stack{gap:9px;padding:0 15px calc(104px + env(safe-area-inset-bottom,0px));max-width:560px}
 #homeV2.rnav .hrf-head>*{pointer-events:auto}
 #homeV2.rnav .hrf-head .rds-icon-btn{color:#fff;background:transparent;min-width:38px;width:38px;height:38px}

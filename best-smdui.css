@@ -4952,3 +4952,39 @@ html body #miOverlay#miOverlay:not(#_):not(#_) :is(.ml-row,.ml-row-grouped,.ml-r
   border-radius:0 !important; outline:0 !important;
 }
 html body #miOverlay#miOverlay .ml-rows{ border-top:1px solid var(--ddi-line) !important; }
+
+/* ---- UI audit 2027-01-02: Prep/Research iPad (layout only; ResearchMD
+   blue/cream theme and pills unchanged, no colour change) ---- */
+@media (min-width:768px){
+  /* P1: pill tabs overlapped at 820px ("Search" painted over Protocol/Screen):
+     pills could shrink below content width. Wrap, never shrink a pill. */
+  html #researchMD#researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more){ flex-wrap:wrap; overflow-x:visible; }
+  html #researchMD#researchMD .rmd-shell-tabs:not(.rmd-shell-tabs-more) .rmd-tab{
+    flex:0 0 auto; min-width:max-content; white-space:nowrap; overflow:hidden;
+  }
+  html #researchMD#researchMD .rmd-shell-tabs-wrap{ padding:0 24px; }
+  /* iPad column: 1080px max, 24px margins (was 1240px in research.js). */
+  html #researchMD#researchMD .rmd-projects-screen,
+  html #researchMD#researchMD .rmd-p2-screen{ max-width:1080px; margin:0 auto; padding:24px 24px 56px; }
+  html #researchMD#researchMD .rmd-card{ padding:16px; }
+}
+@media (orientation:landscape) and (min-width:1024px){
+  html #researchMD#researchMD .rmd-form-row{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+}
+/* P1: Prep landscape question stem sat flush on its card edge: the .pn-q
+   padding:0 rule above out-specifies prep.css's landscape card padding
+   (24px 26px) while the card background stays. Restore the card padding
+   in the landscape runner only; phone/portrait stem unchanged. */
+@media (orientation:landscape) and (min-width:900px){
+  html body #smdPrep#smdPrep.pn-root .pn-run:not(.pn-battle) .pn-qw > .pn-q{ padding:24px; }
+}
+/* UI audit 2027-01-02: FundX iPad alignment — the .fundx-disc /
+   .rds-section-header margin shorthands above (html body #fundxRoot#fundxRoot)
+   out-specify fundx.css's centring, so heading + disclaimer ran full-width
+   while cards centred. Same specificity here, later in file, wins. */
+@media (min-width:820px){
+  html body #fundxRoot#fundxRoot .fundx-scroll > .fundx-disc,
+  html body #fundxRoot#fundxRoot .fundx-scroll > .rds-section-header{
+    max-width:760px; margin-left:auto; margin-right:auto;
+  }
+}

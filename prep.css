@@ -2282,7 +2282,8 @@ body.dark .pn-root .pn-proto-sheet .pn-sheet-act .pn-btn {
    ran edge to edge over a 960 px column). --pn-fpad is the filter row's side padding; the segmented track and thumb
    read it. */
 @media (min-width: 700px) {
-  .pn-root { --pn-gutl: max(28px, env(safe-area-inset-left, 0px), calc((100vw - 960px) / 2)); --pn-gutr: max(28px, env(safe-area-inset-right, 0px), calc((100vw - 960px) / 2)); }
+  /* UI audit 2027-01-02: iPad gutter on the BEST SMDUI token (24px >=600px), column 960 -> 1080px. */
+  .pn-root { --pn-gutl: max(24px, env(safe-area-inset-left, 0px), calc((100vw - 1080px) / 2)); --pn-gutr: max(24px, env(safe-area-inset-right, 0px), calc((100vw - 1080px) / 2)); }
   .pn-root .pn-body { padding-left: var(--pn-gutl); padding-right: var(--pn-gutr); }
   .pn-root .pn-body > * { max-width: none; margin-left: 0; margin-right: 0; }
   .pn-root > .pn-filters, .pn-root:has(> #pnSub) > .pn-filters { width: 100%; max-width: none; margin-left: 0; margin-right: 0; --pn-fpad: var(--pn-gutl); padding-left: var(--pn-gutl); padding-right: var(--pn-gutr); }
